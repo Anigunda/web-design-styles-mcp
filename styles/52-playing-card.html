@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Playing Card — Spec Sheet</title>
+<style>
+:root{
+  --ivory:#F8F4E8; --forest:#1E5A34; --crimson:#B02828; --ink:#221F1A;
+  --disp:"Cinzel","Optima","Didot",Georgia,serif;
+  --sans:"Futura","Avenir Next","Helvetica Neue",Arial,sans-serif;
+  --mono:"SF Mono",Menlo,Consolas,"Courier New",monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--ivory)}
+body{font-family:var(--sans);color:var(--ink);background:var(--ivory);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+nav{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1fr;align-items:center;padding:16px 28px;border-bottom:2px solid var(--ink);font-size:10px;font-weight:500;letter-spacing:.18em;text-transform:uppercase}
+nav b{font-family:var(--disp);font-size:20px;font-weight:600;letter-spacing:.08em}
+nav b span{color:var(--crimson)}
+nav a{color:var(--ink);text-decoration:none}
+nav a:hover{color:var(--crimson)}
+
+.piprule{display:flex;justify-content:space-between;align-items:center;padding:6px 28px;border-bottom:2px solid var(--ink);background:var(--forest);color:var(--ivory);font-size:11px;letter-spacing:.4em}
+.piprule .red{color:#F2B8B8}
+
+.hero{display:grid;grid-template-columns:repeat(12,1fr);gap:18px;padding:32px 28px;border-bottom:2px solid var(--ink);min-height:460px;overflow:hidden}
+.hero .kicker{grid-column:1/7;font-family:var(--mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--forest)}
+.hero h1{grid-column:1/8;align-self:center;font-family:var(--disp);font-weight:500;font-size:clamp(46px,7.5vw,102px);line-height:1.0;letter-spacing:-.01em;margin:16px 0}
+.hero h1 em{font-style:normal;color:var(--crimson)}
+.hero .sub{grid-column:1/6;align-self:end;font-size:13px;line-height:1.6;color:var(--ink);border-top:2px solid var(--ink);padding-top:12px}
+
+.deck{grid-column:8/13;grid-row:1/4;position:relative;min-height:360px;display:flex;align-items:center;justify-content:center}
+.cback{position:absolute;width:196px;height:278px;border-radius:10px;border:2px solid var(--ink);background:var(--forest);transform:translate(-46px,-12px) rotate(-8deg);box-shadow:4px 4px 0 var(--ink);padding:14px;display:flex;align-items:center;justify-content:center}
+.cback .frame{width:100%;height:100%;border:2px solid var(--ivory);display:flex;align-items:center;justify-content:center;position:relative}
+.cback .lozenge{width:54px;height:54px;border:2px solid var(--ivory);transform:rotate(45deg);display:flex;align-items:center;justify-content:center}
+.cback .lozenge i{width:20px;height:20px;background:var(--crimson);border:2px solid var(--ivory);display:block}
+.cface{position:relative;width:204px;height:288px;border-radius:10px;border:2px solid var(--ink);background:var(--ivory);transform:translate(26px,10px) rotate(4deg);box-shadow:4px 4px 0 var(--ink);padding:14px;display:flex;flex-direction:column;justify-content:space-between}
+.cface .inner{position:absolute;inset:24px;border:1px solid var(--crimson);border-radius:0;pointer-events:none}
+.cface .idx{font-family:var(--disp);font-size:18px;font-weight:600;line-height:1;color:var(--crimson);display:flex;flex-direction:column;align-items:center;width:22px}
+.cface .idx.bot{align-self:flex-end;transform:rotate(180deg)}
+.cface .centerpip{align-self:center;width:62px;height:62px;background:var(--crimson);transform:rotate(45deg);border:2px solid var(--ink);display:flex;align-items:center;justify-content:center}
+.cface .centerpip i{width:22px;height:22px;border:2px solid var(--ivory);display:block}
+
+.spec{display:grid;grid-template-columns:repeat(12,1fr);border-bottom:2px solid var(--ink)}
+.spec .label{grid-column:1/3;padding:26px 28px;border-right:2px solid var(--ink);font-family:var(--mono);font-size:9px;line-height:2.1;letter-spacing:.16em;text-transform:uppercase;color:var(--crimson);background:var(--ivory)}
+.spec .body{grid-column:3/13;padding:26px 30px}
+.tline{display:grid;grid-template-columns:180px 1fr;align-items:center;padding:15px 0;border-bottom:1px solid var(--ink)}
+.tline:last-child{border-bottom:0}
+.tok{font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:.1em;color:var(--forest)}
+.m{font-size:10px;opacity:.75;margin-top:4px}
+.disp{font-family:var(--disp);font-weight:500;line-height:1.05}
+.bodycopy{font-size:13px;line-height:1.6;max-width:38em}
+.chip{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--ink);border-radius:8px;padding:5px 13px;font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;background:var(--ivory);box-shadow:3px 3px 0 var(--ink)}
+.chip b{color:var(--crimson);font-size:12px}
+
+.palette{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:2px solid var(--ink)}
+.swatch{min-height:180px;border-right:2px solid var(--ink);display:flex;flex-direction:column}
+.swatch:last-child{border-right:0}
+.swatch .chipbox{flex:1;border-bottom:2px solid var(--ink)}
+.swatch .meta{padding:12px 16px;font-family:var(--mono);font-size:9px;line-height:1.7}
+.swatch .meta b{display:block;font-family:var(--disp);font-size:15px;font-weight:600;color:var(--ink);margin-bottom:2px}
+
+.components{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:2px solid var(--ink)}
+.card{border-right:2px solid var(--ink);padding:26px 28px;min-height:285px}
+.card:last-child{border-right:0}
+.card h3{font-family:var(--mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--forest);padding-bottom:8px;margin-bottom:18px;border-bottom:2px solid var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:10px;border:2px solid var(--ink);border-radius:8px;padding:11px 20px;font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;background:var(--crimson);color:var(--ivory);box-shadow:4px 4px 0 var(--ink)}
+.btn.alt{background:var(--forest)}
+.meta{font-size:11px;line-height:1.6;margin-top:14px}
+.court{border:2px solid var(--ink);border-radius:8px;background:var(--ivory);padding:12px;box-shadow:4px 4px 0 var(--ink)}
+.court .box{border:1px solid var(--ink);border-radius:0;padding:14px 12px;display:flex;align-items:center;justify-content:space-between}
+.court .rank{font-family:var(--disp);font-size:26px;font-weight:600;line-height:1}
+.court .suit{font-size:22px;color:var(--forest)}
+.court .note{font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--crimson)}
+.ledger{border:2px solid var(--ink);border-radius:8px;background:var(--ivory);overflow:hidden;box-shadow:4px 4px 0 var(--ink)}
+.ledger div{display:flex;justify-content:space-between;padding:8px 12px;border-bottom:1px solid var(--ink);font-family:var(--mono);font-size:10px;text-transform:uppercase}
+.ledger div:last-child{border-bottom:0}
+.ledger b{color:var(--crimson)}
+
+.sig{border-bottom:2px solid var(--ink);padding:58px 28px;display:flex;justify-content:center;background:var(--forest)}
+.plate{max-width:670px;width:100%;background:var(--ivory);border:2px solid var(--ink);border-radius:10px;padding:34px 40px;text-align:center;box-shadow:4px 4px 0 var(--ink);position:relative}
+.plate .corner{position:absolute;font-size:14px;line-height:1}
+.plate .tl{left:14px;top:12px;color:var(--ink)}
+.plate .br{right:14px;bottom:12px;color:var(--crimson)}
+.plate h2{font-family:var(--disp);font-weight:500;font-size:clamp(34px,5.2vw,62px);line-height:1.04}
+.plate p{margin-top:14px;font-family:var(--mono);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--forest)}
+
+footer{display:grid;grid-template-columns:repeat(4,1fr);font-family:var(--mono);font-size:9px}
+footer span{padding:14px 28px;border-right:2px solid var(--ink);text-transform:uppercase;letter-spacing:.06em}
+footer span:last-child{border-right:0}
+</style>
+</head>
+<body>
+
+<nav><b>ACE <span>&amp;</span> ENAMEL</b><a href="#">Decks</a><a href="#">Suits</a><a href="#">Court</a><a href="#">Press</a></nav>
+<div class="piprule"><span>&spades;</span><span class="red">&diams;</span><span>&clubs;</span><span class="red">&hearts;</span><span>&spades;</span><span class="red">&diams;</span><span>&clubs;</span><span class="red">&hearts;</span></div>
+
+<section class="hero">
+  <div class="kicker">Showcase · Style 52 — Playing Card</div>
+  <h1>Enamel deck, <em>pips</em> and suits.</h1>
+  <p class="sub">Crisp suit indices, rounded 8px card stocks, forest table felt, and crimson enamel borders inked onto warm ivory stock.</p>
+  <div class="deck"><div class="cback"><div class="frame"><div class="lozenge"><i></i></div></div></div><div class="cface"><div class="inner"></div><div class="idx"><span>A</span><span>&diams;</span></div><div class="centerpip"><i></i></div><div class="idx bot"><span>A</span><span>&diams;</span></div></div></div>
+</section>
+
+<section class="spec">
+  <div class="label">Typography<br>Geometric Serif<br>+ Pip Small Caps<br><br>8px Card Corners<br>0px Inner Labels</div>
+  <div class="body">
+    <div class="tline"><div><div class="tok">display / title</div><div class="m">500 · geometric serif</div></div><div class="disp" style="font-size:52px">Royal Enamel</div></div>
+    <div class="tline"><div><div class="tok">index / rank</div><div class="m">600 · corner pip</div></div><div class="disp" style="font-size:30px;color:var(--crimson)">Queen of Hearts &hearts;</div></div>
+    <div class="tline"><div><div class="tok">body / sans</div><div class="m">400 · line 1.6</div></div><div><p class="bodycopy">Outer card shells carry 6–10px rounded corners and 2px black ink borders, while inner labels stay dead-sharp at 0px radius.</p></div></div>
+    <div class="tline"><div><div class="tok">badge / pip</div><div class="m">8px shell · suit mark</div></div><div><span class="chip"><b>&spades;</b> Ace · First Edition</span></div></div>
+  </div>
+</section>
+
+<section class="palette">
+  <div class="swatch"><div class="chipbox" style="background:var(--ivory)"></div><div class="meta"><b>Ivory</b>#F8F4E8 · ground</div></div>
+  <div class="swatch"><div class="chipbox" style="background:var(--forest)"></div><div class="meta"><b>Forest</b>#1E5A34 · secondary</div></div>
+  <div class="swatch"><div class="chipbox" style="background:var(--crimson)"></div><div class="meta"><b>Crimson</b>#B02828 · accent</div></div>
+  <div class="swatch"><div class="chipbox" style="background:var(--ink)"></div><div class="meta"><b>Black</b>#221F1A · ink</div></div>
+</section>
+
+<section class="components">
+  <div class="card">
+    <h3>Deal controls</h3>
+    <p><a class="btn" href="#">&hearts; Deal hand</a></p>
+    <p style="margin-top:14px"><a class="btn alt" href="#">&clubs; Cut deck</a></p>
+    <p class="meta">8px rounded buttons, 2px black borders, and crisp 4px offset shadows with zero blur.</p>
+  </div>
+  <div class="card">
+    <h3>Court card</h3>
+    <div class="court"><div class="box"><span class="rank">K</span><span class="note">King · Enamel Face</span><span class="suit">&spades;</span></div></div>
+    <p class="meta">Outer rounded shell framing a strict 0px-radius inner enamel label.</p>
+  </div>
+  <div class="card">
+    <h3>Score ledger</h3>
+    <div class="ledger"><div><span>Trump</span><b>&diams; Diamonds</b></div><div><span>Stock</span><b>310 GSM</b></div><div><span>Tricks</span><b>13 / 13</b></div><div><span>Finish</span><b>Air Cushion</b></div></div>
+  </div>
+</section>
+
+<section class="sig">
+  <div class="plate"><span class="corner tl">&spades;</span><span class="corner br">&hearts;</span><h2>Fifty-two cards,<br>infinite hands.</h2><p>Ivory · Forest · Crimson · Black</p></div>
+</section>
+
+<footer>
+  <span>Style 52 — Playing Card</span><span>Geometric serif · small caps</span><span>4 tokens · suit pips</span><span>Self-contained · no JS</span>
+</footer>
+
+</body>
+</html>

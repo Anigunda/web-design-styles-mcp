@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Micrographic Technical — Spec Sheet</title>
+<style>
+:root{
+  --paper:#F7F8FA; --blue:#0B5FFF; --graphite:#1A1D21; --cyan:#8FD3FF; --line:#D7DDE5; --muted:#68717D;
+  --sans:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:"SF Mono",Menlo,Consolas,"Courier New",monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--paper)}
+body{font-family:var(--sans);color:var(--graphite);background:var(--paper);-webkit-font-smoothing:antialiased;
+  background-image:linear-gradient(rgba(26,29,33,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(26,29,33,.05) 1px,transparent 1px),linear-gradient(rgba(26,29,33,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(26,29,33,.09) 1px,transparent 1px);
+  background-size:8px 8px,8px 8px,40px 40px,40px 40px}
+
+nav{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;align-items:center;padding:10px 16px;border-bottom:1px solid var(--graphite);font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:.1em;background:rgba(247,248,250,.92)}
+nav b{font-family:var(--sans);font-size:13px;letter-spacing:-.01em;text-transform:none}
+nav a{color:var(--muted);text-decoration:none}
+nav a:hover{color:var(--blue)}
+nav .rev{color:var(--blue)}
+
+.hero{display:grid;grid-template-columns:repeat(12,1fr);padding:16px;border-bottom:1px solid var(--graphite);position:relative}
+.hero .kicker{grid-column:1/8;font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+.hero h1{grid-column:1/10;font-size:clamp(42px,7vw,96px);font-weight:600;letter-spacing:-.045em;line-height:.95;margin:18px 0 16px}
+.hero h1 em{font-style:normal;color:var(--blue)}
+.hero .sub{grid-column:8/13;font-size:12px;line-height:1.8;color:var(--muted);align-self:end;padding-bottom:10px}
+.hero .specs{grid-column:1/13;margin-top:22px;border:1px solid var(--graphite);display:grid;grid-template-columns:repeat(4,1fr);font-family:var(--mono);font-size:9px}
+.hero .specs span{padding:9px 12px;border-right:1px solid var(--line);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.hero .specs span:last-child{border-right:0}
+.hero .specs b{color:var(--graphite);font-weight:600}
+.hero .cross{position:absolute;right:22px;top:72px;width:78px;height:78px;border:1px solid var(--blue);border-radius:50%;opacity:.85}
+.hero .cross::before,.hero .cross::after{content:"";position:absolute;background:var(--blue)}
+.hero .cross::before{left:50%;top:-12px;width:1px;height:102px}
+.hero .cross::after{top:50%;left:-12px;height:1px;width:102px}
+
+.spec{display:grid;grid-template-columns:repeat(12,1fr);border-bottom:1px solid var(--graphite)}
+.spec .label{grid-column:1/3;padding:16px;border-right:1px solid var(--line);font-family:var(--mono);font-size:9px;line-height:2;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.spec .body{grid-column:3/13;padding:18px}
+.tline{display:grid;grid-template-columns:170px 1fr;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.tline:last-child{border-bottom:0}
+.tok{font-family:var(--mono);font-size:9px;color:var(--blue);text-transform:uppercase;letter-spacing:.08em}
+.m{font-family:var(--mono);font-size:9px;color:var(--muted);margin-top:5px}
+.d1{font-size:44px;font-weight:600;letter-spacing:-.04em;line-height:1}
+.d2{font-size:22px;font-weight:500;letter-spacing:-.02em}
+.bodycopy{font-size:12px;line-height:1.75;color:var(--muted);max-width:40em}
+.ann{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:9px;color:var(--blue);text-transform:uppercase;letter-spacing:.08em}
+.ann::before{content:"";width:22px;height:1px;background:var(--blue)}
+
+.palette{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--graphite)}
+.swatch{min-height:170px;border-right:1px solid var(--line);display:flex;flex-direction:column}
+.swatch:last-child{border-right:0}
+.swatch .chip{flex:1;border-bottom:1px solid var(--line);position:relative}
+.swatch .chip::after{content:"";position:absolute;inset:8px;border:1px solid rgba(26,29,33,.18)}
+.swatch .meta{padding:11px 12px;font-family:var(--mono);font-size:9px;color:var(--muted);line-height:1.7}
+.swatch .meta b{display:block;font-family:var(--sans);font-size:12px;color:var(--graphite);margin-bottom:2px}
+
+.components{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--graphite)}
+.card{border-right:1px solid var(--line);padding:16px;min-height:270px}
+.card:last-child{border-right:0}
+.card h3{font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:14px;font-weight:400}
+.btn{display:inline-block;border:1px solid var(--graphite);padding:9px 16px;font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:.08em;text-decoration:none;color:var(--graphite);background:var(--paper)}
+.btn.solid{background:var(--blue);border-color:var(--blue);color:#FFF}
+.diagram{border:1px solid var(--graphite);padding:12px;position:relative;min-height:120px;background:rgba(255,255,255,.5)}
+.diagram .box{position:absolute;left:14px;top:16px;width:62px;height:38px;border:1px solid var(--blue);background:rgba(11,95,255,.06)}
+.diagram .box2{position:absolute;right:16px;bottom:16px;width:76px;height:34px;border:1px solid var(--graphite)}
+.diagram .arrow{position:absolute;left:78px;top:35px;width:54px;height:1px;background:var(--graphite)}
+.diagram .arrow::after{content:"";position:absolute;right:-1px;top:-3px;border-left:5px solid var(--graphite);border-top:3px solid transparent;border-bottom:3px solid transparent}
+.diagram .lbl{position:absolute;font-family:var(--mono);font-size:7px;color:var(--muted);letter-spacing:.06em}
+.meta{font-size:10px;line-height:1.7;color:var(--muted);margin-top:10px}
+table{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:9px}
+td{border-bottom:1px solid var(--line);padding:6px 0;color:var(--muted)}
+td:last-child{text-align:right;color:var(--graphite)}
+
+.sig{border-bottom:1px solid var(--graphite);padding:36px 16px;display:flex;justify-content:center}
+.plate{width:min(720px,100%);border:1px solid var(--graphite);background:rgba(247,248,250,.86);padding:24px;position:relative}
+.plate::before{content:"FIG. 01";position:absolute;left:12px;top:-7px;background:var(--paper);padding:0 6px;font-family:var(--mono);font-size:8px;color:var(--blue)}
+.plate h2{font-size:clamp(28px,4vw,46px);font-weight:600;letter-spacing:-.04em;line-height:1}
+.plate p{margin-top:10px;font-size:11px;line-height:1.8;color:var(--muted);max-width:52em}
+.plate .ticks{display:flex;gap:4px;margin-top:16px}
+.plate .ticks i{height:18px;flex:1;border-top:1px solid var(--blue);border-left:1px solid var(--blue)}
+
+footer{display:grid;grid-template-columns:repeat(4,1fr);font-family:var(--mono);font-size:9px;color:var(--muted)}
+footer span{padding:10px 16px;border-right:1px solid var(--line);border-top:1px solid var(--graphite);text-transform:uppercase;letter-spacing:.05em}
+footer span:last-child{border-right:0}
+</style>
+</head>
+<body>
+
+<nav><b>MICRO/GRID</b><a href="#">System</a><a href="#">Specs</a><a href="#">Notes</a><a href="#">Index</a><span class="rev">REV. 04</span></nav>
+
+<section class="hero">
+  <div class="kicker">Showcase · Style 20 — Micrographic Technical</div>
+  <h1>Measured.<br><em>Annotated.</em><br>Exact.</h1>
+  <p class="sub">Blueprint grids, revision labels, and dense micro-annotations. A drafting-table interface for products that want to prove their precision.</p>
+  <div class="specs"><span><b>UNIT</b> 8 PX</span><span><b>GRID</b> 12 COL</span><span><b>STROKE</b> 1 PX</span><span><b>INK</b> BLUEPRINT</span></div>
+  <div class="cross"></div>
+</section>
+
+<section class="spec">
+  <div class="label">Typography<br>Inter + Mono<br><br>10 / 12 / 44<br>Tabular</div>
+  <div class="body">
+    <div class="tline"><div><div class="tok">display / 44</div><div class="m">600 · −.04em</div></div><div class="d1">Precision 01</div></div>
+    <div class="tline"><div><div class="tok">headline / 22</div><div class="m">500 · −.02em</div></div><div class="d2">Every value is labelled.</div></div>
+    <div class="tline"><div><div class="tok">body / 12</div><div class="m">400 · 1.75</div></div><div><p class="bodycopy">Microcopy is part of the interface. Coordinates, revisions, and units sit in mono at 9–10px so the page reads like a live technical drawing, not a brochure.</p></div></div>
+    <div class="tline"><div><div class="tok">annotation</div><div class="m">mono · uppercase</div></div><div><span class="ann">measured · 12.4 mm</span></div></div>
+  </div>
+</section>
+
+<section class="palette">
+  <div class="swatch"><div class="chip" style="background:var(--paper)"></div><div class="meta"><b>Drafting Paper</b>#F7F8FA · canvas</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--blue)"></div><div class="meta"><b>Blueprint Blue</b>#0B5FFF · signal</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--graphite)"></div><div class="meta"><b>Graphite</b>#1A1D21 · ink</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--cyan)"></div><div class="meta"><b>Signal Cyan</b>#8FD3FF · fill</div></div>
+</section>
+
+<section class="components">
+  <div class="card">
+    <h3>Controls</h3>
+    <p><a class="btn solid" href="#">Run check</a></p>
+    <p style="margin-top:10px"><a class="btn" href="#">View spec</a></p>
+    <div style="margin-top:16px"><span class="ann">revision 04</span></div>
+    <p class="meta">Square controls, 1px strokes, no radius. Hover state is a blueprint-blue fill.</p>
+  </div>
+  <div class="card">
+    <h3>Diagram</h3>
+    <div class="diagram">
+      <div class="box"></div><div class="arrow"></div><div class="box2"></div>
+      <span class="lbl" style="left:14px;top:60px">INPUT · 01</span>
+      <span class="lbl" style="right:16px;top:70px">OUTPUT</span>
+      <span class="lbl" style="left:82px;top:22px">12.4 mm</span>
+    </div>
+    <p class="meta">Boxes, brackets, and arrows are pure CSS. Nothing is illustrative.</p>
+  </div>
+  <div class="card">
+    <h3>Spec table</h3>
+    <table>
+      <tr><td>base unit</td><td>8 px</td></tr>
+      <tr><td>stroke</td><td>1 px</td></tr>
+      <tr><td>radius</td><td>0 px</td></tr>
+      <tr><td>columns</td><td>12</td></tr>
+      <tr><td>revision</td><td>04</td></tr>
+    </table>
+    <p class="meta">Tabular numerals, hairline rows, right-aligned values.</p>
+  </div>
+</section>
+
+<section class="sig">
+  <div class="plate"><h2>Every detail is a measurement.</h2><p>Use annotation as hierarchy: label the thing, give the value, show the unit. The density is the identity.</p><div class="ticks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+</section>
+
+<footer>
+  <span>Style 20 — Micrographic Technical</span><span>Inter · Mono</span><span>4 tokens · 8px grid</span><span>Self-contained · no JS</span>
+</footer>
+
+</body>
+</html>

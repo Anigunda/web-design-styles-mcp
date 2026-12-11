@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rubber Silicone Keycap — Spec Sheet</title>
+<style>
+:root{
+  --deskmat:#E3E0D8; --pbt:#F7F4EC; --sage:#6E8F7B; --coral:#E85D4A;
+  --disp:"Helvetica Neue","Avenir Next","Inter",Arial,sans-serif;
+  --sans:"Avenir Next","Helvetica Neue",Arial,sans-serif;
+  --mono:"SF Mono",Menlo,Consolas,"Courier New",monospace;
+  --ink-text:rgba(36,38,34,.90);
+  --muted-text:rgba(62,65,58,.72);
+  --tray-recess:inset 0 3px 10px rgba(42,38,30,.18),inset 0 -2px 0 rgba(255,255,255,.62),0 1px 0 rgba(255,255,255,.65);
+  --tray-raise:0 16px 32px rgba(42,38,30,.11),0 3px 8px rgba(42,38,30,.07),inset 0 2px 0 rgba(255,255,255,.78),inset 0 -3px 0 rgba(164,158,144,.38);
+  --cap-pbt:0 8px 0 rgba(182,176,162,.95),0 14px 20px rgba(42,38,30,.18),inset 0 1px 0 rgba(255,255,255,.95);
+  --cap-sage:0 8px 0 rgba(76,104,87,.95),0 14px 20px rgba(42,38,30,.20),inset 0 1px 0 rgba(255,255,255,.35);
+  --cap-coral:0 8px 0 rgba(176,56,40,.95),0 14px 20px rgba(42,38,30,.22),inset 0 1px 0 rgba(255,255,255,.42);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--deskmat)}
+body{
+  font-family:var(--sans);color:var(--ink-text);
+  background:
+    radial-gradient(circle at 20% 12%,rgba(247,244,236,.45),transparent 46%),
+    radial-gradient(circle at 84% 78%,rgba(110,143,123,.12),transparent 48%),
+    var(--deskmat);
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;padding-bottom:22px;
+}
+
+nav{
+  display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr 1fr;align-items:center;
+  margin:14px 26px 0;padding:14px 22px;border-radius:16px;
+  background:var(--pbt);box-shadow:var(--tray-raise);
+  font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+}
+nav b{font-family:var(--disp);font-size:15px;letter-spacing:.08em;color:var(--ink-text)}
+nav a{color:var(--muted-text);text-decoration:none;text-align:right;transition:color .15s ease}
+nav a:hover{color:var(--coral)}
+
+.hero{padding:28px 26px 22px;display:grid;grid-template-columns:repeat(12,1fr);gap:26px;align-items:center}
+.hero-left{grid-column:1/7}
+.hero .kicker{
+  display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:10px;
+  background:var(--pbt);box-shadow:0 4px 0 rgba(182,176,162,.85),0 8px 14px rgba(42,38,30,.12),inset 0 1px 0 rgba(255,255,255,.95);
+  font-family:var(--mono);font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--sage);font-weight:700;
+}
+.hero .kicker i{width:8px;height:8px;border-radius:3px;background:var(--coral)}
+.hero h1{
+  font-family:var(--disp);font-weight:800;font-size:clamp(42px,6vw,84px);
+  line-height:.96;letter-spacing:-.03em;margin:20px 0 16px;color:var(--ink-text);
+}
+.hero h1 span{color:var(--coral)}
+.hero .sub{font-size:15px;line-height:1.72;color:var(--muted-text);max-width:34em}
+
+.keeb-tray{
+  grid-column:7/13;border-radius:26px;padding:22px;
+  background:rgba(196,191,179,.55);box-shadow:var(--tray-recess);
+}
+.keeb-plate{
+  border-radius:18px;padding:18px;
+  background:rgba(52,55,50,.12);
+  box-shadow:inset 0 4px 12px rgba(34,34,30,.22),inset 0 -1px 0 rgba(255,255,255,.5);
+  display:flex;flex-direction:column;gap:16px;
+}
+.key-row{display:grid;grid-template-columns:repeat(6,1fr);gap:11px;align-items:stretch}
+.keycap{
+  position:relative;height:72px;border-radius:11px;padding:7px 8px 14px;
+  background:linear-gradient(180deg,rgba(255,255,255,.32),rgba(0,0,0,.04)),var(--pbt);
+  box-shadow:var(--cap-pbt);display:flex;align-items:stretch;justify-content:stretch;
+  transition:transform .12s ease,box-shadow .12s ease;cursor:pointer;
+}
+.keycap:hover{transform:translateY(3px);box-shadow:0 5px 0 rgba(182,176,162,.95),0 8px 14px rgba(42,38,30,.15),inset 0 1px 0 rgba(255,255,255,.95)}
+.keycap:active{transform:translateY(6px);box-shadow:0 2px 0 rgba(182,176,162,.95),0 4px 8px rgba(42,38,30,.12)}
+.keycap .dish{
+  width:100%;border-radius:8px;padding:7px 9px;
+  background:linear-gradient(180deg,rgba(218,212,198,.26) 0%,rgba(255,255,255,.65) 100%),var(--pbt);
+  box-shadow:inset 0 2px 4px rgba(42,38,30,.08),inset 0 -2px 3px rgba(255,255,255,.9),0 0 0 1px rgba(255,255,255,.7);
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.keycap .leg{font-family:var(--disp);font-size:11px;font-weight:700;letter-spacing:.03em;color:var(--ink-text)}
+.keycap .subleg{font-family:var(--mono);font-size:8px;color:var(--muted-text);align-self:flex-end}
+
+.keycap.esc{background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(0,0,0,.08)),var(--coral);box-shadow:var(--cap-coral)}
+.keycap.esc .dish{background:linear-gradient(180deg,rgba(150,40,26,.16) 0%,rgba(255,152,138,.25) 100%),var(--coral);box-shadow:inset 0 2px 4px rgba(102,24,14,.25),inset 0 -1px 2px rgba(255,212,202,.42)}
+.keycap.esc .leg,.keycap.esc .subleg,.keycap.sage .leg,.keycap.sage .subleg,.keycap.enter .leg,.keycap.enter .subleg{color:var(--pbt)}
+
+.keycap.sage{background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(0,0,0,.08)),var(--sage);box-shadow:var(--cap-sage)}
+.keycap.sage .dish{background:linear-gradient(180deg,rgba(56,82,66,.20) 0%,rgba(164,196,176,.24) 100%),var(--sage);box-shadow:inset 0 2px 4px rgba(34,54,42,.24),inset 0 -1px 2px rgba(230,245,235,.32)}
+
+.keycap.w2{grid-column:span 2}
+.keycap.w3{grid-column:span 3}
+.keycap.w4{grid-column:span 4}
+.keycap.enter{background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(0,0,0,.08)),var(--coral);box-shadow:var(--cap-coral)}
+.keycap.enter .dish{background:linear-gradient(180deg,rgba(150,40,26,.16) 0%,rgba(255,152,138,.25) 100%),var(--coral);box-shadow:inset 0 2px 4px rgba(102,24,14,.25),inset 0 -1px 2px rgba(255,212,202,.42)}
+
+.spec{
+  margin:14px 26px;border-radius:22px;background:var(--pbt);box-shadow:var(--tray-raise);
+  display:grid;grid-template-columns:repeat(12,1fr);overflow:hidden;
+}
+.spec .label{
+  grid-column:1/3;padding:24px;font-family:var(--mono);font-size:10px;
+  text-transform:uppercase;letter-spacing:.1em;color:var(--sage);font-weight:700;line-height:2;
+  background:rgba(227,224,216,.48);border-right:1px solid rgba(42,38,30,.08);
+}
+.spec .body{grid-column:3/13;padding:22px 26px}
+.tline{
+  display:grid;grid-template-columns:200px 1fr;align-items:center;padding:15px 0;
+  border-bottom:1px solid rgba(42,38,30,.08);
+}
+.tline:last-child{border-bottom:0}
+.tok{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.09em;color:var(--coral);font-weight:700}
+.m{font-size:11px;color:var(--muted-text);margin-top:4px;font-family:var(--mono)}
+.pbt-disp{font-family:var(--disp);font-weight:700;letter-spacing:-.025em;line-height:1}
+.bodycopy{font-size:14px;line-height:1.72;color:var(--muted-text);max-width:37em}
+.switch-pill{
+  display:inline-flex;align-items:center;gap:10px;padding:9px 16px;border-radius:10px;
+  background:var(--sage);color:var(--pbt);
+  box-shadow:0 4px 0 rgba(76,104,87,.95),0 8px 14px rgba(42,38,30,.14),inset 0 1px 0 rgba(255,255,255,.32);
+  font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.06em;
+}
+
+.palette{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding:18px 26px}
+.swatch{
+  border-radius:20px;background:var(--pbt);box-shadow:var(--tray-raise);
+  padding:12px;display:flex;flex-direction:column;min-height:186px;
+}
+.swatch .chip{
+  flex:1;border-radius:13px;
+  box-shadow:inset 0 4px 8px rgba(42,38,30,.12),inset 0 -3px 6px rgba(255,255,255,.55);
+}
+.swatch .meta{padding:12px 4px 2px;font-family:var(--mono);font-size:10px;color:var(--muted-text);line-height:1.5}
+.swatch .meta b{display:block;font-family:var(--disp);font-size:13px;color:var(--ink-text);margin-bottom:2px}
+
+.components{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:8px 26px 24px}
+.card{
+  border-radius:22px;background:var(--pbt);box-shadow:var(--tray-raise);
+  padding:22px;min-height:252px;display:flex;flex-direction:column;justify-content:space-between;
+}
+.card h3{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.11em;color:var(--sage);margin-bottom:14px}
+.cap-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.cap-btn{
+  display:inline-flex;align-items:center;gap:8px;padding:11px 18px 14px;border-radius:11px;
+  background:var(--coral);color:var(--pbt);font-family:var(--disp);font-weight:700;font-size:12px;text-decoration:none;
+  box-shadow:0 6px 0 rgba(176,56,40,.95),0 10px 16px rgba(42,38,30,.16),inset 0 1px 0 rgba(255,255,255,.4);
+  transition:transform .12s ease,box-shadow .12s ease;
+}
+.cap-btn:hover{transform:translateY(3px);box-shadow:0 3px 0 rgba(176,56,40,.95),0 5px 10px rgba(42,38,30,.14)}
+.cap-btn.sage{background:var(--sage);box-shadow:0 6px 0 rgba(76,104,87,.95),0 10px 16px rgba(42,38,30,.16),inset 0 1px 0 rgba(255,255,255,.32)}
+.cap-btn.sage:hover{box-shadow:0 3px 0 rgba(76,104,87,.95),0 5px 10px rgba(42,38,30,.14)}
+.meta-note{font-size:12px;line-height:1.65;color:var(--muted-text);margin-top:14px}
+
+.force-box{
+  border-radius:14px;padding:14px;background:var(--deskmat);
+  box-shadow:inset 0 2px 6px rgba(42,38,30,.15),inset 0 -1px 0 rgba(255,255,255,.7);
+}
+.force-row{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;font-weight:700;margin-bottom:8px}
+.force-track{height:14px;border-radius:999px;background:rgba(42,38,30,.12);padding:3px;box-shadow:inset 0 1px 3px rgba(42,38,30,.2)}
+.force-fill{height:100%;width:64%;border-radius:999px;background:var(--sage);box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.force-ticks{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9px;color:var(--muted-text);margin-top:8px}
+
+.macro-pad{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:10px;border-radius:14px;background:var(--deskmat);box-shadow:inset 0 2px 6px rgba(42,38,30,.16)}
+.mini-cap{
+  padding:8px 10px 11px;border-radius:9px;background:var(--pbt);
+  box-shadow:0 4px 0 rgba(182,176,162,.95),0 6px 10px rgba(42,38,30,.14),inset 0 1px 0 rgba(255,255,255,.9);
+  font-family:var(--mono);font-size:10px;font-weight:700;display:flex;justify-content:space-between;
+}
+.mini-cap.on{background:var(--coral);color:var(--pbt);box-shadow:0 2px 0 rgba(176,56,40,.95),0 3px 6px rgba(42,38,30,.14);transform:translateY(2px)}
+
+.sig{padding:14px 26px 22px}
+.plate{border-radius:26px;background:var(--pbt);box-shadow:var(--tray-raise);padding:36px 30px;text-align:center}
+.plate h2{font-family:var(--disp);font-weight:800;font-size:clamp(30px,4.8vw,56px);letter-spacing:-.03em;line-height:1.02}
+.plate p{margin-top:12px;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--sage);font-weight:700}
+
+footer{
+  display:grid;grid-template-columns:repeat(4,1fr);margin:0 26px;border-radius:16px;
+  background:var(--pbt);box-shadow:var(--tray-raise);font-family:var(--mono);font-size:10px;color:var(--muted-text);
+}
+footer span{padding:14px 18px;border-right:1px solid rgba(42,38,30,.08)}
+footer span:last-child{border-right:0}
+
+@media(max-width:960px){
+  .hero,.spec,.palette,.components,footer,nav{grid-template-columns:1fr}
+  .hero-left,.keeb-tray,.spec .label,.spec .body{grid-column:1/-1}
+  nav a{text-align:left}
+  .tline{grid-template-columns:1fr;gap:8px}
+}
+</style>
+</head>
+<body>
+
+<nav><b>KEYCAP // 162</b><a href="#">Legends</a><a href="#">Switches</a><a href="#">PBT Dish</a><a href="#">Deskmat</a></nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="kicker"><i></i>Showcase · Style 162 — Rubber Silicone Keycap</div>
+    <h1>Concave <span>PBT</span> keycaps &amp; soft skirts.</h1>
+    <p class="sub">Custom mechanical-keyboard materiality built from thick 3D stepped keycap skirts, concave dished top faces, top-left dye-sub legends, and matte silicone modifiers.</p>
+  </div>
+  <div class="keeb-tray">
+    <div class="keeb-plate">
+      <div class="key-row">
+        <div class="keycap esc"><div class="dish"><span class="leg">ESC</span><span class="subleg">45g</span></div></div>
+        <div class="keycap"><div class="dish"><span class="leg">Q</span><span class="subleg">R1</span></div></div>
+        <div class="keycap"><div class="dish"><span class="leg">W</span><span class="subleg">R1</span></div></div>
+        <div class="keycap"><div class="dish"><span class="leg">E</span><span class="subleg">R1</span></div></div>
+        <div class="keycap sage w2"><div class="dish"><span class="leg">BKSP</span><span class="subleg">←</span></div></div>
+      </div>
+      <div class="key-row">
+        <div class="keycap sage w2"><div class="dish"><span class="leg">TAB</span><span class="subleg">⇥</span></div></div>
+        <div class="keycap"><div class="dish"><span class="leg">A</span><span class="subleg">R2</span></div></div>
+        <div class="keycap"><div class="dish"><span class="leg">S</span><span class="subleg">R2</span></div></div>
+        <div class="keycap enter w2"><div class="dish"><span class="leg">ENTER</span><span class="subleg">↵</span></div></div>
+      </div>
+      <div class="key-row">
+        <div class="keycap sage"><div class="dish"><span class="leg">FN</span><span class="subleg">⌘</span></div></div>
+        <div class="keycap w4"><div class="dish"><span class="leg">SPACE</span><span class="subleg">6.25U PBT</span></div></div>
+        <div class="keycap sage"><div class="dish"><span class="leg">OPT</span><span class="subleg">⌥</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="spec">
+  <div class="label">Typography<br>GMK Legend<br>+ Switch Mono<br><br>Stepped Skirt<br>Concave Dish</div>
+  <div class="body">
+    <div class="tline"><div><div class="tok">legend / top-left</div><div class="m">700 · -.025em · PBT ink</div></div><div class="pbt-disp" style="font-size:46px">Tactile Keystroke</div></div>
+    <div class="tline"><div><div class="tok">modifier / coral</div><div class="m">700 · Esc accent key</div></div><div class="pbt-disp" style="font-size:30px;color:var(--coral)">Silicone Dampened Skirt</div></div>
+    <div class="tline"><div><div class="tok">body / deskmat</div><div class="m">400 · line 1.72 · matte</div></div><div><p class="bodycopy">Every key separates an outer flared 3D skirt from a recessed concave dished top face, avoiding harsh gloss or thin flat wireframe rectangles.</p></div></div>
+    <div class="tline"><div><div class="tok">switch / actuation</div><div class="m">mono · 45g tactile bump</div></div><div><span class="switch-pill">45g TACTILE · 2.0MM TRAVEL</span></div></div>
+  </div>
+</section>
+
+<section class="palette">
+  <div class="swatch"><div class="chip" style="background:var(--deskmat)"></div><div class="meta"><b>Deskmat Felt</b>#E3E0D8 · soft matte deskmat background</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--pbt)"></div><div class="meta"><b>PBT Cream</b>#F7F4EC · concave dished keycap top</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--sage)"></div><div class="meta"><b>Sage Silicone</b>#6E8F7B · modifier skirts &amp; accents</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--coral)"></div><div class="meta"><b>Esc Coral</b>#E85D4A · accent Esc keycap &amp; CTA</div></div>
+</section>
+
+<section class="components">
+  <div class="card">
+    <h3>Stepped keycap triggers</h3>
+    <div class="cap-actions">
+      <a class="cap-btn" href="#">Esc Action</a>
+      <a class="cap-btn sage" href="#">Layer Fn</a>
+    </div>
+    <p class="meta-note">Thick 6px molded lower skirts depress 3px downward on hover to mirror real Cherry-profile travel.</p>
+  </div>
+  <div class="card">
+    <h3>Switch actuation spec</h3>
+    <div class="force-box">
+      <div class="force-row"><span>OPERATING FORCE</span><span>45 gf</span></div>
+      <div class="force-track"><div class="force-fill"></div></div>
+      <div class="force-ticks"><span>0.0mm</span><span>2.0mm PRE</span><span>4.0mm END</span></div>
+    </div>
+    <p class="meta-note">Recessed felt channels frame sage silicone dampener bars and tactile travel telemetry.</p>
+  </div>
+  <div class="card">
+    <h3>2×2 Artisan macro pad</h3>
+    <div class="macro-pad">
+      <div class="mini-cap"><span>CMD</span><span>⌘</span></div>
+      <div class="mini-cap on"><span>REC</span><span>●</span></div>
+      <div class="mini-cap"><span>OPT</span><span>⌥</span></div>
+      <div class="mini-cap"><span>CTL</span><span>⌃</span></div>
+    </div>
+    <p class="meta-note">Compact 4-key cluster contrasts resting PBT cream caps with an actuated coral toggle.</p>
+  </div>
+</section>
+
+<section class="sig">
+  <div class="plate"><h2>Every click cast in thick matte PBT.</h2><p>deskmat felt · pbt cream · sage silicone · esc coral</p></div>
+</section>
+
+<footer>
+  <span>Style 162 — Rubber Silicone Keycap</span><span>Keycap legend · switch mono</span><span>4 tokens · concave 3D dish</span><span>Self-contained · no JS</span>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chrome Y2K Futurism — Spec Sheet</title>
+<style>
+:root{
+  --void:#08080C; --panel:#101017; --silver:#D9DCE6; --steel:#6E7280; --white:#F7F8FF;
+  --violet:#7B61FF; --cyan:#4DE8FF; --pink:#FF9DE2;
+  --disp:"Arial Black","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:"SF Mono",Menlo,Consolas,"Courier New",monospace;
+  --chrome:linear-gradient(180deg,#FFFFFF 0%,#D9DCE6 22%,#6E7280 48%,#F7F8FF 62%,#9CA1B2 82%,#FFFFFF 100%);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--void)}
+body{font-family:var(--sans);color:var(--white);background:
+  radial-gradient(circle at 78% 8%,rgba(123,97,255,.28),transparent 34%),
+  radial-gradient(circle at 12% 62%,rgba(77,232,255,.14),transparent 30%),var(--void);
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+nav{display:grid;grid-template-columns:repeat(5,1fr);padding:14px 18px;font-size:12px;border-bottom:1px solid rgba(217,220,230,.18);position:relative;z-index:2}
+nav a{color:var(--steel);text-decoration:none;text-transform:uppercase;letter-spacing:.12em}
+nav b{font-family:var(--disp);text-transform:uppercase;letter-spacing:.08em;background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+.hero{position:relative;display:grid;grid-template-columns:repeat(12,1fr);padding:18px;border-bottom:1px solid rgba(217,220,230,.18);overflow:hidden}
+.hero .orb{position:absolute;right:-70px;top:-80px;width:340px;height:340px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#FFFFFF 0%,#D9DCE6 18%,#7B61FF 44%,#1A1030 72%,transparent 73%);
+  filter:blur(.4px);opacity:.9}
+.hero .ring{position:absolute;right:60px;top:40px;width:210px;height:210px;border:1px solid rgba(77,232,255,.45);border-radius:50%;transform:rotate(-18deg)}
+.hero .ring::after{content:"";position:absolute;inset:26px;border:1px dashed rgba(217,220,230,.28);border-radius:50%}
+.hero .kicker{grid-column:1/7;position:relative;z-index:1;display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.16em;color:var(--cyan)}
+.hero .kicker i{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 14px var(--cyan);display:inline-block}
+.hero h1{grid-column:1/12;position:relative;z-index:1;margin:18px 0 20px;font-family:var(--disp);font-weight:900;text-transform:uppercase;letter-spacing:-.045em;line-height:.84;font-size:clamp(54px,10.5vw,154px)}
+.hero h1 span{display:block;background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 0 rgba(255,255,255,.18)) drop-shadow(0 10px 24px rgba(123,97,255,.20))}
+.hero .sub{grid-column:8/13;position:relative;z-index:1;align-self:end;font-size:13px;line-height:1.7;color:#B9BDCB;padding-bottom:10px}
+.hero .rule{grid-column:1/13;position:relative;z-index:1;height:110px;margin-top:28px;border:1px solid rgba(217,220,230,.28);
+  background:linear-gradient(115deg,rgba(217,220,230,.16),rgba(123,97,255,.08) 44%,rgba(77,232,255,.12));overflow:hidden}
+.hero .rule::before{content:"";position:absolute;left:6%;top:-40%;width:22%;height:180%;transform:rotate(16deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent)}
+.hero .rule::after{content:"© 2000";position:absolute;right:14px;bottom:10px;font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--silver)}
+
+.spec{display:grid;grid-template-columns:repeat(12,1fr);border-bottom:1px solid rgba(217,220,230,.18)}
+.spec .label{grid-column:1/3;padding:18px;border-right:1px solid rgba(217,220,230,.18);font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:var(--steel)}
+.spec .body{grid-column:3/13;padding:20px}
+.tline{display:grid;grid-template-columns:190px 1fr;align-items:center;padding:14px 0;border-bottom:1px solid rgba(217,220,230,.12)}
+.tline:last-child{border-bottom:0}
+.tok{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--cyan)}
+.m{font-size:11px;color:var(--steel);margin-top:5px;line-height:1.5}
+.chrome{font-family:var(--disp);font-weight:900;text-transform:uppercase;letter-spacing:-.04em;line-height:.9;background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bodycopy{font-size:14px;line-height:1.7;color:#B9BDCB;max-width:36em}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(217,220,230,.38);border-radius:999px;padding:9px 18px;font-size:12px;letter-spacing:.04em;
+  background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.03));box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 0 24px rgba(123,97,255,.18)}
+.pill i{width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+
+.palette{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid rgba(217,220,230,.18)}
+.swatch{min-height:190px;border-right:1px solid rgba(217,220,230,.18);display:flex;flex-direction:column}
+.swatch:last-child{border-right:0}
+.swatch .chip{flex:1;border-bottom:1px solid rgba(217,220,230,.18)}
+.swatch .meta{padding:12px 14px;font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--silver)}
+.swatch .meta b{display:block;font-family:var(--sans);font-size:13px;letter-spacing:0;margin-bottom:4px;color:var(--white)}
+
+.components{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid rgba(217,220,230,.18)}
+.card{border-right:1px solid rgba(217,220,230,.18);padding:18px;min-height:250px}
+.card:last-child{border-right:0}
+.card h3{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:var(--steel);margin-bottom:16px}
+.mirror{border:1px solid rgba(217,220,230,.30);border-radius:16px;padding:18px;background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.02) 45%,rgba(123,97,255,.10));box-shadow:inset 0 1px 0 rgba(255,255,255,.24)}
+.mirror .big{font-family:var(--disp);font-size:34px;text-transform:uppercase;letter-spacing:-.03em;background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mirror .cap{font-family:var(--mono);font-size:10px;color:var(--steel);margin-top:6px}
+.btn{display:inline-block;border-radius:999px;padding:11px 24px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--void);background:linear-gradient(180deg,#FFFFFF,#D9DCE6 46%,#9CA1B2);box-shadow:0 0 22px rgba(217,220,230,.22),inset 0 1px 0 #FFF}
+.btn.alt{background:transparent;color:var(--cyan);border:1px solid rgba(77,232,255,.55);box-shadow:0 0 18px rgba(77,232,255,.18)}
+.meta{font-size:11px;line-height:1.6;color:var(--steel);margin-top:12px}
+.orbit{width:120px;height:120px;border:1px solid rgba(123,97,255,.55);border-radius:50%;position:relative;margin:6px auto 0}
+.orbit::before{content:"";position:absolute;inset:18px;border:1px dashed rgba(77,232,255,.45);border-radius:50%}
+.orbit::after{content:"";position:absolute;width:14px;height:14px;border-radius:50%;background:var(--pink);right:8px;top:20px;box-shadow:0 0 16px var(--pink)}
+
+.sig{border-bottom:1px solid rgba(217,220,230,.18);padding:56px 20px;display:flex;justify-content:center;position:relative;overflow:hidden}
+.sig::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(123,97,255,.22),transparent 66%)}
+.plate{position:relative;border:1px solid rgba(217,220,230,.32);border-radius:22px;padding:34px 42px;text-align:center;background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(8,8,12,.72));box-shadow:inset 0 1px 0 rgba(255,255,255,.24)}
+.plate .star{font-size:34px;line-height:1;background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent}
+.plate h2{margin-top:10px;font-family:var(--disp);font-size:clamp(36px,5vw,70px);text-transform:uppercase;letter-spacing:-.04em;line-height:.9;background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent}
+.plate p{margin-top:12px;font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--steel)}
+
+footer{display:grid;grid-template-columns:repeat(4,1fr);font-size:11px;color:var(--steel)}
+footer span{padding:14px 18px;border-right:1px solid rgba(217,220,230,.18);border-top:1px solid rgba(217,220,230,.18);font-family:var(--mono);letter-spacing:.04em}
+footer span:last-child{border-right:0}
+</style>
+</head>
+<body>
+
+<nav><b>CHROME/OS</b><a href="#">Index</a><a href="#">Drops</a><a href="#">Archive</a><a href="#">Contact</a></nav>
+
+<section class="hero">
+  <div class="orb"></div><div class="ring"></div>
+  <div class="kicker"><i></i>Showcase · Style 17 — Chrome Y2K Futurism</div>
+  <h1><span>Liquid</span><span>chrome</span><span>future.</span></h1>
+  <p class="sub">Mirror-polished type over a black void, lit by ultraviolet bloom and cyber cyan. Glossy pills, orbit rings, and a deliberate 2000s optimism.</p>
+  <div class="rule"></div>
+</section>
+
+<section class="spec">
+  <div class="label">Typography<br>Chrome 900 + Mono</div>
+  <div class="body">
+    <div class="tline"><div><div class="tok">display / chrome</div><div class="m">900 · uppercase · −.04em</div></div><div class="chrome" style="font-size:58px">Y2K</div></div>
+    <div class="tline"><div><div class="tok">headline / silver</div><div class="m">900 · line .9</div></div><div class="chrome" style="font-size:40px">Future</div></div>
+    <div class="tline"><div><div class="tok">body / 1.7</div><div class="m">400 · cool grey</div></div><div><p class="bodycopy">Body copy stays cool and quiet so the chrome can shout. Use one metallic display moment per view — never two competing reflections.</p></div></div>
+    <div class="tline"><div><div class="tok">control / pill</div><div class="m">600 · uppercase · .06em</div></div><div><span class="pill"><i></i>System online</span></div></div>
+  </div>
+</section>
+
+<section class="palette">
+  <div class="swatch"><div class="chip" style="background:var(--void)"></div><div class="meta"><b>Void Chrome</b>#08080C · canvas</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--chrome)"></div><div class="meta"><b>Liquid Silver</b>#D9DCE6 · metal</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--violet)"></div><div class="meta"><b>Ultraviolet</b>#7B61FF · glow</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--cyan)"></div><div class="meta"><b>Cyber Cyan</b>#4DE8FF · signal</div></div>
+</section>
+
+<section class="components">
+  <div class="card">
+    <h3>Mirror card</h3>
+    <div class="mirror"><div class="big">Aero</div><div class="cap">glass · chrome · 2000</div></div>
+    <p class="meta">1px metallic border, inner white highlight, violet wash. Reflection, not drop shadow.</p>
+  </div>
+  <div class="card">
+    <h3>Holographic pills</h3>
+    <p><span class="btn">Enter</span></p>
+    <p style="margin-top:12px"><span class="btn alt">Learn more</span></p>
+    <p class="meta">Rounded 999px controls. Primary is polished silver; secondary is a cyan outline.</p>
+  </div>
+  <div class="card">
+    <h3>Orbit system</h3>
+    <div class="orbit"></div>
+    <p class="meta">Concentric rings, one glowing satellite, dashed orbit. Pure CSS — no images.</p>
+  </div>
+</section>
+
+<section class="sig">
+  <div class="plate"><div class="star">✦</div><h2>Welcome to the future</h2><p>chrome · ultraviolet · cyan</p></div>
+</section>
+
+<footer>
+  <span>Style 17 — Chrome Y2K Futurism</span><span>Arial Black · chrome fill</span><span>4 tokens · glossy dark</span><span>Self-contained · no JS</span>
+</footer>
+
+</body>
+</html>

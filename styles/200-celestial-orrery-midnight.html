@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Celestial Orrery Midnight — Spec Sheet</title>
+<style>
+:root{
+  --bg:#070B19;
+  --surface:#0F162E;
+  --champagne:#F0D9A0;
+  --indigo:#5A6BFF;
+  --silver:#C8D0E8;
+  --muted:#7F8BB0;
+  --hairline:rgba(240,217,160,.22);
+  --serif:Baskerville,"Palatino Linotype",Palatino,Georgia,serif;
+  --sans:-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --mono:"SF Mono",Menlo,Consolas,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--bg);color:var(--silver)}
+body{
+  font-family:var(--sans);
+  background:
+    radial-gradient(circle at 75% 18%,rgba(90,107,255,.16),transparent 42%),
+    radial-gradient(circle at 18% 82%,rgba(240,217,160,.08),transparent 40%),
+    var(--bg);
+  color:var(--silver);
+  -webkit-font-smoothing:antialiased;
+  line-height:1.6;
+}
+
+/* Observatory Masthead Nav */
+nav{
+  max-width:1180px;
+  margin:0 auto;
+  padding:20px 30px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid var(--hairline);
+}
+.obs-brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-family:var(--serif);
+  font-size:19px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--champagne);
+}
+.nav-links{
+  display:flex;
+  gap:26px;
+  font-size:11px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+}
+.nav-links a{color:var(--muted);text-decoration:none}
+.nav-links a:hover{color:var(--champagne)}
+
+.wrap{
+  max-width:1180px;
+  margin:0 auto;
+  padding:40px 30px 56px;
+}
+
+/* Hero Observatory Spread */
+.hero{
+  display:grid;
+  grid-template-columns:1fr 1.15fr;
+  gap:36px;
+  align-items:center;
+  margin-bottom:46px;
+}
+.kicker{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  font-family:var(--mono);
+  font-size:10.5px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--champagne);
+  border:1px solid var(--hairline);
+  padding:6px 14px;
+  background:rgba(15,22,46,.7);
+}
+.hero h1{
+  font-family:var(--serif);
+  font-weight:400;
+  font-size:clamp(38px,5vw,64px);
+  line-height:1.05;
+  letter-spacing:.01em;
+  color:#FFFFFF;
+  margin:22px 0 16px;
+}
+.hero h1 em{font-style:italic;color:var(--champagne)}
+.hero .sub{
+  font-size:15px;
+  line-height:1.72;
+  color:var(--silver);
+  opacity:.85;
+  max-width:44ch;
+}
+.ephem-bar{
+  margin-top:26px;
+  padding-top:16px;
+  border-top:1px solid var(--hairline);
+  display:flex;
+  gap:24px;
+  font-family:var(--mono);
+  font-size:11px;
+  color:var(--muted);
+}
+.ephem-bar b{color:var(--champagne);font-weight:500}
+
+/* Concentric SVG Celestial Orrery Stage */
+.orrery-card{
+  background:radial-gradient(circle at 50% 50%,#141E3F 0%,var(--surface) 65%,#090E21 100%);
+  border:1px solid var(--hairline);
+  padding:22px;
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+.orrery-meta{
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.14em;
+  color:var(--muted);
+  text-transform:uppercase;
+}
+.orrery-meta b{color:var(--champagne)}
+
+/* Section Header */
+.sec-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  padding-bottom:10px;
+  border-bottom:1px solid var(--hairline);
+  margin:38px 0 20px;
+}
+.sec-head h2{
+  font-family:var(--serif);
+  font-size:13px;
+  font-weight:400;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--champagne);
+}
+.sec-head span{font-family:var(--mono);font-size:10.5px;color:var(--muted)}
+
+/* Typography Specimen */
+.type-plate{
+  background:var(--surface);
+  border:1px solid var(--hairline);
+}
+.t-row{
+  display:grid;
+  grid-template-columns:220px 1fr;
+  border-bottom:1px solid var(--hairline);
+}
+.t-row:last-child{border-bottom:0}
+.t-key{
+  padding:20px 24px;
+  border-right:1px solid var(--hairline);
+  font-family:var(--mono);
+  font-size:10.5px;
+  color:var(--muted);
+}
+.t-key b{display:block;font-family:var(--serif);font-size:13px;color:var(--champagne);letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px}
+.t-val{padding:20px 28px;display:flex;align-items:center}
+.t-disp{font-family:var(--serif);font-size:40px;font-weight:400;color:#FFFFFF;line-height:1.1}
+.t-coord{font-family:var(--mono);font-size:16px;letter-spacing:.14em;color:var(--champagne)}
+.t-body{font-size:14.5px;color:var(--silver);opacity:.85;max-width:56ch;line-height:1.7}
+.t-plaque{
+  border:1px solid var(--champagne);
+  padding:6px 14px;
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.16em;
+  color:var(--champagne);
+  background:rgba(240,217,160,.06);
+}
+
+/* Palette */
+.palette{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:18px;
+}
+.swatch{
+  background:var(--surface);
+  border:1px solid var(--hairline);
+}
+.chip{height:100px;border-bottom:1px solid var(--hairline)}
+.sw-info{padding:16px 18px}
+.sw-info b{display:block;font-family:var(--serif);font-size:15px;color:#FFFFFF;margin-bottom:2px}
+.sw-info code{font-family:var(--mono);font-size:11px;color:var(--champagne)}
+.sw-info p{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.45}
+
+/* Components */
+.components{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+.comp{
+  background:var(--surface);
+  border:1px solid var(--hairline);
+  padding:22px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:16px;
+}
+.comp h3{
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--champagne);
+  margin-bottom:12px;
+}
+
+/* Planetary Ephemeris Ledger */
+.eph-row{
+  display:grid;
+  grid-template-columns:1fr auto auto;
+  gap:10px;
+  padding:9px 0;
+  border-bottom:1px solid var(--hairline);
+  font-family:var(--mono);
+  font-size:11.5px;
+}
+.eph-row:last-child{border-bottom:0}
+.eph-row span:first-child{color:#FFFFFF}
+.eph-row b{color:var(--champagne);font-weight:500}
+.eph-row i{font-style:normal;color:var(--indigo)}
+
+/* Lunar Phases */
+.lunar-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:14px 8px;
+  background:rgba(7,11,25,.65);
+  border:1px solid var(--hairline);
+}
+.moon{
+  width:28px;
+  height:28px;
+  border-radius:50%;
+  border:1px solid var(--champagne);
+  position:relative;
+  overflow:hidden;
+}
+.moon.m1{background:var(--bg)}
+.moon.m2{background:linear-gradient(90deg,var(--bg) 50%,var(--champagne) 50%)}
+.moon.m3{background:var(--champagne);box-shadow:0 0 12px rgba(240,217,160,.45)}
+.moon.m4{background:linear-gradient(90deg,var(--champagne) 50%,var(--bg) 50%)}
+
+/* Observatory Buttons */
+.btn-col{display:flex;flex-direction:column;gap:10px}
+.btn{
+  display:block;
+  text-align:center;
+  padding:11px 16px;
+  text-decoration:none;
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  border:1px solid var(--champagne);
+  background:var(--champagne);
+  color:var(--bg);
+  font-weight:700;
+}
+.btn.indigo{background:rgba(90,107,255,.16);border-color:var(--indigo);color:var(--silver)}
+.btn.ghost{background:transparent;border-color:var(--hairline);color:var(--champagne)}
+.comp-note{font-size:12px;color:var(--muted);border-top:1px solid var(--hairline);padding-top:10px}
+
+/* Signature Plate */
+.sig-plate{
+  margin-top:40px;
+  background:var(--surface);
+  border:1px solid var(--champagne);
+  padding:46px 36px;
+  text-align:center;
+  position:relative;
+}
+.sig-plate h2{
+  font-family:var(--serif);
+  font-size:clamp(26px,3.8vw,42px);
+  font-weight:400;
+  color:#FFFFFF;
+  line-height:1.15;
+}
+.sig-plate p{
+  margin-top:14px;
+  font-family:var(--mono);
+  font-size:10.5px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--champagne);
+}
+
+footer{
+  margin-top:28px;
+  border-top:1px solid var(--hairline);
+  padding-top:16px;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+  font-family:var(--mono);
+  font-size:10.5px;
+  color:var(--muted);
+  text-transform:uppercase;
+}
+
+@media (max-width:900px){
+  .hero,.palette,.components,.t-row,footer{grid-template-columns:1fr}
+  .t-key{border-right:0;border-bottom:1px solid var(--hairline)}
+}
+</style>
+</head>
+<body>
+<nav>
+  <div class="obs-brand">✦ Orrery Midnight · 200</div>
+  <div class="nav-links">
+    <a href="#">Ephemeris</a>
+    <a href="#">Orbits</a>
+    <a href="#">Catalog</a>
+    <a href="#">Observatory</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <span class="kicker">Style 200 · Celestial Orrery Midnight</span>
+      <h1>Museum-grade <em>celestial</em> geometry in midnight navy.</h1>
+      <p class="sub">Deep cosmos navy (#070B19) and midnight observatory cards (#0F162E) engraved with concentric starlight-champagne orbital rings (#F0D9A0), nebula indigo nodes (#5A6BFF), and fine astronomical degree ticks.</p>
+      <div class="ephem-bar">
+        <span>RA <b>05h 55m 10s</b></span>
+        <span>DEC <b>+07° 24′</b></span>
+        <span>EPOCH <b>J2000.0</b></span>
+      </div>
+    </div>
+
+    <div class="orrery-card" role="region" aria-label="Celestial orrery concentric orbital diagram">
+      <div class="orrery-meta"><span>SOLAR EPHEMERIS · PLATE CC</span><b>360° ECLIPTIC</b></div>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 300" width="100%" height="285" role="img" aria-label="Concentric orbital rings with glowing planetary nodes">
+        <defs>
+          <radialGradient id="sun200" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FFF5D6"/>
+            <stop offset="45%" stop-color="#F0D9A0"/>
+            <stop offset="100%" stop-color="#F0D9A0" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="node200" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FFFFFF"/>
+            <stop offset="50%" stop-color="#5A6BFF"/>
+            <stop offset="100%" stop-color="#5A6BFF" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <!-- Outer degree ring -->
+        <circle cx="170" cy="150" r="126" fill="none" stroke="#F0D9A0" stroke-opacity="0.28" stroke-width="1"/>
+        <circle cx="170" cy="150" r="118" fill="none" stroke="#C8D0E8" stroke-opacity="0.16" stroke-width="1" stroke-dasharray="2 6"/>
+        <!-- Inner orbital rings -->
+        <circle cx="170" cy="150" r="90" fill="none" stroke="#F0D9A0" stroke-opacity="0.35" stroke-width="1"/>
+        <circle cx="170" cy="150" r="56" fill="none" stroke="#5A6BFF" stroke-opacity="0.45" stroke-width="1"/>
+        <!-- Astronomical crosshairs -->
+        <line x1="28" y1="150" x2="312" y2="150" stroke="#F0D9A0" stroke-opacity="0.18" stroke-width="1"/>
+        <line x1="170" y1="14" x2="170" y2="286" stroke="#F0D9A0" stroke-opacity="0.18" stroke-width="1"/>
+        <!-- Cardinal degree markers -->
+        <text x="170" y="16" text-anchor="middle" font-family="monospace" font-size="9" fill="#F0D9A0">000°</text>
+        <text x="318" y="153" text-anchor="start" font-family="monospace" font-size="9" fill="#F0D9A0">090°</text>
+        <text x="170" y="294" text-anchor="middle" font-family="monospace" font-size="9" fill="#F0D9A0">180°</text>
+        <text x="22" y="153" text-anchor="end" font-family="monospace" font-size="9" fill="#F0D9A0">270°</text>
+        <!-- Central Sun -->
+        <circle cx="170" cy="150" r="24" fill="url(#sun200)"/>
+        <circle cx="170" cy="150" r="8" fill="#F0D9A0"/>
+        <!-- Orbiting Planetary Nodes -->
+        <circle cx="218" cy="122" r="14" fill="url(#node200)"/>
+        <circle cx="218" cy="122" r="4.5" fill="#C8D0E8"/>
+        <circle cx="96" cy="198" r="16" fill="url(#node200)"/>
+        <circle cx="96" cy="198" r="5.5" fill="#5A6BFF" stroke="#F0D9A0" stroke-width="1"/>
+        <circle cx="268" cy="226" r="5" fill="#F0D9A0"/>
+        <circle cx="72" cy="76" r="3" fill="#C8D0E8"/>
+      </svg>
+      <div class="orrery-meta"><span>PERIHELION · 0.983 AU</span><span>ZENITH CLEAR</span></div>
+    </div>
+  </section>
+
+  <div class="sec-head"><h2>01 · Typography Specimen</h2><span>Museum Serif + Astronomical Ephemeris Mono</span></div>
+  <section class="type-plate">
+    <div class="t-row">
+      <div class="t-key"><b>Observatory Serif</b>Baskerville · 40px</div>
+      <div class="t-val"><div class="t-disp">Harmonia Macrocosmica</div></div>
+    </div>
+    <div class="t-row">
+      <div class="t-key"><b>Celestial Coords</b>SF Mono · 16px</div>
+      <div class="t-val"><div class="t-coord">RA 05h 55m · DEC +07° 24′ · MAG +0.42</div></div>
+    </div>
+    <div class="t-row">
+      <div class="t-key"><b>Curatorial Note</b>14.5px / 1.7 lh</div>
+      <div class="t-val"><p class="t-body">Luminous champagne hairlines and deep indigo space create quiet museum-grade elegance, letting delicate orbital diagrams breathe without neon glare.</p></div>
+    </div>
+    <div class="t-row">
+      <div class="t-key"><b>Catalog Plaque</b>Champagne Hairline</div>
+      <div class="t-val"><span class="t-plaque">PLATE CC · EQUINOX OBSERVATION · 2026</span></div>
+    </div>
+  </section>
+
+  <div class="sec-head"><h2>02 · Cosmos &amp; Starlight Palette</h2><span>Deep Navy · Midnight Card · Champagne · Nebula Indigo</span></div>
+  <section class="palette">
+    <div class="swatch"><div class="chip" style="background:var(--bg)"></div><div class="sw-info"><b>Deep Cosmos Navy</b><code>#070B19</code><p>Primary nocturnal sky canvas for observatory quietude.</p></div></div>
+    <div class="swatch"><div class="chip" style="background:var(--surface)"></div><div class="sw-info"><b>Midnight Card</b><code>#0F162E</code><p>Elevated ephemeris plates, ledgers, and instrument housings.</p></div></div>
+    <div class="swatch"><div class="chip" style="background:var(--champagne)"></div><div class="sw-info"><b>Starlight Champagne</b><code>#F0D9A0</code><p>Engraved orbital hairlines, solar nodes, and luxury headings.</p></div></div>
+    <div class="swatch"><div class="chip" style="background:var(--indigo)"></div><div class="sw-info"><b>Nebula Indigo</b><code>#5A6BFF</code><p>Planetary glow halos, orbital accents, and interactive highlights.</p></div></div>
+  </section>
+
+  <div class="sec-head"><h2>03 · Observatory Components</h2><span>Ephemeris Ledger · Lunar Phases · Actions</span></div>
+  <section class="components">
+    <div class="comp">
+      <div>
+        <h3>Planetary Ephemeris</h3>
+        <div class="eph-row"><span>Venus</span><b>242.4°</b><i>-4.1 mag</i></div>
+        <div class="eph-row"><span>Jupiter</span><b>088.9°</b><i>-2.6 mag</i></div>
+        <div class="eph-row"><span>Saturn</span><b>349.1°</b><i>+0.9 mag</i></div>
+      </div>
+      <p class="comp-note">Champagne ecliptic longitudes and indigo magnitudes align in hairline rows.</p>
+    </div>
+
+    <div class="comp">
+      <div>
+        <h3>Lunar Phase Cycle</h3>
+        <div class="lunar-row" aria-label="Four lunar phases">
+          <div class="moon m1" title="New Moon"></div>
+          <div class="moon m2" title="First Quarter"></div>
+          <div class="moon m3" title="Full Moon"></div>
+          <div class="moon m4" title="Last Quarter"></div>
+        </div>
+      </div>
+      <p class="comp-note">Minimalist circular glyphs chart synodic illumination in champagne and midnight.</p>
+    </div>
+
+    <div class="comp">
+      <div>
+        <h3>Observatory Actions</h3>
+        <div class="btn-col">
+          <a class="btn" href="#">Launch Star Chart</a>
+          <a class="btn indigo" href="#">Track Conjunctions</a>
+          <a class="btn ghost" href="#">Download Ephemeris</a>
+        </div>
+      </div>
+      <p class="comp-note">Tracked uppercase monospace controls framed in champagne and nebula indigo.</p>
+    </div>
+  </section>
+
+  <section class="sig-plate">
+    <h2>Engraved orbital precision for nocturnal luxury interfaces.</h2>
+    <p>Cosmos #070B19 · Midnight #0F162E · Champagne #F0D9A0 · Nebula Indigo #5A6BFF</p>
+  </section>
+
+  <footer>
+    <span>Style 200 — Celestial Orrery Midnight</span>
+    <span>Baskerville · SF Mono</span>
+    <span>Concentric SVG Orrery</span>
+    <span>Self-contained · No JS</span>
+  </footer>
+</main>
+</body>
+</html>

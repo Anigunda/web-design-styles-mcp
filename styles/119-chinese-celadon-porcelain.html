@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chinese Celadon Porcelain — Spec Sheet</title>
+<style>
+:root{
+  --glaze:#E4ECE4; --mist:#F6F8F5; --pine:#1F2A24; --cinnabar:#B8332A;
+  --hair:rgba(31,42,36,.2); --jade:#C6D6C7;
+  --disp:"Songti SC","Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  --mono:"SF Mono",Menlo,Consolas,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--glaze)}
+body{font-family:var(--disp);color:var(--pine);background:var(--glaze);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+nav{display:grid;grid-template-columns:1.8fr repeat(4,1fr);align-items:center;padding:18px 36px;border-bottom:1px solid var(--pine);background:var(--mist)}
+nav b{display:inline-flex;align-items:center;gap:12px;font-size:18px;font-weight:400;letter-spacing:.12em;text-transform:uppercase}
+nav b::before{content:"";width:14px;height:14px;border-radius:50%;border:1px solid var(--pine);background:var(--glaze)}
+nav a{font-family:var(--sans);font-size:10px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;color:var(--pine);text-align:right}
+nav a:hover{color:var(--cinnabar)}
+
+.hero{display:grid;grid-template-columns:repeat(12,1fr);gap:28px;padding:46px 36px 50px;border-bottom:1px solid var(--pine);min-height:495px;align-items:center}
+.hero .kicker{grid-column:1/8;align-self:start;font-family:var(--sans);font-size:10px;letter-spacing:.22em;text-transform:uppercase;border-bottom:1px solid var(--hair);padding-bottom:8px;width:max-content}
+.hero h1{grid-column:1/8;font-weight:400;font-size:clamp(42px,5.6vw,74px);line-height:1.05;letter-spacing:-.01em;margin:14px 0}
+.hero h1 em{font-style:italic;color:#42574C}
+.hero .sub{grid-column:1/7;align-self:end;font-size:16px;line-height:1.9;color:#3B4A41;max-width:34em}
+
+.moon-plaque{grid-column:8/13;grid-row:1/4;background:var(--mist);border:1px solid var(--pine);box-shadow:inset 0 0 0 6px var(--mist),inset 0 0 0 7px var(--hair);padding:28px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;min-height:400px;position:relative}
+.moon-gate{width:236px;height:236px;border-radius:50%;border:1px solid var(--pine);background:radial-gradient(circle at 50% 42%,var(--mist) 0%,var(--glaze) 64%,var(--jade) 100%);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:24px;box-shadow:inset 0 0 0 10px rgba(255,255,255,.35)}
+.vase-neck{width:34px;height:36px;border:1px solid var(--pine);border-bottom:0;background:linear-gradient(90deg,var(--jade),var(--mist) 45%,var(--glaze));border-radius:6px 6px 0 0}
+.vase-body{width:94px;height:96px;border:1px solid var(--pine);border-radius:46% 46% 36% 36%/44% 44% 56% 56%;background:linear-gradient(105deg,var(--jade),var(--mist) 38%,var(--glaze) 78%)}
+.vase-foot{width:48px;height:10px;border:1px solid var(--pine);border-top:0;background:var(--glaze)}
+.cinnabar-chop{position:absolute;top:22px;right:22px;width:28px;height:28px;background:var(--cinnabar);color:var(--mist);display:grid;place-items:center;font-family:var(--mono);font-size:10px;font-weight:700}
+.moon-caption{width:100%;display:flex;justify-content:space-between;border-top:1px solid var(--hair);padding-top:12px;font-family:var(--sans);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#46594E}
+
+.spec{display:grid;grid-template-columns:repeat(12,1fr);border-bottom:1px solid var(--pine);background:var(--mist)}
+.spec .label{grid-column:1/3;padding:26px;background:var(--glaze);border-right:1px solid var(--pine);font-family:var(--sans);font-size:10px;letter-spacing:.18em;text-transform:uppercase;line-height:2}
+.spec .body{grid-column:3/13;padding:20px 36px}
+.tline{display:grid;grid-template-columns:210px 1fr;align-items:center;padding:16px 0;border-bottom:1px solid var(--hair)}
+.tline:last-child{border-bottom:0}
+.tok{font-family:var(--sans);font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--cinnabar)}
+.m{font-family:var(--sans);font-size:11px;color:#52645A;margin-top:4px}
+.disp-sample{font-weight:400;line-height:1.08}
+.bodycopy{font-size:15px;line-height:1.9;max-width:38em}
+.scholar-seal{display:inline-flex;align-items:center;gap:10px;padding:6px 14px;border:1px solid var(--pine);background:var(--glaze);font-family:var(--sans);font-size:10px;letter-spacing:.18em;text-transform:uppercase}
+.scholar-seal i{width:10px;height:10px;background:var(--cinnabar)}
+
+.palette{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--pine);background:var(--mist)}
+.swatch{min-height:185px;border-right:1px solid var(--hair);display:flex;flex-direction:column}
+.swatch:last-child{border-right:0}
+.swatch .chip{flex:1;border-bottom:1px solid var(--hair)}
+.swatch .meta{padding:15px 18px;font-family:var(--mono);font-size:10px;line-height:1.6;color:#4D5E54}
+.swatch .meta b{display:block;font-family:var(--disp);font-size:16px;font-weight:400;color:var(--pine);margin-bottom:2px}
+
+.components{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--pine);background:var(--glaze)}
+.card{padding:26px 28px;border-right:1px solid var(--hair);min-height:265px;display:flex;flex-direction:column;justify-content:space-between}
+.card:last-child{border-right:0}
+.card h3{font-family:var(--sans);font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#45574D;margin-bottom:16px}
+.btn{display:inline-block;padding:11px 22px;border:1px solid var(--pine);background:var(--pine);color:var(--mist);font-family:var(--sans);font-size:10px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;text-decoration:none}
+.btn.mist{background:var(--mist);color:var(--pine)}
+.note{font-family:var(--sans);font-size:12px;line-height:1.65;color:#4C5E53;margin-top:14px}
+
+.kiln-table{background:var(--mist);border:1px solid var(--pine)}
+.kiln-row{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid var(--hair);font-size:14px}
+.kiln-row:last-child{border-bottom:0}
+.kiln-row b{font-family:var(--sans);font-size:10px;letter-spacing:.14em;color:var(--cinnabar)}
+
+.oct-plaque{background:var(--mist);border:1px solid var(--pine);padding:16px;clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 12px,100% calc(100% - 12px),calc(100% - 12px) 100%,12px 100%,0 calc(100% - 12px),0 12px);text-align:center}
+.oct-plaque span{display:inline-block;width:18px;height:18px;background:var(--cinnabar);color:var(--mist);font-family:var(--mono);font-size:10px;line-height:18px;margin-bottom:8px}
+.oct-plaque p{font-size:14px;line-height:1.65}
+
+.sig{padding:58px 36px;border-bottom:1px solid var(--pine);display:flex;justify-content:center;background:var(--mist)}
+.plate{max-width:720px;width:100%;background:var(--glaze);border:1px solid var(--pine);box-shadow:inset 0 0 0 7px var(--glaze),inset 0 0 0 8px var(--hair);padding:38px 46px;text-align:center}
+.plate h2{font-weight:400;font-size:clamp(30px,4.4vw,52px);line-height:1.12}
+.plate h2 em{color:#41564A;font-style:italic}
+.plate p{margin-top:14px;font-family:var(--sans);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--cinnabar)}
+
+footer{display:grid;grid-template-columns:repeat(4,1fr);font-family:var(--sans);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#48594F;background:var(--glaze)}
+footer span{padding:14px 22px;border-right:1px solid var(--hair)}
+footer span:last-child{border-right:0}
+</style>
+</head>
+<body>
+
+<nav>
+  <b>Longquan Kiln</b>
+  <a href="#">Vessels</a>
+  <a href="#">Glazes</a>
+  <a href="#">Pavilion</a>
+  <a href="#">Provenance</a>
+</nav>
+
+<section class="hero">
+  <div class="kicker">Showcase · Style 119 — Chinese Celadon Porcelain</div>
+  <h1>Pale jade glaze &amp; <em>scholar</em> stillness.</h1>
+  <p class="sub">Song-dynasty celadon porcelain sensibility pairing mist-jade glaze surfaces with crisp ink-pine double borders, tranquil moon-gate symmetry, and a single cinnabar seal.</p>
+  <div class="moon-plaque">
+    <div class="cinnabar-chop">宋</div>
+    <div class="moon-gate">
+      <div class="vase-neck"></div>
+      <div class="vase-body"></div>
+      <div class="vase-foot"></div>
+    </div>
+    <div class="moon-caption">
+      <span>LONGQUAN CELADON</span>
+      <span>SONG DYNASTY · XI</span>
+    </div>
+  </div>
+</section>
+
+<section class="spec">
+  <div class="label">Typography<br>Songti Serif<br>+ Wide Sans<br><br>1px Double<br>Ink Rule</div>
+  <div class="body">
+    <div class="tline"><div><div class="tok">title / poised</div><div class="m">400 · light serif · quiet</div></div><div class="disp-sample" style="font-size:44px">Moon-Gate Pavilion</div></div>
+    <div class="tline"><div><div class="tok">verse / italic</div><div class="m">400 italic · celadon mist</div></div><div class="disp-sample" style="font-size:26px;font-style:italic;color:#41564A">Ice-crackle glaze fired in quiet pine ash.</div></div>
+    <div class="tline"><div><div class="tok">body / 1.90</div><div class="m">400 · generous Scholar leading</div></div><div><p class="bodycopy">Zero loud gradients or heavy shadows. Serenity emerges from pale jade-porcelain grounds, 1px inset double ink rules, and a single vermilion collector seal per band.</p></div></div>
+    <div class="tline"><div><div class="tok">seal / stamp</div><div class="m">cinnabar #B8332A · 1 per band</div></div><div><span class="scholar-seal"><i></i>IMPERIAL KILN · LOT 119</span></div></div>
+  </div>
+</section>
+
+<section class="palette">
+  <div class="swatch"><div class="chip" style="background:var(--glaze)"></div><div class="meta"><b>Celadon Glaze</b>#E4ECE4 · Pale Song-dynasty jade-porcelain ground</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--mist)"></div><div class="meta"><b>Porcelain Mist</b>#F6F8F5 · Elevated inner card and vessel surface</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--pine)"></div><div class="meta"><b>Ink Pine</b>#1F2A24 · Scholar-ink typography and crisp framing rules</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--cinnabar)"></div><div class="meta"><b>Cinnabar Seal</b>#B8332A · Single vermilion collector stamp accent</div></div>
+</section>
+
+<section class="components">
+  <div class="card">
+    <h3>Gallery inquiries</h3>
+    <div>
+      <p><a class="btn" href="#">Request Provenance</a></p>
+      <p style="margin-top:12px"><a class="btn mist" href="#">View Kiln Archive</a></p>
+    </div>
+    <p class="note">Crisp 1px ink-pine triggers on pale porcelain mist surfaces.</p>
+  </div>
+  <div class="card">
+    <h3>Kiln firing catalogue</h3>
+    <div class="kiln-table">
+      <div class="kiln-row"><span>Kinuta Mallet Vase</span><b>SONG</b></div>
+      <div class="kiln-row"><span>Lotus Bowl · Guan</span><b>RU WARE</b></div>
+      <div class="kiln-row"><span>Incense Tripod</span><b>LONGQUAN</b></div>
+    </div>
+    <p class="note">Quiet catalog rows with minimal cinnabar dynasty markers.</p>
+  </div>
+  <div class="card">
+    <h3>Chamfered seal plaque</h3>
+    <div class="oct-plaque">
+      <span>印</span>
+      <p>Octagonal porcelain frame echoing traditional scholar-desk brush rests.</p>
+    </div>
+    <p class="note">Clipped corners and a solitary cinnabar mark preserve visual calm.</p>
+  </div>
+</section>
+
+<section class="sig">
+  <div class="plate">
+    <h2>Jade stillness shaped by <em>fire.</em></h2>
+    <p>Style 119 · Chinese Celadon Porcelain · Song Glaze</p>
+  </div>
+</section>
+
+<footer>
+  <span>Style 119 — Chinese Celadon Porcelain</span><span>Songti · Tracked Sans</span><span>4 tokens · 1px double rule</span><span>Self-contained · no JS</span>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Frosted Acrylic Fluent — Spec Sheet</title>
+<style>
+:root{
+  --mica:#F1F4F9;
+  --acrylic:#FFFFFF;
+  --cobalt:#0067C0;
+  --charcoal:#1B2028;
+  --sans:"Segoe UI Variable","Segoe UI","Inter","Helvetica Neue",Arial,sans-serif;
+  --disp:var(--sans);
+  --mono:"Cascadia Mono","SF Mono",Menlo,Consolas,"Courier New",monospace;
+  --elev-1:0 2px 6px rgba(27,32,40,.04),0 1px 2px rgba(27,32,40,.06);
+  --elev-2:0 10px 28px rgba(27,32,40,.08),0 2px 6px rgba(27,32,40,.05);
+  --elev-flyout:0 18px 44px rgba(27,32,40,.13),0 4px 12px rgba(0,103,192,.08);
+  --reveal-border:inset 0 1px 0 rgba(255,255,255,.95),inset 1px 0 0 rgba(255,255,255,.7),inset 0 -1px 0 rgba(27,32,40,.09),inset -1px 0 0 rgba(27,32,40,.06);
+  --ink-muted:rgba(27,32,40,.62);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--mica)}
+body{
+  font-family:var(--sans);
+  color:var(--charcoal);
+  background:
+    radial-gradient(circle at 82% 8%,rgba(0,103,192,.09),transparent 36%),
+    radial-gradient(circle at 12% 38%,rgba(255,255,255,.85),transparent 42%),
+    var(--mica);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  padding-bottom:28px;
+}
+
+.acrylic-card{
+  background:rgba(255,255,255,.78);
+  backdrop-filter:blur(24px) saturate(135%);
+  -webkit-backdrop-filter:blur(24px) saturate(135%);
+  box-shadow:var(--elev-1),var(--reveal-border);
+}
+
+nav{
+  display:grid;
+  grid-template-columns:1.8fr 1fr 1fr 1fr 1fr;
+  align-items:center;
+  padding:16px 28px;
+  font-size:12px;
+  font-weight:600;
+  border-bottom:1px solid rgba(27,32,40,.07);
+  background:rgba(255,255,255,.55);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+}
+nav b{
+  font-family:var(--disp);
+  font-size:14px;
+  letter-spacing:.02em;
+  color:var(--charcoal);
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+}
+nav b::before{
+  content:"";
+  width:10px;
+  height:10px;
+  border-radius:3px;
+  background:var(--cobalt);
+  box-shadow:0 2px 6px rgba(0,103,192,.35);
+}
+nav a{
+  color:var(--ink-muted);
+  text-decoration:none;
+  transition:color .15s ease;
+}
+nav a:hover{color:var(--cobalt)}
+
+.hero{
+  padding:28px;
+  display:grid;
+  grid-template-columns:repeat(12,1fr);
+  gap:26px;
+  align-items:center;
+}
+.hero-left{grid-column:1/7}
+.kicker{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:7px 14px;
+  border-radius:8px;
+  background:var(--acrylic);
+  box-shadow:var(--elev-1),var(--reveal-border);
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:var(--cobalt);
+  font-weight:600;
+}
+.kicker i{
+  width:3px;
+  height:12px;
+  border-radius:999px;
+  background:var(--cobalt);
+}
+.hero h1{
+  font-family:var(--disp);
+  font-weight:600;
+  font-size:clamp(38px,5.6vw,74px);
+  line-height:1.02;
+  letter-spacing:-.025em;
+  margin:18px 0 16px;
+}
+.hero h1 span{color:var(--cobalt)}
+.hero .sub{
+  font-size:14px;
+  line-height:1.75;
+  color:var(--ink-muted);
+  max-width:36em;
+}
+
+.mica-shell{
+  grid-column:7/13;
+  position:relative;
+  border-radius:12px;
+  background:rgba(241,244,249,.86);
+  box-shadow:var(--elev-2),var(--reveal-border);
+  padding:18px;
+  display:grid;
+  grid-template-columns:168px 1fr;
+  gap:14px;
+  min-height:300px;
+}
+.mica-nav{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  padding-right:10px;
+  border-right:1px solid rgba(27,32,40,.06);
+}
+.mica-item{
+  position:relative;
+  padding:9px 12px 9px 16px;
+  border-radius:8px;
+  font-size:12px;
+  font-weight:600;
+  color:var(--ink-muted);
+}
+.mica-item.active{
+  background:var(--acrylic);
+  color:var(--charcoal);
+  box-shadow:var(--elev-1),var(--reveal-border);
+}
+.mica-item.active::before{
+  content:"";
+  position:absolute;
+  left:4px;
+  top:9px;
+  bottom:9px;
+  width:3px;
+  border-radius:999px;
+  background:var(--cobalt);
+}
+.acrylic-workspace{
+  border-radius:10px;
+  background:var(--acrylic);
+  box-shadow:var(--elev-1),var(--reveal-border);
+  padding:16px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  position:relative;
+}
+.ws-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding-bottom:10px;
+  border-bottom:1px solid rgba(27,32,40,.06);
+}
+.ws-head strong{font-size:13px;font-weight:600}
+.ws-head span{font-family:var(--mono);font-size:10px;color:var(--cobalt)}
+.ws-rows{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+.ws-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:9px 12px;
+  border-radius:8px;
+  background:var(--mica);
+  font-size:11px;
+  font-weight:600;
+}
+.ws-badge{
+  padding:3px 8px;
+  border-radius:999px;
+  background:rgba(0,103,192,.1);
+  color:var(--cobalt);
+  font-family:var(--mono);
+  font-size:10px;
+}
+.flyout-pane{
+  position:absolute;
+  right:-12px;
+  bottom:-14px;
+  width:210px;
+  border-radius:12px;
+  padding:14px 16px;
+  background:rgba(255,255,255,.88);
+  backdrop-filter:blur(26px);
+  -webkit-backdrop-filter:blur(26px);
+  box-shadow:var(--elev-flyout),var(--reveal-border);
+}
+.flyout-pane b{
+  display:block;
+  font-size:11px;
+  font-weight:600;
+  color:var(--charcoal);
+}
+.flyout-pane span{
+  display:block;
+  font-family:var(--mono);
+  font-size:10px;
+  color:var(--cobalt);
+  margin-top:3px;
+}
+
+.spec{
+  margin:14px 28px;
+  border-radius:12px;
+  display:grid;
+  grid-template-columns:repeat(12,1fr);
+  overflow:hidden;
+}
+.spec .label{
+  grid-column:1/3;
+  padding:24px;
+  font-family:var(--mono);
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:.1em;
+  color:var(--ink-muted);
+  line-height:2.1;
+  background:rgba(241,244,249,.65);
+  border-right:1px solid rgba(27,32,40,.07);
+}
+.spec .body{
+  grid-column:3/13;
+  padding:18px 26px;
+}
+.tline{
+  display:grid;
+  grid-template-columns:195px 1fr;
+  align-items:center;
+  gap:18px;
+  padding:14px 0;
+  border-bottom:1px solid rgba(27,32,40,.07);
+}
+.tline:last-child{border-bottom:0}
+.tok{
+  font-family:var(--mono);
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  color:var(--cobalt);
+  font-weight:700;
+}
+.m{
+  font-size:11px;
+  color:var(--ink-muted);
+  margin-top:4px;
+}
+.sys-disp{
+  font-family:var(--disp);
+  font-weight:600;
+  letter-spacing:-.02em;
+  line-height:1.05;
+}
+.bodycopy{
+  font-size:14px;
+  line-height:1.75;
+  color:var(--ink-muted);
+  max-width:38em;
+}
+.focus-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:8px 16px;
+  border-radius:8px;
+  background:var(--acrylic);
+  box-shadow:var(--elev-1),var(--reveal-border);
+  font-size:12px;
+  font-weight:600;
+}
+.focus-pill i{
+  width:3px;
+  height:14px;
+  border-radius:999px;
+  background:var(--cobalt);
+}
+
+.palette{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:16px;
+  padding:22px 28px;
+}
+.swatch{
+  border-radius:12px;
+  padding:12px;
+  display:flex;
+  flex-direction:column;
+  min-height:180px;
+}
+.swatch .chip{
+  flex:1;
+  border-radius:8px;
+  box-shadow:inset 0 0 0 1px rgba(27,32,40,.08);
+}
+.swatch .meta{
+  padding:12px 4px 2px;
+  font-family:var(--mono);
+  font-size:10px;
+  line-height:1.5;
+  color:var(--ink-muted);
+}
+.swatch .meta b{
+  display:block;
+  font-family:var(--sans);
+  font-size:13px;
+  color:var(--charcoal);
+  margin-bottom:2px;
+}
+
+.components{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+  padding:8px 28px 26px;
+}
+.card{
+  border-radius:12px;
+  padding:22px;
+  min-height:248px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+.card h3{
+  font-family:var(--mono);
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:.1em;
+  color:var(--cobalt);
+  margin-bottom:16px;
+}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:10px 18px;
+  border-radius:8px;
+  background:var(--cobalt);
+  color:var(--acrylic);
+  font-size:12px;
+  font-weight:600;
+  text-decoration:none;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 3px 8px rgba(0,103,192,.25);
+}
+.btn.sec{
+  background:var(--acrylic);
+  color:var(--charcoal);
+  box-shadow:var(--elev-1),var(--reveal-border);
+}
+
+.fluent-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:11px 14px;
+  border-radius:8px;
+  background:var(--mica);
+  box-shadow:inset 0 0 0 1px rgba(27,32,40,.06);
+  font-size:12px;
+  font-weight:600;
+}
+.fluent-switch{
+  width:42px;
+  height:22px;
+  border-radius:999px;
+  background:var(--cobalt);
+  padding:3px;
+  display:flex;
+  justify-content:flex-end;
+  align-items:center;
+}
+.fluent-switch i{
+  width:16px;
+  height:16px;
+  border-radius:50%;
+  background:var(--acrylic);
+  box-shadow:0 1px 3px rgba(0,0,0,.2);
+}
+
+.fluent-slider{
+  position:relative;
+  height:5px;
+  border-radius:999px;
+  background:rgba(27,32,40,.14);
+  margin:24px 0 12px;
+}
+.fluent-slider-fill{
+  width:72%;
+  height:100%;
+  border-radius:999px;
+  background:var(--cobalt);
+}
+.fluent-thumb{
+  position:absolute;
+  left:70%;
+  top:-9px;
+  width:22px;
+  height:22px;
+  border-radius:50%;
+  background:var(--acrylic);
+  box-shadow:0 2px 6px rgba(27,32,40,.22),inset 0 0 0 5px var(--acrylic);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.fluent-thumb::after{
+  content:"";
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:var(--cobalt);
+}
+
+.meta{
+  font-size:12px;
+  line-height:1.68;
+  color:var(--ink-muted);
+  margin-top:14px;
+}
+
+.sig{padding:12px 28px 26px}
+.plate{
+  border-radius:12px;
+  padding:38px 32px;
+  text-align:center;
+}
+.plate h2{
+  font-family:var(--disp);
+  font-weight:600;
+  font-size:clamp(28px,4.4vw,52px);
+  letter-spacing:-.025em;
+  line-height:1.05;
+}
+.plate p{
+  margin-top:10px;
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+  color:var(--cobalt);
+  font-weight:600;
+}
+
+footer{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  margin:0 28px;
+  border-radius:10px;
+  font-family:var(--mono);
+  font-size:10px;
+  color:var(--ink-muted);
+}
+footer span{padding:14px 18px}
+
+@media (max-width:960px){
+  .hero,.spec,.palette,.components,footer{grid-template-columns:1fr}
+  .hero-left,.mica-shell,.spec .label,.spec .body{grid-column:1/-1}
+  .mica-shell{grid-template-columns:1fr}
+  .flyout-pane{position:static;width:auto;margin-top:12px}
+  .tline{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <b>FLUENT // 153</b>
+  <a href="#">Mica</a>
+  <a href="#">Acrylic</a>
+  <a href="#">Reveal</a>
+  <a href="#">Shell</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="kicker"><i></i>Style 153 — Frosted Acrylic Fluent</div>
+    <h1>Layered <span>mica</span> planes &amp; 1px reveal light.</h1>
+    <p class="sub">Architectural daylight desktop materiality structured from Mica Mist ground, translucent Acrylic White cards, top-lit 1px reveal borders, and calm Fluent Cobalt focus bars.</p>
+  </div>
+  <div class="mica-shell">
+    <div class="mica-nav">
+      <div class="mica-item active">System Layer</div>
+      <div class="mica-item">Acrylic Blur</div>
+      <div class="mica-item">Elevation</div>
+      <div class="mica-item">Focus Rings</div>
+    </div>
+    <div class="acrylic-workspace">
+      <div class="ws-head">
+        <strong>Material Stack</strong>
+        <span>8px–12px RADII</span>
+      </div>
+      <div class="ws-rows">
+        <div class="ws-row"><span>Base Mica Canvas</span><span class="ws-badge">TIER 0</span></div>
+        <div class="ws-row"><span>Acrylic Card Plane</span><span class="ws-badge">TIER 1</span></div>
+        <div class="ws-row"><span>Reveal Flyout</span><span class="ws-badge">TIER 2</span></div>
+      </div>
+      <div class="flyout-pane">
+        <b>Top-Light Reveal Border</b>
+        <span>1px specular top · cool bottom</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="spec acrylic-card">
+  <div class="label">Typography<br>System UI Sans<br>+ Material Mono<br><br>8px–12px Radii<br>1px Reveal Edge</div>
+  <div class="body">
+    <div class="tline">
+      <div><div class="tok">display / fluent</div><div class="m">600 · sentence-case rhythm</div></div>
+      <div class="sys-disp" style="font-size:40px">Architectural Acrylic</div>
+    </div>
+    <div class="tline">
+      <div><div class="tok">layer / spec</div><div class="m">mono · material tiers</div></div>
+      <div style="font-family:var(--mono);font-size:20px;color:var(--cobalt);font-weight:600">MICA #F1F4F9 -> ACRYLIC #FFFFFF</div>
+    </div>
+    <div class="tline">
+      <div><div class="tok">edges / reveal</div><div class="m">top highlight · soft bottom</div></div>
+      <div><p class="bodycopy">Every elevated card avoids heavy black strokes. Depth comes from a crisp 1px top-light white edge, subtle cool ambient drop shadows, and translucent Acrylic stacking.</p></div>
+    </div>
+    <div class="tline">
+      <div><div class="tok">indicator / focus</div><div class="m">left cobalt pill · 3px bar</div></div>
+      <div><span class="focus-pill"><i></i>Desktop Workspace · Active</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="palette">
+  <div class="swatch acrylic-card"><div class="chip" style="background:var(--mica)"></div><div class="meta"><b>Mica Mist</b>#F1F4F9 · Soft ambient desktop material ground</div></div>
+  <div class="swatch acrylic-card"><div class="chip" style="background:var(--acrylic)"></div><div class="meta"><b>Acrylic White</b>#FFFFFF · Elevated translucent card surface</div></div>
+  <div class="swatch acrylic-card"><div class="chip" style="background:var(--cobalt)"></div><div class="meta"><b>Fluent Cobalt</b>#0067C0 · Active accent pills, sliders, and focus bars</div></div>
+  <div class="swatch acrylic-card"><div class="chip" style="background:var(--charcoal)"></div><div class="meta"><b>Slate Charcoal</b>#1B2028 · Sharp system typography and labels</div></div>
+</section>
+
+<section class="components">
+  <div class="card acrylic-card">
+    <div>
+      <h3>Fluent command actions</h3>
+      <div class="btn-row">
+        <a class="btn" href="#">Apply Material</a>
+        <a class="btn sec" href="#">Inspect Flyout</a>
+      </div>
+    </div>
+    <p class="meta">8px-radius Fluent buttons featuring subtle top-edge light catches and calm cobalt primary focus.</p>
+  </div>
+  <div class="card acrylic-card">
+    <div>
+      <h3>Settings toggle row</h3>
+      <div class="fluent-row">
+        <span>Acrylic Backdrop Tint</span>
+        <div class="fluent-switch"><i></i></div>
+      </div>
+    </div>
+    <p class="meta">Clean system row pairing Mica recess framing with a Fluent Cobalt pill switch.</p>
+  </div>
+  <div class="card acrylic-card">
+    <div>
+      <h3>Elevation opacity slider</h3>
+      <div class="fluent-slider">
+        <div class="fluent-slider-fill"></div>
+        <div class="fluent-thumb"></div>
+      </div>
+    </div>
+    <p class="meta">Precision 5px track with a ringed white-and-cobalt thumb resting above Acrylic White panes.</p>
+  </div>
+</section>
+
+<section class="sig">
+  <div class="plate acrylic-card">
+    <h2>Calm precision across layered panes.</h2>
+    <p>mica mist · acrylic white · fluent cobalt · slate charcoal</p>
+  </div>
+</section>
+
+<footer class="acrylic-card">
+  <span>Style 153 — Frosted Acrylic Fluent</span>
+  <span>System UI sans · mono specs</span>
+  <span>4 tokens · 1px reveal borders</span>
+  <span>Self-contained · no JS</span>
+</footer>
+
+</body>
+</html>

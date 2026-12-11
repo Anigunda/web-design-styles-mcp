@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Polish Poster School — Spec Sheet</title>
+<style>
+:root{
+  --theatre:#0E0E10;
+  --crimson:#D62828;
+  --cobalt:#2A52BE;
+  --chalk:#F2EAD3;
+  --disp:Georgia,"Times New Roman",serif;
+  --sans:"Arial Narrow","Helvetica Neue",Arial,sans-serif;
+  --mono:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--theatre)}
+body{
+  font-family:var(--sans);
+  color:var(--chalk);
+  background:var(--theatre);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+
+nav{
+  display:grid;
+  grid-template-columns:1.8fr 1fr 1fr 1fr 1fr;
+  align-items:center;
+  padding:15px 28px;
+  border-bottom:2px solid var(--chalk);
+}
+nav b{
+  font-family:var(--disp);
+  font-size:19px;
+  font-weight:700;
+  letter-spacing:.03em;
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+}
+nav b::before{
+  content:"";
+  width:13px;
+  height:13px;
+  border-radius:50%;
+  background:var(--crimson);
+  box-shadow:6px 0 0 var(--cobalt);
+  margin-right:4px;
+}
+nav a{
+  color:var(--chalk);
+  text-decoration:none;
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+}
+nav a:hover{color:var(--crimson)}
+
+.hero{
+  display:grid;
+  grid-template-columns:repeat(12,1fr);
+  gap:22px;
+  padding:36px 28px 40px;
+  border-bottom:2px solid var(--chalk);
+  min-height:475px;
+  align-items:center;
+}
+.hero .kicker{
+  grid-column:1/8;
+  align-self:start;
+  width:max-content;
+  padding:5px 12px;
+  background:var(--crimson);
+  color:var(--chalk);
+  border:2px solid var(--chalk);
+  transform:rotate(-1.5deg);
+  font-family:var(--mono);
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+}
+.hero h1{
+  grid-column:1/8;
+  font-family:var(--disp);
+  font-weight:700;
+  font-size:clamp(46px,7vw,92px);
+  line-height:.94;
+  letter-spacing:-.02em;
+  margin:14px 0;
+}
+.hero h1 em{
+  font-style:italic;
+  color:var(--crimson);
+  display:inline-block;
+  transform:translateY(5px);
+}
+.hero h1 span{
+  color:var(--cobalt);
+  font-family:var(--sans);
+  text-transform:uppercase;
+  letter-spacing:.04em;
+}
+.hero .sub{
+  grid-column:1/7;
+  align-self:end;
+  font-size:15px;
+  line-height:1.68;
+  color:var(--chalk);
+  border-left:3px solid var(--crimson);
+  padding-left:14px;
+}
+
+.cutout-stage{
+  grid-column:8/13;
+  grid-row:1/4;
+  height:372px;
+  border:2px solid var(--chalk);
+  background:var(--theatre);
+  position:relative;
+  overflow:hidden;
+  padding:16px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+.cobalt-plane{
+  position:absolute;
+  top:26px;
+  left:24px;
+  width:56%;
+  height:74%;
+  background:var(--cobalt);
+  clip-path:polygon(0 8%,100% 0,76% 100%,10% 92%);
+}
+.crimson-mask{
+  position:absolute;
+  right:20px;
+  top:48px;
+  width:54%;
+  height:68%;
+  background:var(--crimson);
+  clip-path:polygon(18% 0,100% 14%,88% 100%,0 84%);
+}
+.moon-eye{
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:118px;
+  height:118px;
+  transform:translate(-50%,-50%);
+  border-radius:50%;
+  background:var(--chalk);
+  display:grid;
+  place-items:center;
+}
+.moon-eye::before{
+  content:"";
+  width:46px;
+  height:46px;
+  border-radius:50%;
+  background:var(--theatre);
+  box-shadow:inset 8px -6px 0 var(--crimson);
+}
+.stage-top,.stage-bot{
+  position:relative;
+  z-index:2;
+  display:flex;
+  justify-content:space-between;
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+}
+.ticket-stamp{
+  background:var(--chalk);
+  color:var(--theatre);
+  padding:3px 9px;
+  font-weight:700;
+  transform:rotate(2deg);
+}
+
+.spec{
+  display:grid;
+  grid-template-columns:repeat(12,1fr);
+  border-bottom:2px solid var(--chalk);
+}
+.spec .label{
+  grid-column:1/3;
+  padding:24px;
+  border-right:2px solid var(--chalk);
+  background:var(--cobalt);
+  color:var(--chalk);
+  font-family:var(--mono);
+  font-size:10px;
+  line-height:2;
+  text-transform:uppercase;
+  letter-spacing:.12em;
+}
+.spec .body{
+  grid-column:3/13;
+  padding:18px 28px;
+}
+.tline{
+  display:grid;
+  grid-template-columns:195px 1fr;
+  align-items:center;
+  padding:15px 0;
+  border-bottom:1px solid rgba(242,234,211,.28);
+}
+.tline:last-child{border-bottom:0}
+.tok{
+  font-family:var(--mono);
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:.12em;
+  color:var(--crimson);
+  font-weight:700;
+}
+.m{font-size:11px;margin-top:4px;opacity:.75}
+.disp-sample{
+  font-family:var(--disp);
+  font-weight:700;
+  line-height:.96;
+}
+.bodycopy{font-size:14px;line-height:1.68;max-width:39em}
+.ticket-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:6px 14px;
+  border:2px solid var(--chalk);
+  background:var(--crimson);
+  color:var(--chalk);
+  font-family:var(--mono);
+  font-size:11px;
+  font-weight:700;
+  transform:rotate(-2deg);
+}
+
+.palette{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  border-bottom:2px solid var(--chalk);
+}
+.swatch{
+  min-height:184px;
+  border-right:2px solid var(--chalk);
+  display:flex;
+  flex-direction:column;
+}
+.swatch:last-child{border-right:0}
+.swatch .chip{
+  flex:1;
+  border-bottom:2px solid var(--chalk);
+}
+.swatch .meta{
+  padding:14px 16px;
+  font-family:var(--mono);
+  font-size:10px;
+  line-height:1.6;
+}
+.swatch .meta b{
+  display:block;
+  font-family:var(--disp);
+  font-size:15px;
+  margin-bottom:2px;
+}
+
+.components{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  border-bottom:2px solid var(--chalk);
+}
+.card{
+  border-right:2px solid var(--chalk);
+  padding:24px;
+  min-height:265px;
+}
+.card:last-child{border-right:0}
+.card h3{
+  font-family:var(--mono);
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:.14em;
+  color:var(--crimson);
+  margin-bottom:16px;
+}
+.btn{
+  display:inline-block;
+  padding:11px 20px;
+  background:var(--crimson);
+  color:var(--chalk);
+  border:2px solid var(--chalk);
+  font-family:var(--mono);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  text-decoration:none;
+}
+.btn.cobalt{
+  background:var(--cobalt);
+  transform:rotate(1.2deg);
+}
+.meta{font-size:12px;line-height:1.65;margin-top:14px;opacity:.85}
+
+.billing{border:2px solid var(--chalk)}
+.bill-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  padding:10px 12px;
+  border-bottom:1px solid rgba(242,234,211,.32);
+  font-size:13px;
+}
+.bill-row:last-child{border-bottom:0}
+.bill-row span:first-child{font-family:var(--disp);font-style:italic}
+.bill-row b{
+  font-family:var(--mono);
+  font-size:10px;
+  padding:2px 6px;
+  background:var(--cobalt);
+}
+
+.cutout-plates{
+  position:relative;
+  height:124px;
+  border:2px solid var(--chalk);
+  overflow:hidden;
+}
+.cp-1,.cp-2,.cp-3{position:absolute}
+.cp-1{inset:14px auto 14px 16px;width:54%;background:var(--cobalt);transform:rotate(-3deg)}
+.cp-2{inset:24px 18px 16px auto;width:52%;background:var(--crimson);transform:rotate(4deg)}
+.cp-3{left:36%;top:34px;width:44px;height:44px;border-radius:50%;background:var(--chalk)}
+
+.sig{
+  padding:56px 28px;
+  border-bottom:2px solid var(--chalk);
+  display:flex;
+  justify-content:center;
+  background:var(--theatre);
+}
+.plate{
+  max-width:740px;
+  width:100%;
+  border:2px solid var(--chalk);
+  padding:36px 42px;
+  text-align:center;
+  box-shadow:8px 8px 0 var(--crimson);
+}
+.plate h2{
+  font-family:var(--disp);
+  font-weight:700;
+  font-size:clamp(34px,5vw,60px);
+  line-height:1;
+}
+.plate h2 em{font-style:italic;color:var(--crimson)}
+.plate p{
+  margin-top:14px;
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--cobalt);
+}
+
+footer{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  font-family:var(--mono);
+  font-size:11px;
+}
+footer span{
+  padding:14px 20px;
+  border-right:2px solid var(--chalk);
+}
+footer span:last-child{border-right:0}
+</style>
+</head>
+<body>
+
+<nav><b>TEATR//WARSZAWA</b><a href="#">Repertuar</a><a href="#">Premiera</a><a href="#">Afisze</a><a href="#">Bilety</a></nav>
+
+<section class="hero">
+  <div class="kicker">Showcase · Style 125 — Polish Poster School</div>
+  <h1>Theatre in<br><em>cutout</em> <span>shadow.</span></h1>
+  <p class="sub">1960s Warsaw theatre and cinema poster aesthetic featuring a deep matte-black ground, bold flat paper cutouts in cobalt, crimson, and bone, and expressive asymmetric type.</p>
+  <div class="cutout-stage">
+    <div class="stage-top"><span>WARSZAWA · 1966</span><span>SALA GŁÓWNA</span></div>
+    <div class="cobalt-plane"></div>
+    <div class="crimson-mask"></div>
+    <div class="moon-eye"></div>
+    <div class="stage-bot"><span>PLAKAT TEATRALNY</span><span class="ticket-stamp">AKT I · 19:30</span></div>
+  </div>
+</section>
+
+<section class="spec">
+  <div class="label">Typography<br>Expressive Serif<br>+ Condensed Sans<br><br>Cutout Planes<br>2px Chalk Ink</div>
+  <div class="body">
+    <div class="tline"><div><div class="tok">display / theatrical</div><div class="m">Georgia italic · irregular shift</div></div><div class="disp-sample" style="font-size:48px">Hamlet · <em>Akt II</em></div></div>
+    <div class="tline"><div><div class="tok">billing / condensed</div><div class="m">Arial Narrow · cobalt</div></div><div class="disp-sample" style="font-size:28px;font-family:var(--sans);text-transform:uppercase;color:var(--cobalt)">Teatr Dramatyczny Warszawa</div></div>
+    <div class="tline"><div><div class="tok">body / 15px</div><div class="m">1.68 · zero gloss</div></div><div><p class="bodycopy">Three flat spot colors collide on matte black theatre space without gradients or glossy sheen, letting irregular paper cutouts carry emotional tension.</p></div></div>
+    <div class="tline"><div><div class="tok">badge / ticket</div><div class="m">−2deg tilt · 2px chalk</div></div><div><span class="ticket-badge">PREMIERA · RZĄD 04</span></div></div>
+  </div>
+</section>
+
+<section class="palette">
+  <div class="swatch"><div class="chip" style="background:var(--theatre)"></div><div class="meta"><b>Theatre Black</b>#0E0E10 · Deep matte theatrical backdrop</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--crimson)"></div><div class="meta"><b>Poster Crimson</b>#D62828 · Expressive cutout blocks and dramatic type</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--cobalt)"></div><div class="meta"><b>Warsaw Cobalt</b>#2A52BE · Surrealist contrasting plane and shadow shape</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--chalk)"></div><div class="meta"><b>Chalk Cream</b>#F2EAD3 · Hand-cut paper titles and hairline credits</div></div>
+</section>
+
+<section class="components">
+  <div class="card">
+    <h3>Box office actions</h3>
+    <p><a class="btn" href="#">Reserve Seat</a></p>
+    <p style="margin-top:12px"><a class="btn cobalt" href="#">Poster Archive</a></p>
+    <p class="meta">2px chalk-cream frames and tilted spot-color theatre tickets.</p>
+  </div>
+  <div class="card">
+    <h3>Evening repertoire</h3>
+    <div class="billing">
+      <div class="bill-row"><span>Akt I · Maskarada</span><b>19:30</b></div>
+      <div class="bill-row"><span>Akt II · Noc Listopada</span><b>20:45</b></div>
+      <div class="bill-row"><span>Finał · Epilog</span><b>22:00</b></div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Surreal paper collage</h3>
+    <div class="cutout-plates">
+      <div class="cp-1"></div>
+      <div class="cp-2"></div>
+      <div class="cp-3"></div>
+    </div>
+    <p class="meta">Colliding cobalt and crimson planes anchored by stark chalk-cream geometry.</p>
+  </div>
+</section>
+
+<section class="sig">
+  <div class="plate"><h2>Three spot colors.<br><em>Endless</em> drama.</h2><p>Style 125 · Warsaw Poster School · 1966</p></div>
+</section>
+
+<footer>
+  <span>Style 125 — Polish Poster School</span><span>Georgia · Condensed Sans</span><span>4 tokens · cutout ink</span><span>Self-contained · no JS</span>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pop-Brutalist Bold Fintech — Spec Sheet</title>
+<style>
+:root{
+  --bg:#F4F2EE; --ink:#0A0A0A; --pink:#FF2EBC; --lime:#B7F44C; --sky:#39B1FF; --violet:#9D6BFF; --yellow:#FFD34D;
+  --sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --cond:"Arial Narrow","Helvetica Neue",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--bg)}
+body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased}
+
+nav{display:grid;grid-template-columns:repeat(5,1fr);align-items:center;padding:16px 18px;font-size:13px;border-bottom:1px solid rgba(0,0,0,.1)}
+nav a{text-decoration:none;color:var(--ink)}
+nav .cta{background:var(--ink);color:#fff;border-radius:999px;padding:8px 18px;font-size:12px;justify-self:start}
+
+.hero{display:grid;grid-template-columns:repeat(12,1fr);padding:18px;border-bottom:1px solid rgba(0,0,0,.1)}
+.hero .kicker{grid-column:1/7;font-size:12px;font-weight:700}
+.hero h1{grid-column:1/13;font-family:var(--cond);font-weight:900;font-size:clamp(56px,10.5vw,168px);line-height:.9;letter-spacing:-.02em;text-transform:uppercase;margin:14px 0 20px}
+.hero h1 .u{position:relative;display:inline-block}
+.hero h1 .u::after{content:"";position:absolute;left:0;bottom:.08em;width:100%;height:.14em;background:var(--ink)}
+.hero .sub{grid-column:9/13;font-size:13px;line-height:1.6;align-self:end}
+.hero .rule{grid-column:1/13;height:120px;border-left:1px solid rgba(0,0,0,.15);border-bottom:1px solid rgba(0,0,0,.15);position:relative;margin-top:24px}
+.hero .rule::after{content:"";position:absolute;left:0;bottom:0;width:33%;height:33%;background:var(--pink)}
+
+.spec{display:grid;grid-template-columns:repeat(12,1fr);border-bottom:1px solid rgba(0,0,0,.1)}
+.spec .label{grid-column:1/3;font-size:12px;padding:18px;border-right:1px solid rgba(0,0,0,.1)}
+.spec .body{grid-column:3/13;padding:18px}
+.a1{font-family:var(--cond);font-size:56px;font-weight:900;text-transform:uppercase;line-height:.95}
+.a2{font-size:26px;font-weight:800;letter-spacing:-.02em}
+.a3{font-size:14px;line-height:1.7;max-width:48em;color:#3A3A3A}
+.a3 b{font-weight:800;color:var(--ink)}
+
+.palette{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid rgba(0,0,0,.1)}
+.swatch{padding:18px;border-right:1px solid rgba(0,0,0,.1);min-height:170px;display:flex;flex-direction:column;justify-content:space-between;font-size:12px}
+.swatch:last-child{border-right:0}
+.swatch.s1{background:#F4F2EE}
+.swatch.s2{background:var(--ink);color:#fff}
+.swatch.s3{background:var(--pink);color:#fff}
+.swatch.s4{background:var(--lime)}
+
+.components{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid rgba(0,0,0,.1)}
+.card{border-right:1px solid rgba(0,0,0,.1);padding:18px;min-height:230px}
+.card:last-child{border-right:0}
+.card h3{font-size:13px;font-weight:800;margin-bottom:14px}
+.sticker{display:inline-block;font-size:14px;font-weight:900;padding:10px 18px;border-radius:12px;transform:rotate(-3deg);margin:0 8px 10px 0;background:var(--pink);color:#fff}
+.sticker.s2{transform:rotate(4deg);background:var(--yellow);color:var(--ink)}
+.sticker.s3{transform:rotate(-5deg);background:#fff;border:1px solid rgba(0,0,0,.1);color:var(--ink)}
+.sticker.s4{transform:rotate(3deg);background:var(--lime)}
+.pill{display:inline-block;background:#ECEBE8;border-radius:999px;padding:10px 22px;font-size:13px;font-weight:700;margin-right:10px}
+.pink{background:var(--pink);color:#fff}
+.statcard{background:#fff;border-radius:16px;padding:14px;box-shadow:0 1px 0 rgba(0,0,0,.05);max-width:240px}
+.statcard .k{font-size:10px;color:#8A8A8A}
+.statcard .bal{font-size:26px;font-weight:800;letter-spacing:-.02em}
+.meta{font-size:12px;color:#5A5A5A;line-height:1.6;margin-top:14px}
+
+.sig{border-bottom:1px solid rgba(0,0,0,.1);padding:50px 20px;display:flex;justify-content:center;position:relative}
+.phone{width:min(300px,100%);background:#0A0A0A;border-radius:40px;padding:12px;box-shadow:0 30px 60px rgba(0,0,0,.18);position:relative}
+.phone::before{content:"";position:absolute;top:12px;left:50%;transform:translateX(-50%);width:80px;height:20px;background:#000;border-radius:999px}
+.screen{background:#F6F5F3;border-radius:30px;overflow:hidden;padding:32px 12px 14px;font-size:12px}
+.screen .tabs{display:flex;gap:10px;font-size:10px;color:#8A8A8A;margin-bottom:10px}
+.screen .tabs b{color:var(--ink)}
+.card2{background:#fff;border-radius:14px;padding:12px;margin-bottom:8px;box-shadow:0 1px 0 rgba(0,0,0,.05)}
+.card2 .k{font-size:9px;color:#8A8A8A}
+.card2 .bal{font-size:22px;font-weight:800;letter-spacing:-.02em}
+.btnrow{display:flex;gap:6px;margin-top:8px}
+.btnrow span{flex:1;text-align:center;background:#ECEBE8;border-radius:999px;padding:8px 0;font-weight:700;font-size:11px}
+.btnrow .trade{background:var(--pink);color:#fff}
+.badge-apy{position:absolute;top:104px;right:6%;background:linear-gradient(135deg,var(--sky),#8FD8FF);font-size:10px;font-weight:800;padding:5px 9px;border-radius:8px;transform:rotate(8deg);box-shadow:2px 2px 0 rgba(0,0,0,.12)}
+.sig .cap{position:absolute;bottom:16px;left:0;width:100%;text-align:center;font-size:11px;color:#8A8A8A}
+
+footer{display:grid;grid-template-columns:repeat(4,1fr);font-size:12px;color:#5A5A5A}
+footer span{padding:14px 18px;border-right:1px solid rgba(0,0,0,.1);border-top:1px solid rgba(0,0,0,.1)}
+footer span:last-child{border-right:0}
+</style>
+</head>
+<body>
+
+<nav><b style="font-weight:900;letter-spacing:-.03em">UGLYCASH</b><a href="#">Earn</a><a href="#">Trade</a><a href="#">Card</a><span class="cta">Get the APP</span></nav>
+
+<section class="hero">
+  <div class="kicker">Showcase · Style 15 — Pop-Brutalist Bold Fintech</div>
+  <h1>Your bank<br>won't <span class="u">do this</span></h1>
+  <p class="sub">Condensed 900 display, candy stickers on calm paper. Loud type, honest money.</p>
+  <div class="rule"></div>
+</section>
+
+<section class="spec">
+  <div class="label">Typography<br>Condensed 900</div>
+  <div class="body">
+    <div class="a1">Aa Bb Gg 0123</div>
+    <div class="a2" style="margin-top:12px">BOOST TO 7% APY</div>
+    <p class="a3" style="margin-top:14px">The voice is <b>all-caps condensed 900</b> — billboard energy on a quiet paper ground. Underlines are hot-pink marker strokes. Everything financial stays friendly: rounded cards, pill buttons, tilted sticker chips that look slapped on by hand.</p>
+  </div>
+</section>
+
+<section class="palette">
+  <div class="swatch s1"><span>Calm Paper</span><span>#F4F2EE</span></div>
+  <div class="swatch s2"><span>Ink</span><span>#0A0A0A</span></div>
+  <div class="swatch s3"><span>Shock Pink</span><span>#FF2EBC</span></div>
+  <div class="swatch s4"><span>Slime Lime</span><span>#B7F44C</span></div>
+</section>
+
+<section class="components">
+  <div class="card">
+    <h3>Stickers</h3>
+    <span class="sticker">BOOST 7%</span><span class="sticker s2">NO FEES</span><br>
+    <span class="sticker s3">6% CASHBACK</span><span class="sticker s4">TRADE 24/7</span>
+    <p class="meta">Rotated chips, alternating tilts. The claim is the decoration.</p>
+  </div>
+  <div class="card">
+    <h3>Pill buttons</h3>
+    <p><span class="pill">Add</span><span class="pill pink">Trade</span></p>
+    <p class="meta">Grey pills for utility, pink pill for money-moving. Full-radius, heavy weight.</p>
+  </div>
+  <div class="card">
+    <h3>Stat card</h3>
+    <div class="statcard"><div class="k">◍ Balance · iUSD</div><div class="bal">$2,400.20</div>
+      <div class="btnrow"><span>Add</span><span>Withdraw</span></div></div>
+    <p class="meta">White rounded card with a hairline drop — the app surface, floated on paper.</p>
+  </div>
+</section>
+
+<section class="sig">
+  <div class="phone">
+    <div class="badge-apy">BOOST TO 7%</div>
+    <div class="screen">
+      <div class="tabs"><b>Home</b><span>Portfolio</span><span>Rewards</span><span>Apps</span></div>
+      <div class="card2"><div class="k">◍ Balance · iUSD</div><div class="bal">$2,400<sup style="font-size:10px;color:#9A9A9A">.20</sup></div>
+        <div class="btnrow"><span>Add</span><span>Withdraw</span></div></div>
+      <div class="card2"><div class="k">Portfolio · +2.4%</div><div class="bal">$670</div>
+        <div class="btnrow"><span class="trade">Trade</span><span>Boost 7%</span></div></div>
+    </div>
+  </div>
+  <div class="cap">CSS-ONLY PHONE · ZERO IMAGES · THE APP IS THE POSTER</div>
+</section>
+
+<footer>
+  <span>Style 15 — Pop-Brutalist Bold Fintech</span><span>Condensed 900 · sticker chips</span><span>5 colors · 12-col grid</span><span>Self-contained · no JS</span>
+</footer>
+
+</body>
+</html>

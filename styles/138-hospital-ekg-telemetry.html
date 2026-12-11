@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hospital EKG Telemetry — Spec Sheet</title>
+<style>
+:root{
+  --void:#040A0E; --ekg:#00FF7F; --spo2:#00D4FF; --nibp:#FFB800;
+  --grid:#132833; --ink:#D8E7EE;
+  --disp:"SF Mono",Menlo,Consolas,"Courier New",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  --mono:"SF Mono",Menlo,Consolas,"Courier New",monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box;border-radius:0}
+html{background:var(--void)}
+body{font-family:var(--sans);color:var(--ink);background:var(--void);overflow-x:hidden}
+
+nav{display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr 1fr;align-items:center;padding:12px 24px;border-bottom:1px solid var(--grid);background:#061016;font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.12em}
+nav b{font-size:14px;color:var(--ekg);display:inline-flex;align-items:center;gap:8px}
+nav b::before{content:"♥";font-size:13px}
+nav a{color:var(--ink);text-decoration:none;opacity:.75}
+nav a:hover{color:var(--spo2);opacity:1}
+
+.hero{display:grid;grid-template-columns:repeat(12,1fr);gap:18px;padding:30px 24px 36px;border-bottom:1px solid var(--grid);min-height:460px}
+.hero .kicker{grid-column:1/6;font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--ekg);border:1px solid var(--ekg);padding:4px 10px;width:max-content;height:max-content}
+.hero h1{grid-column:1/6;align-self:center;font-family:var(--mono);font-weight:700;font-size:clamp(34px,4.8vw,60px);line-height:.98;letter-spacing:-.03em;margin:10px 0}
+.hero h1 em{font-style:normal;color:var(--ekg)}
+.hero .sub{grid-column:1/6;align-self:end;font-size:13px;line-height:1.65;opacity:.82;max-width:32em}
+
+.icu-mon{grid-column:6/13;grid-row:1/4;align-self:center;border:1px solid var(--grid);background:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px),var(--void);background-size:20px 20px;display:flex;flex-direction:column}
+.mon-head{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:#07131A;border-bottom:1px solid var(--grid);font-family:var(--mono);font-size:10px}
+.alarm-pill{background:var(--nibp);color:#040A0E;padding:2px 7px;font-weight:700}
+
+.lane{display:grid;grid-template-columns:1fr 145px;border-bottom:1px solid var(--grid);min-height:84px}
+.lane:last-child{border-bottom:0}
+.wave-box{position:relative;padding:8px 12px;border-right:1px solid var(--grid);overflow:hidden}
+.ch-tag{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.08em}
+.ekg-trace{position:relative;height:44px;margin-top:8px;display:flex;align-items:center}
+.base{flex:1;height:2px;background:var(--ekg);box-shadow:0 0 8px rgba(0,255,127,.45)}
+.qrs{position:relative;width:44px;height:44px;flex-shrink:0}
+.qrs i{position:absolute;background:var(--ekg);box-shadow:0 0 8px var(--ekg);width:2px}
+.q1{left:8px;top:21px;height:8px;transform:rotate(22deg)}
+.q2{left:14px;top:3px;height:36px;transform:rotate(-10deg)}
+.q3{left:22px;top:4px;height:38px;transform:rotate(11deg)}
+.q4{left:29px;top:24px;height:14px;transform:rotate(-18deg)}
+
+.pleth{height:34px;margin-top:12px;display:flex;align-items:flex-end;gap:4px}
+.pleth span{flex:1;border-top:2px solid var(--spo2);box-shadow:0 -2px 6px rgba(0,212,255,.4);background:linear-gradient(180deg,rgba(0,212,255,.16),transparent)}
+
+.nibp-bar{margin-top:14px;display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--nibp)}
+
+.vital-num{padding:8px 12px;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;font-family:var(--mono);font-variant-numeric:tabular-nums}
+.vital-num strong{font-size:44px;line-height:.92;letter-spacing:-.04em}
+.vital-num span{font-size:9px;opacity:.78;margin-top:2px}
+
+.spec{display:grid;grid-template-columns:repeat(12,1fr);border-bottom:1px solid var(--grid);background:#061016}
+.spec .label{grid-column:1/3;padding:22px;border-right:1px solid var(--grid);font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.1em;line-height:1.95;color:var(--spo2)}
+.spec .body{grid-column:3/13;padding:18px 24px}
+.tline{display:grid;grid-template-columns:195px 1fr;align-items:center;padding:14px 0;border-bottom:1px solid var(--grid)}
+.tline:last-child{border-bottom:0}
+.tok{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--ekg)}
+.m{font-size:11px;opacity:.7;margin-top:4px}
+.disp-sample{font-family:var(--mono);font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.bodycopy{font-size:13px;line-height:1.65;opacity:.85;max-width:38em}
+.ch-pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--nibp);padding:6px 12px;font-family:var(--mono);font-size:11px;color:var(--nibp)}
+
+.palette{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--grid)}
+.swatch{min-height:176px;border-right:1px solid var(--grid);display:flex;flex-direction:column;background:#061016}
+.swatch:last-child{border-right:0}
+.swatch .chip{flex:1;border-bottom:1px solid var(--grid)}
+.swatch .meta{padding:13px 15px;font-family:var(--mono);font-size:10px;opacity:.88;line-height:1.6}
+.swatch .meta b{display:block;font-family:var(--sans);font-size:13px;margin-bottom:2px}
+
+.components{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--grid)}
+.card{border-right:1px solid var(--grid);padding:22px 24px;min-height:250px}
+.card:last-child{border-right:0}
+.card h3{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--spo2);margin-bottom:16px}
+.btn{display:inline-block;padding:9px 16px;border:1px solid var(--ekg);background:rgba(0,255,127,.1);color:var(--ekg);font-family:var(--mono);font-size:11px;font-weight:700;text-transform:uppercase;text-decoration:none}
+.btn.warn{border-color:var(--nibp);background:rgba(255,184,0,.12);color:var(--nibp)}
+.meta{font-size:12px;line-height:1.6;opacity:.78;margin-top:14px}
+
+.bound-table{border:1px solid var(--grid);background:#061016}
+.bound-row{display:flex;justify-content:space-between;padding:9px 12px;border-bottom:1px solid var(--grid);font-family:var(--mono);font-size:11px;font-variant-numeric:tabular-nums}
+.bound-row:last-child{border-bottom:0}
+
+.lead-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.lead-chip{border:1px solid var(--grid);padding:10px 8px;text-align:center;font-family:var(--mono);font-size:11px;font-weight:700}
+.lead-chip.on{border-color:var(--ekg);color:var(--ekg);background:rgba(0,255,127,.08)}
+
+.sig{border-bottom:1px solid var(--grid);padding:52px 24px;display:flex;justify-content:center;background:#061016}
+.plate{max-width:700px;width:100%;border:1px solid var(--ekg);background:var(--void);padding:32px 38px;text-align:center}
+.plate h2{font-family:var(--mono);font-weight:700;font-size:clamp(28px,4.4vw,48px);letter-spacing:-.03em;line-height:1.05}
+.plate h2 span{color:var(--ekg)}
+.plate p{margin-top:12px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--spo2)}
+
+footer{display:grid;grid-template-columns:repeat(4,1fr);font-family:var(--mono);font-size:10px}
+footer span{padding:13px 20px;border-right:1px solid var(--grid);opacity:.82}
+footer span:last-child{border-right:0}
+@media(max-width:900px){nav,.hero,.spec,.palette,.components,footer{grid-template-columns:1fr}.hero>*,.spec>*{grid-column:1/-1;grid-row:auto}.spec .label,.swatch,.card,footer span{border-right:0;border-bottom:1px solid var(--grid)}}
+</style>
+</head>
+<body>
+
+<nav><b>ICU-TELEMETRY // BED 04</b><a href="#">Waveforms</a><a href="#">Alarms</a><a href="#">Trends</a><a href="#">Leads</a></nav>
+
+<section class="hero">
+  <div class="kicker">Showcase · Style 138 — Hospital EKG Telemetry</div>
+  <h1>Live vitals<br>on midnight<br><em>phosphor.</em></h1>
+  <p class="sub">Intensive-care patient monitor on midnight black with #132833 calibration grid, emerald EKG traces, cyan SpO2 waveforms, and amber NIBP bounds.</p>
+  <div class="icu-mon">
+    <div class="mon-head"><span>PATIENT ID: 884-ICU · 25 mm/s</span><span class="alarm-pill">ALARMS ARMED</span></div>
+    <div class="lane">
+      <div class="wave-box">
+        <div class="ch-tag" style="color:var(--ekg)">ECG II · SINUS RHYTHM</div>
+        <div class="ekg-trace">
+          <div class="base"></div><div class="qrs"><i class="q1"></i><i class="q2"></i><i class="q3"></i><i class="q4"></i></div>
+          <div class="base"></div><div class="qrs"><i class="q1"></i><i class="q2"></i><i class="q3"></i><i class="q4"></i></div>
+          <div class="base"></div>
+        </div>
+      </div>
+      <div class="vital-num" style="color:var(--ekg)"><strong>72</strong><span>HR · BPM</span></div>
+    </div>
+    <div class="lane">
+      <div class="wave-box">
+        <div class="ch-tag" style="color:var(--spo2)">SpO2 PLETH · 1.0 mV</div>
+        <div class="pleth"><span style="height:28%"></span><span style="height:82%"></span><span style="height:56%"></span><span style="height:30%"></span><span style="height:86%"></span><span style="height:52%"></span><span style="height:26%"></span><span style="height:80%"></span></div>
+      </div>
+      <div class="vital-num" style="color:var(--spo2)"><strong>99</strong><span>SpO2 · %</span></div>
+    </div>
+    <div class="lane">
+      <div class="wave-box">
+        <div class="ch-tag" style="color:var(--nibp)">NIBP · CUFF AUTO 15M</div>
+        <div class="nibp-bar"><span>SYS 118 · DIA 76</span><span>MAP 90 mmHg</span></div>
+      </div>
+      <div class="vital-num" style="color:var(--nibp)"><strong style="font-size:28px">118/76</strong><span>NIBP · mmHg</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="spec">
+  <div class="label">Typography<br>Oversized<br>Tabular Mono<br><br>0px Corners<br>1px #132833 Grid</div>
+  <div class="body">
+    <div class="tline"><div><div class="tok">vitals / 72px</div><div class="m">700 · tabular · emerald</div></div><div class="disp-sample" style="font-size:58px;color:var(--ekg)">72 BPM</div></div>
+    <div class="tline"><div><div class="tok">channel / 10px</div><div class="m">uppercase · color-coded</div></div><div class="disp-sample" style="font-size:24px;color:var(--spo2)">SpO2 99% · RESP 16</div></div>
+    <div class="tline"><div><div class="tok">body / 13px</div><div class="m">dark-room clinical contrast</div></div><div><p class="bodycopy">Strictly separated emerald, cyan, and amber channels on #040A0E monitor void prevent cross-lane confusion during rapid bedside scanning.</p></div></div>
+    <div class="tline"><div><div class="tok">alarm / threshold</div><div class="m">sharp amber badge</div></div><div><span class="ch-pill">ALARM LIMIT · HR 50–120 BPM</span></div></div>
+  </div>
+</section>
+
+<section class="palette">
+  <div class="swatch"><div class="chip" style="background:var(--void)"></div><div class="meta"><b>Monitor Void</b>#040A0E · clinical midnight ground</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--ekg)"></div><div class="meta"><b>EKG Emerald</b>#00FF7F · sinus trace &amp; HR</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--spo2)"></div><div class="meta"><b>SpO2 Cyan</b>#00D4FF · oxygen waveform</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--nibp)"></div><div class="meta"><b>NIBP Amber</b>#FFB800 · blood pressure &amp; alert</div></div>
+</section>
+
+<section class="components">
+  <div class="card">
+    <h3>Bedside triggers</h3>
+    <p><a class="btn" href="#">Freeze Trace</a></p>
+    <p style="margin-top:10px"><a class="btn warn" href="#">Silence Alarm (120s)</a></p>
+    <p class="meta">Zero-radius 1px bordered telemetry buttons tuned for dark-room legibility.</p>
+  </div>
+  <div class="card">
+    <h3>Alarm thresholds</h3>
+    <div class="bound-table">
+      <div class="bound-row"><span style="color:var(--ekg)">HR BOUNDS</span><span>50 — 120 BPM</span></div>
+      <div class="bound-row"><span style="color:var(--spo2)">SpO2 MIN</span><span>≥ 94 %</span></div>
+      <div class="bound-row"><span style="color:var(--nibp)">NIBP MAX</span><span>145 / 95 mmHg</span></div>
+    </div>
+    <p class="meta">Tabular limits lock vertical alignment across live updates.</p>
+  </div>
+  <div class="card">
+    <h3>Active 6-lead array</h3>
+    <div class="lead-grid">
+      <div class="lead-chip on">LEAD I</div><div class="lead-chip on">LEAD II</div><div class="lead-chip">LEAD III</div>
+      <div class="lead-chip on">V1</div><div class="lead-chip">V3</div><div class="lead-chip on">V5</div>
+    </div>
+    <p class="meta">Color-locked lead status pads verify electrode impedance immediately.</p>
+  </div>
+</section>
+
+<section class="sig">
+  <div class="plate"><h2>Every millisecond <span>signal</span> stays legible in the dark.</h2><p>Style 138 · Clinical Telemetry · Emerald, Cyan &amp; Amber</p></div>
+</section>
+
+<footer>
+  <span>Style 138 — Hospital EKG Telemetry</span><span>Tabular Mono · 10px Labels</span><span>4 tokens · #132833 grid</span><span>Self-contained · no JS</span>
+</footer>
+
+</body>
+</html>

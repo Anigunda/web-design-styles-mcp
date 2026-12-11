@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Terrazzo Italian Cafe — Spec Sheet</title>
+<style>
+:root{
+  --cream:#F5EFE4; --terra:#D45934; --pistachio:#6E9B7B; --espresso:#2A1F1A; --gold:#E1B155;
+  --disp:Georgia,"Palatino Linotype","Book Antiqua",serif;
+  --sans:"Futura","Avenir Next","Helvetica Neue",Arial,sans-serif;
+  --mono:"SF Mono",Menlo,Consolas,"Courier New",monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--cream)}
+body{font-family:var(--sans);color:var(--espresso);background:var(--cream);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+.terrazzo-strip{height:18px;border-bottom:2px solid var(--espresso);background:
+  radial-gradient(circle at 12% 45%,var(--terra) 4px,transparent 4.5px),
+  radial-gradient(circle at 28% 70%,var(--pistachio) 5px,transparent 5.5px),
+  radial-gradient(circle at 46% 30%,var(--espresso) 3px,transparent 3.5px),
+  radial-gradient(circle at 64% 62%,var(--gold) 4.5px,transparent 5px),
+  radial-gradient(circle at 82% 38%,var(--terra) 4px,transparent 4.5px),
+  radial-gradient(circle at 94% 65%,var(--pistachio) 3.5px,transparent 4px),#EDE4D3;
+  background-size:160px 18px}
+
+nav{display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr 1fr;align-items:center;padding:16px 28px;border-bottom:2px solid var(--espresso);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+nav b{font-family:var(--disp);font-size:21px;font-weight:700;letter-spacing:.02em}
+nav b span{color:var(--terra)}
+nav a{color:#675046;text-decoration:none}
+nav a:hover{color:var(--terra)}
+
+.hero{position:relative;display:grid;grid-template-columns:repeat(12,1fr);gap:22px;padding:30px 28px;border-bottom:2px solid var(--espresso);min-height:460px;overflow:hidden}
+.hero .kicker{grid-column:1/8;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--terra)}
+.hero h1{grid-column:1/8;align-self:center;font-family:var(--disp);font-weight:700;font-size:clamp(46px,7.2vw,96px);line-height:.98;letter-spacing:-.02em;margin:16px 0}
+.hero h1 em{font-style:italic;color:var(--terra)}
+.hero .sub{grid-column:1/7;align-self:end;font-size:14px;line-height:1.8;color:#5B443A;padding-bottom:6px}
+.arch-menu{grid-column:8/13;grid-row:1/4;border:2px solid var(--espresso);border-radius:180px 180px 14px 14px;background:#FAF5EC;padding:28px 24px 20px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.chips{height:96px;border-radius:120px 120px 8px 8px;border:2px solid var(--espresso);position:relative;background:
+  radial-gradient(circle at 22% 35%,var(--terra) 7px,transparent 8px),
+  radial-gradient(circle at 48% 60%,var(--pistachio) 9px,transparent 10px),
+  radial-gradient(circle at 75% 40%,var(--espresso) 6px,transparent 7px),
+  radial-gradient(circle at 36% 74%,var(--gold) 6px,transparent 7px),
+  radial-gradient(circle at 64% 25%,var(--terra) 5px,transparent 6px),#EFE6D6}
+.shard{position:absolute;background:var(--terra);width:20px;height:14px;left:22%;bottom:16px;clip-path:polygon(10% 0,100% 30%,70% 100%,0 75%)}
+.shard.s2{background:var(--pistachio);left:62%;top:22px;width:22px;height:16px;clip-path:polygon(25% 0,100% 15%,80% 100%,0 60%)}
+.menu-rows{margin-top:16px}
+.menu-rows div{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed rgba(42,31,26,.28);font-family:var(--mono);font-size:11px}
+.menu-rows div:last-child{border-bottom:0}
+.stamp-bar{display:inline-block;border:2px solid var(--terra);color:var(--terra);padding:5px 10px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;align-self:center;margin-top:10px}
+
+.spec{display:grid;grid-template-columns:repeat(12,1fr);border-bottom:2px solid var(--espresso)}
+.spec .label{grid-column:1/3;padding:24px;border-right:2px solid var(--espresso);font-family:var(--mono);font-size:10px;line-height:2;text-transform:uppercase;color:var(--pistachio)}
+.spec .body{grid-column:3/13;padding:24px}
+.tline{display:grid;grid-template-columns:190px 1fr;align-items:center;padding:15px 0;border-bottom:1px solid rgba(42,31,26,.2)}
+.tline:last-child{border-bottom:0}
+.tok{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--terra)}
+.m{font-size:11px;color:#6E574C;margin-top:4px}
+.disp{font-family:var(--disp);font-weight:700;line-height:1.05}
+.bodycopy{font-size:14px;line-height:1.8;color:#5B443A;max-width:38em}
+.ticket{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--espresso);border-radius:14px;padding:7px 15px;background:var(--pistachio);color:#FFF;font-family:var(--mono);font-size:10px;letter-spacing:.12em}
+
+.palette{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:2px solid var(--espresso)}
+.swatch{min-height:180px;border-right:2px solid var(--espresso);display:flex;flex-direction:column}
+.swatch:last-child{border-right:0}
+.swatch .chip{flex:1;border-bottom:2px solid var(--espresso)}
+.swatch .meta{padding:13px 16px;font-family:var(--mono);font-size:10px;color:#675046;line-height:1.6}
+.swatch .meta b{display:block;font-family:var(--sans);font-size:14px;color:var(--espresso);margin-bottom:2px}
+
+.components{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:2px solid var(--espresso)}
+.card{border-right:2px solid var(--espresso);padding:24px;min-height:260px}
+.card:last-child{border-right:0}
+.card h3{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:var(--pistachio);margin-bottom:16px}
+.btn{display:inline-block;padding:11px 22px;border:2px solid var(--espresso);border-radius:999px;background:var(--terra);color:#FAF5EC;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;text-decoration:none}
+.btn.pist{background:var(--pistachio)}
+.meta{font-size:12px;line-height:1.7;color:#5B443A;margin-top:12px}
+.terrazzo-swatch{height:110px;border:2px solid var(--espresso);border-radius:14px;position:relative;overflow:hidden;background:
+  radial-gradient(circle at 18% 28%,var(--terra) 6px,transparent 6.5px),
+  radial-gradient(circle at 52% 45%,var(--pistachio) 8px,transparent 8.5px),
+  radial-gradient(circle at 80% 30%,var(--espresso) 5px,transparent 5.5px),
+  radial-gradient(circle at 35% 78%,var(--gold) 6px,transparent 6.5px),
+  radial-gradient(circle at 72% 76%,var(--terra) 5px,transparent 5.5px),#FAF5EC}
+.arch-badge{border:2px solid var(--espresso);border-radius:60px 60px 10px 10px;background:#FAF5EC;padding:18px;text-align:center}
+.arch-badge strong{font-family:var(--disp);font-size:24px;display:block}
+.arch-badge span{font-family:var(--mono);font-size:10px;color:var(--terra);letter-spacing:.14em}
+
+.sig{padding:56px 28px;border-bottom:2px solid var(--espresso);display:flex;justify-content:center;background:var(--pistachio)}
+.plate{max-width:680px;width:100%;text-align:center;background:var(--cream);border:2px solid var(--espresso);border-radius:200px 200px 18px 18px;padding:38px 40px}
+.plate h2{font-family:var(--disp);font-size:clamp(34px,5vw,58px);line-height:1.05}
+.plate p{margin-top:12px;font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--terra)}
+
+footer{display:grid;grid-template-columns:repeat(4,1fr);font-family:var(--mono);font-size:10px;color:#675046}
+footer span{padding:14px 22px;border-right:2px solid var(--espresso)}
+footer span:last-child{border-right:0}
+</style>
+</head>
+<body>
+
+<div class="terrazzo-strip"></div>
+<nav><b>BAR<span>MILANO</span></b><a href="#">Espresso</a><a href="#">Dolci</a><a href="#">Aperitivo</a><a href="#">Via Brera</a></nav>
+
+<section class="hero">
+  <div class="kicker">Showcase · Style 95 — Terrazzo Italian Cafe</div>
+  <h1>Marble chips<br>&amp; morning<br><em>espresso.</em></h1>
+  <p class="sub">Mid-century Milanese hospitality built from polished travertine cream, speckled terrazzo aggregate inlays, pistachio tile counters, and arch-topped menu cards.</p>
+  <div class="arch-menu">
+    <div class="chips"><div class="shard"></div><div class="shard s2"></div></div>
+    <div class="menu-rows">
+      <div><span>ESPRESSO DOPPIO</span><b>€ 2.40</b></div>
+      <div><span>PISTACCHIO CANNOLO</span><b>€ 4.50</b></div>
+      <div><span>NEGRONI SBAGLIATO</span><b>€ 9.00</b></div>
+    </div>
+    <div class="stamp-bar">BAR // MILANO · 1964</div>
+  </div>
+</section>
+
+<section class="spec">
+  <div class="label">Typography<br>Italian Poster<br>Display Serif<br><br>Speckled<br>Aggregate</div>
+  <div class="body">
+    <div class="tline"><div><div class="tok">display / poster serif</div><div class="m">700 · warm espresso ink</div></div><div class="disp" style="font-size:50px">Caffè &amp; Terrazzo</div></div>
+    <div class="tline"><div><div class="tok">headline / italic</div><div class="m">700 · aperitivo terracotta</div></div><div class="disp" style="font-size:30px;color:var(--terra)"><em>Dolce far niente</em></div></div>
+    <div class="tline"><div><div class="tok">body / 14px</div><div class="m">400 · 1.8 · roasted brown</div></div><div><p class="bodycopy">Warm hospitality replaces sterile white space with sun-baked travertine cream, geometric stone shards, and clear espresso linework.</p></div></div>
+    <div class="tline"><div><div class="tok">ticket / pistachio</div><div class="m">14px radius · 2px espresso</div></div><div><span class="ticket">AL BANCO · 08:30</span></div></div>
+  </div>
+</section>
+
+<section class="palette">
+  <div class="swatch"><div class="chip" style="background:var(--cream)"></div><div class="meta"><b>Travertine Cream</b>#F5EFE4 · limestone</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--terra)"></div><div class="meta"><b>Aperitivo Terracotta</b>#D45934 · accent</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--pistachio)"></div><div class="meta"><b>Pistachio Tile</b>#6E9B7B · counter</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--espresso)"></div><div class="meta"><b>Roast Espresso</b>#2A1F1A · type &amp; rule</div></div>
+</section>
+
+<section class="components">
+  <div class="card">
+    <h3>Cafe actions</h3>
+    <p><a class="btn" href="#">Order Aperitivo</a></p>
+    <p style="margin-top:10px"><a class="btn pist" href="#">Daily Pastry List</a></p>
+    <p class="meta">2px espresso strokes around pill actions in terracotta and pistachio.</p>
+  </div>
+  <div class="card">
+    <h3>Terrazzo aggregate tile</h3>
+    <div class="terrazzo-swatch"></div>
+    <p class="meta">Multi-dot CSS radial pattern mixed with polygon stone chips.</p>
+  </div>
+  <div class="card">
+    <h3>Arch menu placard</h3>
+    <div class="arch-badge"><strong>14:00 – 20:00</strong><span>ORA DELL'APERITIVO</span></div>
+    <p class="meta">Soft 14px–60px upper arch radii echoed across cards and menus.</p>
+  </div>
+</section>
+
+<section class="sig">
+  <div class="plate"><h2>Crafted like a<br>Milanese corner bar.</h2><p>Style 95 · Travertine · Terrazzo · 1964</p></div>
+</section>
+
+<footer>
+  <span>Style 95 — Terrazzo Italian Cafe</span><span>Poster serif · geometric sans</span><span>4 tokens · marble inlay</span><span>Self-contained · no JS</span>
+</footer>
+
+</body>
+</html>

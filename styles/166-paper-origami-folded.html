@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paper Origami Folded — Spec Sheet</title>
+<style>
+:root{
+  --cotton:#F5F2EB; --shade:#DFD9CC; --vermilion:#E04F33; --graphite:#242423;
+  --disp:"Futura","Avenir Next","Inter","Helvetica Neue",Arial,sans-serif;
+  --sans:"Avenir Next","Inter","Helvetica Neue",Arial,sans-serif;
+  --mono:"SF Mono",Menlo,Consolas,"Courier New",monospace;
+  --fold-shadow:10px 14px 24px rgba(36,36,35,.11),0 2px 6px rgba(36,36,35,.07),inset 0 1px 0 rgba(255,255,255,.85);
+  --crease-line:1px dashed rgba(36,36,35,.28);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--cotton)}
+body{
+  font-family:var(--sans);color:var(--graphite);
+  background:
+    linear-gradient(135deg,rgba(255,255,255,.55) 0%,rgba(223,217,204,.35) 100%),
+    var(--cotton);
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;padding-bottom:22px;
+}
+
+nav{
+  display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr 1fr;align-items:center;
+  margin:14px 26px 0;padding:14px 24px;position:relative;
+  background:linear-gradient(115deg,var(--cotton) 58%,var(--shade) 100%);
+  box-shadow:var(--fold-shadow);border-bottom:var(--crease-line);
+  font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+}
+nav::after{
+  content:"";position:absolute;top:0;right:0;width:24px;height:24px;
+  background:linear-gradient(225deg,var(--cotton) 49%,var(--vermilion) 50%);
+  box-shadow:-2px 2px 5px rgba(36,36,35,.16);
+}
+nav b{font-family:var(--disp);font-size:15px;letter-spacing:.08em;color:var(--graphite)}
+nav a{color:rgba(36,36,35,.68);text-decoration:none;text-align:right;transition:color .16s ease}
+nav a:hover{color:var(--vermilion)}
+
+.hero{padding:28px 26px 22px;display:grid;grid-template-columns:repeat(12,1fr);gap:26px;align-items:center}
+.hero-left{grid-column:1/7}
+.hero .kicker{
+  display:inline-flex;align-items:center;gap:10px;padding:7px 16px;position:relative;
+  background:var(--cotton);box-shadow:var(--fold-shadow);border-left:3px solid var(--vermilion);
+  font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--graphite);font-weight:700;
+}
+.hero h1{
+  font-family:var(--disp);font-weight:700;font-size:clamp(42px,6vw,84px);
+  line-height:.96;letter-spacing:-.025em;margin:20px 0 16px;color:var(--graphite);
+}
+.hero h1 span{color:var(--vermilion)}
+.hero .sub{font-size:15px;line-height:1.72;color:rgba(36,36,35,.75);max-width:34em}
+
+.origami-stage{
+  grid-column:7/13;min-height:332px;position:relative;padding:24px;
+  background:linear-gradient(145deg,var(--cotton) 0%,var(--shade) 100%);
+  box-shadow:var(--fold-shadow);display:flex;align-items:center;justify-content:center;overflow:hidden;
+}
+.origami-stage::before{
+  content:"";position:absolute;inset:16px;border:var(--crease-line);pointer-events:none;
+}
+.paper-crane{position:relative;width:300px;height:240px;filter:drop-shadow(12px 18px 18px rgba(36,36,35,.18))}
+.facet{position:absolute;inset:0}
+.f-sun{
+  clip-path:polygon(12% 28%,52% 10%,46% 78%,8% 58%);
+  background:linear-gradient(155deg,rgba(255,255,255,.92),var(--cotton));
+}
+.f-mid{
+  clip-path:polygon(52% 10%,88% 22%,58% 66%,46% 78%);
+  background:linear-gradient(190deg,var(--cotton),var(--shade));
+}
+.f-dark{
+  clip-path:polygon(46% 78%,58% 66%,88% 82%,24% 90%);
+  background:linear-gradient(135deg,var(--shade),rgba(198,190,174,.96));
+}
+.f-wing{
+  clip-path:polygon(52% 10%,74% 4%,94% 38%,58% 66%);
+  background:linear-gradient(160deg,rgba(255,255,255,.88),var(--cotton) 62%,var(--shade));
+}
+.f-ear{
+  clip-path:polygon(74% 4%,94% 38%,88% 22%);
+  background:var(--vermilion);
+}
+.crease-tag{
+  position:absolute;left:22px;bottom:20px;padding:6px 10px;
+  background:var(--cotton);border:var(--crease-line);
+  font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:var(--graphite);font-weight:700;
+}
+
+.spec{
+  margin:14px 26px;background:var(--cotton);box-shadow:var(--fold-shadow);
+  display:grid;grid-template-columns:repeat(12,1fr);position:relative;
+}
+.spec::after{
+  content:"";position:absolute;top:0;right:0;width:34px;height:34px;
+  background:linear-gradient(225deg,var(--shade) 48%,var(--vermilion) 50%);
+  box-shadow:-3px 3px 6px rgba(36,36,35,.15);
+}
+.spec .label{
+  grid-column:1/3;padding:24px;font-family:var(--mono);font-size:10px;
+  text-transform:uppercase;letter-spacing:.11em;color:var(--vermilion);font-weight:700;line-height:2;
+  background:var(--shade);border-right:var(--crease-line);
+}
+.spec .body{grid-column:3/13;padding:22px 26px}
+.tline{
+  display:grid;grid-template-columns:200px 1fr;align-items:center;padding:15px 0;
+  border-bottom:var(--crease-line);
+}
+.tline:last-child{border-bottom:0}
+.tok{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--vermilion);font-weight:700}
+.m{font-size:11px;color:rgba(36,36,35,.64);margin-top:4px;font-family:var(--mono)}
+.fold-disp{font-family:var(--disp);font-weight:700;letter-spacing:-.025em;line-height:1}
+.bodycopy{font-size:14px;line-height:1.72;color:rgba(36,36,35,.78);max-width:37em}
+.fold-pill{
+  display:inline-flex;align-items:center;gap:10px;padding:9px 16px;position:relative;
+  background:linear-gradient(125deg,var(--cotton) 65%,var(--shade) 66%);
+  box-shadow:var(--fold-shadow);font-family:var(--mono);font-size:11px;font-weight:700;
+}
+
+.palette{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding:18px 26px}
+.swatch{
+  background:var(--cotton);box-shadow:var(--fold-shadow);
+  padding:12px;display:flex;flex-direction:column;min-height:186px;position:relative;
+}
+.swatch::after{
+  content:"";position:absolute;bottom:0;right:0;width:18px;height:18px;
+  background:linear-gradient(315deg,var(--cotton) 48%,var(--shade) 50%);
+  box-shadow:-2px -2px 4px rgba(36,36,35,.12);
+}
+.swatch .chip{
+  flex:1;position:relative;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset -12px -12px 24px rgba(36,36,35,.08);
+}
+.swatch .meta{padding:12px 4px 2px;font-family:var(--mono);font-size:10px;color:rgba(36,36,35,.72);line-height:1.5}
+.swatch .meta b{display:block;font-family:var(--disp);font-size:13px;color:var(--graphite);margin-bottom:2px}
+
+.components{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:8px 26px 24px}
+.card{
+  background:linear-gradient(155deg,var(--cotton) 70%,var(--shade) 100%);
+  box-shadow:var(--fold-shadow);padding:22px;min-height:252px;position:relative;
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.card h3{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--vermilion);margin-bottom:14px}
+.btn-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;padding:12px 22px;position:relative;
+  background:var(--vermilion);color:var(--cotton);font-family:var(--disp);font-weight:700;font-size:12px;text-decoration:none;
+  box-shadow:6px 8px 16px rgba(224,79,51,.28),inset 0 1px 0 rgba(255,255,255,.35);
+  clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,0 100%);
+  transition:transform .16s ease;
+}
+.btn:hover{transform:translate(-2px,-2px)}
+.btn.sheet{
+  background:linear-gradient(135deg,var(--cotton) 55%,var(--shade) 100%);
+  color:var(--graphite);box-shadow:var(--fold-shadow);border:1px solid rgba(36,36,35,.12);
+}
+.meta-note{font-size:12px;line-height:1.65;color:rgba(36,36,35,.74);margin-top:14px}
+
+.crease-guide{padding:14px;background:var(--cotton);border:var(--crease-line);box-shadow:inset 4px 4px 10px rgba(36,36,35,.06)}
+.crease-head{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;font-weight:700;margin-bottom:12px}
+.fold-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ftab{
+  padding:10px 8px;text-align:center;font-family:var(--mono);font-size:10px;font-weight:700;
+  background:linear-gradient(135deg,var(--cotton) 50%,var(--shade) 51%);
+  box-shadow:4px 6px 10px rgba(36,36,35,.10);
+}
+.ftab.active{background:linear-gradient(135deg,var(--vermilion) 50%,rgba(196,60,34,.95) 51%);color:var(--cotton)}
+
+.pleat-stack{display:flex;flex-direction:column;gap:4px}
+.pleat{
+  padding:10px 14px;display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;font-weight:700;
+  box-shadow:0 4px 8px rgba(36,36,35,.08);
+}
+.pleat.light{background:var(--cotton);transform:skewX(-6deg)}
+.pleat.dark{background:var(--shade);transform:skewX(6deg)}
+
+.sig{padding:14px 26px 22px}
+.plate{
+  position:relative;padding:38px 30px;text-align:center;
+  background:linear-gradient(120deg,var(--cotton) 50%,var(--shade) 50.2%,var(--cotton) 100%);
+  box-shadow:var(--fold-shadow);
+}
+.plate::before{content:"";position:absolute;top:0;left:50%;bottom:0;border-left:var(--crease-line)}
+.plate h2{position:relative;font-family:var(--disp);font-weight:700;font-size:clamp(30px,4.8vw,56px);letter-spacing:-.025em;line-height:1.02}
+.plate p{position:relative;margin-top:12px;font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--vermilion);font-weight:700}
+
+footer{
+  display:grid;grid-template-columns:repeat(4,1fr);margin:0 26px;
+  background:var(--cotton);box-shadow:var(--fold-shadow);border-top:var(--crease-line);
+  font-family:var(--mono);font-size:10px;color:rgba(36,36,35,.74);
+}
+footer span{padding:14px 18px;border-right:var(--crease-line)}
+footer span:last-child{border-right:0}
+
+@media(max-width:960px){
+  .hero,.spec,.palette,.components,footer,nav{grid-template-columns:1fr}
+  .hero-left,.origami-stage,.spec .label,.spec .body{grid-column:1/-1}
+  nav a{text-align:left}
+  .tline{grid-template-columns:1fr;gap:8px}
+}
+</style>
+</head>
+<body>
+
+<nav><b>ORIGAMI // 166</b><a href="#">Planes</a><a href="#">Creases</a><a href="#">Dog-Ears</a><a href="#">Studio</a></nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="kicker">Showcase · Style 166 — Paper Origami Folded</div>
+    <h1>Architectural <span>paper</span> planes &amp; creases.</h1>
+    <p class="sub">Dimensional paper-folding materiality built on crisp cotton stock, opposing sunlit and shaded triangular facets, dashed score lines, and vermilion dog-ear corners.</p>
+  </div>
+  <div class="origami-stage">
+    <div class="paper-crane">
+      <div class="facet f-sun"></div>
+      <div class="facet f-mid"></div>
+      <div class="facet f-dark"></div>
+      <div class="facet f-wing"></div>
+      <div class="facet f-ear"></div>
+    </div>
+    <div class="crease-tag">45° VALLEY · MOUNTAIN FOLD</div>
+  </div>
+</section>
+
+<section class="spec">
+  <div class="label">Typography<br>Crisp Geometric<br>+ Score Mono<br><br>0px Crisp Edge<br>Facet Lift</div>
+  <div class="body">
+    <div class="tline"><div><div class="tok">display / architectural</div><div class="m">700 · -.025em · sharp stock</div></div><div class="fold-disp" style="font-size:46px">Folded Plane</div></div>
+    <div class="tline"><div><div class="tok">accent / vermilion</div><div class="m">700 · folded bookmark tab</div></div><div class="fold-disp" style="font-size:30px;color:var(--vermilion)">Mountain &amp; Valley Crease</div></div>
+    <div class="tline"><div><div class="tok">body / graphite</div><div class="m">400 · line 1.72 · cotton stock</div></div><div><p class="bodycopy">Opposing sunlit cotton and shaded fold planes divide geometry without rounded blob blur, guided by crisp dashed score lines and angled lift shadows.</p></div></div>
+    <div class="tline"><div><div class="tok">diagram / crease</div><div class="m">mono · 45° diagonal split</div></div><div><span class="fold-pill">SCORE 01 · VALLEY 45°</span></div></div>
+  </div>
+</section>
+
+<section class="palette">
+  <div class="swatch"><div class="chip" style="background:var(--cotton)"></div><div class="meta"><b>Cotton Stock</b>#F5F2EB · sunlit architectural paper canvas</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--shade)"></div><div class="meta"><b>Shaded Fold</b>#DFD9CC · recessed paper plane facet</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--vermilion)"></div><div class="meta"><b>Vermilion Fold</b>#E04F33 · folded corner &amp; primary CTA</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--graphite)"></div><div class="meta"><b>Graphite Ink</b>#242423 · crease diagram typography</div></div>
+</section>
+
+<section class="components">
+  <div class="card">
+    <h3>Folded flap triggers</h3>
+    <div class="btn-row">
+      <a class="btn" href="#">Fold Corner</a>
+      <a class="btn sheet" href="#">Score Sheet</a>
+    </div>
+    <p class="meta-note">Clipped dog-ear corners and split-plane cotton buttons lift cleanly away from the desk surface.</p>
+  </div>
+  <div class="card">
+    <h3>Crease sequence diagram</h3>
+    <div class="crease-guide">
+      <div class="crease-head"><span>STEP SEQUENCE</span><span>45° / 90°</span></div>
+      <div class="fold-tabs">
+        <div class="ftab">01 CREASE</div>
+        <div class="ftab active">02 LOCK</div>
+        <div class="ftab">03 LIFT</div>
+      </div>
+    </div>
+    <p class="meta-note">Diagonal split tiles depict opposing sunlit and shaded faces across each origami fold step.</p>
+  </div>
+  <div class="card">
+    <h3>Accordion paper pleats</h3>
+    <div class="pleat-stack">
+      <div class="pleat light"><span>VALLEY FOLD</span><span>+18°</span></div>
+      <div class="pleat dark"><span>PEAK RIDGE</span><span>-18°</span></div>
+      <div class="pleat light"><span>GUSSET BASE</span><span>+12°</span></div>
+    </div>
+    <p class="meta-note">Alternating skewed paper strips render accordion pleat depth purely via light and shade contrast.</p>
+  </div>
+</section>
+
+<section class="sig">
+  <div class="plate"><h2>Dimension folded from one sheet.</h2><p>cotton stock · shaded fold · vermilion fold · graphite ink</p></div>
+</section>
+
+<footer>
+  <span>Style 166 — Paper Origami Folded</span><span>Geometric 700 · score mono</span><span>4 tokens · crease facets</span><span>Self-contained · no JS</span>
+</footer>
+
+</body>
+</html>

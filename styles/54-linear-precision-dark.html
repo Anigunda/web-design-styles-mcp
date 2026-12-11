@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Linear Precision Dark — Spec Sheet</title>
+<style>
+:root{
+  --void:#0B0C10; --panel:#13151B; --indigo:#5E6AD2; --silver:#E6E8F0;
+  --muted:#8A90A2; --hair:rgba(230,232,240,.09); --spec:rgba(255,255,255,.06);
+  --disp:-apple-system,BlinkMacSystemFont,"Inter","SF Pro Display","Segoe UI",Helvetica,Arial,sans-serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Helvetica,Arial,sans-serif;
+  --mono:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--void)}
+body{font-family:var(--sans);color:var(--silver);background:radial-gradient(ellipse 65% 40% at 72% 8%,rgba(94,106,210,.16),transparent 62%),var(--void);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+nav{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1fr;align-items:center;padding:14px 24px;border-bottom:1px solid var(--hair);font-size:12px;background:rgba(11,12,16,.84)}
+nav b{font-family:var(--disp);font-weight:600;letter-spacing:-.02em;font-size:14px;display:inline-flex;align-items:center;gap:8px}
+nav b::before{content:"";width:10px;height:10px;border-radius:3px;background:linear-gradient(135deg,var(--indigo),#8E98F5);box-shadow:0 0 12px rgba(94,106,210,.55)}
+nav a{color:var(--muted);text-decoration:none;font-size:12px;letter-spacing:-.01em}
+nav a:hover{color:var(--silver)}
+.hero{position:relative;display:grid;grid-template-columns:repeat(12,1fr);gap:18px;padding:34px 24px 36px;border-bottom:1px solid var(--hair);overflow:hidden;min-height:430px}
+.hero .kicker{grid-column:1/8;display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--indigo);align-self:start}
+.hero .kicker i{width:6px;height:6px;border-radius:50%;background:var(--indigo);box-shadow:0 0 10px var(--indigo)}
+.hero h1{grid-column:1/8;align-self:center;font-family:var(--disp);font-weight:600;font-size:clamp(42px,6.4vw,86px);line-height:.96;letter-spacing:-.035em;margin:14px 0}
+.hero h1 em{font-style:normal;color:var(--indigo)}
+.hero .sub{grid-column:1/7;align-self:end;font-size:14px;line-height:1.65;color:var(--muted);max-width:34em}
+.cmd{grid-column:8/13;grid-row:1/4;align-self:center;background:var(--panel);border:1px solid var(--hair);border-radius:12px;box-shadow:inset 0 1px 0 var(--spec),0 24px 48px rgba(0,0,0,.45);overflow:hidden}
+.cmd-top{display:flex;justify-content:space-between;align-items:center;padding:13px 16px;border-bottom:1px solid var(--hair);font-size:13px;color:var(--muted)}
+.cmd-top span{color:var(--silver)}
+.kbd{display:inline-flex;align-items:center;gap:3px;font-family:var(--mono);font-size:10px;padding:3px 7px;border-radius:5px;background:rgba(230,232,240,.06);border:1px solid var(--hair);color:var(--silver)}
+.cmd-list{padding:8px}
+.cmd-row{display:flex;justify-content:space-between;align-items:center;padding:9px 10px;border-radius:8px;font-size:12px;color:var(--muted)}
+.cmd-row.active{background:rgba(94,106,210,.16);color:var(--silver);box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.cmd-row .dot{display:inline-flex;align-items:center;gap:9px}
+.cmd-row .dot i{width:7px;height:7px;border-radius:50%;background:var(--indigo)}
+.cmd-row .dot s{width:7px;height:7px;border-radius:50%;border:1.5px solid var(--muted);text-decoration:none}
+
+.spec{display:grid;grid-template-columns:repeat(12,1fr);border-bottom:1px solid var(--hair)}
+.spec .label{grid-column:1/3;padding:22px 24px;border-right:1px solid var(--hair);font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);line-height:1.9}
+.spec .body{grid-column:3/13;padding:20px 24px}
+.tline{display:grid;grid-template-columns:195px 1fr;align-items:center;padding:14px 0;border-bottom:1px solid var(--hair)}
+.tline:last-child{border-bottom:0}
+.tok{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--indigo)}
+.m{font-size:11px;color:var(--muted);margin-top:4px}
+.disp-sample{font-family:var(--disp);font-weight:600;letter-spacing:-.025em;line-height:1}
+.bodycopy{font-size:14px;line-height:1.65;color:var(--muted);max-width:38em}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--hair);border-radius:8px;padding:7px 12px;font-size:12px;box-shadow:inset 0 1px 0 var(--spec)}
+.pill i{width:6px;height:6px;border-radius:50%;background:var(--indigo)}
+
+.palette{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--hair)}
+.swatch{min-height:178px;border-right:1px solid var(--hair);display:flex;flex-direction:column}
+.swatch:last-child{border-right:0}
+.swatch .chip{flex:1;border-bottom:1px solid var(--hair)}
+.swatch .meta{padding:13px 16px;font-family:var(--mono);font-size:10px;color:var(--muted);line-height:1.6}
+.swatch .meta b{display:block;font-family:var(--sans);font-size:13px;font-weight:500;color:var(--silver);margin-bottom:2px}
+
+.components{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--hair)}
+.card{border-right:1px solid var(--hair);padding:22px 24px;min-height:255px}
+.card:last-child{border-right:0}
+.card h3{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:16px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--indigo);color:#FFF;border-radius:8px;padding:9px 16px;font-size:12px;font-weight:500;text-decoration:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+.btn.alt{background:var(--panel);color:var(--silver);border:1px solid var(--hair);box-shadow:inset 0 1px 0 var(--spec)}
+.meta{font-size:12px;line-height:1.6;color:var(--muted);margin-top:14px}
+.issue-panel,.metric-box{background:var(--panel);border:1px solid var(--hair);border-radius:10px;padding:12px 14px;box-shadow:inset 0 1px 0 var(--spec)}
+.issue-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--hair);font-size:12px;font-variant-numeric:tabular-nums}
+.issue-row:last-child{border-bottom:0}
+.issue-id{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.tag{font-family:var(--mono);font-size:10px;padding:2px 7px;border-radius:999px;background:rgba(94,106,210,.15);color:#A5AEFF;border:1px solid rgba(94,106,210,.35)}
+.metric-num{font-family:var(--mono);font-size:28px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.bar{height:5px;border-radius:999px;background:rgba(230,232,240,.08);margin-top:12px;overflow:hidden}
+.bar i{display:block;width:74%;height:100%;background:linear-gradient(90deg,var(--indigo),#8F98F8);border-radius:999px}
+
+.sig{border-bottom:1px solid var(--hair);padding:56px 24px;display:flex;justify-content:center;position:relative;overflow:hidden}
+.sig::before{content:"";position:absolute;width:440px;height:220px;background:radial-gradient(circle,rgba(94,106,210,.16),transparent 70%)}
+.plate{position:relative;background:var(--panel);border:1px solid var(--hair);border-radius:14px;padding:34px 48px;text-align:center;box-shadow:inset 0 1px 0 var(--spec)}
+.plate h2{font-family:var(--disp);font-weight:600;font-size:clamp(30px,4.6vw,54px);letter-spacing:-.03em;line-height:1.04}
+.plate p{margin-top:12px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+
+footer{display:grid;grid-template-columns:repeat(4,1fr);font-family:var(--mono);font-size:11px;color:var(--muted)}
+footer span{padding:14px 24px;border-right:1px solid var(--hair)}
+footer span:last-child{border-right:0}
+</style>
+</head>
+<body>
+
+<nav><b>KINETIC/OS</b><a href="#">Issues</a><a href="#">Roadmap</a><a href="#">Cycles</a><a href="#">Changelog</a></nav>
+
+<section class="hero">
+  <div class="kicker"><i></i>Showcase · Style 54 — Linear Precision Dark</div>
+  <h1>Sub-pixel<br>craft at <em>warp</em><br>speed.</h1>
+  <p class="sub">Near-black obsidian canvas framed by 1px translucent hairlines, cool indigo focus illumination, and tabular precision typography.</p>
+  <div class="cmd">
+    <div class="cmd-top"><span>Type a command or search…</span><span class="kbd">⌘K</span></div>
+    <div class="cmd-list">
+      <div class="cmd-row active"><span class="dot"><i></i>Create new issue</span><span class="kbd">C</span></div>
+      <div class="cmd-row"><span class="dot"><s></s>Assign active cycle</span><span class="kbd">A</span></div>
+      <div class="cmd-row"><span class="dot"><s></s>Set priority to Urgent</span><span class="kbd">P</span></div>
+      <div class="cmd-row"><span class="dot"><s></s>Jump to roadmap view</span><span class="kbd">G R</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="spec">
+  <div class="label">Typography<br>Neo-Grotesque<br>+ Tabular Mono<br><br>−0.025em track<br>1px hairlines</div>
+  <div class="body">
+    <div class="tline"><div><div class="tok">display / 600</div><div class="m">−0.025em · tight</div></div><div class="disp-sample" style="font-size:50px">Cycle 24</div></div>
+    <div class="tline"><div><div class="tok">headline / 500</div><div class="m">sentence · crisp</div></div><div class="disp-sample" style="font-size:28px;font-weight:500">Zero visual noise, instant focus.</div></div>
+    <div class="tline"><div><div class="tok">body / 1.65</div><div class="m">400 · silver mist</div></div><div><p class="bodycopy">Surfaces separate through subtle luminance steps and inset top specular hairlines—never heavy drop shadows or loud gradients on body copy.</p></div></div>
+    <div class="tline"><div><div class="tok">keycap / mono</div><div class="m">tabular · 8px radius</div></div><div><span class="pill"><i></i>Command Menu <span class="kbd">⌘K</span></span></div></div>
+  </div>
+</section>
+
+<section class="palette">
+  <div class="swatch"><div class="chip" style="background:var(--void)"></div><div class="meta"><b>Obsidian Void</b>#0B0C10 · deep canvas</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--panel)"></div><div class="meta"><b>Graphite Panel</b>#13151B · rail surface</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--indigo)"></div><div class="meta"><b>Electric Indigo</b>#5E6AD2 · focus highlight</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--silver)"></div><div class="meta"><b>Silver Mist</b>#E6E8F0 · primary ink</div></div>
+</section>
+
+<section class="components">
+  <div class="card">
+    <h3>Action controls</h3>
+    <p><a class="btn" href="#">New Issue <span class="kbd" style="background:rgba(255,255,255,.16);border-color:transparent">C</span></a></p>
+    <p style="margin-top:10px"><a class="btn alt" href="#">Filter Triage <span class="kbd">F</span></a></p>
+    <p class="meta">8px radius with top specular edge (`inset 0 1px 0`) and compact keyboard triggers.</p>
+  </div>
+  <div class="card">
+    <h3>Tabular issue rail</h3>
+    <div class="issue-panel">
+      <div class="issue-row"><span class="issue-id">KIN-408</span><span>Sub-pixel grid</span><span class="tag">ACTIVE</span></div>
+      <div class="issue-row"><span class="issue-id">KIN-412</span><span>Sync engine v3</span><span class="kbd">99.4%</span></div>
+      <div class="issue-row"><span class="issue-id">KIN-419</span><span>Hotkey router</span><span class="kbd">12ms</span></div>
+    </div>
+    <p class="meta">Hairline dividers at 9% opacity keep dense issue lists calm and scannable.</p>
+  </div>
+  <div class="card">
+    <h3>Cycle velocity</h3>
+    <div class="metric-box">
+      <div class="metric-num">74.2%</div>
+      <div class="m">38 / 51 issues shipped · 4d left</div>
+      <div class="bar"><i></i></div>
+    </div>
+    <p class="meta">Tabular numerals lock column alignment across live cycle updates.</p>
+  </div>
+</section>
+
+<section class="sig">
+  <div class="plate"><h2>Built for teams that ship.</h2><p>Obsidian · 1px hairline · Electric Indigo</p></div>
+</section>
+
+<footer>
+  <span>Style 54 — Linear Precision Dark</span><span>Neo-Grotesque · SF Mono</span><span>4 tokens · hairline UI</span><span>Self-contained · no JS</span>
+</footer>
+
+</body>
+</html>

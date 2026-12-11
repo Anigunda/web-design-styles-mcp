@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gothic Cathedral Dark — Spec Sheet</title>
+<style>
+:root{
+  --crypt:#0C0B0E; --stone:#16141A; --gold:#D4AF37; --ruby:#9E1B32; --ivory:#EDE5D0; --ash:#8A8275;
+  --disp:"Cinzel","Palatino Linotype","Book Antiqua",Georgia,serif;
+  --serif:"Palatino Linotype","Book Antiqua",Georgia,serif;
+  --sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:"SF Mono",Menlo,Consolas,"Courier New",monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--crypt)}
+body{font-family:var(--serif);color:var(--ivory);background:
+  radial-gradient(circle at 80% 10%,rgba(158,27,50,.22),transparent 38%),
+  radial-gradient(circle at 20% 78%,rgba(212,175,55,.08),transparent 34%),var(--crypt);
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+nav{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1fr;align-items:center;padding:16px 26px;border-bottom:1px solid rgba(212,175,55,.32);font-family:var(--sans);font-size:10px;letter-spacing:.2em;text-transform:uppercase;position:relative;z-index:2}
+nav b{font-family:var(--disp);font-size:17px;letter-spacing:.14em;color:var(--gold);font-weight:700}
+nav a{color:var(--ash);text-decoration:none}
+nav a:hover{color:var(--gold)}
+
+.hero{position:relative;display:grid;grid-template-columns:repeat(12,1fr);padding:34px 26px 42px;border-bottom:1px solid rgba(212,175,55,.32);min-height:470px;overflow:hidden}
+.hero .kicker{grid-column:1/7;position:relative;z-index:2;font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.hero h1{grid-column:1/9;position:relative;z-index:2;align-self:center;font-family:var(--disp);font-weight:400;font-size:clamp(46px,7.6vw,106px);line-height:.96;letter-spacing:.02em;margin:26px 0}
+.hero h1 em{font-style:italic;color:var(--ruby);text-shadow:0 0 28px rgba(158,27,50,.55)}
+.hero .sub{grid-column:1/7;position:relative;z-index:2;font-size:14px;line-height:1.75;color:#C4BCAE;max-width:34em}
+
+.rose{position:absolute;right:56px;top:24px;width:240px;height:240px;border-radius:50%;border:1px solid rgba(212,175,55,.55);
+  background:radial-gradient(circle,rgba(158,27,50,.48) 0 18%,rgba(12,11,14,.92) 19% 32%,rgba(212,175,55,.22) 33% 35%,transparent 36%),
+  repeating-conic-gradient(from 0deg,rgba(212,175,55,.28) 0deg 4deg,rgba(158,27,50,.22) 4deg 18deg,transparent 18deg 30deg)}
+.rose::before{content:"";position:absolute;inset:14px;border-radius:50%;border:1px solid rgba(212,175,55,.35)}
+.rose::after{content:"";position:absolute;inset:54px;border-radius:50%;border:1px dashed rgba(212,175,55,.45)}
+.lancets{position:absolute;right:34px;bottom:0;display:flex;gap:12px;align-items:flex-end}
+.lancet{width:76px;height:185px;border:1px solid rgba(212,175,55,.55);border-bottom:0;border-radius:50% 50% 0 0 / 68% 68% 0 0;background:linear-gradient(180deg,rgba(158,27,50,.42),rgba(22,20,26,.95));position:relative}
+.lancet.tall{height:230px;width:88px;background:linear-gradient(180deg,rgba(212,175,55,.18),rgba(158,27,50,.34) 48%,rgba(22,20,26,.96))}
+.lancet::after{content:"";position:absolute;inset:7px 7px 0;border:1px solid rgba(212,175,55,.28);border-bottom:0;border-radius:50% 50% 0 0 / 68% 68% 0 0}
+
+.spec{display:grid;grid-template-columns:repeat(12,1fr);border-bottom:1px solid rgba(212,175,55,.32)}
+.spec .label{grid-column:1/3;padding:24px;border-right:1px solid rgba(212,175,55,.32);font-family:var(--mono);font-size:10px;line-height:2.1;text-transform:uppercase;letter-spacing:.16em;color:var(--gold)}
+.spec .body{grid-column:3/13;padding:24px 28px}
+.tline{display:grid;grid-template-columns:190px 1fr;align-items:center;padding:15px 0;border-bottom:1px solid rgba(212,175,55,.16)}
+.tline:last-child{border-bottom:0}
+.tok{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:var(--gold)}
+.m{font-size:11px;color:var(--ash);margin-top:4px;font-family:var(--sans)}
+.disp{font-family:var(--disp);font-weight:400;letter-spacing:.04em;line-height:1;color:var(--ivory)}
+.bodycopy{font-size:14px;line-height:1.8;color:#C4BCAE;max-width:38em}
+.rubric{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--gold);padding:8px 18px;font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;background:var(--stone);box-shadow:inset 0 0 0 3px var(--crypt),inset 0 0 0 4px rgba(212,175,55,.3)}
+.rubric i{color:var(--ruby);font-style:normal}
+
+.palette{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid rgba(212,175,55,.32)}
+.swatch{min-height:185px;border-right:1px solid rgba(212,175,55,.32);display:flex;flex-direction:column}
+.swatch:last-child{border-right:0}
+.swatch .chip{flex:1;border-bottom:1px solid rgba(212,175,55,.32)}
+.swatch .meta{padding:13px 16px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--ash)}
+.swatch .meta b{display:block;font-family:var(--disp);font-size:14px;letter-spacing:.05em;color:var(--ivory);margin-bottom:3px;font-weight:400}
+
+.components{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid rgba(212,175,55,.32)}
+.card{border-right:1px solid rgba(212,175,55,.32);padding:24px;min-height:270px;background:rgba(22,20,26,.45)}
+.card:last-child{border-right:0}
+.card h3{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.18em;color:var(--gold);margin-bottom:18px;font-weight:400}
+.portal{border:1px solid rgba(212,175,55,.55);border-radius:50% 50% 0 0 / 48% 48% 0 0;padding:34px 18px 20px;text-align:center;background:linear-gradient(180deg,rgba(158,27,50,.28),var(--stone) 62%);box-shadow:inset 0 0 0 4px var(--crypt),inset 0 0 0 5px rgba(212,175,55,.28)}
+.portal .rom{font-family:var(--disp);font-size:28px;letter-spacing:.18em;color:var(--gold)}
+.portal .cap{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--ash);margin-top:8px;text-transform:uppercase}
+.btn{display:inline-block;padding:11px 22px;font-family:var(--sans);font-size:10px;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;color:var(--ivory);border:1px solid var(--gold);background:var(--stone);box-shadow:inset 0 0 0 2px var(--crypt)}
+.btn.ruby{background:var(--ruby);border-color:rgba(237,229,208,.45)}
+.meta{font-size:12px;line-height:1.7;color:var(--ash);margin-top:14px}
+.tracery{width:128px;height:128px;border-radius:50%;border:1px solid var(--gold);margin:4px auto 0;position:relative;background:
+  radial-gradient(circle,var(--ruby) 0 16%,transparent 17%),
+  repeating-conic-gradient(rgba(212,175,55,.4) 0deg 3deg,transparent 3deg 45deg)}
+.tracery::before{content:"";position:absolute;inset:16px;border-radius:50%;border:1px solid rgba(212,175,55,.45)}
+.tracery::after{content:"◆";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:var(--gold);font-size:11px}
+
+.sig{border-bottom:1px solid rgba(212,175,55,.32);padding:58px 26px;display:flex;justify-content:center;background:var(--stone);position:relative}
+.plate{max-width:640px;width:100%;text-align:center;border:1px solid var(--gold);padding:36px 40px;background:var(--crypt);box-shadow:inset 0 0 0 5px var(--stone),inset 0 0 0 6px rgba(212,175,55,.35)}
+.plate .chap{font-family:var(--mono);font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+.plate h2{margin-top:14px;font-family:var(--disp);font-weight:400;font-size:clamp(32px,4.8vw,60px);line-height:1.05;letter-spacing:.03em}
+.plate p{margin-top:14px;font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--ruby)}
+
+footer{display:grid;grid-template-columns:repeat(4,1fr);font-family:var(--mono);font-size:10px;color:var(--ash)}
+footer span{padding:14px 20px;border-right:1px solid rgba(212,175,55,.32);border-top:1px solid rgba(212,175,55,.32);letter-spacing:.06em}
+footer span:last-child{border-right:0}
+</style>
+</head>
+<body>
+
+<nav><b>SANCTUM / XIII</b><a href="#">Nave</a><a href="#">Choir</a><a href="#">Reliquary</a><a href="#">Vespers</a></nav>
+
+<section class="hero">
+  <div class="rose"></div>
+  <div class="lancets"><div class="lancet"></div><div class="lancet tall"></div><div class="lancet"></div></div>
+  <div class="kicker">Showcase · Style 63 — Gothic Cathedral Dark</div>
+  <h1>Stone <em>tracery,</em><br>stained glass &amp; gilt.</h1>
+  <p class="sub">Crypt basalt ground carved with double-inset cathedral gold hairlines, pointed lancet arch silhouettes, and glowing ruby stained-glass depth.</p>
+</section>
+
+<section class="spec">
+  <div class="label">Typography<br>I · Classical Serif<br>II · Gilt Tracking<br>III · Rubric Notes</div>
+  <div class="body">
+    <div class="tline"><div><div class="tok">display / serif</div><div class="m">400 · +.04em · Cinzel</div></div><div class="disp" style="font-size:52px">NAVE XIII</div></div>
+    <div class="tline"><div><div class="tok">chapter / roman</div><div class="m">italic · ruby accent</div></div><div class="disp" style="font-size:30px"><em>I · II · III — Vaulted Stone</em></div></div>
+    <div class="tline"><div><div class="tok">body / 1.8</div><div class="m">400 · aged ivory</div></div><div><p class="bodycopy">◆ Classical letterforms breathe over deep crypt basalt. Double 1px gold hairlines echo carved limestone mullions without soft SaaS shadows.</p></div></div>
+    <div class="tline"><div><div class="tok">rubric / frame</div><div class="m">0px · double inset</div></div><div><span class="rubric"><i>◆</i>Chapter VII · Consecrated</span></div></div>
+  </div>
+</section>
+
+<section class="palette">
+  <div class="swatch"><div class="chip" style="background:var(--crypt)"></div><div class="meta"><b>Crypt Basalt</b>#0C0B0E · canvas</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--stone)"></div><div class="meta"><b>Obsidian Stone</b>#16141A · surface</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--gold)"></div><div class="meta"><b>Cathedral Gold</b>#D4AF37 · gilt rule</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--ruby)"></div><div class="meta"><b>Ruby Stained Glass</b>#9E1B32 · accent</div></div>
+</section>
+
+<section class="components">
+  <div class="card">
+    <h3>Lancet portal</h3>
+    <div class="portal"><div class="rom">MCMXXIV</div><div class="cap">◆ West Transept ◆</div></div>
+    <p class="meta">Pointed arch silhouette with carved inset double gold frame and ruby glass wash.</p>
+  </div>
+  <div class="card">
+    <h3>Liturgical controls</h3>
+    <p><a class="btn" href="#">◆ Enter Nave</a></p>
+    <p style="margin-top:14px"><a class="btn ruby" href="#">◆ Light Candle</a></p>
+    <p class="meta">Zero pill buttons. Square architectural framing with inset stone borders.</p>
+  </div>
+  <div class="card">
+    <h3>Rose tracery</h3>
+    <div class="tracery"></div>
+    <p class="meta">Concentric radial spokes and diamond central boss rendered in pure CSS.</p>
+  </div>
+</section>
+
+<section class="sig">
+  <div class="plate"><div class="chap">◆ Anno Domini · IV ◆</div><h2>Carved in darkness,<br>lit by glass.</h2><p>Basalt · Gold · Ruby</p></div>
+</section>
+
+<footer>
+  <span>Style 63 — Gothic Cathedral Dark</span><span>Classical serif · double gilt</span><span>4 tokens · lancet geometry</span><span>Self-contained · no JS</span>
+</footer>
+
+</body>
+</html>

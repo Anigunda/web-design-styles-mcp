@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anodized Cyber Alloy — Spec Sheet</title>
+<style>
+:root{
+  --bg:#13161B;
+  --plate:#1D222B;
+  --plate-hi:#262D39;
+  --teal:#00E5C3;
+  --violet:#7C5CFF;
+  --ink:#E4EAF2;
+  --ink-dim:rgba(228,234,242,.66);
+  --disp:-apple-system,"Eurostile","Helvetica Neue",Arial,sans-serif;
+  --sans:-apple-system,"Inter","Helvetica Neue",Arial,sans-serif;
+  --mono:"SF Mono",Menlo,Consolas,monospace;
+  --chamfer:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px);
+  --chamfer-sm:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);
+  --cnc-grain:repeating-linear-gradient(0deg,rgba(255,255,255,.022) 0 1px,transparent 1px 3px);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--bg)}
+body{
+  font-family:var(--sans);
+  color:var(--ink);
+  background:
+    radial-gradient(circle at 18% 12%,rgba(0,229,195,.09),transparent 40%),
+    radial-gradient(circle at 86% 26%,rgba(124,92,255,.12),transparent 42%),
+    var(--cnc-grain),
+    var(--bg);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  padding:20px 24px 44px;
+}
+
+.chassis{max-width:1220px;margin:0 auto}
+
+/* Chamfered CNC Alloy Shell (border via outer wrapper + clip-path) */
+.alloy-shell{
+  clip-path:var(--chamfer);
+  padding:1.5px;
+  background:linear-gradient(135deg,rgba(0,229,195,.55),rgba(228,234,242,.12) 48%,rgba(124,92,255,.55));
+}
+.alloy-inner{
+  clip-path:var(--chamfer);
+  background:var(--cnc-grain),linear-gradient(160deg,var(--plate-hi),var(--plate));
+  position:relative;
+  height:100%;
+}
+.bolt{
+  position:absolute;
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#3A4354,#0E1116);
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.85),0 1px 0 rgba(255,255,255,.14);
+}
+.bolt.tr{top:12px;right:12px}.bolt.bl{bottom:12px;left:12px}
+
+/* Header */
+nav.alloy-shell{margin-bottom:22px}
+.nav-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:14px 26px;
+}
+.brand{display:flex;align-items:center;gap:12px}
+.brand b{font-family:var(--mono);font-size:15px;letter-spacing:.18em;color:var(--teal)}
+.brand span{font-family:var(--mono);font-size:10px;color:var(--ink-dim);letter-spacing:.14em}
+.nav-links{display:flex;gap:24px}
+.nav-links a{
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--ink-dim);
+  text-decoration:none;
+}
+.nav-links a:hover{color:var(--teal)}
+
+/* Hero */
+.hero{
+  display:grid;
+  grid-template-columns:1.05fr .95fr;
+  gap:22px;
+  margin-bottom:24px;
+}
+.hero-copy{padding:34px 32px;display:flex;flex-direction:column;justify-content:center}
+.kicker{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  align-self:flex-start;
+  padding:6px 14px;
+  clip-path:var(--chamfer-sm);
+  background:rgba(0,229,195,.12);
+  color:var(--teal);
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+}
+.kicker i{width:6px;height:6px;background:var(--teal);box-shadow:0 0 8px var(--teal)}
+.hero h1{
+  font-family:var(--disp);
+  font-weight:700;
+  font-size:clamp(40px,5.4vw,72px);
+  line-height:.98;
+  letter-spacing:-.025em;
+  margin:20px 0 18px;
+  text-transform:uppercase;
+}
+.hero h1 span{
+  background:linear-gradient(90deg,var(--teal),var(--violet));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.hero .sub{
+  font-size:14px;
+  line-height:1.75;
+  color:var(--ink-dim);
+  max-width:36em;
+}
+.hud-strip{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  margin-top:26px;
+}
+.hud-cell{
+  padding:12px 14px;
+  background:rgba(19,22,27,.72);
+  border-left:2px solid var(--teal);
+  font-family:var(--mono);
+}
+.hud-cell small{display:block;font-size:9px;color:var(--ink-dim);letter-spacing:.14em}
+.hud-cell b{display:block;font-size:15px;color:var(--ink);margin-top:4px}
+
+/* CNC Machined Core SVG Stage */
+.cnc-stage{padding:26px;display:flex;flex-direction:column;justify-content:space-between}
+.cnc-top{
+  display:flex;
+  justify-content:space-between;
+  font-family:var(--mono);
+  font-size:9px;
+  letter-spacing:.18em;
+  color:var(--teal);
+  margin-bottom:10px;
+}
+.cnc-svg{width:100%;height:auto;display:block}
+
+/* Typography Specimen */
+.spec-shell{margin-bottom:24px}
+.spec-inner{padding:26px 30px}
+.sec-bar{
+  display:flex;
+  justify-content:space-between;
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--teal);
+  padding-bottom:14px;
+  margin-bottom:12px;
+  border-bottom:1px solid rgba(228,234,242,.1);
+}
+.tline{
+  display:grid;
+  grid-template-columns:190px 1fr;
+  gap:18px;
+  align-items:center;
+  padding:14px 0;
+  border-bottom:1px solid rgba(228,234,242,.07);
+}
+.tline:last-child{border-bottom:0}
+.tmeta b{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
+.tmeta small{font-family:var(--mono);font-size:10px;color:var(--ink-dim)}
+.c-disp{font-family:var(--disp);font-weight:700;font-size:40px;letter-spacing:-.02em;text-transform:uppercase;line-height:1}
+.c-mono{font-family:var(--mono);font-size:17px;color:var(--violet);letter-spacing:.1em}
+.c-body{font-size:14px;line-height:1.74;color:var(--ink-dim);max-width:42em}
+.hud-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:8px 16px;
+  clip-path:var(--chamfer-sm);
+  background:linear-gradient(90deg,rgba(0,229,195,.2),rgba(124,92,255,.2));
+  border-left:2px solid var(--teal);
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.16em;
+  color:var(--ink);
+}
+
+/* Palette */
+.palette{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:18px;
+  margin-bottom:24px;
+}
+.swatch-inner{padding:16px}
+.swatch-inner .chip{
+  height:96px;
+  clip-path:var(--chamfer-sm);
+  margin-bottom:12px;
+}
+.swatch-inner b{display:block;font-family:var(--mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.swatch-inner code{display:block;font-family:var(--mono);font-size:10px;color:var(--teal);margin:4px 0 6px}
+.swatch-inner p{font-size:12px;line-height:1.55;color:var(--ink-dim)}
+
+/* Components */
+.components{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+  margin-bottom:24px;
+}
+.card-inner{
+  padding:24px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  min-height:240px;
+}
+.card-inner h3{
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--teal);
+  margin-bottom:16px;
+}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px}
+.btn-teal{
+  padding:11px 20px;
+  clip-path:var(--chamfer-sm);
+  background:var(--teal);
+  color:#0E1216;
+  font-family:var(--mono);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  text-decoration:none;
+}
+.btn-violet{
+  padding:11px 20px;
+  clip-path:var(--chamfer-sm);
+  background:var(--violet);
+  color:#FFF;
+  font-family:var(--mono);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  text-decoration:none;
+}
+
+.telem-bars{display:flex;flex-direction:column;gap:10px}
+.tbar-head{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;color:var(--ink-dim);margin-bottom:4px}
+.tbar-track{height:8px;background:#0F1217;overflow:hidden}
+.tbar-fill{height:100%}
+
+.mode-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mode-btn{
+  padding:12px 6px;
+  text-align:center;
+  clip-path:var(--chamfer-sm);
+  background:#13161B;
+  font-family:var(--mono);
+  font-size:10px;
+  color:var(--ink-dim);
+}
+.mode-btn.on{background:linear-gradient(135deg,rgba(0,229,195,.25),rgba(124,92,255,.28));color:var(--teal);font-weight:700}
+.card-note{font-size:12px;line-height:1.65;color:var(--ink-dim);margin-top:14px}
+
+.sig-inner{padding:40px 30px;text-align:center}
+.sig-inner h2{font-family:var(--disp);font-weight:700;font-size:clamp(28px,4.4vw,50px);text-transform:uppercase;letter-spacing:-.01em}
+.sig-inner p{margin-top:12px;font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--teal)}
+
+.foot-shell{margin-top:18px}
+.foot-inner{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  padding:15px 24px;
+  font-family:var(--mono);
+  font-size:10px;
+  color:var(--ink-dim);
+}
+
+@media(max-width:960px){
+  .hero,.palette,.components,.foot-inner,.hud-strip{grid-template-columns:1fr}
+  .tline{grid-template-columns:1fr;gap:8px}
+  .nav-links{display:none}
+}
+</style>
+</head>
+<body>
+<div class="chassis">
+  <nav class="alloy-shell">
+    <div class="alloy-inner nav-inner">
+      <div class="brand"><b>ALLOY // 189</b><span>CNC-6061-T6</span></div>
+      <div class="nav-links">
+        <a href="#">Chamfer</a>
+        <a href="#">Anodize</a>
+        <a href="#">Telemetry</a>
+        <a href="#">Chassis</a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="alloy-shell">
+      <div class="alloy-inner hero-copy">
+        <i class="bolt tr"></i><i class="bolt bl"></i>
+        <div class="kicker"><i></i>Style 189 — Anodized Cyber Alloy</div>
+        <h1>Milled gunmetal &amp; <span>anodized</span> telemetry.</h1>
+        <p class="sub">CNC-machined hardware architecture featuring 45-degree chamfered polygon corners, brushed aluminum micro-grain, anodized teal and plasma violet edge bevels, and tactical HUD monospace.</p>
+        <div class="hud-strip">
+          <div class="hud-cell"><small>CHAMFER</small><b>45° / 16PX</b></div>
+          <div class="hud-cell"><small>ALLOY</small><b>6061 GUNMETAL</b></div>
+          <div class="hud-cell"><small>FINISH</small><b>TEAL ANODIZED</b></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="alloy-shell">
+      <div class="alloy-inner cnc-stage">
+        <i class="bolt tr"></i><i class="bolt bl"></i>
+        <div class="cnc-top"><span>UNIT 189 · MILLED CORE SCHEMATIC</span><span>TOLERANCE ±0.01MM</span></div>
+        <svg class="cnc-svg" viewBox="0 0 420 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CNC milled anodized cyber alloy module">
+          <defs>
+            <linearGradient id="anodGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#00E5C3"/>
+              <stop offset="100%" stop-color="#7C5CFF"/>
+            </linearGradient>
+          </defs>
+          <!-- Outer chamfered machined block -->
+          <polygon points="44,24 376,24 396,44 396,216 376,236 44,236 24,216 24,44" fill="#14181F" stroke="url(#anodGrad)" stroke-width="2"/>
+          <!-- Recessed inner pocket -->
+          <polygon points="74,54 346,54 362,70 362,190 346,206 74,206 58,190 58,70" fill="#1D222B" stroke="rgba(228,234,242,0.18)" stroke-width="1"/>
+          <!-- Central machined rotor / core -->
+          <polygon points="210,74 260,102 260,158 210,186 160,158 160,102" fill="#13161B" stroke="#00E5C3" stroke-width="2"/>
+          <circle cx="210" cy="130" r="24" fill="none" stroke="#7C5CFF" stroke-width="2.5" stroke-dasharray="10 6"/>
+          <circle cx="210" cy="130" r="8" fill="#00E5C3"/>
+          <!-- Telemetry traces -->
+          <line x1="76" y1="130" x2="152" y2="130" stroke="#00E5C3" stroke-width="1.5"/>
+          <line x1="268" y1="130" x2="344" y2="130" stroke="#7C5CFF" stroke-width="1.5"/>
+          <!-- Hex fasteners -->
+          <circle cx="48" cy="48" r="5" fill="#2A313E" stroke="#E4EAF2" stroke-opacity="0.3"/>
+          <circle cx="372" cy="48" r="5" fill="#2A313E" stroke="#E4EAF2" stroke-opacity="0.3"/>
+          <circle cx="48" cy="212" r="5" fill="#2A313E" stroke="#E4EAF2" stroke-opacity="0.3"/>
+          <circle cx="372" cy="212" r="5" fill="#2A313E" stroke="#E4EAF2" stroke-opacity="0.3"/>
+          <text x="72" y="196" fill="#00E5C3" font-family="Menlo,monospace" font-size="9" letter-spacing="2">CORE SYNC // 99.8% NOMINAL</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="alloy-shell spec-shell">
+    <div class="alloy-inner spec-inner">
+      <div class="sec-bar"><span>01 / Typography &amp; HUD Spec</span><span>CHAMFERED MONOSPACE SYSTEM</span></div>
+      <div class="tline">
+        <div class="tmeta"><b>Display / Industrial</b><small>700 · Uppercase · Tight</small></div>
+        <div class="c-disp">Machined Alloy</div>
+      </div>
+      <div class="tline">
+        <div class="tmeta"><b>Telemetry / Plasma</b><small>Mono · #7C5CFF</small></div>
+        <div class="c-mono">CLIP-PATH: POLYGON(16PX 0, 100% 0...)</div>
+      </div>
+      <div class="tline">
+        <div class="tmeta"><b>Body / Silver</b><small>14px · #E4EAF2</small></div>
+        <p class="c-body">Precision 45-degree corner chamfers and metallic gradient hairlines give dashboards the tactile permanence of CNC-milled aerospace enclosures.</p>
+      </div>
+      <div class="tline">
+        <div class="tmeta"><b>Status / Beacon</b><small>Chamfered HUD pill</small></div>
+        <div><span class="hud-badge">ANODIZED BUS · ONLINE</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="palette">
+    <div class="alloy-shell"><div class="alloy-inner swatch-inner"><div class="chip" style="background:var(--bg)"></div><b>CNC Gunmetal</b><code>#13161B</code><p>Dark anodized chassis canvas.</p></div></div>
+    <div class="alloy-shell"><div class="alloy-inner swatch-inner"><div class="chip" style="background:var(--plate)"></div><b>Brushed Plate</b><code>#1D222B</code><p>Milled aluminum module face.</p></div></div>
+    <div class="alloy-shell"><div class="alloy-inner swatch-inner"><div class="chip" style="background:var(--teal)"></div><b>Anodized Teal</b><code>#00E5C3</code><p>Primary active telemetry accent.</p></div></div>
+    <div class="alloy-shell"><div class="alloy-inner swatch-inner"><div class="chip" style="background:var(--violet)"></div><b>Plasma Violet</b><code>#7C5CFF</code><p>Secondary energy bevel accent.</p></div></div>
+  </section>
+
+  <section class="components">
+    <div class="alloy-shell">
+      <div class="alloy-inner card-inner">
+        <div>
+          <h3>Hardware Triggers</h3>
+          <div class="btn-row">
+            <a class="btn-teal" href="#">Engage Core</a>
+            <a class="btn-violet" href="#">Calibrate</a>
+          </div>
+        </div>
+        <p class="card-note">Chamfered polygon triggers eliminate soft radii in favor of crisp machined geometry.</p>
+      </div>
+    </div>
+
+    <div class="alloy-shell">
+      <div class="alloy-inner card-inner">
+        <div>
+          <h3>Bus Load Telemetry</h3>
+          <div class="telem-bars">
+            <div><div class="tbar-head"><span>THERMAL</span><span>64%</span></div><div class="tbar-track"><div class="tbar-fill" style="width:64%;background:var(--teal)"></div></div></div>
+            <div><div class="tbar-head"><span>PLASMA RAIL</span><span>82%</span></div><div class="tbar-track"><div class="tbar-fill" style="width:82%;background:var(--violet)"></div></div></div>
+          </div>
+        </div>
+        <p class="card-note">Recessed gunmetal telemetry channels glow with anodized teal and plasma violet.</p>
+      </div>
+    </div>
+
+    <div class="alloy-shell">
+      <div class="alloy-inner card-inner">
+        <div>
+          <h3>Chassis Modes</h3>
+          <div class="mode-grid">
+            <div class="mode-btn">IDLE</div>
+            <div class="mode-btn on">SYNC</div>
+            <div class="mode-btn">LOCK</div>
+          </div>
+        </div>
+        <p class="card-note">Chamfered selector cells shift to dual-tone anodized highlights when engaged.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="alloy-shell">
+    <div class="alloy-inner sig-inner">
+      <h2>Precision milled in gunmetal and neon alloy.</h2>
+      <p>cnc gunmetal · brushed plate · anodized teal · plasma violet</p>
+    </div>
+  </section>
+
+  <footer class="alloy-shell foot-shell">
+    <div class="alloy-inner foot-inner">
+      <span>Style 189 — Anodized Cyber Alloy</span>
+      <span>Industrial sans · HUD mono</span>
+      <span>45° chamfers · hex fasteners</span>
+      <span>Self-contained · zero JS</span>
+    </div>
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,21 @@
+name: Catalog Integrity & Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build catalog (300 styles)
+        run: npm run build:catalog
+      - name: Verify catalog integrity
+        run: npm run check:catalog
+      - name: Run end-to-end tests
+        run: npm test

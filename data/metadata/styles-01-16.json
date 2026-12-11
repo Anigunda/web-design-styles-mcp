@@ -1,0 +1,855 @@
+[
+  {
+    "slug": "swiss-international-typographic",
+    "number": "01",
+    "name": "Swiss International Typographic",
+    "theme": "light",
+    "palette": [
+      {
+        "name": "Pantone Black",
+        "hex": "#000000",
+        "role": "Primary ink, 1px hairline grid borders"
+      },
+      {
+        "name": "Signal Red",
+        "hex": "#E30613",
+        "role": "33% geometric accent blocks & primary CTAs"
+      },
+      {
+        "name": "Warm Grey",
+        "hex": "#EDEDED",
+        "role": "Secondary surface fills"
+      },
+      {
+        "name": "Paper White",
+        "hex": "#FFFFFF",
+        "role": "Primary canvas background"
+      }
+    ],
+    "typography": "System Neo-Grotesque (\"Helvetica Neue\", Helvetica, Arial, sans-serif). Giant uppercase display (clamp(64px,13vw,190px), weight 700, tracking -0.04em, line-height 0.92).",
+    "layoutRules": [
+      "Strict 12-column visible grid with 1px solid #000000 cell borders and zero border-radius.",
+      "Asymmetric composition: kicker spans cols 1–6, intro copy sits in cols 9–12 aligned to bottom.",
+      "Signature 33% Signal Red (#E30613) rectangular accent bar anchored inside a 1px L-rule.",
+      "Zero drop shadows, zero gradients, zero rounded corners."
+    ],
+    "bestFor": [
+      "portfolios",
+      "architecture",
+      "editorial dossiers",
+      "design systems",
+      "agencies",
+      "documentation"
+    ],
+    "keywords": [
+      "swiss",
+      "international",
+      "typographic",
+      "grid",
+      "helvetica",
+      "minimal",
+      "bauhaus",
+      "red",
+      "clean"
+    ]
+  },
+  {
+    "slug": "swiss-brutalist",
+    "number": "02",
+    "name": "Swiss Brutalist",
+    "theme": "light",
+    "palette": [
+      {
+        "name": "Ink",
+        "hex": "#0A0A0A",
+        "role": "Heavy 2px structural borders, text & solid slab fills"
+      },
+      {
+        "name": "Paper",
+        "hex": "#F2F0EC",
+        "role": "Warm raw paper canvas"
+      },
+      {
+        "name": "Concrete Grey",
+        "hex": "#6E6E6E",
+        "role": "Muted metadata & secondary labels"
+      },
+      {
+        "name": "White",
+        "hex": "#FFFFFF",
+        "role": "High-contrast card & button surfaces"
+      }
+    ],
+    "typography": "Heavy Grotesque (\"Helvetica Neue\", Arial, weight 800–900, uppercase, tight -0.05em tracking).",
+    "layoutRules": [
+      "Exposed 2px solid #0A0A0A structural seams dividing every section and cell.",
+      "Monolithic typographic walls and oversized numeric callouts with raw contrast.",
+      "Buttons and cards invert starkly to solid #0A0A0A on hover with zero easing.",
+      "No ornament, no rounded corners, no soft shadows."
+    ],
+    "bestFor": [
+      "studios",
+      "creative directors",
+      "architecture",
+      "manifestos",
+      "bold portfolios",
+      "art exhibitions"
+    ],
+    "keywords": [
+      "brutalist",
+      "swiss",
+      "monolithic",
+      "raw",
+      "heavy",
+      "contrast",
+      "black-and-white",
+      "structural"
+    ]
+  },
+  {
+    "slug": "pixel-mono-retro-tech",
+    "number": "03",
+    "name": "Pixel Mono Retro-Tech",
+    "theme": "dark",
+    "palette": [
+      {
+        "name": "True Black",
+        "hex": "#0A0A0A",
+        "role": "Primary terminal void canvas"
+      },
+      {
+        "name": "Panel",
+        "hex": "#111311",
+        "role": "Elevated console & card surface"
+      },
+      {
+        "name": "Terminal Green",
+        "hex": "#3ECF8E",
+        "role": "Highlight blocks, active prompts, primary accents"
+      },
+      {
+        "name": "Signal Text",
+        "hex": "#EDEDED",
+        "role": "Primary monospace copy"
+      }
+    ],
+    "typography": "100% Monospace (\"SF Mono\", Menlo, Consolas, \"Courier New\", monospace) across headings, body, and tables.",
+    "layoutRules": [
+      "Dark terminal canvas (#0A0A0A) with 1px #222222 grid hairlines.",
+      "Signature inverted highlight-block headings (solid #3ECF8E background with #0A0A0A ink).",
+      "Command-line status indicators, ASCII/block cursors (■), and tabular metric readouts.",
+      "Zero rounded corners on structural panels; crisp 1px borders everywhere."
+    ],
+    "bestFor": [
+      "developer tools",
+      "CLI products",
+      "AI agents",
+      "cybersecurity",
+      "devops",
+      "engineering portfolios"
+    ],
+    "keywords": [
+      "terminal",
+      "mono",
+      "monospace",
+      "cli",
+      "hacker",
+      "green",
+      "dark",
+      "retro-tech",
+      "developer",
+      "code"
+    ]
+  },
+  {
+    "slug": "tactile-hardware-receipt",
+    "number": "04",
+    "name": "Tactile Hardware Receipt",
+    "theme": "light",
+    "palette": [
+      {
+        "name": "Warm Paper",
+        "hex": "#F7F6F3",
+        "role": "Receipt/packaging card surface"
+      },
+      {
+        "name": "Putty Ground",
+        "hex": "#E7E4DE",
+        "role": "Industrial hardware casing background"
+      },
+      {
+        "name": "Ink",
+        "hex": "#1B1B1B",
+        "role": "Crisp stencil/stamped typography & rules"
+      },
+      {
+        "name": "Butter Yellow",
+        "hex": "#F5D740",
+        "role": "Single tactile keycap / badge highlight"
+      }
+    ],
+    "typography": "Grotesk display paired with monospace specification rows, serial numbers, and receipt tables.",
+    "layoutRules": [
+      "Behaves like Teenage Engineering / Dieter Rams industrial packaging and thermal receipts.",
+      "Perforated/dotted rules, spec-sheet key-value rows, and stamped serial badges.",
+      "Restrained putty-and-paper palette punctuated by one deliberate Butter Yellow (#F5D740) accent.",
+      "Tactile pill/keycap buttons with crisp 1px borders."
+    ],
+    "bestFor": [
+      "hardware products",
+      "field dossiers",
+      "industrial design",
+      "audio gear",
+      "changelogs",
+      "portfolios"
+    ],
+    "keywords": [
+      "hardware",
+      "receipt",
+      "tactile",
+      "rams",
+      "teenage-engineering",
+      "yellow",
+      "paper",
+      "dossier",
+      "industrial"
+    ]
+  },
+  {
+    "slug": "glassmorphism-dark-ui",
+    "number": "05",
+    "name": "Glassmorphism Dark UI",
+    "theme": "dark",
+    "palette": [
+      {
+        "name": "Void",
+        "hex": "#111112",
+        "role": "Deep dark ambient canvas"
+      },
+      {
+        "name": "Panel",
+        "hex": "#1A1A1C",
+        "role": "Base dark card surface"
+      },
+      {
+        "name": "Glass 8%",
+        "hex": "rgba(255,255,255,0.08)",
+        "role": "Translucent frosted panels with backdrop-filter blur"
+      },
+      {
+        "name": "Near-White",
+        "hex": "#F5F5F4",
+        "role": "Crisp primary typography"
+      }
+    ],
+    "typography": "Clean Neo-Grotesque (weight 500–600) with monospace numeric values and subtle muted labels (#8A8A8E).",
+    "layoutRules": [
+      "Translucent glass layers (background: rgba(255,255,255,0.08); backdrop-filter: blur(16px)).",
+      "1px specular hairline borders (rgba(255,255,255,0.14)) that catch ambient light.",
+      "Depth achieved through layered translucency and subtle radial glow, never heavy dark drop shadows.",
+      "Smooth pill controls and spatial HUD-like cards."
+    ],
+    "bestFor": [
+      "macOS/iOS apps",
+      "AI interfaces",
+      "SaaS dashboards",
+      "spatial computing",
+      "modern product launches"
+    ],
+    "keywords": [
+      "glass",
+      "glassmorphism",
+      "dark",
+      "blur",
+      "frosted",
+      "apple",
+      "macos",
+      "modern",
+      "ui",
+      "hud"
+    ]
+  },
+  {
+    "slug": "brutalist-minimal-audio",
+    "number": "06",
+    "name": "Brutalist Minimal Audio",
+    "theme": "light",
+    "palette": [
+      {
+        "name": "Paper Grey",
+        "hex": "#E9E9E6",
+        "role": "Overcast concrete/vinyl sleeve background"
+      },
+      {
+        "name": "Ink Black",
+        "hex": "#0D0D0D",
+        "role": " Stark typography & hairline track dividers"
+      },
+      {
+        "name": "Signal Green",
+        "hex": "#3DFF57",
+        "role": "LED level-meter & active state indicator"
+      },
+      {
+        "name": "Mid Grey",
+        "hex": "#4A4A46",
+        "role": "Secondary catalog & liner-note text"
+      }
+    ],
+    "typography": "Grotesk 700 display with dense, tabular tracklist/index rows and tight tracking.",
+    "layoutRules": [
+      "Inspired by Berlin/Cologne dub-techno record sleeves and studio patchbays.",
+      "Full-width hairline horizontal rows that read like an index or audio stems list.",
+      "Electric Signal Green (#3DFF57) used sparingly like a peak-meter LED against cool grey paper.",
+      " Stark geometric waveform / bar-meter signature graphics."
+    ],
+    "bestFor": [
+      "music & audio tools",
+      "creative coders",
+      "minimalist portfolios",
+      "record labels",
+      "cultural archives"
+    ],
+    "keywords": [
+      "audio",
+      "minimal",
+      "brutalist",
+      "techno",
+      "berlin",
+      "green",
+      "grey",
+      "index",
+      "waveform"
+    ]
+  },
+  {
+    "slug": "editorial-ink-print",
+    "number": "07",
+    "name": "Editorial Ink Print",
+    "theme": "dark",
+    "palette": [
+      {
+        "name": "Press Ink",
+        "hex": "#26262A",
+        "role": "Charcoal letterpress background canvas"
+      },
+      {
+        "name": "Stock Paper",
+        "hex": "#F4F1EC",
+        "role": "Warm cream ink & high-contrast paper blocks"
+      },
+      {
+        "name": "Coral Annotation",
+        "hex": "#E0705A",
+        "role": "Spot-color script annotations, stamps & accents"
+      },
+      {
+        "name": "Mist Grey",
+        "hex": "#9A978F",
+        "role": "Editorial margin notes & rules"
+      }
+    ],
+    "typography": "Outlined display type (-webkit-text-stroke) paired with a Coral brush-script overprint and monospace editor's notes.",
+    "layoutRules": [
+      "Display headlines are outlined (hollow with 1.5px stroke), filled only on key emphasis words.",
+      "Handwritten script subheads/signatures in Coral (#E0705A) overlap the geometric display type.",
+      "Monospace 'ED. NOTE' margin callouts with dotted rules and slightly rotated rubber-stamp badges.",
+      "Warm charcoal-and-cream print contrast instead of harsh pure black."
+    ],
+    "bestFor": [
+      "personal sites",
+      "writers & essays",
+      "design leaders",
+      "magazines",
+      "annotated case studies"
+    ],
+    "keywords": [
+      "editorial",
+      "print",
+      "ink",
+      "coral",
+      "script",
+      "annotated",
+      "magazine",
+      "outline",
+      "letterpress"
+    ]
+  },
+  {
+    "slug": "pixel-arcade-retro",
+    "number": "08",
+    "name": "Pixel Arcade Retro 90s",
+    "theme": "light",
+    "palette": [
+      {
+        "name": "Clay Ground",
+        "hex": "#C1694F",
+        "role": "Warm terracotta/clay primary canvas"
+      },
+      {
+        "name": "Ink Line",
+        "hex": "#151210",
+        "role": "2px solid structural borders & hard offset shadows"
+      },
+      {
+        "name": "Card Cream",
+        "hex": "#F2E8D5",
+        "role": "Cartridge-label card & button surfaces"
+      },
+      {
+        "name": "Cyan Shock",
+        "hex": "#2BB0C4",
+        "role": "High-voltage arcade accent bars & highlights"
+      }
+    ],
+    "typography": "System Monospace (bold, uppercase/underlined headers) with crisp pixel-aligned rhythm.",
+    "layoutRules": [
+      "2px solid #151210 borders on all cards and buttons with hard 5px offset shadows (box-shadow: 5px 5px 0 #151210).",
+      "Buttons physically translate into their shadow on press/hover.",
+      "Warm 90s CD-ROM terracotta (#C1694F) and cream (#F2E8D5) palette jolted by electric Cyan (#2BB0C4).",
+      "Scanline/landscape retro CRT art frames and cartridge-style stat boxes."
+    ],
+    "bestFor": [
+      "indie games",
+      "creative dev portfolios",
+      "playful launches",
+      "retro Web1/CD-ROM homages",
+      "hackathons"
+    ],
+    "keywords": [
+      "arcade",
+      "retro",
+      "90s",
+      "pixel",
+      "clay",
+      "cyan",
+      "cartridge",
+      "cd-rom",
+      "playful"
+    ]
+  },
+  {
+    "slug": "vintage-signpaint-craft",
+    "number": "09",
+    "name": "Vintage Sign-Paint Craft",
+    "theme": "light",
+    "palette": [
+      {
+        "name": "Cream Stock",
+        "hex": "#F4F3EC",
+        "role": "Warm sign-painter's canvas board"
+      },
+      {
+        "name": "Soft Ink",
+        "hex": "#22221F",
+        "role": "Warm charcoal lettering & rules"
+      },
+      {
+        "name": "Saddle Brown",
+        "hex": "#7A6A4F",
+        "role": "Heritage craft accents & borders"
+      },
+      {
+        "name": "Sage Olive",
+        "hex": "#8F978A",
+        "role": "Botanical/hospitality secondary tone"
+      }
+    ],
+    "typography": "Bold condensed/grotesk capitals paired with flowing brush-script accents and classic serif numerals.",
+    "layoutRules": [
+      "Warm, organic sign-painting palette (cream, soft charcoal, saddle brown, sage olive).",
+      "Framed placard cards, chamfered/double-rule borders, and craftsman badge layouts.",
+      "Generous breathing room and hospitality-grade warmth — zero cold tech clichés."
+    ],
+    "bestFor": [
+      "coffee roasters",
+      "hospitality & restaurants",
+      "boutique studios",
+      "craft brands",
+      "artisan portfolios"
+    ],
+    "keywords": [
+      "vintage",
+      "signpaint",
+      "craft",
+      "warm",
+      "cream",
+      "olive",
+      "brown",
+      "hospitality",
+      "artisan",
+      "coffee"
+    ]
+  },
+  {
+    "slug": "retro-mac-os-monochrome",
+    "number": "10",
+    "name": "Retro Mac OS Monochrome",
+    "theme": "light",
+    "palette": [
+      {
+        "name": "1-Bit Black",
+        "hex": "#000000",
+        "role": "2px window frames, title-bar stripes & ink"
+      },
+      {
+        "name": "Paper White",
+        "hex": "#FFFFFF",
+        "role": "Window canvas & dialog interior"
+      },
+      {
+        "name": "50% Grey",
+        "hex": "#A6A6A6",
+        "role": "Inactive chrome & secondary labels"
+      },
+      {
+        "name": "Dither Checker",
+        "hex": "#000000/#FFFFFF",
+        "role": "CSS checkerboard dithered desktop background"
+      }
+    ],
+    "typography": "Classic Macintosh system stack (\"Geneva\", \"Chicago\", Menlo, Verdana) with crisp 1-bit contrast.",
+    "layoutRules": [
+      "Authentic 1984 System 1 / Finder window chrome: 2px black borders, striped title bars, close boxes, and hard 3px drop shadows.",
+      "Pure 1-bit black-and-white with CSS repeating-conic-gradient / checkerboard dither patterns.",
+      "Double-bordered default dialog buttons and classic menu-bar navigation."
+    ],
+    "bestFor": [
+      "retro software",
+      "macOS utilities",
+      "indie hackers",
+      "nostalgic portfolios",
+      "technical essays"
+    ],
+    "keywords": [
+      "mac",
+      "macos",
+      "1984",
+      "monochrome",
+      "1-bit",
+      "dither",
+      "finder",
+      "retro",
+      "apple",
+      "window"
+    ]
+  },
+  {
+    "slug": "dark-developer-obsidian",
+    "number": "11",
+    "name": "Dark Developer Obsidian",
+    "theme": "dark",
+    "palette": [
+      {
+        "name": "Obsidian",
+        "hex": "#0B0B0C",
+        "role": "Primary void background"
+      },
+      {
+        "name": "Panel",
+        "hex": "#121214",
+        "role": "Elevated code & card surface (1 step above void)"
+      },
+      {
+        "name": "Bone Text",
+        "hex": "#EDEDEF",
+        "role": "High-contrast primary copy"
+      },
+      {
+        "name": "Periwinkle Gradient",
+        "hex": "#B9A6FF → #7FB5FF",
+        "role": "Restrained linear-gradient accent & syntax highlights"
+      }
+    ],
+    "typography": "Editorial Serif display (Georgia / Times, regular weight, tight tracking) over Neo-Grotesque body and \"SF Mono\" code blocks.",
+    "layoutRules": [
+      "Resend/Linear-inspired dark developer aesthetic: void black (#0B0B0C) with 1px rgba(255,255,255,0.09) hairlines.",
+      "High-contrast editorial serif headlines bring calm authority against technical monospace code tabs.",
+      "White pill primary CTA on black void; ghost buttons use 1px translucent hairlines.",
+      "Tabbed syntax-highlighted code showcase as the signature centerpiece."
+    ],
+    "bestFor": [
+      "developer APIs",
+      "SaaS launches",
+      "AI infrastructure",
+      "SDK documentation",
+      "engineering portfolios"
+    ],
+    "keywords": [
+      "obsidian",
+      "dark",
+      "developer",
+      "resend",
+      "linear",
+      "serif",
+      "api",
+      "saas",
+      "code",
+      "modern"
+    ]
+  },
+  {
+    "slug": "retro-windows98-os",
+    "number": "12",
+    "name": "Retro Windows 98",
+    "theme": "light",
+    "palette": [
+      {
+        "name": "3D Face Silver",
+        "hex": "#C0C0C0",
+        "role": "Classic Win98 dialog & button surface"
+      },
+      {
+        "name": "Title Navy",
+        "hex": "#000080",
+        "role": "Active window title bar (#000080 → #1084D0 gradient)"
+      },
+      {
+        "name": "Desktop Teal",
+        "hex": "#008080",
+        "role": "Classic Windows desktop background"
+      },
+      {
+        "name": "Field White",
+        "hex": "#FFFFFF",
+        "role": "Sunken text inputs, listviews & treeviews"
+      }
+    ],
+    "typography": "Crisp UI sans (\"MS Sans Serif\", Tahoma, Verdana, 11–13px) with bold white title-bar captions.",
+    "layoutRules": [
+      "Every surface uses authentic 2px 3D bevel borders: raised controls have white top-left / dark bottom-right; sunken fields invert the bevel.",
+      "Navy gradient title bar with classic [_][□][X] caption buttons and menu strip (File Edit View Help).",
+      "Sunken status bar cells at the bottom of the window."
+    ],
+    "bestFor": [
+      "retro web apps",
+      "creative portfolios",
+      "nostalgic tools",
+      "demoscene",
+      "fun product launches"
+    ],
+    "keywords": [
+      "windows",
+      "win98",
+      "98",
+      "retro",
+      "bevel",
+      "silver",
+      "teal",
+      "navy",
+      "desktop",
+      "os"
+    ]
+  },
+  {
+    "slug": "retro-8bit-nes-gaming",
+    "number": "13",
+    "name": "Retro 8-bit NES Gaming",
+    "theme": "light",
+    "palette": [
+      {
+        "name": "NES Blue",
+        "hex": "#209CEE",
+        "role": "Primary hero & action button fill"
+      },
+      {
+        "name": "NES Green",
+        "hex": "#92CC41",
+        "role": "Success / HP bar / positive stat fill"
+      },
+      {
+        "name": "NES Yellow",
+        "hex": "#F7D51D",
+        "role": "Coin / badge / warning highlight"
+      },
+      {
+        "name": "NES Red",
+        "hex": "#E76E55",
+        "role": "Boss / alert / primary accent"
+      }
+    ],
+    "typography": "Bold Monospace (weight 700, uppercase) with blocky pixel rhythm and blinking block cursors.",
+    "layoutRules": [
+      "Fat 4px solid #212529 borders on every box, button, and dialog.",
+      "Hard -6px inset/offset pixel shadows and stepped corner notches.",
+      "RPG dialogue boxes with legend titles in the top border and HP/XP progress bars."
+    ],
+    "bestFor": [
+      "gaming sites",
+      "hackathons",
+      "gamified portfolios",
+      "8-bit tools",
+      "arcade leaderboards"
+    ],
+    "keywords": [
+      "8bit",
+      "nes",
+      "nintendo",
+      "gaming",
+      "pixel",
+      "rpg",
+      "arcade",
+      "colorful",
+      "retro"
+    ]
+  },
+  {
+    "slug": "minimal-monochrome-gallery",
+    "number": "14",
+    "name": "Minimal Monochrome Gallery",
+    "theme": "dark",
+    "palette": [
+      {
+        "name": "Void Black",
+        "hex": "#050505",
+        "role": "Quiet gallery wall background"
+      },
+      {
+        "name": "Bone White",
+        "hex": "#F2F2F2",
+        "role": "Restrained primary typography"
+      },
+      {
+        "name": "Photo Grey",
+        "hex": "#6E6E6E",
+        "role": "Captions, dates, and index numbers"
+      },
+      {
+        "name": "Hairline",
+        "hex": "#1E1E1E",
+        "role": "Subtle 1px structural dividers"
+      }
+    ],
+    "typography": "Light-to-medium Grotesque (weight 400–500) with generous whitespace and quiet tabular metadata.",
+    "layoutRules": [
+      "Pure monochrome (#050505 to #F2F2F2) — zero chromatic accent colors so imagery and form command full attention.",
+      "Whisper-quiet 1px #1E1E1E hairlines and museum-placard proportions.",
+      "High-contrast chiaroscuro frames and calm, unhurried vertical rhythm."
+    ],
+    "bestFor": [
+      "photography",
+      "luxury brands",
+      "architecture",
+      "film directors",
+      "minimalist portfolios"
+    ],
+    "keywords": [
+      "monochrome",
+      "minimal",
+      "gallery",
+      "dark",
+      "black",
+      "photography",
+      "luxury",
+      "quiet",
+      "museum"
+    ]
+  },
+  {
+    "slug": "pop-brutalist-bold-fintech",
+    "number": "15",
+    "name": "Pop-Brutalist Bold Fintech",
+    "theme": "light",
+    "palette": [
+      {
+        "name": "Calm Paper",
+        "hex": "#F4F2EE",
+        "role": "Warm neutral canvas that grounds the neon accents"
+      },
+      {
+        "name": "Ink",
+        "hex": "#0A0A0A",
+        "role": "Heavy condensed type, 2px borders & hard shadows"
+      },
+      {
+        "name": "Shock Pink",
+        "hex": "#FF2EBC",
+        "role": "Sticker pills & high-energy highlights"
+      },
+      {
+        "name": "Slime Lime",
+        "hex": "#B7F44C",
+        "role": "Primary CTA buttons & growth metric badges"
+      }
+    ],
+    "typography": "Ultra-condensed 900 uppercase display (\"Arial Narrow\", Impact/Grotesk) paired with clean sans body.",
+    "layoutRules": [
+      "Calm warm paper (#F4F2EE) collided with candy-neon sticker chips (Pink #FF2EBC, Lime #B7F44C, Sky #39B1FF, Yellow #FFD34D).",
+      "2px solid #0A0A0A borders with crisp hard shadows and slightly rotated pill stickers.",
+      "Oversized financial/impact numbers that read from across the room."
+    ],
+    "bestFor": [
+      "fintech",
+      "consumer apps",
+      "bold startups",
+      "high-energy portfolios",
+      "creator tools",
+      "marketing launches"
+    ],
+    "keywords": [
+      "pop",
+      "brutalist",
+      "fintech",
+      "neon",
+      "pink",
+      "lime",
+      "bold",
+      "stickers",
+      "startup"
+    ]
+  },
+  {
+    "slug": "blockframe-neobrutalist",
+    "number": "16",
+    "name": "BlockFrame Neobrutalist",
+    "theme": "light",
+    "palette": [
+      {
+        "name": "Off-White Canvas",
+        "hex": "#FFFDF5",
+        "role": "Warm dot-grid background canvas"
+      },
+      {
+        "name": "Ink Black",
+        "hex": "#000000",
+        "role": "4px structural borders & 8px hard offset shadows"
+      },
+      {
+        "name": "CTA Yellow",
+        "hex": "#F7CB46",
+        "role": "Primary action buttons & highlight bars"
+      },
+      {
+        "name": "Pop Pink / Pastels",
+        "hex": "#FE90E8",
+        "role": " badges, tilted cards & corner notches (#C0F7FE, #99E885)"
+      }
+    ],
+    "typography": "Heavy 900 uppercase Grotesque display (-0.03em tracking) with weight-500 sentence-case body and 600 uppercase eyebrow pills.",
+    "layoutRules": [
+      "Gumroad/Figma-style maximalist neobrutalism: 4px solid #000000 borders and hard 8px offset shadows (box-shadow: 8px 8px 0 #000).",
+      "Subtle radial dot-grid on the #FFFDF5 hero canvas.",
+      "Tilted stat cards (±2deg rotation) and corner-notch badges in candy pastels (#FE90E8, #C0F7FE, #99E885, #F7CB46).",
+      "Never blur a shadow; every border is crisp 3px–4px solid black."
+    ],
+    "bestFor": [
+      "portfolios",
+      "indie products",
+      "Gumroad-style launches",
+      "case studies",
+      "Interactive dossiers",
+      "design engineers"
+    ],
+    "keywords": [
+      "neobrutalist",
+      "blockframe",
+      "gumroad",
+      "pastel",
+      "yellow",
+      "pink",
+      "shadows",
+      "bold",
+      "portfolio"
+    ]
+  }
+]

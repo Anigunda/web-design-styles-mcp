@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Italian Futurism Poster — Spec Sheet</title>
+<style>
+:root{
+  --paper:#F3ECE0; --vermilion:#D9381E; --black:#121212; --mustard:#D9A426;
+  --disp:Impact,"Arial Narrow","Helvetica Neue",Arial,sans-serif;
+  --sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box;border-radius:0}
+html{background:var(--paper)}
+body{font-family:var(--sans);color:var(--black);background:repeating-linear-gradient(-24deg,transparent 0 46px,rgba(18,18,18,.04) 46px 48px),var(--paper);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+nav{display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr 1fr;align-items:center;padding:15px 26px;background:var(--paper);border-bottom:4px solid var(--black)}
+nav b{font-family:var(--disp);font-size:24px;font-weight:900;letter-spacing:.03em;text-transform:uppercase;display:inline-block;transform:skewX(-10deg)}
+nav b span{color:var(--vermilion)}
+nav a{color:var(--black);text-decoration:none;font-family:var(--mono);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.12em}
+nav a:hover{color:var(--vermilion)}
+
+.hero{display:grid;grid-template-columns:repeat(12,1fr);gap:20px;padding:34px 26px 40px;border-bottom:4px solid var(--black);min-height:475px;align-items:center}
+.hero .kicker{grid-column:1/8;align-self:start;width:max-content;padding:6px 14px;background:var(--mustard);color:var(--black);border:3px solid var(--black);box-shadow:4px 4px 0 var(--black);font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;transform:rotate(-2deg)}
+.hero h1{grid-column:1/8;font-family:var(--disp);font-weight:900;font-size:clamp(54px,8.2vw,112px);line-height:.88;letter-spacing:.01em;text-transform:uppercase;transform:rotate(-3deg);margin:14px 0}
+.hero h1 span{display:inline-block;background:var(--vermilion);color:var(--paper);padding:4px 14px;border:4px solid var(--black);box-shadow:6px 6px 0 var(--black)}
+.hero .sub{grid-column:1/7;align-self:end;font-size:14px;line-height:1.68;background:var(--paper);border:3px solid var(--black);box-shadow:5px 5px 0 var(--vermilion);padding:14px 16px}
+
+.futurist-stage{grid-column:8/13;grid-row:1/4;height:375px;border:4px solid var(--black);box-shadow:7px 7px 0 var(--black);background:var(--paper);position:relative;overflow:hidden;padding:16px;display:flex;flex-direction:column;justify-content:space-between}
+.speed-bar{position:absolute;height:36px;border:3px solid var(--black);transform-origin:center}
+.sb1{width:130%;left:-15%;top:54px;background:var(--vermilion);transform:rotate(-19deg);box-shadow:0 6px 0 var(--black)}
+.sb2{width:130%;left:-10%;top:128px;height:42px;background:var(--black);transform:rotate(-19deg)}
+.sb3{width:120%;left:-8%;top:208px;height:30px;background:var(--mustard);transform:rotate(-19deg);box-shadow:0 5px 0 var(--black)}
+.sb4{width:86%;right:-12%;bottom:62px;height:24px;background:var(--vermilion);transform:rotate(14deg)}
+.cog-wheel{position:absolute;right:24px;top:42px;width:88px;height:88px;border-radius:50%;border:4px solid var(--black);background:repeating-conic-gradient(from 0deg,var(--mustard) 0deg 20deg,var(--black) 20deg 30deg);display:grid;place-items:center;box-shadow:4px 4px 0 var(--black)}
+.cog-wheel i{width:38px;height:38px;border-radius:50%;background:var(--paper);border:4px solid var(--black)}
+.stage-top,.stage-bot{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.stage-bot b{font-family:var(--disp);font-size:26px;letter-spacing:.04em;background:var(--paper);border:3px solid var(--black);padding:3px 10px;transform:skewX(-10deg)}
+
+.spec{display:grid;grid-template-columns:repeat(12,1fr);border-bottom:4px solid var(--black)}
+.spec .label{grid-column:1/3;padding:24px;border-right:4px solid var(--black);background:var(--vermilion);color:var(--paper);font-family:var(--mono);font-size:10px;font-weight:700;line-height:2;text-transform:uppercase;letter-spacing:.12em}
+.spec .body{grid-column:3/13;padding:18px 26px;background:var(--paper)}
+.tline{display:grid;grid-template-columns:200px 1fr;align-items:center;padding:15px 0;border-bottom:3px solid var(--black)}
+.tline:last-child{border-bottom:0}
+.tok{font-family:var(--mono);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--vermilion)}
+.m{font-size:11px;margin-top:4px}
+.disp-sample{font-family:var(--disp);font-weight:900;text-transform:uppercase;line-height:.92;letter-spacing:.02em}
+.bodycopy{font-size:14px;line-height:1.68;max-width:39em}
+.manifesto-stamp{display:inline-block;padding:6px 14px;background:var(--mustard);border:3px solid var(--black);box-shadow:4px 4px 0 var(--black);font-family:var(--mono);font-size:11px;font-weight:700;text-transform:uppercase;transform:rotate(-2deg)}
+
+.palette{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:4px solid var(--black)}
+.swatch{min-height:184px;border-right:4px solid var(--black);display:flex;flex-direction:column;background:var(--paper)}
+.swatch:last-child{border-right:0}
+.swatch .chip{flex:1;border-bottom:4px solid var(--black)}
+.swatch .meta{padding:14px 16px;font-family:var(--mono);font-size:10px;line-height:1.6}
+.swatch .meta b{display:block;font-family:var(--disp);font-size:16px;letter-spacing:.03em;text-transform:uppercase;margin-bottom:2px}
+
+.components{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:4px solid var(--black)}
+.card{border-right:4px solid var(--black);padding:24px;min-height:265px;background:var(--paper)}
+.card:last-child{border-right:0}
+.card h3{font-family:var(--mono);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--vermilion);margin-bottom:16px}
+.btn{display:inline-block;padding:11px 20px;background:var(--vermilion);color:var(--paper);border:3px solid var(--black);box-shadow:5px 5px 0 var(--black);font-family:var(--disp);font-size:14px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;transform:skewX(-8deg)}
+.btn.mustard{background:var(--mustard);color:var(--black)}
+.meta{font-size:12px;line-height:1.65;margin-top:14px}
+
+.clauses{display:grid;gap:8px}
+.clause{display:flex;justify-content:space-between;padding:9px 12px;border:3px solid var(--black);background:var(--paper);box-shadow:3px 3px 0 var(--black);font-family:var(--mono);font-size:11px;font-weight:700}
+.clause:nth-child(2){margin-left:10%;background:var(--mustard)}
+.clause:nth-child(3){margin-left:20%;background:var(--vermilion);color:var(--paper)}
+
+.dynamo{border:3px solid var(--black);box-shadow:5px 5px 0 var(--black);padding:14px;background:var(--paper)}
+.dynamo-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.dynamo-top strong{font-family:var(--disp);font-size:32px;color:var(--vermilion);transform:skewX(-8deg);display:inline-block}
+.dynamo-top span{font-family:var(--mono);font-size:10px;font-weight:700}
+.thrust-bars{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+.thrust-bars i{display:block;height:20px;border:2px solid var(--black);background:var(--vermilion);transform:skewX(-14deg)}
+.thrust-bars i:nth-child(5){background:var(--mustard)}
+.thrust-bars i:nth-child(6){background:transparent}
+
+.sig{padding:56px 26px;border-bottom:4px solid var(--black);background:var(--black);color:var(--paper);display:flex;justify-content:center}
+.plate{max-width:740px;width:100%;border:4px solid var(--vermilion);box-shadow:8px 8px 0 var(--mustard);padding:36px 42px;text-align:center;transform:rotate(-1deg);background:var(--black)}
+.plate h2{font-family:var(--disp);font-weight:900;font-size:clamp(36px,5.4vw,66px);text-transform:uppercase;letter-spacing:.02em;line-height:.92}
+.plate h2 span{color:var(--mustard)}
+.plate p{margin-top:14px;font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--vermilion)}
+
+footer{display:grid;grid-template-columns:repeat(4,1fr);font-family:var(--mono);font-size:11px;font-weight:700;background:var(--paper)}
+footer span{padding:14px 20px;border-right:4px solid var(--black)}
+footer span:last-child{border-right:0}
+</style>
+</head>
+<body>
+
+<nav><b>MILANO<span>//1924</span></b><a href="#">Manifesto</a><a href="#">Velocità</a><a href="#">Tipografia</a><a href="#">Archivio</a></nav>
+
+<section class="hero">
+  <div class="kicker">Showcase · Style 124 — Italian Futurism Poster</div>
+  <h1>Diagonal<br><span>velocity!</span></h1>
+  <p class="sub">1920s Depero-inspired avant-garde manifesto poster on warm newsprint slashed by diagonal vermilion and jet-black speed bars and skewed display type.</p>
+  <div class="futurist-stage">
+    <div class="stage-top"><span>DEPERO · DINAMO</span><span>MILANO 1924</span></div>
+    <div class="speed-bar sb1"></div>
+    <div class="speed-bar sb2"></div>
+    <div class="speed-bar sb3"></div>
+    <div class="speed-bar sb4"></div>
+    <div class="cog-wheel"><i></i></div>
+    <div class="stage-bot"><span>IMPULSO +3°</span><b>VELOCITÀ 124</b></div>
+  </div>
+</section>
+
+<section class="spec">
+  <div class="label">Typography<br>Impact / Narrow<br>Tilted −3deg<br><br>4px Outlines<br>Speed Bars</div>
+  <div class="body">
+    <div class="tline"><div><div class="tok">display / skewed</div><div class="m">Impact 900 · −3deg tilt</div></div><div class="disp-sample" style="font-size:50px;transform:skewX(-8deg)">AVANTI 1924</div></div>
+    <div class="tline"><div><div class="tok">headline / spot ink</div><div class="m">vermilion · letterpress</div></div><div class="disp-sample" style="font-size:30px;color:var(--vermilion)">Macchina &amp; Rumore</div></div>
+    <div class="tline"><div><div class="tok">body / 14px</div><div class="m">1.68 · flat spot-print</div></div><div><p class="bodycopy">Spot-print vermilion, ink black, and mustard collide on warm manifesto stock with zero blur and mechanical 5px hard offset shadows.</p></div></div>
+    <div class="tline"><div><div class="tok">stamp / manifesto</div><div class="m">tilted −2deg · 3px ink</div></div><div><span class="manifesto-stamp">CLAUSE 04 · KINETIC TYPE</span></div></div>
+  </div>
+</section>
+
+<section class="palette">
+  <div class="swatch"><div class="chip" style="background:var(--paper)"></div><div class="meta"><b>Manifesto Paper</b>#F3ECE0 · Warm vintage Italian poster stock</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--vermilion)"></div><div class="meta"><b>Futurist Vermilion</b>#D9381E · Diagonal velocity beams and headline ink</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--black)"></div><div class="meta"><b>Manifesto Black</b>#121212 · Heavy geometric wedges and stark contrast</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--mustard)"></div><div class="meta"><b>Mustard Accent</b>#D9A426 · Secondary mechanical cog and badge fills</div></div>
+</section>
+
+<section class="components">
+  <div class="card">
+    <h3>Kinetic actions</h3>
+    <p><a class="btn" href="#">Launch Manifesto</a></p>
+    <p style="margin-top:14px"><a class="btn mustard" href="#">Print Edition</a></p>
+    <p class="meta">Skewed 8deg mechanical buttons anchored by 5px solid ink offset shadows.</p>
+  </div>
+  <div class="card">
+    <h3>Stepped manifesto clauses</h3>
+    <div class="clauses">
+      <div class="clause"><span>01 / SPEED</span><b>NO STASIS</b></div>
+      <div class="clause"><span>02 / MACHINE</span><b>IRON RHYTHM</b></div>
+      <div class="clause"><span>03 / NOISE</span><b>BOLD INK</b></div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Dynamo thrust meter</h3>
+    <div class="dynamo">
+      <div class="dynamo-top"><strong>1,924</strong><span>RPM · FULL THRUST</span></div>
+      <div class="thrust-bars"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <p class="meta">Skewed mechanical thrust cells drive visual acceleration across static paper.</p>
+  </div>
+</section>
+
+<section class="sig">
+  <div class="plate"><h2>Destroy stasis.<br><span>Print velocity.</span></h2><p>Style 124 · Italian Futurism · Depero Avant-Garde</p></div>
+</section>
+
+<footer>
+  <span>Style 124 — Italian Futurism Poster</span><span>Impact 900 · −3deg Tilt</span><span>4 tokens · 4px ink</span><span>Self-contained · no JS</span>
+</footer>
+
+</body>
+</html>

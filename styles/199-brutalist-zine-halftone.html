@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brutalist Zine Halftone — Spec Sheet</title>
+<style>
+:root{
+  --bg:#EFECE4;
+  --surface:#F8F6F0;
+  --ink:#111111;
+  --yellow:#FFEE00;
+  --magenta:#FF2A85;
+  --disp:Impact,"Arial Black","Helvetica Neue",Arial,sans-serif;
+  --mono:"Courier New",Courier,"SF Mono",monospace;
+  --sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --stamp-shadow:6px 6px 0 #111111;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--bg);color:var(--ink)}
+body{
+  font-family:var(--sans);
+  background:var(--bg);
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+  line-height:1.5;
+  overflow-x:hidden;
+}
+
+.halftone{
+  background-image:radial-gradient(var(--ink) 1.35px,transparent 1.35px);
+  background-size:6px 6px;
+}
+.halftone-pink{
+  background-image:radial-gradient(var(--magenta) 1.5px,transparent 1.5px);
+  background-size:7px 7px;
+}
+
+/* Raw Stamp-Box Nav */
+nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:14px 26px;
+  border-bottom:4px solid var(--ink);
+  background:var(--yellow);
+}
+.zine-logo{
+  font-family:var(--disp);
+  font-size:24px;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  background:var(--ink);
+  color:var(--yellow);
+  padding:4px 12px;
+  transform:rotate(-1.2deg);
+}
+.nav-links{
+  display:flex;
+  gap:12px;
+  font-family:var(--mono);
+  font-size:12px;
+  font-weight:700;
+  text-transform:uppercase;
+}
+.nav-links a{
+  color:var(--ink);
+  text-decoration:none;
+  padding:5px 10px;
+  border:2px solid var(--ink);
+  background:var(--bg);
+}
+.nav-links a:hover{background:var(--magenta);color:#FFFFFF}
+
+.wrap{
+  max-width:1180px;
+  margin:0 auto;
+  padding:34px 26px 52px;
+}
+
+/* Hero Zine Spread */
+.hero{
+  display:grid;
+  grid-template-columns:1.1fr 1fr;
+  gap:32px;
+  align-items:center;
+  margin-bottom:42px;
+}
+.tape{
+  display:inline-block;
+  background:var(--yellow);
+  border:2.5px solid var(--ink);
+  padding:5px 14px;
+  font-family:var(--mono);
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  transform:rotate(-2deg);
+  box-shadow:4px 4px 0 var(--ink);
+}
+.hero h1{
+  font-family:var(--disp);
+  font-size:clamp(46px,6.4vw,82px);
+  line-height:.92;
+  letter-spacing:.01em;
+  text-transform:uppercase;
+  margin:22px 0 18px;
+}
+.hero h1 span{
+  background:var(--magenta);
+  color:#FFFFFF;
+  padding:0 10px;
+  display:inline-block;
+  transform:rotate(1deg);
+}
+.hero .sub{
+  font-family:var(--mono);
+  font-size:14.5px;
+  line-height:1.65;
+  background:var(--surface);
+  border:3px solid var(--ink);
+  padding:16px 18px;
+  box-shadow:var(--stamp-shadow);
+  max-width:48ch;
+}
+
+/* Xerox Cover Collage Visual */
+.zine-cover{
+  border:4px solid var(--ink);
+  background:var(--surface);
+  box-shadow:10px 10px 0 var(--ink);
+  position:relative;
+  padding:22px;
+  min-height:340px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+.zc-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:3px solid var(--ink);
+  padding-bottom:10px;
+  font-family:var(--mono);
+  font-size:11px;
+  font-weight:700;
+}
+.zc-stage{
+  margin:16px 0;
+  height:185px;
+  border:3px solid var(--ink);
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background-color:var(--bg);
+  overflow:hidden;
+}
+.zc-sticker{
+  position:absolute;
+  top:12px;
+  left:-8px;
+  background:var(--yellow);
+  border:2.5px solid var(--ink);
+  padding:4px 14px;
+  font-family:var(--mono);
+  font-weight:700;
+  font-size:11px;
+  transform:rotate(-5deg);
+}
+.zc-stamp{
+  position:absolute;
+  bottom:12px;
+  right:12px;
+  background:var(--magenta);
+  color:#FFFFFF;
+  border:2.5px solid var(--ink);
+  padding:5px 12px;
+  font-family:var(--disp);
+  font-size:15px;
+  letter-spacing:.06em;
+  transform:rotate(3deg);
+  box-shadow:3px 3px 0 var(--ink);
+}
+.zc-foot{
+  display:flex;
+  justify-content:space-between;
+  font-family:var(--mono);
+  font-size:11px;
+  font-weight:700;
+  text-transform:uppercase;
+}
+
+/* Section Banner */
+.sec-bar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:var(--ink);
+  color:var(--yellow);
+  padding:10px 16px;
+  margin:36px 0 18px;
+  font-family:var(--mono);
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+}
+.sec-bar span{color:#FFFFFF}
+
+/* Typography Specimen */
+.type-box{
+  border:4px solid var(--ink);
+  background:var(--surface);
+  box-shadow:var(--stamp-shadow);
+}
+.t-row{
+  display:grid;
+  grid-template-columns:200px 1fr;
+  border-bottom:3px solid var(--ink);
+}
+.t-row:last-child{border-bottom:0}
+.t-key{
+  padding:18px;
+  background:var(--bg);
+  border-right:3px solid var(--ink);
+  font-family:var(--mono);
+  font-size:11px;
+  font-weight:700;
+}
+.t-key b{display:block;font-size:12px;text-transform:uppercase;margin-bottom:3px}
+.t-val{padding:18px 22px;display:flex;align-items:center}
+.t-loud{font-family:var(--disp);font-size:44px;text-transform:uppercase;line-height:.95}
+.t-hi{background:var(--yellow);padding:4px 10px;font-family:var(--mono);font-size:18px;font-weight:700;border:2px solid var(--ink)}
+.t-copy{font-family:var(--mono);font-size:14px;line-height:1.6;max-width:56ch}
+
+/* Palette */
+.palette{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:18px;
+}
+.swatch{
+  border:3.5px solid var(--ink);
+  background:var(--surface);
+  box-shadow:var(--stamp-shadow);
+}
+.chip{height:102px;border-bottom:3.5px solid var(--ink)}
+.sw-info{padding:14px}
+.sw-info b{display:block;font-family:var(--disp);font-size:17px;letter-spacing:.03em;text-transform:uppercase}
+.sw-info code{font-family:var(--mono);font-size:12px;font-weight:700}
+.sw-info p{font-family:var(--mono);font-size:11.5px;margin-top:6px}
+
+/* Components */
+.components{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+.comp{
+  border:3.5px solid var(--ink);
+  background:var(--surface);
+  box-shadow:var(--stamp-shadow);
+  padding:20px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:16px;
+}
+.comp h3{
+  font-family:var(--mono);
+  font-size:11px;
+  font-weight:700;
+  text-transform:uppercase;
+  background:var(--ink);
+  color:#FFFFFF;
+  padding:4px 8px;
+  width:max-content;
+  margin-bottom:12px;
+}
+
+/* Gig Flyer Card */
+.flyer{
+  border:3px solid var(--ink);
+  padding:14px;
+  background:var(--yellow);
+  transform:rotate(-1deg);
+}
+.flyer strong{display:block;font-family:var(--disp);font-size:24px;line-height:1;text-transform:uppercase}
+.flyer span{font-family:var(--mono);font-size:11px;font-weight:700;display:block;margin-top:6px}
+
+/* Zine Checklist */
+.check-row{
+  display:flex;
+  justify-content:space-between;
+  padding:8px 0;
+  border-bottom:2px dashed var(--ink);
+  font-family:var(--mono);
+  font-size:12px;
+  font-weight:700;
+}
+.check-row:last-child{border-bottom:0}
+.check-row b{background:var(--magenta);color:#FFFFFF;padding:1px 6px}
+
+/* Loud Buttons */
+.btn-col{display:flex;flex-direction:column;gap:10px}
+.btn{
+  display:block;
+  text-align:center;
+  padding:11px 14px;
+  border:3px solid var(--ink);
+  box-shadow:4px 4px 0 var(--ink);
+  text-decoration:none;
+  font-family:var(--disp);
+  font-size:16px;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  background:var(--yellow);
+  color:var(--ink);
+}
+.btn.pink{background:var(--magenta);color:#FFFFFF}
+.btn.inv{background:var(--ink);color:var(--yellow)}
+.comp-note{font-family:var(--mono);font-size:11.5px;border-top:2px solid var(--ink);padding-top:10px}
+
+/* Signature Plate */
+.sig-plate{
+  margin-top:38px;
+  border:4px solid var(--ink);
+  box-shadow:10px 10px 0 var(--ink);
+  background:var(--yellow);
+  padding:40px 32px;
+  text-align:center;
+  position:relative;
+}
+.sig-plate h2{
+  font-family:var(--disp);
+  font-size:clamp(30px,4.5vw,52px);
+  text-transform:uppercase;
+  line-height:1;
+}
+.sig-plate p{
+  margin-top:12px;
+  font-family:var(--mono);
+  font-size:12px;
+  font-weight:700;
+  background:var(--ink);
+  color:#FFFFFF;
+  display:inline-block;
+  padding:5px 12px;
+}
+
+footer{
+  margin-top:30px;
+  border-top:4px solid var(--ink);
+  padding-top:14px;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+  font-family:var(--mono);
+  font-size:11px;
+  font-weight:700;
+  text-transform:uppercase;
+}
+
+@media (max-width:900px){
+  .hero,.palette,.components,.t-row,footer{grid-template-columns:1fr}
+  .t-key{border-right:0;border-bottom:3px solid var(--ink)}
+}
+</style>
+</head>
+<body>
+<nav>
+  <div class="zine-logo">ZINE // 199</div>
+  <div class="nav-links">
+    <a href="#">Issues</a>
+    <a href="#">Flyers</a>
+    <a href="#">Manifesto</a>
+    <a href="#">Distro</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <span class="tape">STYLE 199 · BRUTALIST ZINE HALFTONE</span>
+      <h1>Photocopy <span>rebellion</span> in dot-screen ink.</h1>
+      <p class="sub">Raw newsprint (#EFECE4) and heavy xerox black stamp boxes (#111111) collided with radial halftone dot overlays, rotated highlighter-yellow tape strips (#FFEE00), and loud punk-magenta stamps (#FF2A85).</p>
+    </div>
+
+    <div class="zine-cover">
+      <div class="zc-top"><span>ISSUE #199 · DIY EDITION</span><span>PRICE: $2 / TRADE</span></div>
+      <div class="zc-stage halftone">
+        <div class="zc-sticker">XEROX 100% TONER</div>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="146" height="146" role="img" aria-label="Punk zine geometric starburst">
+          <polygon points="90,8 108,58 162,42 126,86 172,118 118,122 128,172 90,136 52,172 62,122 8,118 54,86 18,42 72,58"
+                   fill="#FFEE00" stroke="#111111" stroke-width="5"/>
+          <circle cx="90" cy="92" r="28" fill="#FF2A85" stroke="#111111" stroke-width="4"/>
+          <text x="90" y="99" text-anchor="middle" font-family="Impact,Arial Black,sans-serif" font-size="22" fill="#FFFFFF">199</text>
+        </svg>
+        <div class="zc-stamp">NO ALGORITHMS</div>
+      </div>
+      <div class="zc-foot"><span>CUT · PASTE · STAPLE</span><span>PRESS RUN: 500 COPIES</span></div>
+    </div>
+  </section>
+
+  <div class="sec-bar"><b>01 // Typography Specimen</b><span>IMPACT CAPS · TYPEWRITER MONO · TAPE HIGHLIGHTS</span></div>
+  <section class="type-box">
+    <div class="t-row">
+      <div class="t-key"><b>Poster Headline</b>Impact / Black · 44px</div>
+      <div class="t-val"><div class="t-loud">MAKE IT LOUD ON PAPER</div></div>
+    </div>
+    <div class="t-row">
+      <div class="t-key"><b>Highlighter Strip</b>Yellow #FFEE00 · 18px</div>
+      <div class="t-val"><span class="t-hi">CTRL+P // PRINT YOUR OWN CULTURE</span></div>
+    </div>
+    <div class="t-row">
+      <div class="t-key"><b>Zine Body</b>Courier Mono · 14px</div>
+      <div class="t-val"><p class="t-copy">Zero soft blur, zero polite drop shadows: every box locks into the page with hard 3.5px ink borders and solid offset shadows that feel stamped by hand.</p></div>
+    </div>
+  </section>
+
+  <div class="sec-bar"><b>02 // Xerox &amp; Highlighter Palette</b><span>NEWSPRINT · XEROX INK · YELLOW · MAGENTA</span></div>
+  <section class="palette">
+    <div class="swatch"><div class="chip halftone" style="background-color:var(--bg)"></div><div class="sw-info"><b>Newsprint</b><code>#EFECE4</code><p>Uncoated zine paper ground layered with halftone dot screens.</p></div></div>
+    <div class="swatch"><div class="chip" style="background:var(--ink)"></div><div class="sw-info"><b>Xerox Ink</b><code>#111111</code><p>Heavy 4px stamp borders, hard offset shadows, and toner text.</p></div></div>
+    <div class="swatch"><div class="chip" style="background:var(--yellow)"></div><div class="sw-info"><b>Highlighter</b><code>#FFEE00</code><p>Rotated tape strips, nav banner, and loud primary callouts.</p></div></div>
+    <div class="swatch"><div class="chip halftone-pink" style="background-color:var(--magenta)"></div><div class="sw-info"><b>Punk Magenta</b><code>#FF2A85</code><p>Diagonal rubber stamps, badges, and high-voltage accents.</p></div></div>
+  </section>
+
+  <div class="sec-bar"><b>03 // DIY Print Components</b><span>GIG FLYER · CHECKLIST · STAMP BUTTONS</span></div>
+  <section class="components">
+    <div class="comp">
+      <div>
+        <h3>Cut-and-Paste Flyer</h3>
+        <div class="flyer">
+          <strong>BASEMENT SHOW · SAT 9PM</strong>
+          <span>4 BANDS · $5 AT DOOR · BRING ZINES</span>
+        </div>
+      </div>
+      <p class="comp-note">Slight -1deg skew and solid black border replicate stapled telephone-pole posters.</p>
+    </div>
+
+    <div class="comp">
+      <div>
+        <h3>Press Run Manifest</h3>
+        <div class="check-row"><span>01. HALFTONE SCREENS</span><b>OK</b></div>
+        <div class="check-row"><span>02. ZERO SOFT BLUR</span><b>OK</b></div>
+        <div class="check-row"><span>03. HARD 6PX SHADOWS</span><b>OK</b></div>
+      </div>
+      <p class="comp-note">Dashed tear-lines and magenta OK stamps organize raw manifesto checklists.</p>
+    </div>
+
+    <div class="comp">
+      <div>
+        <h3>Stamp Actions</h3>
+        <div class="btn-col">
+          <a class="btn" href="#">DOWNLOAD PRINT ZINE</a>
+          <a class="btn pink" href="#">SUBMIT ARTWORK</a>
+          <a class="btn inv" href="#">JOIN DISTRO LIST</a>
+        </div>
+      </div>
+      <p class="comp-note">Chunky offset-shadow buttons in highlighter yellow, punk magenta, and xerox black.</p>
+    </div>
+  </section>
+
+  <section class="sig-plate">
+    <h2>RAW HALFTONE DOTS, HEAVY BLACK INK, ZERO POLITE GRADIENTS.</h2>
+    <p>NEWSPRINT #EFECE4 · XEROX #111111 · YELLOW #FFEE00 · MAGENTA #FF2A85</p>
+  </section>
+
+  <footer>
+    <span>Style 199 — Brutalist Zine Halftone</span>
+    <span>Impact · Courier Mono</span>
+    <span>Halftone Dots · Tape Strips</span>
+    <span>Self-contained · No JS</span>
+  </footer>
+</main>
+</body>
+</html>

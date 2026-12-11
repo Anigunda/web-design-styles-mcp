@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Punk Xerox Flyer — Spec Sheet</title>
+<style>
+:root{
+  --paper:#F4F3EE; --toner:#080808; --grey:#8A8A86; --red:#D91E18;
+  --disp:Impact,"Arial Black","Helvetica Neue",sans-serif;
+  --sans:"Helvetica Neue",Arial,sans-serif;
+  --mono:"Courier New",Courier,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box;border-radius:0}
+html{background:var(--paper)}
+body{font-family:var(--mono);color:var(--toner);background:radial-gradient(circle,rgba(8,8,8,.07) 1px,transparent 1px),var(--paper);background-size:6px 6px,auto;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+nav{display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr 1fr;align-items:center;padding:14px 24px;border-bottom:4px solid var(--toner);background:var(--paper);font-size:12px;font-weight:700;text-transform:uppercase}
+nav b{font-family:var(--disp);font-size:20px;letter-spacing:.03em;background:var(--toner);color:var(--paper);padding:3px 9px;width:max-content;transform:rotate(-1.5deg)}
+nav a{color:var(--toner);text-decoration:none}
+nav a:hover{background:var(--red);color:var(--paper)}
+
+.hero{display:grid;grid-template-columns:repeat(12,1fr);gap:18px;padding:32px 24px 36px;border-bottom:4px solid var(--toner);min-height:470px}
+.hero .kicker{grid-column:1/7;align-self:start;background:var(--red);color:var(--paper);padding:5px 12px;width:max-content;font-size:11px;font-weight:700;text-transform:uppercase;transform:rotate(-1.8deg);border:2px solid var(--toner)}
+.hero h1{grid-column:1/7;align-self:center;font-family:var(--disp);font-weight:900;font-size:clamp(46px,7vw,92px);line-height:.88;text-transform:uppercase;margin:14px 0}
+.cutout{display:inline-block;background:var(--toner);color:var(--paper);padding:3px 10px;margin:3px 4px 3px 0;transform:rotate(-2deg)}
+.cutout.inv{background:var(--paper);color:var(--toner);border:4px solid var(--toner);transform:rotate(1.8deg);box-shadow:5px 5px 0 var(--toner)}
+.hero .sub{grid-column:1/7;align-self:end;font-size:13px;line-height:1.65;background:var(--paper);border:2px solid var(--toner);padding:12px 14px;max-width:36em}
+
+.pasteup{grid-column:7/13;grid-row:1/4;align-self:center;position:relative;background:var(--paper);border:4px solid var(--toner);padding:24px 20px;box-shadow:8px 8px 0 var(--toner)}
+.tape{position:absolute;top:-12px;width:72px;height:22px;background:rgba(138,138,134,.45);border:1px solid rgba(8,8,8,.35)}
+.tape.l{left:18px;transform:rotate(-8deg)} .tape.r{right:18px;transform:rotate(7deg)}
+.torn-strip{background:var(--toner);color:var(--paper);padding:12px 14px;clip-path:polygon(0 6%,12% 0,24% 7%,37% 1%,50% 8%,64% 0,77% 6%,89% 1%,100% 7%,100% 94%,88% 100%,74% 93%,61% 100%,47% 92%,34% 99%,20% 93%,8% 100%,0 94%);font-family:var(--disp);font-size:28px;letter-spacing:.04em;text-align:center}
+.ransom-wall{display:flex;flex-wrap:wrap;gap:9px;margin:18px 0;align-items:center}
+.rw{font-family:var(--disp);font-size:24px;padding:4px 9px;background:var(--toner);color:var(--paper);transform:rotate(-2.5deg)}
+.rw.alt{background:var(--paper);color:var(--toner);border:3px solid var(--toner);transform:rotate(2.2deg)}
+.rw.red{background:var(--red);color:var(--paper);transform:rotate(-1.2deg)}
+.halftone-bar{height:20px;margin:14px 0;border-top:3px solid var(--toner);border-bottom:3px solid var(--toner);background:radial-gradient(circle,var(--toner) 2px,transparent 2.4px),var(--grey);background-size:6px 6px}
+.gig-stamp{display:flex;justify-content:space-between;align-items:center;border:3px dashed var(--red);padding:8px 12px;color:var(--red);font-weight:700;font-size:12px;transform:rotate(-1deg)}
+
+.spec{display:grid;grid-template-columns:repeat(12,1fr);border-bottom:4px solid var(--toner)}
+.spec .label{grid-column:1/3;padding:22px 24px;border-right:4px solid var(--toner);background:var(--toner);color:var(--paper);font-size:11px;font-weight:700;text-transform:uppercase;line-height:2}
+.spec .body{grid-column:3/13;padding:20px 24px;background:var(--paper)}
+.tline{display:grid;grid-template-columns:205px 1fr;align-items:center;padding:14px 0;border-bottom:2px dashed var(--toner)}
+.tline:last-child{border-bottom:0}
+.tok{font-size:10px;text-transform:uppercase;font-weight:700;color:var(--red)}
+.m{font-size:11px;color:var(--grey);margin-top:4px;font-weight:700}
+.disp-sample{font-family:var(--disp);text-transform:uppercase;line-height:.95}
+.bodycopy{font-size:13px;line-height:1.65;max-width:40em}
+.xerox-badge{display:inline-block;background:var(--toner);color:var(--paper);padding:6px 12px;font-size:11px;font-weight:700;transform:rotate(1.6deg);box-shadow:4px 4px 0 var(--red)}
+
+.palette{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:4px solid var(--toner)}
+.swatch{min-height:184px;border-right:4px solid var(--toner);display:flex;flex-direction:column}
+.swatch:last-child{border-right:0}
+.swatch .chip{flex:1;border-bottom:4px solid var(--toner)}
+.swatch .meta{padding:13px 16px;font-size:10px;line-height:1.6;background:var(--paper)}
+.swatch .meta b{display:block;font-family:var(--disp);font-size:15px;text-transform:uppercase;margin-bottom:2px}
+
+.components{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:4px solid var(--toner);background:var(--paper)}
+.card{border-right:4px solid var(--toner);padding:22px 24px;min-height:265px}
+.card:last-child{border-right:0}
+.card h3{font-size:11px;text-transform:uppercase;letter-spacing:.08em;background:var(--toner);color:var(--paper);padding:4px 8px;width:max-content;margin-bottom:16px}
+.btn-pile{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.btn{display:inline-block;padding:10px 16px;font-family:var(--disp);font-size:14px;text-transform:uppercase;text-decoration:none;border:3px solid var(--toner)}
+.btn.ink{background:var(--toner);color:var(--paper);transform:rotate(-1.5deg);box-shadow:4px 4px 0 var(--grey)}
+.btn.stamp{background:var(--red);color:var(--paper);transform:rotate(1.5deg);box-shadow:4px 4px 0 var(--toner)}
+.note{font-size:12px;line-height:1.6;margin-top:14px}
+
+.gig-list{border:3px solid var(--toner);background:var(--paper)}
+.gig-row{display:flex;justify-content:space-between;padding:9px 11px;border-bottom:2px solid var(--toner);font-size:11px;font-weight:700}
+.gig-row:last-child{border-bottom:0}
+.gig-row b{color:var(--red)}
+
+.toner-meter{border:3px solid var(--toner);padding:12px;background:var(--paper)}
+.step-tones{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
+.tone-box{height:44px;border:2px solid var(--toner);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700}
+.t-blk{background:var(--toner);color:var(--paper)}
+.t-ht{background:radial-gradient(circle,var(--toner) 1.5px,transparent 2px),var(--grey);background-size:5px 5px;color:var(--paper)}
+.t-pap{background:var(--paper);color:var(--toner)}
+
+.sig{padding:52px 24px;border-bottom:4px solid var(--toner);display:flex;justify-content:center;background:var(--toner)}
+.plate{max-width:740px;width:100%;padding:32px 38px;text-align:center;background:var(--paper);border:4px solid var(--paper);transform:rotate(-.8deg);box-shadow:8px 8px 0 var(--red)}
+.plate h2{font-family:var(--disp);font-size:clamp(34px,5.2vw,64px);text-transform:uppercase;line-height:.92}
+.plate h2 span{background:var(--red);color:var(--paper);padding:0 8px}
+.plate p{margin-top:12px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.12em}
+
+footer{display:grid;grid-template-columns:repeat(4,1fr);font-size:10px;font-weight:700;text-transform:uppercase;background:var(--paper)}
+footer span{padding:14px 20px;border-right:4px solid var(--toner)}
+footer span:last-child{border-right:0}
+
+@media(max-width:900px){
+  nav,.hero,.spec,.palette,.components,footer{grid-template-columns:1fr}
+  .hero .kicker,.hero h1,.hero .sub,.pasteup,.spec .label,.spec .body{grid-column:1/-1;grid-row:auto}
+  .swatch,.card,.spec .label,footer span{border-right:0;border-bottom:4px solid var(--toner)}
+}
+</style>
+</head>
+<body>
+
+<nav><b>ZINE//1979</b><a href="#">Gigs</a><a href="#">Cutouts</a><a href="#">Press</a><a href="#">Tapes</a></nav>
+
+<section class="hero">
+  <div class="kicker">Style 144 · Copy #03 · Over-inked</div>
+  <h1><span class="cutout">Cut-out</span> <span class="cutout inv">Xerox</span> <span class="cutout">rage.</span></h1>
+  <p class="sub">1977–1984 photocopied punk flyer grit: bleached stock, saturated toner cutouts tilted off-axis, coarse halftone bands, and one safety-pin red gig stamp.</p>
+  <div class="pasteup">
+    <div class="tape l"></div><div class="tape r"></div>
+    <div class="torn-strip">NO FUTURE // LIVE TONIGHT</div>
+    <div class="ransom-wall"><span class="rw">03</span><span class="rw alt">CHORDS</span><span class="rw red">ONLY</span><span class="rw">21:00</span><span class="rw alt">ROXY</span></div>
+    <div class="halftone-bar"></div>
+    <div class="gig-stamp"><span>ALL AGES · £2 AT DOOR</span><span>NO PHOTOGRAPHY</span></div>
+  </div>
+</section>
+
+<section class="spec">
+  <div class="label">Typography<br>Ransom Cutouts<br>+ Typewriter<br><br>±2deg Tilt<br>4px Toner Rule</div>
+  <div class="body">
+    <div class="tline"><div><div class="tok">ransom / impact</div><div class="m">inverted · −2deg skew</div></div><div class="disp-sample" style="font-size:46px"><span class="cutout">OVER-INKED 1979</span></div></div>
+    <div class="tline"><div><div class="tok">stamp / red</div><div class="m">dashed rule · +2deg</div></div><div class="disp-sample" style="font-size:28px;color:var(--red)">DOORS 20:30 · £2 CHEAP</div></div>
+    <div class="tline"><div><div class="tok">courier / raw</div><div class="m">mono · 1.65 leading</div></div><div><p class="bodycopy">Photocopy generation loss replaces soft gradients with hard toner binaries and 6px dot halftones. Masking tape, scissors, and rubber stamps do all the layout work.</p></div></div>
+    <div class="tline"><div><div class="tok">pasteup / badge</div><div class="m">4px red offset</div></div><div><span class="xerox-badge">3RD GEN XEROX · NO POLISH</span></div></div>
+  </div>
+</section>
+
+<section class="palette">
+  <div class="swatch"><div class="chip" style="background:var(--paper)"></div><div class="meta"><b>Xerox Paper</b>#F4F3EE · Slightly aged cheap photocopy stock</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--toner)"></div><div class="meta"><b>Toner Black</b>#080808 · Saturated over-inked black blocks and type</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--grey)"></div><div class="meta"><b>Toner Grey</b>#8A8A86 · Photocopied halftone grain and midtones</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--red)"></div><div class="meta"><b>Safety Pin Red</b>#D91E18 · Single raw marker slash / gig-date stamp</div></div>
+</section>
+
+<section class="components">
+  <div class="card">
+    <h3>Flyer actions</h3>
+    <div class="btn-pile"><a class="btn ink" href="#">Print 500 Copies</a><a class="btn stamp" href="#">Get On Door List</a></div>
+    <p class="note">Hard 4px offset shadows and rotated paste-up cutouts resist sterile digital symmetry.</p>
+  </div>
+  <div class="card">
+    <h3>Typewriter gig dates</h3>
+    <div class="gig-list">
+      <div class="gig-row"><span>FRI 14 · THE ROXY</span><b>21:00</b></div>
+      <div class="gig-row"><span>SAT 15 · HOPE &amp; ANCHOR</span><b>20:30</b></div>
+      <div class="gig-row"><span>SUN 16 · VORTEX CLUB</span><b>19:45</b></div>
+      <div class="gig-row"><span>TUE 18 · BASEMENT 4</span><b>22:00</b></div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Toner contrast curve</h3>
+    <div class="toner-meter">
+      <div class="step-tones"><div class="tone-box t-blk">100% INK</div><div class="tone-box t-ht">50% DOTS</div><div class="tone-box t-pap">STOCK</div></div>
+      <div class="halftone-bar" style="margin:0"></div>
+    </div>
+    <p class="note">Three-step photocopy tone breakdown: saturated toner, halftone dot grain, raw paper.</p>
+  </div>
+</section>
+
+<section class="sig"><div class="plate"><h2>Paste it. <span>Copy it.</span></h2><p>Style 144 · Punk Xerox Flyer · 3rd Generation Toner</p></div></section>
+
+<footer><span>Style 144 — Punk Xerox Flyer</span><span>Ransom Cutouts · Courier</span><span>4 tokens · halftone grain</span><span>Self-contained · no JS</span></footer>
+
+</body>
+</html>

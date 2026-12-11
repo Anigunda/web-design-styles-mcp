@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mexican Talavera Folk — Spec Sheet</title>
+<style>
+:root{
+  --bone:#FBF6EC; --cobalt:#1A4BA6; --marigold:#F2A900; --rose:#D92B6B;
+  --disp:Rockwell,"Clarendon",Georgia,"Times New Roman",serif;
+  --sans:"Avenir Next","Trebuchet MS","Segoe UI",Helvetica,Arial,sans-serif;
+  --mono:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--bone)}
+body{font-family:var(--sans);color:var(--cobalt);background:linear-gradient(135deg,rgba(242,169,0,.07) 25%,transparent 25%) 0 0/28px 28px,linear-gradient(225deg,rgba(217,43,107,.05) 25%,transparent 25%) 0 0/28px 28px,var(--bone);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+.tile-band{height:14px;border-bottom:3px solid var(--cobalt);background:repeating-linear-gradient(90deg,var(--cobalt) 0 18px,var(--marigold) 18px 36px,var(--rose) 36px 54px,var(--bone) 54px 72px)}
+nav{display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr 1fr;align-items:center;padding:16px 26px;background:var(--bone);border-bottom:3px solid var(--cobalt)}
+nav b{font-family:var(--disp);font-size:20px;font-weight:700;letter-spacing:-.02em;display:inline-flex;align-items:center;gap:10px}
+nav b::before{content:"";width:14px;height:14px;background:var(--marigold);border:2px solid var(--cobalt);transform:rotate(45deg);box-shadow:2px 2px 0 var(--rose)}
+nav b span{color:var(--rose)}
+nav a{color:var(--cobalt);text-decoration:none;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.11em}
+nav a:hover{color:var(--rose)}
+
+.hero{display:grid;grid-template-columns:repeat(12,1fr);gap:22px;padding:36px 26px 40px;border-bottom:3px solid var(--cobalt);min-height:460px;align-items:center}
+.hero .kicker{grid-column:1/8;align-self:start;width:max-content;padding:6px 14px;background:var(--rose);color:var(--bone);border:3px solid var(--cobalt);box-shadow:4px 4px 0 var(--marigold);font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.hero h1{grid-column:1/8;font-family:var(--disp);font-weight:700;font-size:clamp(44px,6.8vw,90px);line-height:.94;letter-spacing:-.02em;color:var(--cobalt);text-shadow:4px 4px 0 var(--marigold)}
+.hero h1 em{font-style:normal;color:var(--rose);text-shadow:3px 3px 0 var(--cobalt)}
+.hero .sub{grid-column:1/7;align-self:end;font-size:15px;line-height:1.68;color:var(--cobalt);background:var(--bone);padding:14px 16px;border:3px solid var(--cobalt);box-shadow:4px 4px 0 var(--marigold)}
+
+.medallion-frame{grid-column:8/13;grid-row:1/4;background:var(--bone);border:3px solid var(--cobalt);box-shadow:6px 6px 0 var(--marigold);padding:22px;display:flex;flex-direction:column;align-items:center;gap:16px}
+.medallion-top{width:100%;display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;border-bottom:2px solid var(--cobalt);padding-bottom:8px}
+.medallion-stage{position:relative;width:248px;height:248px;border-radius:50%;border:3px solid var(--cobalt);background:repeating-conic-gradient(from 0deg,var(--cobalt) 0deg 15deg,var(--bone) 15deg 30deg,var(--marigold) 30deg 45deg);display:grid;place-items:center;box-shadow:inset 0 0 0 8px var(--bone),0 0 0 4px var(--rose)}
+.star-a,.star-b{position:absolute;width:166px;height:166px;border:3px solid var(--cobalt)}
+.star-a{background:var(--marigold);box-shadow:inset 0 0 0 10px var(--bone)}
+.star-b{background:var(--rose);transform:rotate(45deg);box-shadow:inset 0 0 0 10px var(--cobalt)}
+.petal-ring{position:relative;z-index:2;width:104px;height:104px;border-radius:50%;background:radial-gradient(circle at 50% 0,var(--rose) 14px,transparent 15px),radial-gradient(circle at 100% 50%,var(--rose) 14px,transparent 15px),radial-gradient(circle at 50% 100%,var(--rose) 14px,transparent 15px),radial-gradient(circle at 0 50%,var(--rose) 14px,transparent 15px),var(--bone);border:3px solid var(--cobalt);display:grid;place-items:center}
+.petal-core{width:46px;height:46px;border-radius:50%;background:var(--marigold);border:3px solid var(--cobalt);box-shadow:inset 0 0 0 7px var(--bone),inset 0 0 0 11px var(--cobalt)}
+.medallion-foot{width:100%;display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:10px;font-weight:700;padding-top:8px;border-top:2px solid var(--cobalt)}
+.medallion-foot span{padding:3px 8px;background:var(--marigold);border:2px solid var(--cobalt)}
+
+.spec{display:grid;grid-template-columns:repeat(12,1fr);border-bottom:3px solid var(--cobalt)}
+.spec .label{grid-column:1/3;padding:24px;border-right:3px solid var(--cobalt);background:var(--cobalt);color:var(--bone);font-family:var(--mono);font-size:10px;line-height:2;text-transform:uppercase;letter-spacing:.12em}
+.spec .body{grid-column:3/13;padding:18px 26px;background:var(--bone)}
+.tline{display:grid;grid-template-columns:200px 1fr;align-items:center;padding:16px 0;border-bottom:2px dashed rgba(26,75,166,.35)}
+.tline:last-child{border-bottom:0}
+.tok{font-family:var(--mono);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--rose)}
+.m{font-size:11px;color:var(--cobalt);margin-top:4px;opacity:.85}
+.disp-sample{font-family:var(--disp);font-weight:700;line-height:1;color:var(--cobalt)}
+.bodycopy{font-size:14px;line-height:1.68;max-width:40em}
+.talavera-tag{display:inline-flex;align-items:center;gap:10px;padding:7px 14px;background:var(--marigold);border:3px solid var(--cobalt);box-shadow:3px 3px 0 var(--rose);font-family:var(--mono);font-size:11px;font-weight:700;text-transform:uppercase}
+.talavera-tag i{width:9px;height:9px;background:var(--rose);border:2px solid var(--cobalt);transform:rotate(45deg)}
+
+.palette{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:3px solid var(--cobalt)}
+.swatch{min-height:186px;border-right:3px solid var(--cobalt);display:flex;flex-direction:column;background:var(--bone)}
+.swatch:last-child{border-right:0}
+.swatch .chip{flex:1;border-bottom:3px solid var(--cobalt)}
+.swatch .meta{padding:14px 16px;font-family:var(--mono);font-size:10px;line-height:1.65;color:var(--cobalt)}
+.swatch .meta b{display:block;font-family:var(--disp);font-size:15px;margin-bottom:2px}
+
+.components{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:3px solid var(--cobalt)}
+.card{border-right:3px solid var(--cobalt);padding:24px;min-height:268px;background:var(--bone)}
+.card:last-child{border-right:0}
+.card h3{font-family:var(--mono);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--rose);margin-bottom:16px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;background:var(--marigold);color:var(--cobalt);border:3px solid var(--cobalt);box-shadow:4px 4px 0 var(--cobalt);font-family:var(--sans);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;text-decoration:none}
+.btn.rose{background:var(--rose);color:var(--bone);box-shadow:4px 4px 0 var(--marigold)}
+.meta{font-size:12px;line-height:1.65;margin-top:14px}
+
+.flight-board{border:3px solid var(--cobalt);box-shadow:4px 4px 0 var(--marigold);background:var(--bone)}
+.flight-row{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-bottom:2px solid var(--cobalt);font-size:12px;font-weight:700}
+.flight-row:last-child{border-bottom:0}
+.flight-row em{font-style:normal;font-family:var(--mono);font-size:10px;padding:2px 7px;background:var(--rose);color:var(--bone);border:2px solid var(--cobalt)}
+
+.kiln-panel{border:3px solid var(--cobalt);box-shadow:4px 4px 0 var(--rose);padding:14px;background:var(--bone)}
+.tile-mosaic{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
+.tile-mosaic i{display:block;height:28px;border:2px solid var(--cobalt)}
+.tile-mosaic i:nth-child(odd){background:var(--marigold)}
+.tile-mosaic i:nth-child(even){background:var(--cobalt)}
+.tile-mosaic i:nth-child(3n){background:var(--rose)}
+.kiln-stat{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--mono);font-size:11px;font-weight:700}
+.kiln-stat strong{font-family:var(--disp);font-size:24px;color:var(--cobalt)}
+
+.sig{padding:54px 26px;border-bottom:3px solid var(--cobalt);display:flex;justify-content:center;background:repeating-linear-gradient(90deg,rgba(26,75,166,.08) 0 24px,rgba(242,169,0,.1) 24px 48px),var(--cobalt)}
+.plate{max-width:740px;width:100%;background:var(--bone);border:3px solid var(--cobalt);box-shadow:8px 8px 0 var(--marigold);padding:36px 42px;text-align:center}
+.plate h2{font-family:var(--disp);font-weight:700;font-size:clamp(32px,4.8vw,58px);line-height:1.02;color:var(--cobalt)}
+.plate h2 span{color:var(--rose)}
+.plate p{margin-top:12px;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+
+footer{display:grid;grid-template-columns:repeat(4,1fr);font-family:var(--mono);font-size:11px;font-weight:700;background:var(--bone)}
+footer span{padding:14px 20px;border-right:3px solid var(--cobalt)}
+footer span:last-child{border-right:0}
+</style>
+</head>
+<body>
+
+<div class="tile-band"></div>
+<nav><b>CASA<span>TALAVERA</span></b><a href="#">Tiles</a><a href="#">Mezcaleria</a><a href="#">Fiesta</a><a href="#">Kiln Notes</a></nav>
+
+<section class="hero">
+  <div class="kicker">Showcase · Style 121 — Mexican Talavera Folk</div>
+  <h1>Glazed sun,<br>cobalt <em>bloom.</em></h1>
+  <p class="sub">Vibrant Puebla Talavera ceramic folk aesthetic blending warm bone stucco with joyful bursts of cobalt blue, marigold yellow, and cochineal pink.</p>
+  <div class="medallion-frame"><div class="medallion-top"><span>PUEBLA · LOT 121</span><span>HAND-GLAZED</span></div><div class="medallion-stage"><div class="star-a"></div><div class="star-b"></div><div class="petal-ring"><div class="petal-core"></div></div></div><div class="medallion-foot"><b>8-POINT ROSETTE</b><span>1,040°C KILN</span></div></div>
+</section>
+
+<section class="spec">
+  <div class="label">Typography<br>Rockwell 700<br>+ Energetic Sans<br><br>3px Cobalt<br>4px Marigold</div>
+  <div class="body">
+    <div class="tline"><div><div class="tok">display / slab 700</div><div class="m">Rockwell · folk weight</div></div><div class="disp-sample" style="font-size:50px">Puebla Artisan</div></div>
+    <div class="tline"><div><div class="tok">headline / festivo</div><div class="m">ceramic bold · joyful</div></div><div class="disp-sample" style="font-size:29px;color:var(--rose)">Hand-Painted Majolica Craft</div></div>
+    <div class="tline"><div><div class="tok">body / 15px</div><div class="m">1.68 leading · bone stucco</div></div><div><p class="bodycopy">High-saturation cobalt, marigold, and cochineal glazes stay grounded by generous sun-lit bone stucco and crisp 3px solid ink borders.</p></div></div>
+    <div class="tline"><div><div class="tok">badge / rosette</div><div class="m">rotated diamond · 3px rule</div></div><div><span class="talavera-tag"><i></i>Taller Puebla · 1894</span></div></div>
+  </div>
+</section>
+
+<section class="palette">
+  <div class="swatch"><div class="chip" style="background:var(--bone)"></div><div class="meta"><b>Bone Stucco</b>#FBF6EC · Warm sun-lit Puebla wall canvas</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--cobalt)"></div><div class="meta"><b>Talavera Cobalt</b>#1A4BA6 · Bold folk borders, headlines, and structure</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--marigold)"></div><div class="meta"><b>Marigold Sun</b>#F2A900 · Festive accents, star motifs, and primary CTAs</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--rose)"></div><div class="meta"><b>Cochineal Rose</b>#D92B6B · Secondary petal badges and lively highlights</div></div>
+</section>
+
+<section class="components">
+  <div class="card"><h3>Fiesta actions</h3><p><a class="btn" href="#">Reserve Table</a></p><p style="margin-top:12px"><a class="btn rose" href="#">Explore Tiles</a></p><p class="meta">3px solid cobalt outlines with crisp 4px marigold and cobalt hard offset shadows.</p></div>
+  <div class="card"><h3>Mezcaleria tasting flights</h3><div class="flight-board"><div class="flight-row"><span>Tobalá Silvestre · Oaxaca</span><em>$18</em></div><div class="flight-row"><span>Espadín Capón · Clay</span><em>$14</em></div><div class="flight-row"><span>Tepeztate · Copita Pair</span><em>$22</em></div></div><p class="meta">Stepped cobalt menu rows paired with cochineal clay-cup badges.</p></div>
+  <div class="card"><h3>Kiln tile mosaic</h3><div class="kiln-panel"><div class="tile-mosaic"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="kiln-stat"><span>GLAZE FIRING</span><strong>1,040°C</strong></div></div><p class="meta">Alternating cobalt, marigold, and cochineal mosaic chips framed in 3px ceramic lines.</p></div>
+</section>
+
+<section class="sig">
+  <div class="plate"><h2>Earth fired in <span>living color.</span></h2><p>Style 121 · Puebla Talavera · Bone Stucco &amp; Cobalt</p></div>
+</section>
+
+<footer>
+  <span>Style 121 — Mexican Talavera Folk</span><span>Rockwell · Mono Catalog</span><span>4 tokens · 3px cobalt</span><span>Self-contained · no JS</span>
+</footer>
+
+</body>
+</html>

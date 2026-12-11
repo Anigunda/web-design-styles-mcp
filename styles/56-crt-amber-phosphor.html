@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CRT Amber Phosphor — Spec Sheet</title>
+<style>
+:root{
+  --void:#0D0904; --amber:#FFB000; --ember:#8F5A00; --cream:#FFE29A;
+  --disp:"SF Mono",Menlo,Consolas,"Courier New",monospace;
+  --sans:"SF Mono",Menlo,Consolas,"Courier New",monospace;
+  --mono:"SF Mono",Menlo,Consolas,"Courier New",monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--void)}
+body{font-family:var(--mono);color:var(--amber);background:
+  repeating-linear-gradient(0deg,rgba(255,176,0,.045) 0 1px,transparent 1px 3px),
+  radial-gradient(ellipse at 50% 35%,rgba(255,176,0,.09),transparent 65%),var(--void);
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;text-shadow:0 0 6px rgba(255,176,0,.35)}
+
+nav{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1fr;align-items:center;padding:14px 22px;border-bottom:1px solid var(--ember);font-size:11px;text-transform:uppercase;letter-spacing:.12em}
+nav b{color:var(--cream);font-size:13px;letter-spacing:.14em}
+nav a{color:var(--ember);text-decoration:none}
+nav a:hover{color:var(--cream)}
+
+.hero{position:relative;display:grid;grid-template-columns:repeat(12,1fr);gap:18px;padding:28px 22px 34px;border-bottom:1px solid var(--ember);min-height:440px}
+.hero .kicker{grid-column:1/7;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--cream)}
+.hero h1{grid-column:1/7;align-self:center;font-size:clamp(40px,6.2vw,84px);line-height:.94;letter-spacing:-.02em;text-transform:uppercase;color:var(--amber)}
+.hero h1 em{font-style:normal;background:var(--amber);color:var(--void);padding:0 8px;text-shadow:none}
+.hero .sub{grid-column:1/7;align-self:end;font-size:13px;line-height:1.7;color:var(--cream);max-width:36em}
+
+.crt-bezel{grid-column:7/13;grid-row:1/4;align-self:center;border:2px solid var(--ember);border-radius:22px;padding:16px;background:
+  repeating-linear-gradient(0deg,rgba(255,176,0,.08) 0 1px,transparent 1px 2px),
+  radial-gradient(circle at 50% 50%,rgba(255,176,0,.12),rgba(13,9,4,.96) 78%);
+  box-shadow:inset 0 0 36px rgba(255,176,0,.14),0 0 24px rgba(255,176,0,.08)}
+.crt-bar{background:var(--amber);color:var(--void);padding:5px 10px;font-size:11px;font-weight:700;letter-spacing:.12em;display:flex;justify-content:space-between;text-shadow:none}
+.crt-screen{padding:14px 4px 6px;font-size:12px;line-height:1.75}
+.crt-screen .dim{color:var(--ember)}
+.crt-screen .hot{color:var(--cream)}
+.cursor{display:inline-block;width:9px;height:14px;background:var(--amber);vertical-align:middle;margin-left:4px;box-shadow:0 0 8px var(--amber)}
+
+.spec{display:grid;grid-template-columns:repeat(12,1fr);border-bottom:1px solid var(--ember)}
+.spec .label{grid-column:1/3;padding:22px;border-right:1px solid var(--ember);font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--ember);line-height:2}
+.spec .body{grid-column:3/13;padding:20px 24px}
+.tline{display:grid;grid-template-columns:190px 1fr;align-items:center;padding:14px 0;border-bottom:1px solid rgba(143,90,0,.45)}
+.tline:last-child{border-bottom:0}
+.tok{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--cream)}
+.m{font-size:11px;color:var(--ember);margin-top:4px;text-shadow:none}
+.bodycopy{font-size:13px;line-height:1.7;color:var(--cream);max-width:38em}
+.inv-pill{display:inline-block;background:var(--amber);color:var(--void);padding:5px 12px;font-size:11px;font-weight:700;letter-spacing:.12em;text-shadow:none}
+
+.palette{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--ember)}
+.swatch{min-height:178px;border-right:1px solid var(--ember);display:flex;flex-direction:column}
+.swatch:last-child{border-right:0}
+.swatch .chip{flex:1;border-bottom:1px solid var(--ember)}
+.swatch .meta{padding:12px 15px;font-size:10px;color:var(--ember);line-height:1.6;text-shadow:none}
+.swatch .meta b{display:block;font-size:12px;color:var(--cream);margin-bottom:2px}
+
+.components{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--ember)}
+.card{border-right:1px solid var(--ember);padding:22px;min-height:255px}
+.card:last-child{border-right:0}
+.card h3{font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:var(--ember);margin-bottom:16px;text-shadow:none}
+.btn{display:inline-block;background:var(--amber);color:var(--void);padding:10px 18px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;text-shadow:none}
+.btn.alt{background:transparent;color:var(--amber);border:1px solid var(--amber)}
+.meta{font-size:11px;line-height:1.65;color:var(--ember);margin-top:14px;text-shadow:none}
+.tbl{border:1px solid var(--ember);font-size:11px}
+.tbl-row{display:grid;grid-template-columns:1fr 1fr 56px;padding:7px 10px;border-bottom:1px solid rgba(143,90,0,.45)}
+.tbl-row:last-child{border-bottom:0}
+.tbl-row.head{background:var(--amber);color:var(--void);font-weight:700;text-shadow:none}
+.ladder{display:flex;gap:5px;align-items:flex-end;height:64px;padding:12px;border:1px solid var(--ember)}
+.ladder i{flex:1;background:var(--ember);display:block}
+.ladder i.lit{background:var(--amber);box-shadow:0 0 8px rgba(255,176,0,.5)}
+.ladder i.peak{background:var(--cream);box-shadow:0 0 10px var(--cream)}
+
+.sig{border-bottom:1px solid var(--ember);padding:54px 22px;display:flex;justify-content:center}
+.plate{border:2px solid var(--amber);border-radius:22px;padding:30px 44px;text-align:center;background:
+  repeating-linear-gradient(0deg,rgba(255,176,0,.05) 0 1px,transparent 1px 2px),rgba(13,9,4,.95);
+  box-shadow:inset 0 0 28px rgba(255,176,0,.14)}
+.plate h2{font-size:clamp(28px,4.5vw,52px);letter-spacing:.04em;text-transform:uppercase;color:var(--cream)}
+.plate p{margin-top:12px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ember)}
+
+footer{display:grid;grid-template-columns:repeat(4,1fr);font-size:10px;color:var(--ember);text-shadow:none}
+footer span{padding:14px 22px;border-right:1px solid var(--ember);text-transform:uppercase;letter-spacing:.06em}
+footer span:last-child{border-right:0}
+</style>
+</head>
+<body>
+
+<nav><b>[P3-TERM//84]</b><a href="#">01:BOOT</a><a href="#">02:MEM</a><a href="#">03:IO</a><a href="#">04:TTY</a></nav>
+
+<section class="hero">
+  <div class="kicker">Showcase · Style 56 — CRT Amber Phosphor</div>
+  <h1>WARM P3<br>PHOSPHOR<br><em>BEAM.</em></h1>
+  <p class="sub">1980s monochrome P3 cathode-ray terminal: smoked glass, 2px horizontal scanlines, inverted amber bars, and warm phosphor bloom.</p>
+  <div class="crt-bezel">
+    <div class="crt-bar"><span>TERMINAL 01 // P3-AMBER</span><span>9600 BAUD</span></div>
+    <div class="crt-screen">
+      <div class="dim">----------------------------------------</div>
+      <div class="hot">POST CHECK ........ PASS [640K OK]</div>
+      <div>PHOSPHOR DECAY .... P3 LONG PERSISTENCE</div>
+      <div>SCANLINE PITCH .... 2PX HORIZONTAL</div>
+      <div class="dim">----------------------------------------</div>
+      <div>&gt; LOAD SPEC_SHEET.BIN</div>
+      <div class="hot">&gt; READY<span class="cursor"></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="spec">
+  <div class="label">Typography<br>100% Monospace<br>P3 Glow Halo<br><br>Zero blue/green<br>2px scanlines</div>
+  <div class="body">
+    <div class="tline"><div><div class="tok">display / mono</div><div class="m">uppercase · tight</div></div><div style="font-size:48px;font-weight:700;color:var(--cream)">TTY-04</div></div>
+    <div class="tline"><div><div class="tok">headline / invert</div><div class="m">solid #FFB000 bar</div></div><div><span class="inv-pill">SYSTEM MONITOR ONLINE</span></div></div>
+    <div class="tline"><div><div class="tok">body / 80-col</div><div class="m">13px · amber glow</div></div><div><p class="bodycopy">Strictly warm monochrome amber across every pixel. Use 22px curved glass bezels for the monitor shell and crisp 0px grids inside data tables.</p></div></div>
+    <div class="tline"><div><div class="tok">cursor / block</div><div class="m">solid phosphor cell</div></div><div><span>A:\SPEC&gt; RUN TELEMETRY<span class="cursor"></span></span></div></div>
+  </div>
+</section>
+
+<section class="palette">
+  <div class="swatch"><div class="chip" style="background:var(--void)"></div><div class="meta"><b>Cathode Void</b>#0D0904 · unlit glass</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--amber)"></div><div class="meta"><b>Amber Phosphor</b>#FFB000 · primary beam</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--ember)"></div><div class="meta"><b>Ember Dim</b>#8F5A00 · grid afterglow</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--cream)"></div><div class="meta"><b>Warm Cream</b>#FFE29A · peak highlight</div></div>
+</section>
+
+<section class="components">
+  <div class="card">
+    <h3>Terminal keys</h3>
+    <p><a class="btn" href="#">[ EXECUTE ]</a></p>
+    <p style="margin-top:12px"><a class="btn alt" href="#">[ DUMP HEX ]</a></p>
+    <p class="meta">0px terminal actions: inverted solid amber fill for primary execution, 1px hairline for secondary commands.</p>
+  </div>
+  <div class="card">
+    <h3>0px data register</h3>
+    <div class="tbl">
+      <div class="tbl-row head"><span>ADDR</span><span>VECTOR</span><span>STAT</span></div>
+      <div class="tbl-row"><span>0x4F00</span><span>IRQ-04</span><span>OK</span></div>
+      <div class="tbl-row"><span>0x4F10</span><span>DMA-01</span><span>OK</span></div>
+      <div class="tbl-row"><span>0x4F20</span><span>TTY-00</span><span>RUN</span></div>
+    </div>
+    <p class="meta">Zero rounded corners inside tabular register dumps.</p>
+  </div>
+  <div class="card">
+    <h3>Beam intensity</h3>
+    <div class="ladder">
+      <i class="lit" style="height:28%"></i><i class="lit" style="height:44%"></i><i class="lit" style="height:60%"></i>
+      <i class="lit" style="height:76%"></i><i class="peak" style="height:95%"></i><i style="height:50%"></i>
+    </div>
+    <p class="meta">Warm cream marks peak phosphor saturation; ember dim marks unlit decay.</p>
+  </div>
+</section>
+
+<section class="sig">
+  <div class="plate"><h2>END OF TRANSMISSION<span class="cursor"></span></h2><p>P3 Amber · Curved Glass · 2px Scanlines</p></div>
+</section>
+
+<footer>
+  <span>Style 56 — CRT Amber Phosphor</span><span>100% Fixed-Width Mono</span><span>4 tokens · warm P3</span><span>Self-contained · no JS</span>
+</footer>
+
+</body>
+</html>

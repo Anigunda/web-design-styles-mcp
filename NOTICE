@@ -1,0 +1,14 @@
+Web Design Styles MCP
+Copyright (c) 2026 Anil Goud Gunda
+
+This repository contains:
+  - MIT-licensed code: the MCP server, the catalog build tool, and the
+    catalog integrity check.
+  - MIT-licensed content: all 200 bespoke design styles in styles/ (01–200), including
+    their reference HTML/CSS blueprints, Tailwind v4 tokens, and SVG
+    preview schematics.
+
+Everything in this repository is open source under the MIT License.
+
+The REST of this project's trademarks and brand names ("Web Design Styles
+MCP", the Live Showcase URL, and related names) belong to Anil Goud Gunda.

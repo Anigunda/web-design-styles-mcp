@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Editorial Broadsheet — Spec Sheet</title>
+<style>
+:root{
+  --newsprint:#F2EDDE; --sepia:#9A7B4F; --forest:#1E6A4B; --carbon:#1C1B18;
+  --paper:#F8F4E8;
+  --disp:"Playfair Display","Iowan Old Style","Times New Roman",Georgia,serif;
+  --serif:"Iowan Old Style","Palatino Linotype",Georgia,"Times New Roman",serif;
+  --sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:"SF Mono",Menlo,Consolas,"Courier New",monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--newsprint)}
+body{font-family:var(--serif);color:var(--carbon);background:var(--newsprint);-webkit-font-smoothing:antialiased;overflow-x:hidden;margin:0 5%;border-left:1px solid var(--carbon);border-right:1px solid var(--carbon)}
+
+nav{display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr 1fr;align-items:center;padding:12px 20px;border-bottom:4px double var(--carbon);font-family:var(--sans);font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+nav b{font-family:var(--disp);font-weight:900;font-size:18px;letter-spacing:-.01em;text-transform:none}
+nav a{color:var(--forest);text-decoration:none;font-weight:700}
+nav a:hover{color:var(--sepia)}
+
+.hero{padding:20px 22px 26px;border-bottom:4px double var(--carbon)}
+.masthead{border-top:2px solid var(--carbon);border-bottom:4px double var(--carbon);padding:10px 0;display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--sepia);margin-bottom:18px}
+.masthead strong{color:var(--forest)}
+.hero .kicker{font-family:var(--sans);font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--forest)}
+.hero-grid{display:grid;grid-template-columns:8fr 4fr;gap:24px;margin-top:10px;align-items:start}
+.hero h1{font-family:var(--disp);font-weight:900;font-size:clamp(46px,7.2vw,100px);line-height:.94;letter-spacing:-.03em;color:var(--carbon)}
+.hero .sub{font-size:16px;font-style:italic;line-height:1.55;color:#3A3730;margin-top:14px;border-top:1px solid var(--carbon);padding-top:12px}
+.lead-cols{border-left:1px solid var(--carbon);padding-left:20px}
+.lead-cols .edition{font-family:var(--sans);font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--forest);margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--sepia)}
+.lead-cols .cols{column-count:2;column-gap:16px;column-rule:1px solid var(--sepia);font-size:12px;line-height:1.65;text-align:justify}
+.lead-cols .cols p::first-letter{font-family:var(--disp);font-weight:900;font-size:26px;float:left;line-height:.85;padding-right:5px;color:var(--carbon)}
+
+.spec{display:grid;grid-template-columns:repeat(12,1fr);border-bottom:4px double var(--carbon)}
+.spec .label{grid-column:1/3;padding:22px;border-right:1px solid var(--carbon);font-family:var(--sans);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;line-height:2;color:var(--forest)}
+.spec .body{grid-column:3/13;padding:18px 24px}
+.tline{display:grid;grid-template-columns:180px 1fr;align-items:center;padding:13px 0;border-bottom:1px solid rgba(28,27,24,.22)}
+.tline:last-child{border-bottom:0}
+.tok{font-family:var(--sans);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--forest)}
+.m{font-family:var(--mono);font-size:10px;color:var(--sepia);margin-top:4px}
+.disp{font-family:var(--disp);font-weight:900;line-height:1;letter-spacing:-.02em}
+.bodycopy{font-size:14px;line-height:1.68;color:var(--carbon);max-width:40em}
+.rubric{display:inline-block;border:1px solid var(--forest);padding:4px 10px;font-family:var(--sans);font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--forest);background:var(--paper)}
+
+.palette{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:4px double var(--carbon)}
+.swatch{min-height:170px;border-right:1px solid var(--carbon);display:flex;flex-direction:column}
+.swatch:last-child{border-right:0}
+.swatch .chip{flex:1;border-bottom:1px solid var(--carbon)}
+.swatch .meta{padding:12px 14px;font-family:var(--mono);font-size:10px;color:var(--sepia);background:var(--paper)}
+.swatch .meta b{display:block;font-family:var(--disp);font-size:15px;color:var(--carbon);margin-bottom:2px}
+
+.components{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:4px double var(--carbon)}
+.card{border-right:1px solid var(--carbon);padding:22px;min-height:250px}
+.card:last-child{border-right:0}
+.card h3{font-family:var(--sans);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--forest);margin-bottom:14px;padding-bottom:6px;border-bottom:1px solid var(--carbon)}
+.excerpt{border-top:2px solid var(--carbon);border-bottom:2px solid var(--carbon);padding:12px 0;font-size:18px;font-style:italic;line-height:1.4;color:var(--carbon)}
+.excerpt cite{display:block;margin-top:8px;font-style:normal;font-family:var(--sans);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--sepia)}
+.wire{column-count:2;column-gap:16px;column-rule:1px solid var(--sepia);font-size:12px;line-height:1.6}
+.btn{display:inline-block;padding:9px 18px;border:1px solid var(--carbon);border-radius:1px;background:var(--carbon);color:var(--newsprint);font-family:var(--sans);font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;text-decoration:none}
+.btn.alt{background:var(--forest);border-color:var(--forest);margin-left:8px}
+.index-row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(28,27,24,.2);font-size:12px}
+.index-row span:last-child{font-family:var(--mono);font-size:10px;color:var(--sepia)}
+.meta-note{font-size:12px;line-height:1.6;color:#46423A;margin-top:12px}
+
+.sig{padding:48px 24px;display:flex;justify-content:center;border-bottom:4px double var(--carbon);background:var(--paper)}
+.plate{max-width:660px;width:100%;border-top:4px double var(--carbon);border-bottom:4px double var(--carbon);padding:28px 20px;text-align:center}
+.plate h2{font-family:var(--disp);font-weight:900;font-size:clamp(34px,5vw,60px);line-height:1.02;letter-spacing:-.02em}
+.plate p{margin-top:12px;font-family:var(--sans);font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--forest)}
+
+footer{display:grid;grid-template-columns:repeat(4,1fr);font-family:var(--mono);font-size:10px;color:var(--carbon)}
+footer span{padding:13px 16px;border-right:1px solid var(--carbon);letter-spacing:.03em}
+footer span:last-child{border-right:0}
+</style>
+</head>
+<body>
+
+<nav><b>The Daily Ledger</b><a href="#">Front</a><a href="#">Dispatches</a><a href="#">Opinion</a><a href="#">Archive</a></nav>
+
+<section class="hero">
+  <div class="masthead"><span>Vol. XCIV · No. 12</span><strong>Final City Edition</strong><span>Price · Two Cents</span></div>
+  <div class="kicker">Showcase · Style 40 — Editorial Broadsheet</div>
+  <div class="hero-grid">
+    <div>
+      <h1>All the news,<br>set in strict<br>lead columns.</h1>
+      <p class="sub">Warm newsprint, hairline vertical column rules, forest-green rubrics, and an unyielding serif masthead built for longform dispatches.</p>
+    </div>
+    <div class="lead-cols">
+      <div class="edition">Dispatch · Page A1</div>
+      <div class="cols">
+        <p>Typographic order begins with the measure. Narrow columns bound by crisp one-point rules let dense prose breathe without ornament or shadow.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="spec">
+  <div class="label">Typography<br>Masthead 900<br>+ Dense Serif<br><br>Hairline Rules<br>0–2px Corners</div>
+  <div class="body">
+    <div class="tline"><div><div class="tok">masthead / 900</div><div class="m">−.03em · double rule</div></div><div class="disp" style="font-size:48px">The Gazette</div></div>
+    <div class="tline"><div><div class="tok">excerpt / italic</div><div class="m">400 · sepia border</div></div><div style="font-size:24px;font-style:italic">“Truth travels in well-leaded columns.”</div></div>
+    <div class="tline"><div><div class="tok">body / column</div><div class="m">14px · line 1.68</div></div><div><p class="bodycopy">Newsprint carries zero drop shadows and zero gradients. Hierarchy comes purely from rule weight, forest-green small caps, and column rhythm.</p></div></div>
+    <div class="tline"><div><div class="tok">section / rubric</div><div class="m">1px forest · uppercase</div></div><div><span class="rubric">Foreign Desk · Wire</span></div></div>
+  </div>
+</section>
+
+<section class="palette">
+  <div class="swatch"><div class="chip" style="background:var(--newsprint)"></div><div class="meta"><b>Newsprint</b>#F2EDDE · ground</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--sepia)"></div><div class="meta"><b>Sepia</b>#9A7B4F · rule</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--forest)"></div><div class="meta"><b>Forest</b>#1E6A4B · rubric</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--carbon)"></div><div class="meta"><b>Carbon</b>#1C1B18 · ink</div></div>
+</section>
+
+<section class="components">
+  <div class="card">
+    <h3>Multi-Column Wire</h3>
+    <div class="wire">Set two narrow measures divided by a single sepia hairline rule for dense briefing notes and market tables.</div>
+    <p class="meta-note">Strict column grid with 1px rules and crisp paper margins.</p>
+  </div>
+  <div class="card">
+    <h3>Pull-Quote Excerpt</h3>
+    <blockquote class="excerpt">“A clear grid turns rapid reporting into permanent record.”<cite>Editorial Board · Sec. B</cite></blockquote>
+    <p class="meta-note">2px carbon rules above and below italic serif excerpts.</p>
+  </div>
+  <div class="card">
+    <h3>Edition Index</h3>
+    <div style="margin-bottom:12px"><a class="btn" href="#">Read Issue</a><a class="btn alt" href="#">Subscribe</a></div>
+    <div class="index-row"><span>A1 · Markets &amp; Trade</span><span>COL. 01</span></div>
+    <div class="index-row"><span>B4 · Letters to Editor</span><span>COL. 04</span></div>
+  </div>
+</section>
+
+<section class="sig">
+  <div class="plate"><h2>Printed to endure<br>the morning train.</h2><p>Newsprint · Forest · Carbon Ink</p></div>
+</section>
+
+<footer>
+  <span>Style 40 — Editorial Broadsheet</span><span>Old-style serif · double rules</span><span>4 tokens · column grid</span><span>Self-contained · no JS</span>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stripe Mesh Luminous — Spec Sheet</title>
+<style>
+:root{
+  --canvas:#F6F9FC; --indigo:#635BFF; --cyan:#00D4FF; --navy:#0A2540;
+  --white:#FFFFFF; --slate:#425466; --muted:#697386; --line:rgba(10,37,64,0.09);
+  --elev:0 12px 32px rgba(10,37,64,0.08),0 2px 6px rgba(10,37,64,0.04);
+  --disp:-apple-system,BlinkMacSystemFont,"Inter","SF Pro Display","Segoe UI",Helvetica,Arial,sans-serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Helvetica,Arial,sans-serif;
+  --mono:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--canvas);color:var(--navy)}
+body{font-family:var(--sans);color:var(--navy);background:var(--canvas);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+nav{position:relative;z-index:4;display:grid;grid-template-columns:1.8fr repeat(4,1fr);align-items:center;padding:15px 28px;border-bottom:1px solid var(--line);background:rgba(246,249,252,0.88)}
+nav b{font-family:var(--disp);font-size:16px;font-weight:800;letter-spacing:-0.03em;display:inline-flex;align-items:center;gap:10px}
+nav b::before{content:"";width:14px;height:14px;border-radius:4px;background:linear-gradient(135deg,var(--indigo),var(--cyan));transform:skewY(-8deg);box-shadow:0 4px 12px rgba(99,91,255,0.38)}
+nav a{color:var(--slate);text-decoration:none;font-size:13px;font-weight:500}
+nav a:hover{color:var(--indigo)}
+.hero{position:relative;display:grid;grid-template-columns:repeat(12,1fr);gap:20px;padding:44px 28px 54px;border-bottom:1px solid var(--line);overflow:hidden;min-height:455px;background:var(--white)}
+.hero::before{content:"";position:absolute;inset:-18% -8% auto -8%;height:78%;transform:skewY(-6deg);transform-origin:0 0;background:radial-gradient(circle at 18% 28%,rgba(0,212,255,0.52),transparent 46%),radial-gradient(circle at 52% 18%,rgba(99,91,255,0.56),transparent 52%),radial-gradient(circle at 84% 42%,rgba(255,107,181,0.34),transparent 48%),linear-gradient(125deg,#ECE9FF,#DCF8FF 48%,#F6F9FC);z-index:0}
+.hero>*{position:relative;z-index:2}
+.hero .kicker{grid-column:1/7;align-self:start;display:inline-flex;align-items:center;gap:8px;width:max-content;padding:6px 13px;border-radius:999px;background:rgba(255,255,255,0.88);border:1px solid rgba(99,91,255,0.22);box-shadow:0 4px 12px rgba(10,37,64,0.06);font-family:var(--mono);font-size:11px;font-weight:600;color:var(--indigo);text-transform:uppercase}
+.hero .kicker i{width:7px;height:7px;border-radius:50%;background:linear-gradient(135deg,var(--indigo),var(--cyan))}
+.hero h1{grid-column:1/7;align-self:center;font-family:var(--disp);font-weight:800;font-size:clamp(42px,5.8vw,74px);line-height:0.98;letter-spacing:-0.035em;margin:14px 0}
+.hero h1 em{font-style:normal;color:var(--indigo)}
+.hero .sub{grid-column:1/6;align-self:end;font-size:15px;line-height:1.65;color:var(--slate);max-width:34em}
+.stage{grid-column:7/13;grid-row:1/4;align-self:center;display:grid;grid-template-columns:1fr 170px;gap:14px;align-items:start}
+.pay{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:0 24px 48px rgba(10,37,64,0.14)}
+.pay-h{display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--line);font-weight:700;font-size:13px}
+.pay-h code{font-family:var(--mono);font-size:18px;font-variant-numeric:tabular-nums}
+.pf{margin-top:9px;padding:8px 11px;border-radius:8px;background:var(--canvas);border:1px solid var(--line);display:flex;justify-content:space-between;font-size:12px;color:var(--slate)}
+.pf code{font-family:var(--mono);font-size:11px;color:var(--navy);font-variant-numeric:tabular-nums}
+.ps{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.pay-go{margin-top:12px;padding:10px 14px;border-radius:999px;background:var(--navy);color:var(--white);font-size:12px;font-weight:600;display:flex;justify-content:space-between}
+.pay-go span:last-child{color:var(--cyan);font-family:var(--mono)}
+.kpis{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+.kpi{background:rgba(255,255,255,0.96);border:1px solid var(--line);border-radius:10px;padding:12px;box-shadow:var(--elev)}
+.kpi small{display:block;font-family:var(--mono);font-size:10px;text-transform:uppercase;color:var(--muted)}
+.kpi strong{display:block;margin-top:3px;font-size:20px;font-weight:800;letter-spacing:-0.03em;font-variant-numeric:tabular-nums}
+.wb{margin-top:8px;height:6px;border-radius:999px;background:var(--canvas);overflow:hidden}
+.wb i{display:block;height:100%;width:84%;border-radius:999px;background:linear-gradient(90deg,var(--indigo),var(--cyan))}
+.spec{display:grid;grid-template-columns:repeat(12,1fr);border-bottom:1px solid var(--line);background:var(--canvas)}
+.spec .label{grid-column:1/3;padding:24px 28px;border-right:1px solid var(--line);font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:var(--indigo);line-height:1.95;font-weight:600}
+.spec .body{grid-column:3/13;padding:20px 28px;background:var(--white)}
+.tline{display:grid;grid-template-columns:200px 1fr;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}
+.tline:last-child{border-bottom:0}
+.tok{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:var(--indigo);font-weight:700}
+.m{font-size:11px;color:var(--muted);margin-top:4px}
+.ds{font-family:var(--disp);font-weight:800;letter-spacing:-0.03em;line-height:1.05}
+.bc{font-size:14px;line-height:1.66;color:var(--slate);max-width:40em}
+.sc{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:var(--canvas);border:1px solid var(--line);font-family:var(--mono);font-size:11px}
+.sc i{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 3px rgba(0,212,255,0.22)}
+.palette{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line);background:var(--white)}
+.swatch{min-height:178px;border-right:1px solid var(--line);display:flex;flex-direction:column}
+.swatch:last-child{border-right:0}
+.swatch .chip{flex:1;border-bottom:1px solid var(--line)}
+.swatch .meta{padding:14px 18px;font-family:var(--mono);font-size:10px;color:var(--muted);line-height:1.6}
+.swatch .meta b{display:block;font-family:var(--sans);font-size:13px;font-weight:700;color:var(--navy);margin-bottom:2px}
+.components{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:24px 28px;border-bottom:1px solid var(--line);background:var(--canvas)}
+.card{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:20px;min-height:250px;box-shadow:var(--elev);display:flex;flex-direction:column;justify-content:space-between}
+.card h3{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:0.09em;color:var(--indigo);margin-bottom:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;background:var(--indigo);color:var(--white);font-size:13px;font-weight:600;text-decoration:none;box-shadow:0 6px 16px rgba(99,91,255,0.28)}
+.btn.g{background:var(--canvas);color:var(--navy);border:1px solid var(--line);box-shadow:none}
+.meta{font-size:12px;line-height:1.6;color:var(--muted);margin-top:12px}
+.api{background:var(--navy);color:#D9E2EC;border-radius:10px;padding:13px;font-family:var(--mono);font-size:11px;line-height:1.6}
+.api-t{display:flex;justify-content:space-between;padding-bottom:7px;margin-bottom:7px;border-bottom:1px solid rgba(255,255,255,0.1);font-size:10px}
+.api-ok{padding:2px 7px;border-radius:999px;background:rgba(0,212,255,0.16);color:var(--cyan)}
+.vw{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--canvas)}
+.vn{font-size:25px;font-weight:800;letter-spacing:-0.03em;font-variant-numeric:tabular-nums}
+.vb{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;align-items:end;height:58px;margin-top:10px}
+.vb i{display:block;border-radius:4px 4px 2px 2px;background:linear-gradient(180deg,var(--cyan),var(--indigo))}
+.vf{display:flex;justify-content:space-between;margin-top:8px;font-family:var(--mono);font-size:10px;color:var(--muted)}
+.sig{padding:54px 28px;display:flex;justify-content:center;border-bottom:1px solid var(--line);background:radial-gradient(circle at 20% 50%,rgba(0,212,255,0.14),transparent 45%),radial-gradient(circle at 80% 50%,rgba(99,91,255,0.16),transparent 48%),var(--white)}
+.plate{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:34px 46px;text-align:center;box-shadow:var(--elev);max-width:700px;width:100%}
+.plate h2{font-family:var(--disp);font-weight:800;font-size:clamp(30px,4.5vw,50px);letter-spacing:-0.035em;line-height:1.05}
+.plate h2 em{font-style:normal;color:var(--indigo)}
+.plate p{margin-top:12px;font-family:var(--mono);font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted)}
+footer{display:grid;grid-template-columns:repeat(4,1fr);background:var(--canvas);font-family:var(--mono);font-size:11px;color:var(--slate)}
+footer span{padding:14px 20px;border-right:1px solid var(--line)}
+footer span:last-child{border-right:0}
+@media (max-width:900px){.hero,.spec,.palette,.components,footer,nav,.stage{grid-template-columns:1fr}.hero>*,.spec>*{grid-column:1/-1;grid-row:auto}.swatch,footer span{border-right:0;border-bottom:1px solid var(--line)}}
+</style>
+</head>
+<body>
+<nav><b>PRISM/PAY</b><a href="#">Payments</a><a href="#">Billing</a><a href="#">API Docs</a><a href="#">Pricing</a></nav>
+<section class="hero">
+  <div class="kicker"><i></i>Style 101 · Stripe Mesh Luminous</div>
+  <h1>Prismatic fintech <em>clarity</em> at scale.</h1>
+  <p class="sub">Crisp white enterprise fintech canvas slashed diagonally by luminous indigo and cyan mesh gradients, layered elevation shadows, and tabular financial metrics.</p>
+  <div class="stage">
+    <div class="pay">
+      <div class="pay-h"><span>Acme Cloud Pro</span><code>$2,480.00</code></div>
+      <div class="pf"><span>Card</span><code>4242 •••• 4242</code></div>
+      <div class="ps"><div class="pf"><span>Exp</span><code>08/29</code></div><div class="pf"><span>CVC</span><code>418</code></div></div>
+      <div class="pay-go"><span>Authorize Payment</span><span>→</span></div>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><small>Auth Rate</small><strong>99.42%</strong><div class="wb"><i></i></div></div>
+      <div class="kpi"><small>Settlement</small><strong>142ms</strong><div class="wb"><i style="width:64%"></i></div></div>
+    </div>
+  </div>
+</section>
+<section class="spec">
+  <div class="label">Typography<br>Neo-Grotesque<br>700–800<br>−0.03em Track<br><br>Tabular Mono<br>API Payloads</div>
+  <div class="body">
+    <div class="tline"><div><div class="tok">display / 800</div><div class="m">−0.03em · Abyss Navy</div></div><div class="ds" style="font-size:46px">Global Checkout</div></div>
+    <div class="tline"><div><div class="tok">headline / 700</div><div class="m">−0.025em · enterprise</div></div><div class="ds" style="font-size:25px;font-weight:700">Unified payments infrastructure for internet commerce.</div></div>
+    <div class="tline"><div><div class="tok">body / 1.66</div><div class="m">400 · Slate contrast</div></div><div><p class="bc">Diagonal mesh bands anchor above calm #F6F9FC surfaces while 12px cards float on soft ambient shadows and 1px slate hairlines.</p></div></div>
+    <div class="tline"><div><div class="tok">pill / tabular</div><div class="m">999px · Prism Cyan</div></div><div><span class="sc"><i></i>POST /v1/payment_intents · 200 OK</span></div></div>
+  </div>
+</section>
+<section class="palette">
+  <div class="swatch"><div class="chip" style="background:var(--canvas)"></div><div class="meta"><b>Cloud Canvas</b>#F6F9FC · Primary clean enterprise surface</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--indigo)"></div><div class="meta"><b>Stripe Indigo</b>#635BFF · Primary CTA, focus links, and mesh core</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--cyan)"></div><div class="meta"><b>Prism Cyan</b>#00D4FF · Luminous gradient highlight and status wave</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--navy)"></div><div class="meta"><b>Abyss Navy</b>#0A2540 · High-contrast authority headings and ink</div></div>
+</section>
+<section class="components">
+  <div class="card"><div><h3>Enterprise Actions</h3><p><a class="btn" href="#">Start now ›</a></p><p style="margin-top:10px"><a class="btn g" href="#">Contact sales ›</a></p></div><p class="meta">999px pill CTAs paired with right-chevron micro-arrows and soft indigo elevation.</p></div>
+  <div class="card"><div><h3>API Payload Preview</h3><div class="api"><div class="api-t"><span>payment_intent.created</span><span class="api-ok">200 OK</span></div><div>"id": "pi_3Qx8L2K9",<br>"amount": 248000,<br>"currency": "usd",<br>"status": "succeeded"</div></div></div><p class="meta">Abyss Navy code surface locks tabular alignment beside cyan status pills.</p></div>
+  <div class="card"><div><h3>Gross Volume Telemetry</h3><div class="vw"><div class="vn">$1,842,910</div><div class="vb"><i style="height:42%"></i><i style="height:58%"></i><i style="height:50%"></i><i style="height:72%"></i><i style="height:64%"></i><i style="height:84%"></i><i style="height:78%"></i><i style="height:96%"></i></div><div class="vf"><span>00:00</span><span>+18.4% YoY</span><span>24:00</span></div></div></div><p class="meta">Tabular-nums counters paired with indigo-to-cyan histogram bars.</p></div>
+</section>
+<section class="sig"><div class="plate"><h2>Financial infrastructure for <em>ambitious</em> software.</h2><p>Cloud Canvas · Stripe Indigo · Prism Cyan · Abyss Navy</p></div></section>
+<footer><span>Style 101 — Stripe Mesh Luminous</span><span>Inter Display · SF Mono</span><span>4 tokens · 12px elevation</span><span>Self-contained · no JS</span></footer>
+</body>
+</html>

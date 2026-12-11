@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Monocle Global Dispatch — Spec Sheet</title>
+<style>
+:root{
+  --stock:#F7F4EB; --black:#121212; --mustard:#E0A82E; --slate:#5C5B55;
+  --disp:Georgia,Baskerville,"Times New Roman",serif;
+  --sans:Futura,"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:"SF Mono",Menlo,Consolas,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box;border-radius:0}
+html{background:var(--stock);color:var(--black)}
+body{font-family:var(--sans);color:var(--black);background:var(--stock);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.mh{display:flex;justify-content:space-between;align-items:center;padding:10px 26px;background:var(--black);color:var(--stock);font-size:11px;letter-spacing:0.14em;text-transform:uppercase;font-weight:700}
+.bt{background:var(--mustard);color:var(--black);padding:4px 10px;font-weight:800}
+nav{display:grid;grid-template-columns:1.8fr repeat(4,1fr);align-items:center;padding:14px 26px;border-bottom:4px solid var(--black);font-size:11px;text-transform:uppercase;letter-spacing:0.12em}
+nav b{font-family:var(--disp);font-size:21px;font-weight:700;letter-spacing:-0.01em;text-transform:none}
+nav a{color:var(--black);text-decoration:none;font-weight:700}
+nav a:hover{color:var(--mustard);background:var(--black);padding:4px 8px;width:max-content}
+.hero{display:grid;grid-template-columns:repeat(12,1fr);border-bottom:4px solid var(--black);min-height:430px}
+.hl{grid-column:1/8;padding:30px 26px;border-right:1px solid var(--black);display:flex;flex-direction:column;justify-content:space-between}
+.hero .kicker{display:inline-flex;align-items:center;background:var(--mustard);color:var(--black);padding:5px 12px;font-size:10px;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;width:max-content}
+.hero h1{font-family:var(--disp);font-weight:400;font-size:clamp(42px,5.8vw,72px);line-height:0.98;letter-spacing:-0.02em;margin:18px 0}
+.hero h1 em{font-style:italic;border-bottom:4px solid var(--mustard)}
+.hero .sub{font-family:var(--disp);font-size:16px;line-height:1.66;color:var(--slate);max-width:34em}
+.dp{grid-column:8/13;padding:24px;display:flex;flex-direction:column;justify-content:space-between}
+.pt{display:flex;justify-content:space-between;align-items:center;border-top:4px solid var(--black);border-bottom:1px solid var(--black);padding:9px 0;font-size:10px;font-weight:800;letter-spacing:0.14em;text-transform:uppercase}
+.ip{background:var(--black);color:var(--mustard);padding:4px 9px}
+.bc{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+.bcol{border-right:1px solid var(--black);padding-right:12px}.bcol:last-child{border-right:0;padding-right:0}
+.bct{font-size:10px;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;color:var(--slate);margin-bottom:5px}
+.bcol h4{font-family:var(--disp);font-size:17px;font-weight:400;line-height:1.25;margin-bottom:5px}
+.bcol p{font-size:12px;line-height:1.52;color:var(--slate)}
+.pf{display:flex;justify-content:space-between;border-top:1px solid var(--black);padding-top:9px;font-family:var(--mono);font-size:10px;color:var(--slate);text-transform:uppercase}
+.spec{display:grid;grid-template-columns:repeat(12,1fr);border-bottom:4px solid var(--black)}
+.spec .label{grid-column:1/3;padding:24px 26px;border-right:1px solid var(--black);background:var(--black);color:var(--mustard);font-size:10px;text-transform:uppercase;letter-spacing:0.14em;line-height:2;font-weight:700}
+.spec .body{grid-column:3/13;padding:18px 26px}
+.tline{display:grid;grid-template-columns:195px 1fr;align-items:center;padding:13px 0;border-bottom:1px solid var(--black)}.tline:last-child{border-bottom:0}
+.tok{font-size:10px;text-transform:uppercase;letter-spacing:0.14em;color:var(--slate);font-weight:700}
+.m{font-family:var(--mono);font-size:11px;color:var(--slate);margin-top:4px}
+.ds{font-family:var(--disp);font-weight:400;line-height:1.05}
+.by{font-family:var(--disp);font-size:15px;line-height:1.68;color:var(--slate);max-width:40em}
+.ps{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--black);padding:6px 12px;font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase}
+.ps b{background:var(--mustard);padding:2px 7px}
+.palette{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:4px solid var(--black)}
+.swatch{min-height:176px;border-right:1px solid var(--black);display:flex;flex-direction:column}.swatch:last-child{border-right:0}
+.swatch .chip{flex:1;border-bottom:1px solid var(--black)}
+.swatch .meta{padding:14px 18px;font-family:var(--mono);font-size:10px;color:var(--slate);line-height:1.6}
+.swatch .meta b{display:block;font-family:var(--sans);font-size:13px;text-transform:uppercase;letter-spacing:0.06em;color:var(--black);margin-bottom:2px}
+.components{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:4px solid var(--black)}
+.card{border-right:1px solid var(--black);padding:22px 24px;min-height:245px;display:flex;flex-direction:column;justify-content:space-between}.card:last-child{border-right:0}
+.card h3{font-size:10px;text-transform:uppercase;letter-spacing:0.14em;color:var(--slate);margin-bottom:13px;font-weight:800}
+.btn{display:inline-block;padding:10px 18px;background:var(--black);color:var(--stock);font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;text-decoration:none}
+.btn.o{background:var(--mustard);color:var(--black)}
+.meta{font-size:12px;line-height:1.6;color:var(--slate);margin-top:12px}
+.di{border-top:2px solid var(--black)}
+.dr{display:grid;grid-template-columns:28px 1fr auto;align-items:baseline;gap:10px;padding:8px 0;border-bottom:1px solid var(--black);font-size:12px}.dr:last-child{border-bottom:0}
+.dn{font-family:var(--mono);font-weight:700;color:var(--mustard);background:var(--black);text-align:center;font-size:10px;padding:2px 0}
+.dt{font-family:var(--mono);font-size:10px;color:var(--slate)}
+.bb{border-top:4px solid var(--black);border-bottom:1px solid var(--black);padding:12px 0}
+.bk{display:inline-block;background:var(--mustard);padding:2px 8px;font-size:10px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:7px}
+.bb h4{font-family:var(--disp);font-size:19px;font-weight:400;line-height:1.25;margin-bottom:7px}
+.bf{font-family:var(--mono);font-size:10px;color:var(--slate);text-transform:uppercase}
+.sig{padding:52px 26px;border-bottom:4px solid var(--black);display:flex;justify-content:center;background:var(--black);color:var(--stock)}
+.plate{border-top:4px solid var(--mustard);border-bottom:4px solid var(--mustard);padding:34px 44px;text-align:center;max-width:680px;width:100%}
+.plate h2{font-family:var(--disp);font-weight:400;font-size:clamp(32px,4.6vw,50px);line-height:1.06}
+.plate p{margin-top:14px;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:var(--mustard)}
+footer{display:grid;grid-template-columns:repeat(4,1fr);font-family:var(--mono);font-size:10px;text-transform:uppercase;color:var(--slate)}
+footer span{padding:14px 20px;border-right:1px solid var(--black)}footer span:last-child{border-right:0}
+@media (max-width:900px){.hero,.spec,.palette,.components,footer,nav,.bc{grid-template-columns:1fr}.hl,.dp,.spec>*{grid-column:1/-1;border-right:0}.bcol,.swatch,.card,footer span{border-right:0;border-bottom:1px solid var(--black)}}
+</style>
+</head>
+<body>
+<div class="mh"><span>GLOBAL AFFAIRS · DESIGN · URBANISM</span><span class="bt">ZURICH · TOKYO · LONDON</span></div>
+<nav><b>The Dispatch</b><a href="#">Affairs</a><a href="#">Business</a><a href="#">Design</a><a href="#">Bureaus</a></nav>
+<section class="hero">
+  <div class="hl">
+    <div class="kicker">Style 108 · Monocle Global Dispatch</div>
+    <h1>Cosmopolitan print <em>authority</em> in ochre.</h1>
+    <p class="sub">Warm uncoated edition stock anchored by heavy 4px solid-black section bars, mustard-ochre bureau plaques, Georgia serif headlines, and disciplined multi-column hairlines.</p>
+  </div>
+  <div class="dp">
+    <div class="pt"><span>FOREIGN DESK BRIEFING</span><span class="ip">ISSUE 108</span></div>
+    <div class="bc">
+      <div class="bcol"><div class="bct">01 · ZURICH</div><h4>Alpine rail links set a quieter benchmark for Europe.</h4><p>Night sleepers expand capacity across four borders before spring.</p></div>
+      <div class="bcol"><div class="bct">02 · TOKYO</div><h4>Timber-framed neighborhood libraries anchor transit hubs.</h4><p>Municipal architects pair cedar joinery with micro-print reading rooms.</p></div>
+    </div>
+    <div class="pf"><span>Edition 108 · Uncoated Stock</span><span>6 Min Read</span></div>
+  </div>
+</section>
+<section class="spec">
+  <div class="label">Typography<br>Georgia Serif<br>+ Uppercase Sans<br><br>Rule Weights<br>4px vs 1px</div>
+  <div class="body">
+    <div class="tline"><div><div class="tok">headline / serif</div><div class="m">Georgia · authority scale</div></div><div class="ds" style="font-size:44px">The Urban Issue</div></div>
+    <div class="tline"><div><div class="tok">deck / editorial</div><div class="m">400 · crisp column fit</div></div><div class="ds" style="font-size:26px">Independent reporting from forty cities.</div></div>
+    <div class="tline"><div><div class="tok">body / 1.68</div><div class="m">0px radius · zero shadows</div></div><div><p class="by">Hierarchy relies solely on rule weights—4px masthead dividers against 1px column hairlines—plus warm #F7F4EB paper and #E0A82E ochre plaques.</p></div></div>
+    <div class="tline"><div><div class="tok">plaque / bureau</div><div class="m">Signal Mustard · tracked caps</div></div><div><span class="ps"><b>LONDON</b> BUREAU DISPATCH · 09:15 GMT</span></div></div>
+  </div>
+</section>
+<section class="palette">
+  <div class="swatch"><div class="chip" style="background:var(--stock)"></div><div class="meta"><b>Edition Stock</b>#F7F4EB · Warm uncoated magazine paper canvas</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--black)"></div><div class="meta"><b>Dispatch Black</b>#121212 · Heavy 4px masthead rules and solid bars</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--mustard)"></div><div class="meta"><b>Signal Mustard</b>#E0A82E · Issue number plaques, bureau tags, and accents</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--slate)"></div><div class="meta"><b>Slate Grey</b>#5C5B55 · City bureau timestamps and captions</div></div>
+</section>
+<section class="components">
+  <div class="card"><div><h3>Editorial Actions</h3><p><a class="btn" href="#">Subscribe to Print</a></p><p style="margin-top:10px"><a class="btn o" href="#">Read City Guide</a></p></div><p class="meta">Zero radius, zero shadows; solid Dispatch Black and Signal Mustard blocks.</p></div>
+  <div class="card"><div><h3>Bureau Dispatch Index</h3><div class="di"><div class="dr"><span class="dn">01</span><span>Zurich · Civic Timber</span><span class="dt">09:15 CET</span></div><div class="dr"><span class="dn">02</span><span>Tokyo · Craft Print</span><span class="dt">17:15 JST</span></div><div class="dr"><span class="dn">03</span><span>London · Design Desk</span><span class="dt">08:15 GMT</span></div><div class="dr"><span class="dn">04</span><span>Lisbon · Ferry Lines</span><span class="dt">08:15 WET</span></div></div></div><p class="meta">Numbered index rows pair city dispatches with local bureau timestamps.</p></div>
+  <div class="card"><div><h3>Correspondent Briefing</h3><div class="bb"><span class="bk">URBANISM</span><h4>Why smaller civic plazas outlast flagship mega-projects.</h4><div class="bf">By K. Lindqvist · 4 Min Read</div></div></div><p class="meta">4px top rule and Signal Mustard category tag frame concise print briefings.</p></div>
+</section>
+<section class="sig"><div class="plate"><h2>Clear eyes on world affairs, design, and craft.</h2><p>Edition Stock · Dispatch Black · Signal Mustard · Slate Grey</p></div></section>
+<footer><span>Style 108 — Monocle Global Dispatch</span><span>Georgia Serif · Futura Caps</span><span>4 tokens · 4px &amp; 1px rules</span><span>Self-contained · no JS</span></footer>
+</body>
+</html>

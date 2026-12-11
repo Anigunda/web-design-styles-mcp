@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Woven Rattan Linen — Spec Sheet</title>
+<style>
+:root{
+  --bg:#F6F1E7;
+  --sand:#EADEC9;
+  --cane:#C69C6D;
+  --walnut:#3B2818;
+  --walnut-soft:rgba(59,40,24,.7);
+  --terracotta:#B85D3B;
+  --disp:"Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --sans:-apple-system,"Avenir Next","Helvetica Neue",Arial,sans-serif;
+  --mono:"SF Mono",Menlo,Consolas,monospace;
+  --rattan-weave:
+    repeating-linear-gradient(45deg,rgba(198,156,109,.28) 0 3px,transparent 3px 11px),
+    repeating-linear-gradient(-45deg,rgba(59,40,24,.12) 0 3px,transparent 3px 11px),
+    repeating-linear-gradient(0deg,rgba(198,156,109,.16) 0 1.5px,transparent 1.5px 11px),
+    repeating-linear-gradient(90deg,rgba(198,156,109,.16) 0 1.5px,transparent 1.5px 11px);
+  --linen-shadow:0 16px 36px rgba(59,40,24,.08),0 2px 5px rgba(59,40,24,.04);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--bg)}
+body{
+  font-family:var(--sans);
+  color:var(--walnut);
+  background:
+    repeating-linear-gradient(90deg,rgba(59,40,24,.018) 0 1px,transparent 1px 4px),
+    repeating-linear-gradient(0deg,rgba(59,40,24,.014) 0 1px,transparent 1px 5px),
+    var(--bg);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  padding:22px 26px 48px;
+}
+
+.atelier{max-width:1180px;margin:0 auto}
+
+/* Woven Rattan Trim Band */
+.cane-band{
+  height:14px;
+  border-radius:999px;
+  background-color:var(--sand);
+  background-image:var(--rattan-weave);
+  border:1px solid rgba(198,156,109,.55);
+  margin-bottom:22px;
+}
+
+.linen-card{
+  background:var(--sand);
+  border-radius:26px;
+  border:1px solid rgba(59,40,24,.12);
+  box-shadow:var(--linen-shadow);
+}
+
+/* Header */
+nav{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:16px 26px;
+  margin-bottom:28px;
+  background:#FAF6EE;
+  border-radius:999px;
+  border:1px dashed rgba(59,40,24,.24);
+}
+nav .brand{font-family:var(--disp);font-size:20px;color:var(--walnut);letter-spacing:.03em}
+nav .brand span{color:var(--terracotta);font-style:italic}
+nav .links{display:flex;gap:24px}
+nav .links a{
+  font-size:12px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--walnut-soft);
+  text-decoration:none;
+}
+nav .links a:hover{color:var(--terracotta)}
+
+/* Hero */
+.hero{
+  display:grid;
+  grid-template-columns:1.05fr .95fr;
+  gap:38px;
+  align-items:center;
+  margin-bottom:34px;
+}
+.kicker{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:7px 16px;
+  border-radius:999px;
+  background:var(--sand);
+  border:1px dashed rgba(59,40,24,.32);
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--terracotta);
+}
+.hero h1{
+  font-family:var(--disp);
+  font-weight:400;
+  font-size:clamp(42px,5.6vw,74px);
+  line-height:1.04;
+  letter-spacing:-.015em;
+  margin:20px 0 18px;
+  color:var(--walnut);
+}
+.hero h1 em{color:var(--terracotta);font-style:italic}
+.hero .sub{
+  font-size:15px;
+  line-height:1.82;
+  color:var(--walnut-soft);
+  max-width:34em;
+}
+.craft-pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.craft-pills span{
+  padding:7px 15px;
+  border-radius:999px;
+  background:#FAF6EE;
+  border:1px solid rgba(198,156,109,.45);
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.1em;
+  color:var(--walnut);
+}
+
+/* Woven Cane Headboard Arch Visual */
+.cane-frame{
+  padding:22px;
+  border-radius:170px 170px 28px 28px;
+  background:#FAF6EE;
+  border:10px solid var(--cane);
+  box-shadow:var(--linen-shadow),inset 0 2px 8px rgba(59,40,24,.18);
+}
+.cane-window{
+  border-radius:150px 150px 18px 18px;
+  min-height:270px;
+  background-color:var(--sand);
+  background-image:var(--rattan-weave);
+  border:1px dashed rgba(59,40,24,.3);
+  padding:28px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+}
+.cane-plaque{
+  background:#FAF6EE;
+  border-radius:999px;
+  padding:18px 28px;
+  border:1.5px dashed rgba(184,93,59,.5);
+  box-shadow:0 12px 24px rgba(59,40,24,.12);
+}
+.cane-plaque small{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.2em;color:var(--terracotta);text-transform:uppercase}
+.cane-plaque b{display:block;font-family:var(--disp);font-size:24px;font-weight:400;color:var(--walnut);margin:4px 0}
+.cane-plaque span{font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--walnut-soft)}
+
+/* Stitched Linen Divider */
+.stitch-rule{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  margin:34px 0 20px;
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--terracotta);
+}
+.stitch-rule::after{
+  content:"";
+  flex:1;
+  border-bottom:1.5px dashed rgba(59,40,24,.28);
+}
+
+/* Typography Specimen */
+.spec{padding:28px 34px;background:#FAF6EE;border-radius:26px;border:1px solid rgba(59,40,24,.12);box-shadow:var(--linen-shadow)}
+.tline{
+  display:grid;
+  grid-template-columns:190px 1fr;
+  gap:18px;
+  align-items:center;
+  padding:16px 0;
+  border-bottom:1px dashed rgba(59,40,24,.18);
+}
+.tline:last-child{border-bottom:0}
+.tmeta b{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--terracotta)}
+.tmeta small{font-family:var(--mono);font-size:10px;color:var(--walnut-soft)}
+.r-disp{font-family:var(--disp);font-size:44px;line-height:1.05;color:var(--walnut)}
+.r-italic{font-family:var(--disp);font-style:italic;font-size:28px;color:var(--terracotta)}
+.r-body{font-size:14px;line-height:1.8;color:var(--walnut-soft);max-width:42em}
+.linen-tag{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:7px 16px;
+  border-radius:999px;
+  background:var(--sand);
+  border:1px dashed var(--terracotta);
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--walnut);
+}
+
+/* Palette */
+.palette{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:18px;
+}
+.swatch{padding:16px}
+.swatch .chip{
+  height:102px;
+  border-radius:16px;
+  border:1px solid rgba(59,40,24,.12);
+  margin-bottom:12px;
+}
+.swatch b{display:block;font-family:var(--disp);font-size:18px;font-weight:400}
+.swatch code{display:block;font-family:var(--mono);font-size:10px;color:var(--terracotta);margin:4px 0 6px}
+.swatch p{font-size:12px;line-height:1.55;color:var(--walnut-soft)}
+
+/* Components */
+.components{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+.card{
+  padding:26px 24px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  min-height:242px;
+}
+.card h3{
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--terracotta);
+  margin-bottom:16px;
+}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px}
+.btn-walnut{
+  padding:11px 22px;
+  border-radius:999px;
+  background:var(--walnut);
+  color:#FAF6EE;
+  font-size:12px;
+  font-weight:600;
+  text-decoration:none;
+}
+.btn-cane{
+  padding:11px 22px;
+  border-radius:999px;
+  background:#FAF6EE;
+  color:var(--walnut);
+  border:1.5px dashed var(--cane);
+  font-size:12px;
+  font-weight:600;
+  text-decoration:none;
+}
+
+.weave-pills{display:flex;flex-wrap:wrap;gap:8px}
+.wpill{
+  padding:9px 16px;
+  border-radius:999px;
+  background:#FAF6EE;
+  border:1px solid rgba(59,40,24,.16);
+  font-size:12px;
+  color:var(--walnut);
+}
+.wpill.on{background:var(--terracotta);color:#FAF6EE;border-color:transparent}
+
+.swatch-strip{
+  height:48px;
+  border-radius:14px;
+  background-color:var(--bg);
+  background-image:var(--rattan-weave);
+  border:1px solid rgba(198,156,109,.55);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 16px;
+  font-family:var(--mono);
+  font-size:10px;
+  color:var(--walnut);
+}
+.card-note{font-size:12px;line-height:1.68;color:var(--walnut-soft);margin-top:14px}
+
+.sig-plate{
+  margin-top:34px;
+  padding:44px 32px;
+  text-align:center;
+  background:#FAF6EE;
+  border-radius:32px;
+  border:1.5px dashed rgba(198,156,109,.7);
+  box-shadow:var(--linen-shadow);
+}
+.sig-plate h2{font-family:var(--disp);font-weight:400;font-size:clamp(30px,4.5vw,52px);color:var(--walnut)}
+.sig-plate p{margin-top:12px;font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--terracotta)}
+
+footer{
+  margin-top:22px;
+  padding-top:16px;
+  border-top:1.5px dashed rgba(59,40,24,.22);
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:14px;
+  font-family:var(--mono);
+  font-size:10px;
+  color:var(--walnut-soft);
+}
+
+@media(max-width:960px){
+  .hero,.palette,.components,footer{grid-template-columns:1fr}
+  .tline{grid-template-columns:1fr;gap:8px}
+  nav .links{display:none}
+}
+</style>
+</head>
+<body>
+<div class="atelier">
+  <div class="cane-band"></div>
+  <nav>
+    <div class="brand">Atelier <span>Rattan</span></div>
+    <div class="links">
+      <a href="#">Cane Weave</a>
+      <a href="#">Oat Linen</a>
+      <a href="#">Homeware</a>
+      <a href="#">No. 190</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div>
+      <div class="kicker">Style 190 — Woven Rattan Linen</div>
+      <h1>Natural <em>oat linen</em> &amp; hand-woven cane.</h1>
+      <p class="sub">Warm artisanal homeware crafted from cross-hatched rattan cane bands, stitched oat-linen dividers, organic pill controls, and earthy walnut-and-terracotta typography.</p>
+      <div class="craft-pills">
+        <span>VIENNESE CANE WEAVE</span>
+        <span>UNBLEACHED LINEN</span>
+        <span>WALNUT INK</span>
+      </div>
+    </div>
+
+    <div class="cane-frame">
+      <div class="cane-window">
+        <div class="cane-plaque">
+          <small>HAND-WOVEN SPECIMEN</small>
+          <b>Rattan &amp; Linen 190</b>
+          <span>NATURAL CANE · OAT FLAX</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="stitch-rule">01 / Typography Specimen</div>
+  <section class="spec">
+    <div class="tline">
+      <div class="tmeta"><b>Display / Editorial</b><small>Iowan Old Style · 44px</small></div>
+      <div class="r-disp">Woven Cane Craft</div>
+    </div>
+    <div class="tline">
+      <div class="tmeta"><b>Accent / Italic</b><small>Terracotta · #B85D3B</small></div>
+      <div class="r-italic">Sun-warmed artisanal textiles</div>
+    </div>
+    <div class="tline">
+      <div class="tmeta"><b>Body / Walnut</b><small>14px · #3B2818</small></div>
+      <p class="r-body">Tactile flax-linen textures and dashed basting-stitch rules replace stark digital dividers, wrapping editorial commerce in approachable natural warmth.</p>
+    </div>
+    <div class="tline">
+      <div class="tmeta"><b>Tag / Loom</b><small>Stitched linen pill</small></div>
+      <div><span class="linen-tag">SMALL BATCH · HAND-LOOMED</span></div>
+    </div>
+  </section>
+
+  <div class="stitch-rule">02 / Natural Fiber Palette</div>
+  <section class="palette">
+    <div class="swatch linen-card"><div class="chip" style="background:var(--bg)"></div><b>Oat Linen</b><code>#F6F1E7</code><p>Unbleached flax textile ground.</p></div>
+    <div class="swatch linen-card"><div class="chip" style="background:var(--cane)"></div><b>Warm Cane</b><code>#C69C6D</code><p>Natural rattan weave &amp; frames.</p></div>
+    <div class="swatch linen-card"><div class="chip" style="background:var(--walnut)"></div><b>Walnut Ink</b><code>#3B2818</code><p>Rich timber display &amp; body ink.</p></div>
+    <div class="swatch linen-card"><div class="chip" style="background:var(--terracotta)"></div><b>Kiln Terracotta</b><code>#B85D3B</code><p>Warm clay accent &amp; active pills.</p></div>
+  </section>
+
+  <div class="stitch-rule">03 / Artisanal Components</div>
+  <section class="components">
+    <div class="card linen-card">
+      <div>
+        <h3>Homeware Actions</h3>
+        <div class="btn-row">
+          <a class="btn-walnut" href="#">Shop Collection</a>
+          <a class="btn-cane" href="#">Order Swatch</a>
+        </div>
+      </div>
+      <p class="card-note">Rounded walnut pills paired with stitched-cane linen secondary buttons.</p>
+    </div>
+
+    <div class="card linen-card">
+      <div>
+        <h3>Material Filter Pills</h3>
+        <div class="weave-pills">
+          <span class="wpill on">Rattan</span>
+          <span class="wpill">Flax Linen</span>
+          <span class="wpill">White Oak</span>
+          <span class="wpill">Stoneware</span>
+        </div>
+      </div>
+      <p class="card-note">Organic full-radius pills shift to warm kiln terracotta when selected.</p>
+    </div>
+
+    <div class="card linen-card">
+      <div>
+        <h3>Cane Weave Band</h3>
+        <div class="swatch-strip"><span>OPEN HEX CANE</span><strong>11PX PITCH</strong></div>
+      </div>
+      <p class="card-note">Pure CSS diagonal and orthogonal linear gradients weave an authentic rattan texture.</p>
+    </div>
+  </section>
+
+  <section class="sig-plate">
+    <h2>Natural fibers woven for slow living.</h2>
+    <p>oat linen · warm cane · walnut ink · kiln terracotta</p>
+  </section>
+
+  <footer>
+    <span>Style 190 — Woven Rattan Linen</span>
+    <span>Editorial serif · warm sans</span>
+    <span>Rattan weave · stitched linen</span>
+    <span>Self-contained · zero JS</span>
+  </footer>
+</div>
+</body>
+</html>

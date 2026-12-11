@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Observatory Radio Telescope — Spec Sheet</title>
+<style>
+:root{
+  --slate:#090D16; --ice:#7AE7FF; --violet:#8B7CFF; --bone:#E6ECF5;
+  --muted:#8795AD; --grid:rgba(122,231,255,.07); --rim:rgba(122,231,255,.22); --panel:rgba(15,22,36,.84);
+  --disp:-apple-system,BlinkMacSystemFont,"Inter","SF Pro Display","Segoe UI",Helvetica,Arial,sans-serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Helvetica,Arial,sans-serif;
+  --mono:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--slate)}
+body{font-family:var(--sans);color:var(--bone);background:radial-gradient(ellipse 68% 44% at 78% 12%,rgba(139,124,255,.14),transparent 62%),radial-gradient(ellipse 52% 36% at 22% 8%,rgba(122,231,255,.1),transparent 58%),linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px),var(--slate);background-size:auto,auto,64px 64px,64px 64px,auto;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+nav{display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr 1fr;align-items:center;padding:15px 26px;border-bottom:1px solid var(--rim);background:rgba(9,13,22,.9);font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+nav b{font-family:var(--disp);font-size:14px;font-weight:600;letter-spacing:-.01em;text-transform:none;display:inline-flex;align-items:center;gap:10px;color:var(--bone)}
+nav b::before{content:"";width:12px;height:12px;border-radius:50%;border:1.5px solid var(--ice);background:radial-gradient(circle,var(--ice) 28%,transparent 34%);box-shadow:0 0 12px rgba(122,231,255,.5)}
+nav a{color:var(--muted);text-decoration:none}
+nav a:hover{color:var(--ice)}
+
+.hero{position:relative;display:grid;grid-template-columns:repeat(12,1fr);gap:20px;padding:38px 26px 42px;border-bottom:1px solid var(--rim);min-height:460px}
+.hero::after{content:"+ RA 19h21m · DEC +21°53'";position:absolute;top:14px;right:26px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:rgba(122,231,255,.45)}
+.hero .kicker{grid-column:1/7;align-self:start;display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ice);padding:5px 10px;border:1px solid var(--rim);border-radius:4px;background:rgba(122,231,255,.06);width:max-content}
+.hero .kicker i{width:6px;height:6px;border-radius:50%;background:var(--ice);box-shadow:0 0 8px var(--ice)}
+.hero h1{grid-column:1/7;align-self:center;font-family:var(--disp);font-weight:600;font-size:clamp(42px,5.8vw,78px);line-height:.96;letter-spacing:-.035em;margin:14px 0}
+.hero h1 em{font-style:normal;color:var(--ice);text-shadow:0 0 24px rgba(122,231,255,.28)}
+.hero .sub{grid-column:1/7;align-self:end;font-size:14px;line-height:1.7;color:var(--muted);max-width:36em}
+
+.pulsar-scope{grid-column:7/13;grid-row:1/4;align-self:center;background:var(--panel);border:1px solid var(--rim);border-radius:4px;padding:18px 20px;box-shadow:0 20px 44px rgba(0,0,0,.45),inset 0 0 28px rgba(122,231,255,.05)}
+.scope-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid rgba(122,231,255,.14);font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--ice)}
+.scope-head span:last-child{color:var(--violet)}
+.sky-reticle{padding:14px 0 8px;background:linear-gradient(90deg,transparent 49.7%,rgba(122,231,255,.16) 50%,transparent 50.3%),linear-gradient(transparent 49.7%,rgba(122,231,255,.16) 50%,transparent 50.3%)}
+.ridge{display:grid;grid-template-columns:repeat(14,1fr);align-items:end;gap:3px;height:24px;border-bottom:1px solid rgba(122,231,255,.28);margin-bottom:5px}
+.ridge i{display:block;height:3px;border-radius:1px 1px 0 0;background:linear-gradient(180deg,var(--ice),var(--violet))}
+.ridge i:nth-child(4),.ridge i:nth-child(11){height:9px}
+.ridge i:nth-child(5),.ridge i:nth-child(10){height:16px}
+.ridge i:nth-child(6),.ridge i:nth-child(8){height:13px}
+.ridge i:nth-child(7){height:22px}
+.ridge i:nth-child(9){height:18px}
+.ridge.r2 i:nth-child(6){height:23px}
+.ridge.r2 i:nth-child(7){height:15px}
+.ridge.r3 i:nth-child(8){height:21px}
+.ridge.r4 i:nth-child(5){height:20px}
+.scope-foot{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid rgba(122,231,255,.14);font-family:var(--mono);font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums}
+.scope-foot b{display:block;color:var(--bone);font-size:12px;margin-top:2px;font-weight:500}
+
+.spec{display:grid;grid-template-columns:repeat(12,1fr);border-bottom:1px solid var(--rim)}
+.spec .label{grid-column:1/3;padding:24px;border-right:1px solid var(--rim);font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--ice);line-height:2;background:rgba(122,231,255,.03)}
+.spec .body{grid-column:3/13;padding:22px 26px}
+.tline{display:grid;grid-template-columns:205px 1fr;align-items:center;padding:15px 0;border-bottom:1px solid rgba(230,236,245,.08)}
+.tline:last-child{border-bottom:0}
+.tok{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--violet)}
+.m{font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:4px}
+.disp-sample{font-family:var(--disp);font-weight:600;letter-spacing:-.025em;line-height:1.05}
+.bodycopy{font-size:14px;line-height:1.7;color:var(--muted);max-width:40em}
+.coord-pill{display:inline-flex;align-items:center;gap:10px;padding:7px 13px;border-radius:4px;border:1px solid var(--rim);background:var(--panel);font-family:var(--mono);font-size:11px;color:var(--ice);font-variant-numeric:tabular-nums}
+.coord-pill s{width:6px;height:6px;border-radius:50%;background:var(--violet);text-decoration:none}
+
+.palette{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--rim)}
+.swatch{min-height:184px;border-right:1px solid var(--rim);display:flex;flex-direction:column}
+.swatch:last-child{border-right:0}
+.swatch .chip{flex:1;border-bottom:1px solid var(--rim)}
+.swatch .meta{padding:14px 16px;font-family:var(--mono);font-size:10px;color:var(--muted);line-height:1.65;background:rgba(9,13,22,.65)}
+.swatch .meta b{display:block;font-family:var(--sans);font-size:13px;font-weight:600;color:var(--bone);margin-bottom:2px}
+
+.components{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--rim)}
+.card{border-right:1px solid var(--rim);padding:24px 26px;min-height:265px;background:rgba(15,22,36,.35)}
+.card:last-child{border-right:0}
+.card h3{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:var(--ice);margin-bottom:16px}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border-radius:4px;background:var(--ice);color:var(--slate);font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;text-decoration:none}
+.btn.sec{background:transparent;color:var(--bone);border:1px solid var(--rim)}
+.btn.vio{background:rgba(139,124,255,.16);color:var(--violet);border:1px solid rgba(139,124,255,.45)}
+.note{font-size:12px;line-height:1.65;color:var(--muted);margin-top:16px}
+
+.cat-table{border:1px solid rgba(122,231,255,.18);border-radius:4px;background:var(--panel)}
+.cat-row{display:grid;grid-template-columns:1.2fr .8fr .9fr;gap:8px;padding:9px 12px;border-bottom:1px solid rgba(230,236,245,.07);font-family:var(--mono);font-size:11px;font-variant-numeric:tabular-nums}
+.cat-row:last-child{border-bottom:0}
+.cat-row.hd{color:var(--muted);font-size:9px;letter-spacing:.1em;text-transform:uppercase;background:rgba(122,231,255,.04)}
+.cat-row b{color:var(--ice);font-weight:500}
+.cat-row span:last-child{text-align:right;color:var(--violet)}
+
+.array-box{border:1px solid rgba(122,231,255,.18);border-radius:4px;padding:13px 14px;background:var(--panel)}
+.array-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.array-head strong{font-family:var(--mono);font-size:24px;color:var(--ice);font-variant-numeric:tabular-nums}
+.array-head span{font-family:var(--mono);font-size:10px;color:var(--violet);letter-spacing:.08em}
+.dish-bar{margin-top:9px}
+.dish-bar label{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;color:var(--muted);margin-bottom:4px}
+.track{height:5px;border-radius:2px;background:rgba(230,236,245,.08);overflow:hidden}
+.track i{display:block;height:100%;background:linear-gradient(90deg,var(--violet),var(--ice))}
+
+.sig{padding:56px 26px;border-bottom:1px solid var(--rim);display:flex;justify-content:center;position:relative;overflow:hidden}
+.sig::before{content:"";position:absolute;width:480px;height:200px;background:radial-gradient(ellipse,rgba(122,231,255,.15),transparent 70%)}
+.plate{position:relative;max-width:740px;width:100%;padding:34px 42px;text-align:center;border:1px solid var(--rim);border-radius:4px;background:var(--panel)}
+.plate h2{font-family:var(--disp);font-weight:600;font-size:clamp(28px,4.4vw,52px);letter-spacing:-.03em;line-height:1.05}
+.plate h2 span{color:var(--ice)}
+.plate p{margin-top:12px;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--violet)}
+
+footer{display:grid;grid-template-columns:repeat(4,1fr);font-family:var(--mono);font-size:10px;color:var(--muted);background:rgba(9,13,22,.8)}
+footer span{padding:14px 22px;border-right:1px solid var(--rim)}
+footer span:last-child{border-right:0}
+
+@media(max-width:900px){
+  nav,.hero,.spec,.palette,.components,footer{grid-template-columns:1fr}
+  .hero .kicker,.hero h1,.hero .sub,.pulsar-scope,.spec .label,.spec .body{grid-column:1/-1;grid-row:auto}
+  .swatch,.card,.spec .label,footer span{border-right:0;border-bottom:1px solid var(--rim)}
+}
+</style>
+</head>
+<body>
+
+<nav><b>ATACAMA // ARRAY-66</b><a href="#">Sky Grid</a><a href="#">Pulsars</a><a href="#">Spectra</a><a href="#">Catalog</a></nav>
+
+<section class="hero">
+  <div class="kicker"><i></i>Style 141 — Observatory Radio Telescope</div>
+  <h1>Deep-sky <em>pulsar</em> coordinates.</h1>
+  <p class="sub">High-altitude Atacama radio telemetry rendered on starless midnight slate with faint celestial RA/Dec crosshairs, stacked pulsar ridges, and ice-cyan spectral peaks.</p>
+  <div class="pulsar-scope">
+    <div class="scope-head"><span>PSR B1919+21 · STACKED PULSE</span><span>408.0 MHz · BAND 04</span></div>
+    <div class="sky-reticle">
+      <div class="ridge"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="ridge r2"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="ridge r3"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="ridge r4"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="ridge"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="scope-foot"><div>PERIOD (P0)<b>1.33730 s</b></div><div>DISPERSION<b>12.43 pc/cm³</b></div><div>ELEVATION<b>5,058 m</b></div></div>
+  </div>
+</section>
+
+<section class="spec">
+  <div class="label">Typography<br>Scientific Sans<br>+ RA/Dec Mono<br><br>4px Technical<br>Sky Grid 64px</div>
+  <div class="body">
+    <div class="tline"><div><div class="tok">display / 600</div><div class="m">−0.035em · bone ink</div></div><div class="disp-sample" style="font-size:48px">Vela X-1</div></div>
+    <div class="tline"><div><div class="tok">spectrum / ice</div><div class="m">tabular · 408 MHz</div></div><div class="disp-sample" style="font-size:28px;color:var(--ice)">RA 09h 02m 06.8s · −40° 33′</div></div>
+    <div class="tline"><div><div class="tok">body / 1.70</div><div class="m">400 · calm contrast</div></div><div><p class="bodycopy">Instrument windows sit cleanly over a 64px celestial coordinate mesh. Low-glare slate preserves dark-adaptation while ice-cyan traces isolate transient radio bursts.</p></div></div>
+    <div class="tline"><div><div class="tok">telemetry / badge</div><div class="m">4px radius · 1px rim</div></div><div><span class="coord-pill"><s></s>SYNTHESIS LOCK · SNR 42.8 dB</span></div></div>
+  </div>
+</section>
+
+<section class="palette">
+  <div class="swatch"><div class="chip" style="background:var(--slate)"></div><div class="meta"><b>Starless Slate</b>#090D16 · Deep high-altitude night sky canvas</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--ice)"></div><div class="meta"><b>Ice Spectrum</b>#7AE7FF · Pulsar waveform lines and spectral peaks</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--violet)"></div><div class="meta"><b>Celestial Violet</b>#8B7CFF · Secondary frequency band and coordinate marks</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--bone)"></div><div class="meta"><b>Starlight Bone</b>#E6ECF5 · Crisp astronomical catalog typography</div></div>
+</section>
+
+<section class="components">
+  <div class="card">
+    <h3>Observatory controls</h3>
+    <div class="btn-row"><a class="btn" href="#">Track Pulsar</a><a class="btn sec" href="#">Calibrate Array</a><a class="btn vio" href="#">Export FITS</a></div>
+    <p class="note">4px technical radius with 22% ice-cyan rim lines and zero heavy drop shadows on controls.</p>
+  </div>
+  <div class="card">
+    <h3>Astronomical catalog</h3>
+    <div class="cat-table">
+      <div class="cat-row hd"><span>Source</span><span>Period</span><span>Freq</span></div>
+      <div class="cat-row"><b>PSR B1919+21</b><span>1.337s</span><span>408 MHz</span></div>
+      <div class="cat-row"><b>PSR B0329+54</b><span>0.714s</span><span>1.42 GHz</span></div>
+      <div class="cat-row"><b>PSR J0437−47</b><span>5.75ms</span><span>610 MHz</span></div>
+      <div class="cat-row"><b>SGR 1935+215</b><span>3.247s</span><span>1.38 GHz</span></div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Interferometer lock</h3>
+    <div class="array-box">
+      <div class="array-head"><strong>42.8 dB</strong><span>66 / 66 DISHES</span></div>
+      <div class="dish-bar"><label><span>BASELINE PHASE</span><span>98.4%</span></label><div class="track"><i style="width:98%"></i></div></div>
+      <div class="dish-bar"><label><span>ATMOS OPACITY (τ)</span><span>0.14</span></label><div class="track"><i style="width:72%"></i></div></div>
+      <div class="dish-bar"><label><span>CORRELATOR SYNC</span><span>89.0%</span></label><div class="track"><i style="width:89%"></i></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sig"><div class="plate"><h2>Listening to the <span>quiet</span> sky.</h2><p>Style 141 · Atacama Radio Observatory · RA / Dec Precision</p></div></section>
+
+<footer><span>Style 141 — Observatory Radio Telescope</span><span>Scientific Sans · Tabular Mono</span><span>4 tokens · 64px sky grid</span><span>Self-contained · no JS</span></footer>
+
+</body>
+</html>

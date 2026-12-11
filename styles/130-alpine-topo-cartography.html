@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alpine Topo Cartography — Spec Sheet</title>
+<style>
+:root{
+  --parchment:#F4F1E6; --pine:#1B4332; --orange:#E76F51; --sage:#95B29E;
+  --disp:"Helvetica Neue","Arial Narrow",Futura,sans-serif;
+  --sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--parchment)}
+body{font-family:var(--sans);color:var(--pine);background:linear-gradient(90deg,rgba(27,67,50,.06) 1px,transparent 1px) 0 0/80px 80px,linear-gradient(rgba(27,67,50,.06) 1px,transparent 1px) 0 0/80px 80px,var(--parchment);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+.coord-strip{display:flex;justify-content:space-between;padding:5px 24px;border-bottom:1px solid var(--pine);font-family:var(--mono);font-size:10px;letter-spacing:.14em;background:rgba(149,178,158,.18)}
+
+nav{display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr 1fr;align-items:center;padding:15px 24px;border-bottom:2px solid var(--pine);background:var(--parchment)}
+nav b{font-family:var(--disp);font-size:19px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;display:inline-flex;align-items:center;gap:9px}
+nav b::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--orange);border:2px solid var(--pine)}
+nav a{color:var(--pine);text-decoration:none;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+nav a:hover{color:var(--orange)}
+
+.hero{display:grid;grid-template-columns:repeat(12,1fr);gap:22px;padding:34px 24px 38px;border-bottom:2px solid var(--pine);min-height:465px;align-items:center}
+.hero .kicker{grid-column:1/8;align-self:start;padding:5px 12px;background:var(--pine);color:var(--parchment);font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;width:max-content}
+.hero h1{grid-column:1/8;font-family:var(--disp);font-weight:800;font-size:clamp(46px,6.8vw,92px);line-height:.9;letter-spacing:-.03em;text-transform:uppercase;margin:14px 0}
+.hero h1 span{color:var(--orange)}
+.hero .sub{grid-column:1/7;align-self:end;font-size:14px;line-height:1.7;border-left:3px solid var(--orange);padding-left:14px;max-width:35em;background:rgba(244,241,230,.85)}
+
+.topo-quad{grid-column:8/13;grid-row:1/4;border:2px solid var(--pine);background:var(--parchment);padding:16px;display:flex;flex-direction:column;gap:12px}
+.quad-head{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.12em;border-bottom:1.5px solid var(--pine);padding-bottom:8px}
+.contour-map{position:relative;height:262px;border:1.5px solid var(--pine);background:linear-gradient(90deg,rgba(27,67,50,.08) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(rgba(27,67,50,.08) 1px,transparent 1px) 0 0/40px 40px,#F8F6EE;overflow:hidden;display:grid;place-items:center}
+.ring{position:absolute;border:1.5px solid var(--sage)}
+.r1{width:290px;height:224px;border-radius:54% 46% 42% 58%/48% 55% 45% 52%}
+.r2{width:236px;height:180px;border-radius:48% 52% 56% 44%/54% 44% 56% 46%;border-color:var(--pine)}
+.r3{width:180px;height:136px;border-radius:58% 42% 48% 52%/42% 58% 42% 58%;background:rgba(149,178,158,.14)}
+.r4{width:124px;height:94px;border-radius:46% 54% 44% 56%/56% 46% 54% 44%;border-color:var(--pine);background:rgba(149,178,158,.24)}
+.r5{width:68px;height:52px;border-radius:52% 48% 55% 45%/45% 55% 45% 55%;border-color:var(--orange);background:rgba(231,111,81,.18)}
+.route-line{position:absolute;width:136px;height:78px;left:30px;bottom:34px;border-top:2px dashed var(--orange);border-right:2px dashed var(--orange);transform:rotate(-18deg)}
+.summit-pin{position:relative;z-index:2;width:14px;height:14px;border-radius:50%;background:var(--orange);border:2px solid var(--pine);box-shadow:0 0 0 4px rgba(231,111,81,.25)}
+.elev-tag{position:absolute;top:12px;right:12px;padding:3px 8px;background:var(--pine);color:var(--parchment);font-family:var(--mono);font-size:10px;font-weight:700}
+.quad-foot{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;font-weight:700;border-top:1.5px solid var(--pine);padding-top:8px}
+
+.spec{display:grid;grid-template-columns:repeat(12,1fr);border-bottom:2px solid var(--pine)}
+.spec .label{grid-column:1/3;padding:24px;border-right:2px solid var(--pine);background:var(--pine);color:var(--parchment);font-family:var(--mono);font-size:10px;line-height:2;letter-spacing:.12em;text-transform:uppercase}
+.spec .body{grid-column:3/13;padding:18px 26px;background:var(--parchment)}
+.tline{display:grid;grid-template-columns:200px 1fr;align-items:center;padding:15px 0;border-bottom:1px solid rgba(27,67,50,.28)}
+.tline:last-child{border-bottom:0}
+.tok{font-family:var(--mono);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--orange)}
+.m{font-size:11px;margin-top:4px;opacity:.8}
+.disp-sample{font-family:var(--disp);font-weight:800;text-transform:uppercase;letter-spacing:-.02em;line-height:.94}
+.bodycopy{font-size:14px;line-height:1.68;max-width:39em}
+.gps-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1.5px solid var(--pine);background:rgba(149,178,158,.24);font-family:var(--mono);font-size:11px;font-weight:700}
+.gps-badge i{width:8px;height:8px;border-radius:50%;background:var(--orange)}
+
+.palette{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:2px solid var(--pine)}
+.swatch{min-height:184px;border-right:2px solid var(--pine);display:flex;flex-direction:column;background:var(--parchment)}
+.swatch:last-child{border-right:0}
+.swatch .chip{flex:1;border-bottom:2px solid var(--pine)}
+.swatch .meta{padding:14px 16px;font-family:var(--mono);font-size:10px;line-height:1.6}
+.swatch .meta b{display:block;font-family:var(--disp);font-size:15px;text-transform:uppercase;margin-bottom:2px}
+
+.components{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:2px solid var(--pine)}
+.card{border-right:2px solid var(--pine);padding:24px;min-height:265px;background:var(--parchment)}
+.card:last-child{border-right:0}
+.card h3{font-family:var(--mono);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--orange);margin-bottom:16px}
+.btn{display:inline-block;padding:10px 20px;background:var(--orange);color:#FFF;border:2px solid var(--pine);font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;text-decoration:none}
+.btn.pine{background:var(--pine);color:var(--parchment)}
+.meta{font-size:12px;line-height:1.65;margin-top:14px;opacity:.88}
+
+.waypoint-box{border:1.5px solid var(--pine);background:#F8F6EE;padding:8px 12px}
+.wp-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px dashed var(--sage);font-family:var(--mono);font-size:11px;font-variant-numeric:tabular-nums}
+.wp-row:last-child{border-bottom:0}
+.wp-row b{color:var(--orange)}
+
+.profile-box{border:1.5px solid var(--pine);background:#F8F6EE;padding:12px 14px}
+.elev-bars{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;align-items:end;height:78px;border-bottom:2px solid var(--pine);padding-bottom:6px;margin-bottom:10px}
+.elev-bars i{display:block;background:var(--sage);border:1px solid var(--pine)}
+.elev-bars i:nth-child(5){background:var(--orange)}
+.elev-bars i:nth-child(6){background:var(--pine)}
+.scale-bar{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;font-weight:700}
+
+.sig{padding:54px 24px;border-bottom:2px solid var(--pine);display:flex;justify-content:center;background:var(--pine);color:var(--parchment)}
+.plate{max-width:720px;width:100%;border:2px solid var(--sage);padding:36px 42px;text-align:center}
+.plate h2{font-family:var(--disp);font-weight:800;font-size:clamp(34px,5vw,58px);text-transform:uppercase;letter-spacing:-.02em;line-height:.94}
+.plate h2 span{color:var(--orange)}
+.plate p{margin-top:12px;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--sage)}
+
+footer{display:grid;grid-template-columns:repeat(4,1fr);font-family:var(--mono);font-size:11px;background:var(--parchment)}
+footer span{padding:14px 20px;border-right:2px solid var(--pine)}
+footer span:last-child{border-right:0}
+</style>
+</head>
+<body>
+
+<div class="coord-strip"><span>46°32'14"N · 07°58'31"E</span><span>BERNESE OBERLAND QUAD 1:25,000</span><span>DATUM WGS84 · 3,970M</span></div>
+<nav><b>ALPINE//TOPO</b><a href="#">Contours</a><a href="#">Waypoints</a><a href="#">Ridgeline</a><a href="#">Field Log</a></nav>
+
+<section class="hero">
+  <div class="kicker">Showcase · Style 130 — Alpine Topo Cartography</div>
+  <h1>Elevation lines,<br>trailhead <span>true.</span></h1>
+  <p class="sub">Field cartography parchment mapped with concentric topographic elevation rings, deep pine-forest ink, burnt-orange trailhead markers, and GPS grid coordinates.</p>
+  <div class="topo-quad"><div class="quad-head"><span>SECTOR EIGER-NORD</span><span>10M INTERVAL</span></div><div class="contour-map"><div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div><div class="ring r4"></div><div class="ring r5"></div><div class="route-line"></div><div class="summit-pin"></div><div class="elev-tag">PEAK 3,970M</div></div><div class="quad-foot"><span>ROUTE 04 · 8.2 KM</span><span>ASCENT +1,830M</span></div></div>
+</section>
+
+<section class="spec">
+  <div class="label">Typography<br>Condensed Sans<br>+ GPS Monospace<br><br>1.5px Pine<br>Zero Blur</div>
+  <div class="body">
+    <div class="tline"><div><div class="tok">display / peak sans</div><div class="m">800 condensed · −.02em</div></div><div class="disp-sample" style="font-size:48px">Eiger Crest 3970</div></div>
+    <div class="tline"><div><div class="tok">waypoint / orange</div><div class="m">trailhead route accent</div></div><div class="disp-sample" style="font-size:28px;color:var(--orange)">Bernese Ridge Survey</div></div>
+    <div class="tline"><div><div class="tok">body / 14px</div><div class="m">1.7 · flat field ink</div></div><div><p class="bodycopy">Weatherproof parchment stays crisp under 1px pine coordinate grids, contour-sage elevation rings, and high-visibility trailhead orange pins.</p></div></div>
+    <div class="tline"><div><div class="tok">gps / tabular</div><div class="m">mono · 1.5px pine border</div></div><div><span class="gps-badge"><i></i>46°32'N · 07°58'E · 3,970M</span></div></div>
+  </div>
+</section>
+
+<section class="palette">
+  <div class="swatch"><div class="chip" style="background:var(--parchment)"></div><div class="meta"><b>Map Parchment</b>#F4F1E6 · Weatherproof topo-map paper background</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--pine)"></div><div class="meta"><b>Alpine Pine</b>#1B4332 · Contour ink, map grid, and primary typography</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--orange)"></div><div class="meta"><b>Trailhead Orange</b>#E76F51 · Summit pins, route lines, and primary CTAs</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--sage)"></div><div class="meta"><b>Contour Sage</b>#95B29E · Faint elevation lines and secondary fills</div></div>
+</section>
+
+<section class="components">
+  <div class="card"><h3>Expedition actions</h3><p><a class="btn" href="#">Download GPX</a></p><p style="margin-top:12px"><a class="btn pine" href="#">Inspect Quad</a></p><p class="meta">Flat 2px pine-framed buttons with zero blur and crisp trailhead contrast.</p></div>
+  <div class="card"><h3>Trailhead waypoint legend</h3><div class="waypoint-box"><div class="wp-row"><span>01 · Base Hut</span><b>2,140M</b></div><div class="wp-row"><span>02 · Saddle Pass</span><b>3,180M</b></div><div class="wp-row"><span>03 · Summit Pin</span><b>3,970M</b></div></div><p class="meta">Dashed sage contour dividers keep tabular elevations scannable in daylight.</p></div>
+  <div class="card"><h3>Elevation profile &amp; scale</h3><div class="profile-box"><div class="elev-bars"><i style="height:26%"></i><i style="height:42%"></i><i style="height:58%"></i><i style="height:72%"></i><i style="height:95%"></i><i style="height:82%"></i></div><div class="scale-bar"><span>0 KM</span><span>2.5 KM</span><span>5.0 KM</span></div></div></div>
+</section>
+
+<section class="sig">
+  <div class="plate"><h2>Every contour <span>earns its line.</span></h2><p>Style 130 · Alpine Topo Cartography · 1:25,000</p></div>
+</section>
+
+<footer>
+  <span>Style 130 — Alpine Topo Cartography</span><span>Condensed Sans · GPS Mono</span><span>4 tokens · 1.5px contours</span><span>Self-contained · no JS</span>
+</footer>
+
+</body>
+</html>

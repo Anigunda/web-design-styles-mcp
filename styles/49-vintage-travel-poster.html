@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vintage Travel Poster — Spec Sheet</title>
+<style>
+:root{
+  --cream:#F0E3C3; --ochre:#D08A2E; --burgundy:#822B36; --teal:#12555A;
+  --disp:"Cooper Black","Impact","Arial Black",Georgia,serif;
+  --sans:"Avenir Next","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:"SF Mono",Menlo,Consolas,"Courier New",monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--cream)}
+body{font-family:var(--sans);color:var(--teal);background:var(--cream);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+nav{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1fr;align-items:center;padding:15px 26px;border-bottom:4px solid var(--teal);font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase}
+nav b{font-family:var(--disp);font-size:21px;letter-spacing:.02em;color:var(--burgundy)}
+nav a{color:var(--teal);text-decoration:none}
+nav a:hover{color:var(--burgundy)}
+
+.hero{position:relative;display:grid;grid-template-columns:repeat(12,1fr);padding:28px 26px;border-bottom:4px solid var(--teal);min-height:470px;overflow:hidden}
+.hero .kicker{grid-column:1/7;font-family:var(--mono);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.16em;color:var(--burgundy)}
+.hero h1{grid-column:1/8;align-self:center;font-family:var(--disp);font-weight:900;font-size:clamp(48px,8vw,110px);line-height:.94;letter-spacing:-.02em;margin:18px 0;position:relative;z-index:2}
+.hero h1 span{color:var(--burgundy);display:block}
+.hero .sub{grid-column:1/6;align-self:end;font-size:13px;font-weight:600;line-height:1.65;color:var(--teal);max-width:34em;border-top:4px double var(--teal);padding-top:12px}
+.hero .poster{grid-column:8/13;grid-row:1/4;position:relative;border:4px solid var(--teal);background:var(--cream);overflow:hidden;min-height:365px;box-shadow:5px 5px 0 var(--burgundy)}
+.hero .sun{position:absolute;right:42px;top:36px;width:138px;height:138px;border-radius:50%;background:var(--ochre)}
+.hero .ridge1{position:absolute;left:0;right:0;bottom:74px;height:168px;background:var(--burgundy);clip-path:polygon(0 72%,26% 24%,54% 58%,80% 18%,100% 48%,100% 100%,0 100%)}
+.hero .ridge2{position:absolute;left:0;right:0;bottom:0;height:126px;background:var(--teal);clip-path:polygon(0 28%,36% 62%,68% 18%,100% 42%,100% 100%,0 100%)}
+.hero .stamp{position:absolute;left:18px;top:18px;background:var(--burgundy);color:var(--cream);padding:6px 12px;font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+
+.spec{display:grid;grid-template-columns:repeat(12,1fr);border-bottom:4px solid var(--teal)}
+.spec .label{grid-column:1/3;padding:24px 26px;border-right:4px solid var(--teal);font-family:var(--mono);font-size:10px;font-weight:700;line-height:2;text-transform:uppercase;background:var(--ochre);color:var(--cream)}
+.spec .body{grid-column:3/13;padding:24px 28px}
+.tline{display:grid;grid-template-columns:180px 1fr;align-items:center;padding:15px 0;border-bottom:2px solid var(--teal)}
+.tline:last-child{border-bottom:0}
+.tok{font-family:var(--mono);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--burgundy)}
+.m{font-size:11px;margin-top:4px;opacity:.78}
+.disp{font-family:var(--disp);font-weight:900;line-height:.96}
+.bodycopy{font-size:14px;line-height:1.65;max-width:37em}
+.chip{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--teal);border-radius:999px;padding:6px 15px;font-family:var(--mono);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;background:var(--ochre);color:var(--cream)}
+
+.palette{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:4px solid var(--teal)}
+.swatch{min-height:185px;border-right:4px solid var(--teal);display:flex;flex-direction:column}
+.swatch:last-child{border-right:0}
+.swatch .chipbox{flex:1;border-bottom:4px solid var(--teal)}
+.swatch .meta{padding:12px 16px;font-family:var(--mono);font-size:10px;line-height:1.6}
+.swatch .meta b{display:block;font-family:var(--disp);font-size:15px;color:var(--burgundy);margin-bottom:2px}
+
+.components{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:4px solid var(--teal)}
+.card{border-right:4px solid var(--teal);padding:26px;min-height:280px}
+.card:last-child{border-right:0}
+.card h3{font-family:var(--mono);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--burgundy);margin-bottom:18px;border-bottom:4px double var(--teal);padding-bottom:8px}
+.btn{display:inline-block;border:3px solid var(--teal);padding:11px 22px;font-family:var(--disp);font-size:12px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;background:var(--burgundy);color:var(--cream);box-shadow:4px 4px 0 var(--ochre)}
+.btn.alt{background:var(--ochre);color:var(--teal);box-shadow:4px 4px 0 var(--teal)}
+.meta{font-size:11px;line-height:1.65;margin-top:14px}
+.vignette{height:126px;border:3px solid var(--teal);position:relative;overflow:hidden;background:var(--cream)}
+.vignette .disk{position:absolute;left:18px;top:16px;width:54px;height:54px;border-radius:50%;background:var(--ochre)}
+.vignette .hill{position:absolute;inset:42px 0 0 0;background:var(--burgundy);clip-path:polygon(0 45%,42% 10%,100% 55%,100% 100%,0 100%)}
+.vignette .sea{position:absolute;inset:82px 0 0 0;background:var(--teal)}
+.board{border:3px solid var(--teal);background:var(--cream)}
+.board div{display:flex;justify-content:space-between;padding:8px 12px;border-bottom:2px solid var(--teal);font-family:var(--mono);font-size:10px;font-weight:700;text-transform:uppercase}
+.board div:last-child{border-bottom:0}
+.board b{color:var(--burgundy)}
+
+.sig{border-bottom:4px solid var(--teal);padding:58px 26px;display:flex;justify-content:center;background:var(--burgundy)}
+.plate{max-width:670px;width:100%;background:var(--cream);border:4px solid var(--teal);padding:34px 40px;text-align:center;box-shadow:6px 6px 0 var(--ochre)}
+.plate .badge{display:inline-block;width:36px;height:36px;border-radius:50%;background:var(--ochre);border:3px solid var(--teal);margin-bottom:14px}
+.plate h2{font-family:var(--disp);font-weight:900;font-size:clamp(34px,5.4vw,66px);line-height:.98;color:var(--teal)}
+.plate p{margin-top:14px;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--burgundy)}
+
+footer{display:grid;grid-template-columns:repeat(4,1fr);font-family:var(--mono);font-size:10px;font-weight:700}
+footer span{padding:14px 26px;border-right:4px solid var(--teal);text-transform:uppercase;letter-spacing:.05em}
+footer span:last-child{border-right:0}
+</style>
+</head>
+<body>
+
+<nav><b>ALPINE LINE</b><a href="#">Routes</a><a href="#">Posters</a><a href="#">Timetable</a><a href="#">Booking</a></nav>
+
+<section class="hero">
+  <div class="kicker">Showcase · Style 49 — Vintage Travel Poster</div>
+  <h1>Coastline<span>express</span>at dusk.</h1>
+  <p class="sub">Silkscreen travel-poster blocks: sunlit cream sky, ochre sun disk, burgundy headlands, and deep teal sea framed by 4px poster borders.</p>
+  <div class="poster">
+    <div class="stamp">Express · 1934</div>
+    <div class="sun"></div>
+    <div class="ridge1"></div>
+    <div class="ridge2"></div>
+  </div>
+</section>
+
+<section class="spec">
+  <div class="label">Typography<br>Heavy Slab 900<br>+ Sans Kicker<br><br>Flat Blocks<br>4px Borders</div>
+  <div class="body">
+    <div class="tline"><div><div class="tok">display / slab</div><div class="m">900 · poster scale</div></div><div class="disp" style="font-size:54px">Monte Carlo</div></div>
+    <div class="tline"><div><div class="tok">headline / wide</div><div class="m">900 · tight leading</div></div><div class="disp" style="font-size:32px;color:var(--burgundy)">Departing Platform Two.</div></div>
+    <div class="tline"><div><div class="tok">body / sans</div><div class="m">600 · line 1.65</div></div><div><p class="bodycopy">Solid silkscreen fills carry atmospheric depth without gradients or blur. Keep copy terse so flat horizon planes breathe.</p></div></div>
+    <div class="tline"><div><div class="tok">tag / luggage</div><div class="m">2px teal · ochre fill</div></div><div><span class="chip">Riviera · First Class</span></div></div>
+  </div>
+</section>
+
+<section class="palette">
+  <div class="swatch"><div class="chipbox" style="background:var(--cream)"></div><div class="meta"><b>Sunlight Cream</b>#F0E3C3 · ground</div></div>
+  <div class="swatch"><div class="chipbox" style="background:var(--ochre)"></div><div class="meta"><b>Ochre</b>#D08A2E · secondary</div></div>
+  <div class="swatch"><div class="chipbox" style="background:var(--burgundy)"></div><div class="meta"><b>Burgundy</b>#822B36 · accent</div></div>
+  <div class="swatch"><div class="chipbox" style="background:var(--teal)"></div><div class="meta"><b>Deep Teal</b>#12555A · ink</div></div>
+</section>
+
+<section class="components">
+  <div class="card">
+    <h3>Ticket controls</h3>
+    <p><a class="btn" href="#">Reserve berth</a></p>
+    <p style="margin-top:14px"><a class="btn alt" href="#">View routes</a></p>
+    <p class="meta">Sharp 0px blocks, 3px teal borders, flat ochre and teal offset shadows.</p>
+  </div>
+  <div class="card">
+    <h3>Horizon vignette</h3>
+    <div class="vignette"><div class="disk"></div><div class="hill"></div><div class="sea"></div></div>
+    <p class="meta">Three-plane clip-path coastline with zero gradients and zero blur.</p>
+  </div>
+  <div class="card">
+    <h3>Departure board</h3>
+    <div class="board">
+      <div><span>Paris</span><b>08:15</b></div>
+      <div><span>Lyon</span><b>12:40</b></div>
+      <div><span>Nice</span><b>17:05</b></div>
+      <div><span>Coach</span><b>1re</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="sig">
+  <div class="plate">
+    <div class="badge"></div>
+    <h2>See the coast<br>by railway light.</h2>
+    <p>Cream · Ochre · Burgundy · Teal</p>
+  </div>
+</section>
+
+<footer>
+  <span>Style 49 — Vintage Travel Poster</span><span>Slab serif · crisp sans</span><span>4 tokens · silkscreen blocks</span><span>Self-contained · no JS</span>
+</footer>
+
+</body>
+</html>

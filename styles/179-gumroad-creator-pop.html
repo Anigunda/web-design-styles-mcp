@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gumroad Creator Pop — Spec Sheet</title>
+<style>
+:root{
+  --bg:#F4F4F0;
+  --surface:#FFFFFF;
+  --pink:#FF90E8;
+  --yellow:#FFC900;
+  --mint:#90E8C6;
+  --ink:#000000;
+  --muted:#4A4A46;
+  --sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --b:2px solid #000000;
+  --sh:4px 4px 0 #000000;
+  --sh-lg:6px 6px 0 #000000;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--bg);color:var(--ink)}
+body{
+  font-family:var(--sans);
+  background:var(--bg);
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+  line-height:1.55;
+}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+
+/* Neo-Brutalist Commerce Nav */
+header.pop-nav{
+  background:var(--surface);
+  border-bottom:var(--b);
+}
+.nav-in{
+  max-width:1160px;
+  margin:0 auto;
+  display:flex;
+  align-items:stretch;
+  justify-content:space-between;
+}
+.brand-box{
+  padding:16px 24px;
+  font-size:20px;
+  font-weight:800;
+  letter-spacing:-.04em;
+  border-right:var(--b);
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:24px;
+  padding:0 24px;
+  font-size:14px;
+  font-weight:600;
+}
+.nav-links a{color:var(--ink);text-decoration:none}
+.nav-links a:hover{text-decoration:underline;text-underline-offset:4px}
+.nav-cta{
+  background:var(--pink);
+  color:var(--ink);
+  border-left:var(--b);
+  padding:16px 26px;
+  font-size:14px;
+  font-weight:700;
+  text-decoration:none;
+  display:flex;
+  align-items:center;
+}
+
+/* Price Ribbon Tag */
+.price-tag{
+  display:inline-flex;
+  align-items:center;
+  padding:6px 18px 6px 12px;
+  background:var(--pink);
+  border:var(--b);
+  font-family:var(--mono);
+  font-size:13px;
+  font-weight:700;
+  position:relative;
+  clip-path:polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%);
+}
+.price-tag.yellow{background:var(--yellow)}
+.price-tag.mint{background:var(--mint)}
+
+/* Hero */
+.hero{
+  padding:52px 0;
+  display:grid;
+  grid-template-columns:1.05fr 1fr;
+  gap:44px;
+  align-items:center;
+  border-bottom:var(--b);
+}
+.hero-badge{
+  display:inline-block;
+  padding:6px 13px;
+  background:var(--yellow);
+  border:var(--b);
+  box-shadow:3px 3px 0 #000;
+  font-family:var(--mono);
+  font-size:11px;
+  font-weight:700;
+  text-transform:uppercase;
+  margin-bottom:20px;
+}
+.hero h1{
+  font-size:clamp(40px,5.6vw,68px);
+  font-weight:800;
+  line-height:.98;
+  letter-spacing:-.04em;
+  margin-bottom:18px;
+}
+.hero h1 mark{
+  background:var(--pink);
+  color:var(--ink);
+  padding:0 8px;
+  border:var(--b);
+  display:inline-block;
+  transform:rotate(-1deg);
+}
+.hero .sub{
+  font-size:16px;
+  line-height:1.65;
+  color:var(--muted);
+  max-width:34em;
+  margin-bottom:26px;
+}
+.btn-row{display:flex;gap:12px;flex-wrap:wrap}
+.pop-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:12px 22px;
+  border:var(--b);
+  border-radius:4px;
+  font-size:14px;
+  font-weight:700;
+  text-decoration:none;
+  color:var(--ink);
+  box-shadow:var(--sh);
+}
+.pop-btn.black{background:#000;color:#FFF}
+.pop-btn.pink{background:var(--pink)}
+.pop-btn.yellow{background:var(--yellow)}
+.pop-btn.mint{background:var(--mint)}
+.pop-btn.white{background:#FFF}
+
+/* Hero Visual: Stacked Indie Product Card */
+.product-stack{
+  position:relative;
+  padding:0 10px 10px 0;
+}
+.product-back{
+  position:absolute;
+  inset:12px 0 0 12px;
+  background:var(--mint);
+  border:var(--b);
+  border-radius:6px;
+}
+.product-card{
+  position:relative;
+  background:var(--surface);
+  border:var(--b);
+  border-radius:6px;
+  box-shadow:var(--sh-lg);
+  overflow:hidden;
+}
+.prod-cover{
+  height:168px;
+  background:var(--yellow);
+  border-bottom:var(--b);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  padding:18px;
+}
+.prod-body{padding:20px}
+.creator-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:10px;
+  font-size:12.5px;
+  font-weight:700;
+}
+.avatar-dot{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+}
+.avatar-dot i{
+  width:24px;
+  height:24px;
+  border-radius:50%;
+  background:var(--pink);
+  border:var(--b);
+  display:inline-block;
+}
+.prod-title{
+  font-size:22px;
+  font-weight:800;
+  letter-spacing:-.025em;
+  margin-bottom:14px;
+}
+.prod-foot{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding-top:14px;
+  border-top:var(--b);
+}
+
+/* Sections */
+.sec{
+  padding:46px 0;
+  border-bottom:var(--b);
+}
+.sec-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  margin-bottom:24px;
+}
+.sec-head h2{font-size:26px;font-weight:800;letter-spacing:-.03em}
+.sec-head span{font-family:var(--mono);font-size:11.5px;font-weight:700;text-transform:uppercase}
+
+/* Typography */
+.type-sheet{
+  background:var(--surface);
+  border:var(--b);
+  border-radius:6px;
+  box-shadow:var(--sh);
+  overflow:hidden;
+}
+.t-row{
+  display:grid;
+  grid-template-columns:210px 1fr;
+  gap:20px;
+  padding:20px 24px;
+  border-bottom:var(--b);
+  align-items:center;
+}
+.t-row:last-child{border-bottom:0}
+.t-tok{font-family:var(--mono);font-size:11px;font-weight:700;text-transform:uppercase;background:var(--yellow);display:inline-block;padding:2px 7px;border:1.5px solid #000}
+.t-sub{font-size:12px;color:var(--muted);margin-top:6px;font-weight:600}
+
+/* Palette */
+.palette{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:18px;
+}
+.swatch{
+  background:var(--surface);
+  border:var(--b);
+  border-radius:6px;
+  box-shadow:var(--sh);
+  padding:12px;
+}
+.chip{
+  height:92px;
+  border:var(--b);
+  border-radius:4px;
+  margin-bottom:10px;
+}
+.swatch b{display:block;font-size:15px;font-weight:800}
+.swatch code{font-family:var(--mono);font-size:11.5px;font-weight:700}
+.swatch p{font-size:12.5px;color:var(--muted);margin-top:4px}
+
+/* Components */
+.comp-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+.card{
+  background:var(--surface);
+  border:var(--b);
+  border-radius:6px;
+  box-shadow:var(--sh);
+  padding:22px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:16px;
+}
+.card h3{
+  font-family:var(--mono);
+  font-size:11px;
+  font-weight:700;
+  text-transform:uppercase;
+  margin-bottom:14px;
+}
+.pwyw-input{
+  display:flex;
+  border:var(--b);
+  border-radius:4px;
+  overflow:hidden;
+  font-weight:700;
+}
+.pwyw-input span{
+  padding:10px 14px;
+  background:var(--bg);
+  border-right:var(--b);
+}
+.pwyw-input b{
+  padding:10px 14px;
+  flex:1;
+  background:#FFF;
+}
+.card-note{font-size:12.5px;color:var(--muted);line-height:1.5;border-top:var(--b);padding-top:12px}
+
+/* Signature Plate */
+.sig{padding:46px 0}
+.plate{
+  background:var(--pink);
+  border:var(--b);
+  border-radius:6px;
+  box-shadow:var(--sh-lg);
+  padding:48px 28px;
+  text-align:center;
+}
+.plate h2{
+  font-size:clamp(30px,4.6vw,50px);
+  font-weight:800;
+  letter-spacing:-.035em;
+  line-height:1.04;
+}
+.plate p{
+  margin-top:14px;
+  font-family:var(--mono);
+  font-size:11.5px;
+  font-weight:700;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+}
+
+footer{
+  background:var(--surface);
+  border-top:var(--b);
+  padding:22px 0 34px;
+}
+.foot{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+  font-family:var(--mono);
+  font-size:11px;
+  font-weight:700;
+}
+
+@media (max-width:920px){
+  .hero,.palette,.comp-grid,.foot,.t-row{grid-template-columns:1fr}
+  .nav-links{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="pop-nav">
+  <div class="nav-in">
+    <div class="brand-box">CREATOR POP // 179</div>
+    <nav class="nav-links">
+      <a href="#">Products</a>
+      <a href="#">Memberships</a>
+      <a href="#">Pricing</a>
+      <a href="#">Discover</a>
+    </nav>
+    <a href="#" class="nav-cta">Start Selling →</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <span class="hero-badge">STYLE 179 · INDIE CREATOR COMMERCE</span>
+      <h1>Go from zero to <mark>$1</mark> with bold pop ink.</h1>
+      <p class="sub">Warm off-white #F4F4F0 canvases energized by crisp 2px solid black borders, hard 4px offset drop shadows, hot bubblegum pink accents, acid yellow highlights, and notched price-tag ribbons.</p>
+      <div class="btn-row">
+        <a href="#" class="pop-btn black">Start Selling</a>
+        <a href="#" class="pop-btn pink">Explore Kits</a>
+      </div>
+    </div>
+
+    <div class="product-stack">
+      <div class="product-back"></div>
+      <div class="product-card">
+        <div class="prod-cover">
+          <svg xmlns="http://www.w3.org/2000/svg" width="220" height="110" viewBox="0 0 220 110" fill="none">
+            <rect x="14" y="18" width="84" height="74" rx="4" fill="#FFFFFF" stroke="#000000" stroke-width="2.5"/>
+            <circle cx="154" cy="54" r="34" fill="#FF90E8" stroke="#000000" stroke-width="2.5"/>
+            <path d="M122 24 L198 86" stroke="#000000" stroke-width="2.5"/>
+            <rect x="30" y="34" width="52" height="10" fill="#90E8C6" stroke="#000000" stroke-width="2"/>
+            <rect x="30" y="54" width="38" height="10" fill="#000000"/>
+          </svg>
+        </div>
+        <div class="prod-body">
+          <div class="creator-row">
+            <span class="avatar-dot"><i></i> @maya_makes</span>
+            <span>★ 4.9 (312)</span>
+          </div>
+          <div class="prod-title">The Indie Creator Design Kit v4</div>
+          <div class="prod-foot">
+            <span class="price-tag">$29+</span>
+            <a href="#" class="pop-btn black" style="padding:8px 16px;font-size:13px">I want this!</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head">
+      <h2>Typography Specimen</h2>
+      <span>Bold Neo-Grotesque + Price-Tag Mono</span>
+    </div>
+    <div class="type-sheet">
+      <div class="t-row">
+        <div><span class="t-tok">Display / Pop</span><div class="t-sub">800 · -0.04em tight</div></div>
+        <div style="font-size:40px;font-weight:800;letter-spacing:-.04em;line-height:1">Sell anything you make.</div>
+      </div>
+      <div class="t-row">
+        <div><span class="t-tok">Body / Direct</span><div class="t-sub">15.5px · #4A4A46 ink</div></div>
+        <div style="font-size:15.5px;color:var(--muted);max-width:44em">Zero blur, zero gradients, maximum personality. Thick 2px black outlines and hard offset shadows turn every card and price badge into a tactile print-zine artifact.</div>
+      </div>
+      <div class="t-row">
+        <div><span class="t-tok">Ribbons / Prices</span><div class="t-sub">Notched tag · mono bold</div></div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <span class="price-tag">$19</span>
+          <span class="price-tag yellow">$49+</span>
+          <span class="price-tag mint">FREE</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head">
+      <h2>Color Palette</h2>
+      <span>4 Indie Pop Tokens</span>
+    </div>
+    <div class="palette">
+      <div class="swatch"><div class="chip" style="background:var(--bg)"></div><b>Warm Off-White</b><code>#F4F4F0</code><p>Paper-like zine backdrop for creator storefronts.</p></div>
+      <div class="swatch"><div class="chip" style="background:var(--pink)"></div><b>Bubblegum Pink</b><code>#FF90E8</code><p>Primary creator pop CTA, ribbons, and badges.</p></div>
+      <div class="swatch"><div class="chip" style="background:var(--yellow)"></div><b>Acid Yellow</b><code>#FFC900</code><p>Cover art blocks, callouts, and promo stickers.</p></div>
+      <div class="swatch"><div class="chip" style="background:var(--mint)"></div><b>Creator Mint</b><code>#90E8C6</code><p>Stacked card layers and free-tier accents.</p></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head">
+      <h2>Bespoke Components</h2>
+      <span>Hard-Shadow Commerce Primitives</span>
+    </div>
+    <div class="comp-grid">
+      <div class="card">
+        <div>
+          <h3>Pop Offset Buttons</h3>
+          <div class="btn-row">
+            <a href="#" class="pop-btn pink" style="padding:9px 15px">Buy Now</a>
+            <a href="#" class="pop-btn yellow" style="padding:9px 15px">Preview</a>
+            <a href="#" class="pop-btn mint" style="padding:9px 15px">Follow</a>
+          </div>
+        </div>
+        <p class="card-note">2px solid black frames with 4px hard offset shadows give every button sticker-like punch.</p>
+      </div>
+
+      <div class="card">
+        <div>
+          <h3>Pay What You Want</h3>
+          <div class="pwyw-input">
+            <span>$</span>
+            <b>29+</b>
+          </div>
+        </div>
+        <p class="card-note">Split-cell black-bordered price field built for flexible indie creator tipping and bundles.</p>
+      </div>
+
+      <div class="card">
+        <div>
+          <h3>Price-Tag Ribbons</h3>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <span class="price-tag">$12</span>
+            <span class="price-tag yellow">$39</span>
+            <span class="price-tag mint">$0+</span>
+          </div>
+        </div>
+        <p class="card-note">Clipped pennant geometry echoes physical retail hang-tags across digital downloads.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sig">
+    <div class="plate">
+      <h2>Make it weird. Price it fair. Own your audience.</h2>
+      <p>warm off-white · bubblegum pink · acid yellow · pure black</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>Style 179 — Gumroad Creator Pop</span>
+    <span>Bold Neo-Grotesque · Mono</span>
+    <span>2px Borders · 4px Offset</span>
+    <span>Self-contained · No JS</span>
+  </div>
+</footer>
+
+</body>
+</html>

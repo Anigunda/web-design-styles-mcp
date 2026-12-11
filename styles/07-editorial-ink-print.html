@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Editorial Ink Print — Spec Sheet</title>
+<style>
+:root{
+  --ink:#26262A; --paper:#F4F1EC; --coral:#E0705A; --dim:#9A978F;
+  --sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:"SF Mono",Menlo,Consolas,"Courier New",monospace;
+  --hand:"Brush Script MT","Segoe Script","Comic Sans MS",cursive;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--ink)}
+body{font-family:var(--sans);color:var(--paper);-webkit-font-smoothing:antialiased}
+
+nav{display:grid;grid-template-columns:repeat(5,1fr);padding:14px 18px;font-size:13px;border-bottom:1px solid rgba(244,241,236,.25)}
+nav a{text-decoration:none;color:var(--paper)}
+nav b{font-weight:800;letter-spacing:-.02em}
+
+.hero{display:grid;grid-template-columns:repeat(12,1fr);padding:18px;border-bottom:1px solid rgba(244,241,236,.25)}
+.hero .kicker{grid-column:1/7;font-family:var(--mono);font-size:12px;color:var(--dim)}
+.hero h1{grid-column:1/13;font-size:clamp(60px,11.5vw,170px);font-weight:800;letter-spacing:-.02em;line-height:.95;margin:14px 0 20px;color:transparent;-webkit-text-stroke:2px var(--paper)}
+.hero .sub{grid-column:9/13;font-family:var(--mono);font-size:12px;line-height:1.7;align-self:end;padding-bottom:8px;color:var(--dim)}
+.hero .rule{grid-column:1/13;height:120px;border-left:1px solid rgba(244,241,236,.25);border-bottom:1px solid rgba(244,241,236,.25);position:relative;margin-top:24px}
+.hero .rule::after{content:"";position:absolute;left:0;bottom:0;width:33%;height:33%;background:var(--coral)}
+
+.spec{display:grid;grid-template-columns:repeat(12,1fr);border-bottom:1px solid rgba(244,241,236,.25)}
+.spec .label{grid-column:1/3;font-family:var(--mono);font-size:12px;padding:18px;border-right:1px solid rgba(244,241,236,.25);color:var(--dim)}
+.spec .body{grid-column:3/13;padding:18px;position:relative}
+.a1{font-size:54px;font-weight:800;letter-spacing:-.02em;line-height:1.05;color:transparent;-webkit-text-stroke:1.5px var(--paper)}
+.a1 .fill{color:var(--paper);-webkit-text-stroke:0}
+.a2{font-family:var(--hand);font-size:clamp(30px,4vw,48px);color:var(--coral);transform:rotate(-2deg);display:inline-block;margin-top:12px}
+.a3{font-size:15px;line-height:1.75;max-width:48em;color:#D9D6D0;margin-top:16px}
+.note{font-family:var(--mono);font-size:12px;color:var(--dim);border-top:1px dotted rgba(244,241,236,.3);padding-top:10px;margin-top:18px;max-width:44em}
+
+.palette{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid rgba(244,241,236,.25)}
+.swatch{padding:18px;border-right:1px solid rgba(244,241,236,.25);min-height:170px;display:flex;flex-direction:column;justify-content:space-between;font-size:12px}
+.swatch:last-child{border-right:0}
+.swatch.s1{background:var(--ink)}
+.swatch.s2{background:var(--paper);color:var(--ink)}
+.swatch.s3{background:var(--coral);color:var(--ink)}
+.swatch.s4{background:transparent;color:var(--dim)}
+
+.components{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid rgba(244,241,236,.25)}
+.card{border-right:1px solid rgba(244,241,236,.25);padding:18px;min-height:230px}
+.card:last-child{border-right:0}
+.card h3{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--dim);margin-bottom:14px}
+.tag{background:var(--paper);color:var(--ink);font-weight:700;font-size:14px;padding:5px 12px;display:inline-block;transform:rotate(-1deg);margin-right:10px;margin-bottom:12px}
+.lnk{display:inline-block;color:var(--paper);font-size:14px;text-decoration:underline;text-underline-offset:4px;margin-right:16px;margin-bottom:10px}
+.lnk:hover{color:var(--coral)}
+.entry{padding:10px 0;border-bottom:1px dotted rgba(244,241,236,.3)}
+.entry .top{display:flex;justify-content:space-between}
+.entry .org{font-weight:700;font-size:15px}
+.entry .org .dead{color:var(--coral)}
+.entry .yrs{font-family:var(--mono);font-size:11px;color:var(--dim)}
+.meta{font-size:12px;color:var(--dim);line-height:1.6;margin-top:12px}
+
+.sig{border-bottom:1px solid rgba(244,241,236,.25);padding:50px 18px;text-align:center}
+.sig .nameplate{position:relative;display:inline-block}
+.sig .nameplate h2{font-size:clamp(48px,8.5vw,120px);font-weight:800;letter-spacing:-.02em;line-height:.95;color:transparent;-webkit-text-stroke:2px var(--paper)}
+.sig .aka{position:absolute;left:4%;bottom:-.5em;font-family:var(--hand);font-size:clamp(30px,4.5vw,64px);color:var(--coral);transform:rotate(-3deg);white-space:nowrap}
+.sig .cap{margin-top:40px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--dim)}
+
+footer{display:grid;grid-template-columns:repeat(4,1fr);font-size:12px;color:var(--dim)}
+footer span{padding:14px 18px;border-right:1px solid rgba(244,241,236,.25);border-top:1px solid rgba(244,241,236,.25)}
+footer span:last-child{border-right:0}
+</style>
+</head>
+<body>
+
+<nav><b>T.V.D.</b><a href="#">About</a><a href="#">Work</a><a href="#">Links</a><a href="#">Contact</a></nav>
+
+<section class="hero">
+  <div class="kicker">Showcase · Style 07 — Editorial Ink Print · Vol. VII</div>
+  <h1>Ink &amp; Edge</h1>
+  <p class="sub">set in system grotesk · annotated by hand · printed in one coral pass</p>
+  <div class="rule"></div>
+</section>
+
+<section class="spec">
+  <div class="label">Typography<br>Grotesk + Script</div>
+  <div class="body">
+    <div class="a1"><span class="fill">Aa</span> Bb Gg 0123</div>
+    <span class="a2">Max Voltar</span>
+    <p class="a3">Display type is <b>outlined, not filled</b> — the ink sits at the edge. A coral script underprints the nameplate like a signature across the plate. Body text stays warm grey; the editor's asides arrive in mono with dotted rules, like margin notes.</p>
+    <div class="note">ED. NOTE — every section carries one. Impostor syndrome not included.</div>
+  </div>
+</section>
+
+<section class="palette">
+  <div class="swatch s1"><span>Press Ink</span><span>#26262A</span></div>
+  <div class="swatch s2"><span>Stock Paper</span><span>#F4F1EC</span></div>
+  <div class="swatch s3"><span>Coral Annotation</span><span>#E0705A</span></div>
+  <div class="swatch s4"><span>Mist Grey</span><span>outline only</span></div>
+</section>
+
+<section class="components">
+  <div class="card">
+    <h3>Section tags</h3>
+    <span class="tag">ABOUT</span><span class="tag">LINKS</span><span class="tag">WORK</span>
+    <p class="meta">Paper chips, slightly rotated — labels pasted onto the sheet.</p>
+  </div>
+  <div class="card">
+    <h3>Links &amp; timeline</h3>
+    <span class="lnk">Twitter/X</span><span class="lnk">Instagram</span><span class="lnk">Bluesky</span>
+    <div class="entry"><div class="top"><span class="org">Figma</span><span class="yrs">2023 — current</span></div></div>
+    <div class="entry" style="border-bottom:0"><div class="top"><span class="org">Abstract <span class="dead">†</span></span><span class="yrs">2016 — 2021</span></div></div>
+  </div>
+  <div class="card">
+    <h3>Stamp</h3>
+    <span class="tag" style="border:2px solid var(--coral);color:var(--coral);background:transparent;font-family:var(--mono);font-weight:400;letter-spacing:.16em;font-size:12px;padding:10px 18px;transform:rotate(-4deg)">CRAFT · COMMUNITY · RESTRAINT</span>
+    <p class="meta">One rubber stamp per page, coral, tilted. Never more.</p>
+  </div>
+</section>
+
+<section class="sig">
+  <div class="nameplate">
+    <h2>TIM VAN DAMME</h2>
+    <span class="aka">Max Voltar</span>
+  </div>
+  <div class="cap">FIG. 01 — THE DESIGNER, ANNOTATED</div>
+</section>
+
+<footer>
+  <span>Style 07 — Editorial Ink Print</span><span>Outline display · coral script</span><span>4 colors · 12-col grid</span><span>Self-contained · no JS</span>
+</footer>
+
+</body>
+</html>

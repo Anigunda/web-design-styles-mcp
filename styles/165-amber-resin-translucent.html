@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amber Resin Translucent — Spec Sheet</title>
+<style>
+:root{
+  --espresso:#17110C; --honey:#E08E26; --sunlit:#FFC45C; --cream:#FAF0DF;
+  --disp:"Avenir Next","Helvetica Neue",Arial,sans-serif;
+  --sans:"Avenir Next","Helvetica Neue",Arial,sans-serif;
+  --mono:"SF Mono",Menlo,Consolas,"Courier New",monospace;
+  --resin-slab:
+    0 22px 46px rgba(0,0,0,.68),
+    0 8px 24px rgba(224,142,38,.18),
+    inset 0 2px 0 rgba(255,196,92,.36),
+    inset 0 -3px 10px rgba(8,5,3,.75);
+  --resin-glow:
+    radial-gradient(circle at 46% 38%,rgba(255,196,92,.95) 0%,rgba(224,142,38,.86) 44%,rgba(128,64,12,.92) 86%,rgba(64,28,6,.96) 100%);
+  --resin-block-shadow:
+    0 22px 44px rgba(224,142,38,.36),
+    0 6px 14px rgba(0,0,0,.72),
+    inset 0 3px 6px rgba(255,244,214,.72),
+    inset 0 -10px 22px rgba(72,30,4,.75);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--espresso)}
+body{
+  font-family:var(--sans);color:var(--cream);
+  background:
+    radial-gradient(circle at 72% 24%,rgba(224,142,38,.14),transparent 46%),
+    radial-gradient(circle at 18% 72%,rgba(255,196,92,.07),transparent 42%),
+    var(--espresso);
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;padding-bottom:24px;
+}
+
+nav{
+  display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr 1fr;align-items:center;
+  margin:14px 26px 0;padding:14px 24px;border-radius:20px;
+  background:linear-gradient(175deg,rgba(44,30,18,.88),rgba(23,17,12,.96));
+  box-shadow:var(--resin-slab);
+  font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+}
+nav b{font-family:var(--disp);font-size:15px;letter-spacing:.1em;color:var(--sunlit)}
+nav a{color:rgba(250,240,223,.68);text-decoration:none;text-align:right;transition:color .16s ease}
+nav a:hover{color:var(--sunlit)}
+
+.hero{padding:28px 26px 22px;display:grid;grid-template-columns:repeat(12,1fr);gap:26px;align-items:center}
+.hero-left{grid-column:1/7}
+.hero .kicker{
+  display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;
+  background:rgba(46,30,16,.88);
+  box-shadow:0 8px 18px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,196,92,.45),0 0 0 1px rgba(224,142,38,.28);
+  font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--sunlit);font-weight:700;
+}
+.hero .kicker i{width:9px;height:9px;border-radius:50%;background:var(--sunlit);box-shadow:0 0 12px var(--honey)}
+.hero h1{
+  font-family:var(--disp);font-weight:700;font-size:clamp(42px,6vw,84px);
+  line-height:.96;letter-spacing:-.025em;margin:20px 0 16px;color:var(--cream);
+}
+.hero h1 span{color:var(--sunlit);text-shadow:0 0 28px rgba(224,142,38,.45)}
+.hero .sub{font-size:15px;line-height:1.72;color:rgba(250,240,223,.74);max-width:34em}
+
+.resin-stage{
+  grid-column:7/13;min-height:336px;border-radius:26px;padding:28px;position:relative;
+  background:
+    radial-gradient(circle at 50% 56%,rgba(224,142,38,.28),transparent 62%),
+    linear-gradient(170deg,rgba(36,24,14,.92),rgba(16,11,7,.98));
+  box-shadow:var(--resin-slab);
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+}
+.resin-caustic{
+  position:absolute;bottom:24px;width:270px;height:46px;border-radius:50%;
+  background:radial-gradient(ellipse,rgba(255,196,92,.44) 0%,rgba(224,142,38,.22) 55%,transparent 78%);
+  filter:blur(6px);
+}
+.resin-block{
+  position:relative;width:254px;height:212px;border-radius:26px;padding:18px;
+  background:var(--resin-glow);box-shadow:var(--resin-block-shadow);
+  display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;
+}
+.resin-block::before{
+  content:"";position:absolute;top:10px;left:16px;right:16px;height:38px;border-radius:18px 18px 40px 40px;
+  background:linear-gradient(180deg,rgba(255,248,230,.66) 0%,rgba(255,248,230,.08) 100%);
+  pointer-events:none;
+}
+.resin-block::after{
+  content:"";position:absolute;inset:10px;border-radius:18px;
+  border:1px solid rgba(255,224,150,.32);pointer-events:none;
+}
+.resin-filament{
+  position:relative;z-index:2;margin:auto 0;height:42px;border-radius:999px;padding:6px 14px;
+  background:rgba(46,22,6,.44);box-shadow:inset 0 2px 6px rgba(18,8,2,.72),0 1px 0 rgba(255,224,150,.35);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.filament-tube{
+  height:10px;flex:1;margin-right:12px;border-radius:999px;
+  background:linear-gradient(90deg,var(--honey),var(--cream),var(--sunlit));
+  box-shadow:0 0 18px var(--sunlit),0 0 32px var(--honey);
+}
+.resin-filament span{font-family:var(--mono);font-size:10px;font-weight:700;color:var(--cream);letter-spacing:.08em}
+.bubble{
+  position:absolute;border-radius:50%;
+  background:radial-gradient(circle at 32% 30%,rgba(255,250,235,.9),rgba(255,196,92,.25) 60%,transparent 100%);
+  box-shadow:inset 0 -1px 2px rgba(72,30,4,.5);
+}
+.b1{width:16px;height:16px;top:48px;right:34px}
+.b2{width:10px;height:10px;bottom:52px;left:36px}
+.b3{width:7px;height:7px;top:74px;left:64px}
+.resin-top-tag,.resin-bot-tag{
+  position:relative;z-index:2;display:flex;justify-content:space-between;
+  font-family:var(--mono);font-size:9px;letter-spacing:.12em;font-weight:700;color:rgba(23,17,12,.82);
+}
+
+.spec{
+  margin:14px 26px;border-radius:24px;
+  background:linear-gradient(175deg,rgba(42,28,17,.88),rgba(23,17,12,.96));
+  box-shadow:var(--resin-slab);display:grid;grid-template-columns:repeat(12,1fr);overflow:hidden;
+}
+.spec .label{
+  grid-column:1/3;padding:24px;font-family:var(--mono);font-size:10px;
+  text-transform:uppercase;letter-spacing:.11em;color:var(--sunlit);font-weight:700;line-height:2;
+  background:rgba(16,11,7,.52);border-right:1px solid rgba(255,196,92,.14);
+}
+.spec .body{grid-column:3/13;padding:22px 26px}
+.tline{
+  display:grid;grid-template-columns:200px 1fr;align-items:center;padding:15px 0;
+  border-bottom:1px solid rgba(255,196,92,.12);
+}
+.tline:last-child{border-bottom:0}
+.tok{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--sunlit);font-weight:700}
+.m{font-size:11px;color:rgba(250,240,223,.58);margin-top:4px;font-family:var(--mono)}
+.resin-disp{font-family:var(--disp);font-weight:700;letter-spacing:-.025em;line-height:1}
+.bodycopy{font-size:14px;line-height:1.72;color:rgba(250,240,223,.78);max-width:37em}
+.bakelite-pill{
+  display:inline-flex;align-items:center;gap:10px;padding:9px 18px;border-radius:999px;
+  background:var(--resin-glow);color:var(--espresso);
+  box-shadow:0 8px 20px rgba(224,142,38,.32),inset 0 2px 3px rgba(255,248,230,.75);
+  font-family:var(--mono);font-size:11px;font-weight:800;letter-spacing:.08em;
+}
+
+.palette{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding:18px 26px}
+.swatch{
+  border-radius:22px;padding:13px;display:flex;flex-direction:column;min-height:186px;
+  background:linear-gradient(175deg,rgba(42,28,17,.88),rgba(23,17,12,.96));
+  box-shadow:var(--resin-slab);
+}
+.swatch .chip{
+  flex:1;border-radius:14px;position:relative;overflow:hidden;
+  box-shadow:inset 0 2px 6px rgba(255,248,230,.42),inset 0 -6px 14px rgba(10,6,3,.65);
+}
+.swatch .chip::after{
+  content:"";position:absolute;top:8px;left:10px;right:10px;height:18px;border-radius:999px;
+  background:linear-gradient(180deg,rgba(255,255,255,.35),transparent);
+}
+.swatch .meta{padding:12px 4px 2px;font-family:var(--mono);font-size:10px;color:rgba(250,240,223,.68);line-height:1.5}
+.swatch .meta b{display:block;font-family:var(--disp);font-size:13px;color:var(--cream);margin-bottom:2px}
+
+.components{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:8px 26px 24px}
+.card{
+  border-radius:24px;padding:22px;min-height:252px;
+  background:linear-gradient(175deg,rgba(42,28,17,.88),rgba(23,17,12,.96));
+  box-shadow:var(--resin-slab);display:flex;flex-direction:column;justify-content:space-between;
+}
+.card h3{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--sunlit);margin-bottom:14px}
+.btn-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:16px;
+  background:var(--resin-glow);color:var(--espresso);font-family:var(--disp);font-weight:800;font-size:12px;text-decoration:none;
+  box-shadow:0 12px 24px rgba(224,142,38,.36),inset 0 2px 4px rgba(255,248,230,.76),inset 0 -3px 6px rgba(84,34,4,.55);
+  transition:transform .16s ease;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn.shell{
+  background:rgba(36,24,14,.92);color:var(--sunlit);
+  box-shadow:0 10px 20px rgba(0,0,0,.55),inset 0 1.5px 0 rgba(255,196,92,.45),0 0 0 1px rgba(224,142,38,.35);
+}
+.meta-note{font-size:12px;line-height:1.65;color:rgba(250,240,223,.72);margin-top:14px}
+
+.glow-meter{
+  border-radius:16px;padding:14px;background:rgba(16,11,7,.72);
+  box-shadow:inset 0 3px 8px rgba(0,0,0,.78),0 1px 0 rgba(255,196,92,.14);
+}
+.glow-top{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;color:var(--sunlit);font-weight:700;margin-bottom:10px}
+.glow-track{height:16px;border-radius:999px;background:rgba(48,30,14,.8);padding:3px;box-shadow:inset 0 2px 5px rgba(0,0,0,.85)}
+.glow-fill{height:100%;width:76%;border-radius:999px;background:linear-gradient(90deg,var(--honey),var(--sunlit),var(--cream));box-shadow:0 0 14px var(--honey)}
+
+.tubes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tube{
+  border-radius:14px;padding:14px 8px;text-align:center;
+  background:rgba(28,19,12,.9);box-shadow:inset 0 2px 6px rgba(0,0,0,.75),0 0 0 1px rgba(224,142,38,.25);
+  font-family:var(--mono);font-size:9px;letter-spacing:.08em;color:rgba(250,240,223,.76);
+}
+.tube.lit{
+  background:var(--resin-glow);color:var(--espresso);font-weight:800;
+  box-shadow:0 8px 20px rgba(224,142,38,.38),inset 0 2px 3px rgba(255,248,230,.75);
+}
+.tube b{display:block;font-size:13px;margin-bottom:3px}
+
+.sig{padding:14px 26px 22px}
+.plate{
+  border-radius:26px;padding:38px 30px;text-align:center;
+  background:radial-gradient(circle at 50% 45%,rgba(224,142,38,.22),rgba(23,17,12,.96) 72%);
+  box-shadow:var(--resin-slab);
+}
+.plate h2{font-family:var(--disp);font-weight:700;font-size:clamp(30px,4.8vw,56px);letter-spacing:-.025em;line-height:1.02;color:var(--cream)}
+.plate p{margin-top:12px;font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--sunlit);font-weight:700}
+
+footer{
+  display:grid;grid-template-columns:repeat(4,1fr);margin:0 26px;border-radius:18px;
+  background:linear-gradient(175deg,rgba(42,28,17,.88),rgba(23,17,12,.96));
+  box-shadow:var(--resin-slab);font-family:var(--mono);font-size:10px;color:rgba(250,240,223,.68);
+}
+footer span{padding:14px 18px;border-right:1px solid rgba(255,196,92,.12)}
+footer span:last-child{border-right:0}
+
+@media(max-width:960px){
+  .hero,.spec,.palette,.components,footer,nav{grid-template-columns:1fr}
+  .hero-left,.resin-stage,.spec .label,.spec .body{grid-column:1/-1}
+  nav a{text-align:left}
+  .tline{grid-template-columns:1fr;gap:8px}
+}
+</style>
+</head>
+<body>
+
+<nav><b>RESIN // 165</b><a href="#">Subsurface</a><a href="#">Filaments</a><a href="#">Bakelite</a><a href="#">Studio</a></nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="kicker"><i></i>Showcase · Style 165 — Amber Resin Translucent</div>
+    <h1>Honey <span>amber</span> resin lit from within.</h1>
+    <p class="sub">Warm translucent honey-amber resin and vintage clear-shell bakelite suspended over roasted espresso, illuminated by subsurface golden cores and caustic floor reflections.</p>
+  </div>
+  <div class="resin-stage">
+    <div class="resin-caustic"></div>
+    <div class="resin-block">
+      <div class="bubble b1"></div><div class="bubble b2"></div><div class="bubble b3"></div>
+      <div class="resin-top-tag"><span>CAST № 165</span><span>RI 1.54</span></div>
+      <div class="resin-filament"><div class="filament-tube"></div><span>2800K</span></div>
+      <div class="resin-bot-tag"><span>HONEY CORE</span><span>CURED 24H</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="spec">
+  <div class="label">Typography<br>Warm Grotesque<br>+ Gauge Mono<br><br>24px Resin Slab<br>Subsurface Glow</div>
+  <div class="body">
+    <div class="tline"><div><div class="tok">display / warm sans</div><div class="m">700 · -.025em · cream</div></div><div class="resin-disp" style="font-size:46px">Translucent Amber</div></div>
+    <div class="tline"><div><div class="tok">accent / sunlit</div><div class="m">700 · internal core glow</div></div><div class="resin-disp" style="font-size:30px;color:var(--sunlit)">Subsurface Filament</div></div>
+    <div class="tline"><div><div class="tok">body / espresso</div><div class="m">400 · line 1.72 · warm tint</div></div><div><p class="bodycopy">Radial golden inner cores fade smoothly into deep caramel rims while curved upper specular bands and warm caustic pools anchor resin blocks to espresso.</p></div></div>
+    <div class="tline"><div><div class="tok">shell / bakelite</div><div class="m">pill · inner filament rim</div></div><div><span class="bakelite-pill">BAKELITE CORE · LIT</span></div></div>
+  </div>
+</section>
+
+<section class="palette">
+  <div class="swatch"><div class="chip" style="background:var(--espresso)"></div><div class="meta"><b>Roasted Espresso</b>#17110C · deep dark warm studio tabletop</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--honey)"></div><div class="meta"><b>Honey Resin</b>#E08E26 · translucent amber subsurface glow</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--sunlit)"></div><div class="meta"><b>Sunlit Amber</b>#FFC45C · internal highlight &amp; rim shine</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--cream)"></div><div class="meta"><b>Warm Cream</b>#FAF0DF · high-contrast warm ink</div></div>
+</section>
+
+<section class="components">
+  <div class="card">
+    <h3>Clear-shell triggers</h3>
+    <div class="btn-row">
+      <a class="btn" href="#">Ignite Filament</a>
+      <a class="btn shell" href="#">Inspect Cast</a>
+    </div>
+    <p class="meta-note">Cast honey-amber slabs radiate warm caustic drop shadows onto surrounding dark espresso.</p>
+  </div>
+  <div class="card">
+    <h3>Filament warmth &amp; cure</h3>
+    <div class="glow-meter">
+      <div class="glow-top"><span>SUBSURFACE OUTPUT</span><span>2800K · 76%</span></div>
+      <div class="glow-track"><div class="glow-fill"></div></div>
+    </div>
+    <p class="meta-note">Recessed espresso gauges hold glowing honey-to-cream filament bars inside smooth bevels.</p>
+  </div>
+  <div class="card">
+    <h3>Cast resin capsules</h3>
+    <div class="tubes">
+      <div class="tube"><b>RAW</b>SAP</div>
+      <div class="tube lit"><b>24H</b>CURED</div>
+      <div class="tube"><b>RI</b>1.54</div>
+    </div>
+    <p class="meta-note">Translucent sample pills toggle between dormant smoked shells and backlit amber illumination.</p>
+  </div>
+</section>
+
+<section class="sig">
+  <div class="plate"><h2>Golden warmth trapped in solid light.</h2><p>roasted espresso · honey resin · sunlit amber · warm cream</p></div>
+</section>
+
+<footer>
+  <span>Style 165 — Amber Resin Translucent</span><span>Warm grotesque · gauge mono</span><span>4 tokens · subsurface glow</span><span>Self-contained · no JS</span>
+</footer>
+
+</body>
+</html>

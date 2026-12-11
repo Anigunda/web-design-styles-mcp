@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Etched Copper Plate — Spec Sheet</title>
+<style>
+:root{
+  --bg:#15110F;
+  --plate:#201A16;
+  --copper:#D87A4A;
+  --copper-hi:#F2B086;
+  --verdigris:#4FA38E;
+  --ink:#F2E6D8;
+  --ink-dim:rgba(242,230,216,.7);
+  --disp:"Baskerville","Palatino Linotype",Georgia,serif;
+  --sans:-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --mono:"SF Mono",Menlo,Consolas,monospace;
+  --copper-sheen:linear-gradient(125deg,#994A25 0%,#D87A4A 42%,#F2B086 58%,#B55E33 84%,#7C3A1B 100%);
+  --etch-hatch:repeating-linear-gradient(-45deg,rgba(216,122,74,.045) 0 1px,transparent 1px 7px);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--bg)}
+body{
+  font-family:var(--sans);
+  color:var(--ink);
+  background-color:var(--bg);
+  background-image:
+    radial-gradient(circle at 82% 14%,rgba(79,163,142,.12),transparent 40%),
+    radial-gradient(circle at 18% 82%,rgba(216,122,74,.11),transparent 46%),
+    var(--etch-hatch);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  padding:24px 28px 46px;
+}
+
+.folio{max-width:1200px;margin:0 auto}
+
+/* Engraved Double-Hairline Copper Plate with Registration Crosshairs */
+.copper-plate{
+  background:var(--etch-hatch),var(--plate);
+  border:1px solid rgba(216,122,74,.48);
+  outline:1px solid rgba(216,122,74,.2);
+  outline-offset:-6px;
+  position:relative;
+  box-shadow:0 20px 44px rgba(0,0,0,.62);
+}
+.reg{
+  position:absolute;
+  width:14px;
+  height:14px;
+  pointer-events:none;
+}
+.reg::before,.reg::after{
+  content:"";
+  position:absolute;
+  background:var(--copper-hi);
+}
+.reg::before{left:6px;top:0;width:1px;height:14px}
+.reg::after{top:6px;left:0;height:1px;width:14px}
+.reg.tl{top:-7px;left:-7px}.reg.tr{top:-7px;right:-7px}
+.reg.bl{bottom:-7px;left:-7px}.reg.br{bottom:-7px;right:-7px}
+
+nav{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:16px 26px;
+  margin-bottom:28px;
+}
+.brand{display:flex;align-items:baseline;gap:14px}
+.brand b{font-family:var(--disp);font-size:21px;font-weight:400;letter-spacing:.12em;text-transform:uppercase;color:var(--copper-hi)}
+.brand span{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--verdigris)}
+nav .links{display:flex;gap:26px}
+nav .links a{
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--ink-dim);
+  text-decoration:none;
+}
+nav .links a:hover{color:var(--copper-hi)}
+
+/* Hero: Intaglio Plate & Copper Engraving */
+.hero{
+  display:grid;
+  grid-template-columns:1.05fr .95fr;
+  gap:28px;
+  align-items:stretch;
+  margin-bottom:28px;
+}
+.hero-text{
+  padding:36px 34px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+.kicker{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--verdigris);
+}
+.hero h1{
+  font-family:var(--disp);
+  font-weight:400;
+  font-size:clamp(42px,5.6vw,74px);
+  line-height:1.02;
+  margin:18px 0 18px;
+  color:var(--ink);
+}
+.hero h1 em{
+  font-style:italic;
+  background:var(--copper-sheen);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.hero .sub{
+  font-size:15px;
+  line-height:1.78;
+  color:var(--ink-dim);
+  max-width:34em;
+}
+.plate-meta{
+  display:flex;
+  gap:24px;
+  margin-top:26px;
+  padding-top:16px;
+  border-top:1px solid rgba(216,122,74,.24);
+  font-family:var(--mono);
+  font-size:10px;
+  color:var(--ink-dim);
+}
+.plate-meta b{display:block;color:var(--copper-hi);margin-top:4px;font-weight:500}
+
+/* Astronomical Copperplate Engraving SVG */
+.engraving-stage{
+  padding:26px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+.engraving-head{
+  display:flex;
+  justify-content:space-between;
+  font-family:var(--mono);
+  font-size:9px;
+  letter-spacing:.18em;
+  color:var(--copper);
+  margin-bottom:10px;
+}
+.etch-svg{width:100%;height:auto;display:block}
+
+/* Typography Specimen */
+.spec{padding:28px 32px;margin-bottom:28px}
+.sec-bar{
+  display:flex;
+  justify-content:space-between;
+  padding-bottom:12px;
+  margin-bottom:12px;
+  border-bottom:1px solid rgba(216,122,74,.28);
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--copper-hi);
+}
+.tline{
+  display:grid;
+  grid-template-columns:185px 1fr;
+  gap:18px;
+  align-items:center;
+  padding:15px 0;
+  border-bottom:1px solid rgba(242,230,216,.08);
+}
+.tline:last-child{border-bottom:0}
+.tmeta b{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--copper)}
+.tmeta small{font-family:var(--mono);font-size:10px;color:var(--ink-dim)}
+.e-disp{font-family:var(--disp);font-size:44px;line-height:1.02;color:var(--ink)}
+.e-mono{font-family:var(--mono);font-size:17px;color:var(--verdigris);letter-spacing:.1em}
+.e-body{font-size:14px;line-height:1.78;color:var(--ink-dim);max-width:42em}
+.patina-tag{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:7px 16px;
+  border:1px solid var(--verdigris);
+  background:rgba(79,163,142,.12);
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:#8CE0CB;
+}
+
+/* Palette */
+.palette{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:18px;
+  margin-bottom:28px;
+}
+.swatch{padding:16px}
+.swatch .chip{
+  height:102px;
+  border:1px solid rgba(216,122,74,.35);
+  margin-bottom:12px;
+}
+.swatch b{display:block;font-family:var(--disp);font-size:18px;font-weight:400}
+.swatch code{display:block;font-family:var(--mono);font-size:10px;color:var(--copper-hi);margin:4px 0 6px}
+.swatch p{font-size:12px;line-height:1.55;color:var(--ink-dim)}
+
+/* Components */
+.components{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+  margin-bottom:28px;
+}
+.card{
+  padding:26px 24px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  min-height:242px;
+}
+.card h3{
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--copper);
+  margin-bottom:16px;
+}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px}
+.btn-copper{
+  padding:11px 20px;
+  background:var(--copper-sheen);
+  color:#15110F;
+  font-family:var(--mono);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  text-decoration:none;
+}
+.btn-patina{
+  padding:11px 20px;
+  border:1px solid var(--verdigris);
+  background:rgba(79,163,142,.1);
+  color:#8CE0CB;
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  text-decoration:none;
+}
+
+.acid-bars{display:flex;flex-direction:column;gap:10px}
+.acid-row{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;color:var(--ink-dim);margin-bottom:4px}
+.acid-track{height:6px;background:rgba(242,230,216,.1)}
+.acid-fill{height:100%;background:var(--copper-sheen)}
+
+.edition-list{display:flex;flex-direction:column;gap:8px}
+.ed-item{
+  display:flex;
+  justify-content:space-between;
+  padding:9px 12px;
+  border:1px solid rgba(216,122,74,.22);
+  font-family:var(--mono);
+  font-size:10px;
+}
+.ed-item.lit{border-color:var(--verdigris);color:#8CE0CB;background:rgba(79,163,142,.08)}
+.card-note{font-size:12px;line-height:1.68;color:var(--ink-dim);margin-top:14px}
+
+.sig-plate{
+  padding:42px 30px;
+  text-align:center;
+  margin-bottom:20px;
+}
+.sig-plate h2{font-family:var(--disp);font-weight:400;font-size:clamp(30px,4.5vw,52px);color:var(--ink)}
+.sig-plate p{margin-top:12px;font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--copper-hi)}
+
+footer{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  padding:16px 24px;
+  font-family:var(--mono);
+  font-size:10px;
+  color:var(--ink-dim);
+}
+
+@media(max-width:960px){
+  .hero,.palette,.components,footer{grid-template-columns:1fr}
+  .tline{grid-template-columns:1fr;gap:8px}
+  nav .links{display:none}
+}
+</style>
+</head>
+<body>
+<div class="folio">
+  <nav class="copper-plate">
+    <i class="reg tl"></i><i class="reg tr"></i><i class="reg bl"></i><i class="reg br"></i>
+    <div class="brand"><b>Intaglio</b><span>PLATE 187 // CU-29</span></div>
+    <div class="links">
+      <a href="#">Burin</a>
+      <a href="#">Acid Bath</a>
+      <a href="#">Verdigris</a>
+      <a href="#">Proofs</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-text copper-plate">
+      <i class="reg tl"></i><i class="reg tr"></i><i class="reg bl"></i><i class="reg br"></i>
+      <div class="kicker">Style 187 — Etched Copper Plate</div>
+      <h1>Engraved <em>copper</em> &amp; verdigris patina.</h1>
+      <p class="sub">Old-world intaglio printmaking rendered in oxidized bronze-black, burnished copper hairlines, corner registration crosshairs, and oxidized verdigris accents.</p>
+      <div class="plate-meta">
+        <div>METAL<b>Burnished Cu #D87A4A</b></div>
+        <div>PATINA<b>Verdigris #4FA38E</b></div>
+        <div>EDITION<b>State IV / 50</b></div>
+      </div>
+    </div>
+
+    <div class="engraving-stage copper-plate">
+      <i class="reg tl"></i><i class="reg tr"></i><i class="reg bl"></i><i class="reg br"></i>
+      <div class="engraving-head"><span>FIG. I · CELESTIAL BURIN PLATE</span><span>60° BEVEL</span></div>
+      <svg class="etch-svg" viewBox="0 0 420 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Etched copperplate celestial astrolabe engraving">
+        <rect x="12" y="12" width="396" height="256" fill="#17120F" stroke="#D87A4A" stroke-width="1"/>
+        <rect x="20" y="20" width="380" height="240" fill="none" stroke="rgba(216,122,74,0.35)" stroke-width="0.8"/>
+        <!-- Astrolabe concentric engraved rings -->
+        <circle cx="210" cy="140" r="96" fill="none" stroke="#D87A4A" stroke-width="1.2"/>
+        <circle cx="210" cy="140" r="82" fill="none" stroke="rgba(242,176,134,0.45)" stroke-width="0.8" stroke-dasharray="3 3"/>
+        <circle cx="210" cy="140" r="54" fill="none" stroke="#4FA38E" stroke-width="1.1"/>
+        <ellipse cx="210" cy="140" rx="96" ry="34" transform="rotate(-24 210 140)" fill="none" stroke="rgba(216,122,74,0.65)" stroke-width="1"/>
+        <ellipse cx="210" cy="140" rx="96" ry="34" transform="rotate(24 210 140)" fill="none" stroke="rgba(79,163,142,0.55)" stroke-width="1"/>
+        <!-- Crosshairs -->
+        <line x1="88" y1="140" x2="332" y2="140" stroke="rgba(242,230,216,0.28)" stroke-width="0.8"/>
+        <line x1="210" y1="28" x2="210" y2="252" stroke="rgba(242,230,216,0.28)" stroke-width="0.8"/>
+        <!-- Central sun star -->
+        <polygon points="210,114 217,133 236,140 217,147 210,166 203,147 184,140 203,133" fill="#D87A4A" stroke="#F2B086" stroke-width="0.8"/>
+        <circle cx="210" cy="140" r="4" fill="#15110F"/>
+        <text x="32" y="248" fill="rgba(242,176,134,0.75)" font-family="Menlo,monospace" font-size="8.5" letter-spacing="2">FECIT ANNO MMXXVI · INTAGLIO PROOF</text>
+      </svg>
+    </div>
+  </section>
+
+  <section class="spec copper-plate">
+    <i class="reg tl"></i><i class="reg tr"></i><i class="reg bl"></i><i class="reg br"></i>
+    <div class="sec-bar"><span>01 / Typography Specimen</span><span>BASKERVILLE + PRINTMAKER MONO</span></div>
+    <div class="tline">
+      <div class="tmeta"><b>Display / Engraved</b><small>Baskerville · 44px</small></div>
+      <div class="e-disp">Intaglio Copperplate</div>
+    </div>
+    <div class="tline">
+      <div class="tmeta"><b>Registration / Mono</b><small>Verdigris · #4FA38E</small></div>
+      <div class="e-mono">PLATE 187 · BURIN 0.4MM · FERRIC CHLORIDE</div>
+    </div>
+    <div class="tline">
+      <div class="tmeta"><b>Body / Parchment</b><small>14px · #F2E6D8</small></div>
+      <p class="e-body">Double-hairline copper borders and corner registration marks frame dark oxidized surfaces with the tactile gravitas of museum engraving folios.</p>
+    </div>
+    <div class="tline">
+      <div class="tmeta"><b>Seal / Patina</b><small>Verdigris outline</small></div>
+      <div><span class="patina-tag">OXIDIZED PATINA · VERIFIED</span></div>
+    </div>
+  </section>
+
+  <section class="palette">
+    <div class="swatch copper-plate"><div class="chip" style="background:var(--bg)"></div><b>Oxidized Bronze</b><code>#15110F</code><p>Deep tarnished copperplate ground.</p></div>
+    <div class="swatch copper-plate"><div class="chip" style="background:var(--plate)"></div><b>Dark Plate</b><code>#201A16</code><p>Etched metal surface for framed cards.</p></div>
+    <div class="swatch copper-plate"><div class="chip" style="background:var(--copper-sheen)"></div><b>Burnished Copper</b><code>#D87A4A</code><p>Lustrous engraved lines &amp; highlights.</p></div>
+    <div class="swatch copper-plate"><div class="chip" style="background:var(--verdigris)"></div><b>Verdigris Patina</b><code>#4FA38E</code><p>Mineral oxidation contrast accent.</p></div>
+  </section>
+
+  <section class="components">
+    <div class="card copper-plate">
+      <div>
+        <h3>Press Actions</h3>
+        <div class="btn-row">
+          <a class="btn-copper" href="#">Pull Proof</a>
+          <a class="btn-patina" href="#">Inspect Plate</a>
+        </div>
+      </div>
+      <p class="card-note">Sharp zero-radius printmaker triggers finished in burnished copper and verdigris patina.</p>
+    </div>
+
+    <div class="card copper-plate">
+      <div>
+        <h3>Etching Bite Depth</h3>
+        <div class="acid-bars">
+          <div><div class="acid-row"><span>FINE LINE</span><span>18 MIN</span></div><div class="acid-track"><div class="acid-fill" style="width:48%"></div></div></div>
+          <div><div class="acid-row"><span>AQUATINT</span><span>42 MIN</span></div><div class="acid-track"><div class="acid-fill" style="width:82%"></div></div></div>
+        </div>
+      </div>
+      <p class="card-note">Copper sheen depth meters calibrated to ferric-chloride immersion intervals.</p>
+    </div>
+
+    <div class="card copper-plate">
+      <div>
+        <h3>Proof States</h3>
+        <div class="edition-list">
+          <div class="ed-item"><span>STATE I · DRYPOINT</span><span>ARCHIVE</span></div>
+          <div class="ed-item lit"><span>STATE II · AQUATINT</span><span>ACTIVE</span></div>
+          <div class="ed-item"><span>STATE III · FINAL</span><span>QUEUED</span></div>
+        </div>
+      </div>
+      <p class="card-note">Hairline copper ledger rows shift to verdigris oxidation when selected.</p>
+    </div>
+  </section>
+
+  <section class="sig-plate copper-plate">
+    <i class="reg tl"></i><i class="reg tr"></i><i class="reg bl"></i><i class="reg br"></i>
+    <h2>Incised in copper, softened by time.</h2>
+    <p>oxidized bronze · dark plate · burnished copper · verdigris patina</p>
+  </section>
+
+  <footer class="copper-plate">
+    <span>Style 187 — Etched Copper Plate</span>
+    <span>Baskerville serif · press mono</span>
+    <span>Double hairlines · crosshairs</span>
+    <span>Self-contained · zero JS</span>
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quantum Data Obsidian — Spec Sheet</title>
+<style>
+:root{
+  --kelvin:#04070E; --cryo:#3B82F6; --copper:#D99B66; --frost:#EAF2FF;
+  --sans:"Avenir Next","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:"SF Mono",Menlo,Consolas,"Courier New",monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--kelvin)}
+body{font-family:var(--sans);color:var(--frost);background:
+  radial-gradient(circle at 80% 18%,rgba(59,130,246,.16),transparent 36%),var(--kelvin);
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+nav{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1fr;align-items:center;padding:15px 24px;border-bottom:1px solid rgba(59,130,246,.28);font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+nav b{color:var(--copper);font-size:13px;letter-spacing:.16em}
+nav a{color:rgba(234,242,255,.64);text-decoration:none}
+nav a:hover{color:var(--cryo)}
+
+.hero{position:relative;display:grid;grid-template-columns:repeat(12,1fr);gap:18px;padding:28px 24px;border-bottom:1px solid rgba(59,130,246,.28);min-height:460px;overflow:hidden}
+.hero .kicker{grid-column:1/8;font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--cryo)}
+.hero h1{grid-column:1/8;align-self:center;font-weight:500;font-size:clamp(44px,7.2vw,96px);line-height:.96;letter-spacing:-.03em}
+.hero h1 em{font-style:normal;color:var(--cryo)}
+.hero .sub{grid-column:1/7;align-self:end;font-size:13px;line-height:1.8;color:rgba(234,242,255,.74);max-width:36em}
+
+.qstage{grid-column:8/13;grid-row:1/4;display:flex;flex-direction:column;justify-content:center;gap:20px;border:1px solid rgba(59,130,246,.32);background:rgba(10,16,32,.6);padding:20px}
+.bloch{width:170px;height:170px;border-radius:50%;border:1px solid var(--cryo);margin:0 auto;position:relative}
+.bloch::before{content:"";position:absolute;inset:54px -1px;border-radius:50%;border:1px dashed rgba(234,242,255,.45)}
+.bloch::after{content:"";position:absolute;inset:-1px 54px;border-radius:50%;border:1px dashed rgba(59,130,246,.55)}
+.axis-z{position:absolute;left:50%;top:8px;bottom:8px;width:1px;background:rgba(234,242,255,.3)}
+.vec{position:absolute;left:50%;top:50%;width:72px;height:2px;background:var(--copper);transform-origin:left center;transform:rotate(-42deg)}
+.vec::after{content:"";position:absolute;right:-3px;top:-3px;width:8px;height:8px;border-radius:50%;background:var(--copper)}
+.qcirc{display:flex;align-items:center;justify-content:space-between;font-family:var(--mono);font-size:10px;position:relative;padding:6px 0}
+.qcirc::before{content:"";position:absolute;left:28px;right:12px;top:50%;height:1px;background:rgba(59,130,246,.6)}
+.gate{position:relative;z-index:1;background:var(--kelvin);border:1px solid var(--cryo);padding:4px 8px;color:var(--frost)}
+.gate.cnot{border-color:var(--copper);color:var(--copper)}
+
+.spec{display:grid;grid-template-columns:repeat(12,1fr);border-bottom:1px solid rgba(59,130,246,.28)}
+.spec .label{grid-column:1/3;padding:22px 20px;border-right:1px solid rgba(59,130,246,.28);font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--copper);line-height:2}
+.spec .body{grid-column:3/13;padding:22px 26px}
+.tline{display:grid;grid-template-columns:190px 1fr;align-items:center;padding:13px 0;border-bottom:1px solid rgba(59,130,246,.16)}
+.tline:last-child{border-bottom:0}
+.tok{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--cryo)}
+.m{font-size:11px;color:rgba(234,242,255,.55);margin-top:4px}
+.cryopill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--copper);padding:6px 14px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--copper)}
+
+.palette{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid rgba(59,130,246,.28)}
+.swatch{min-height:175px;border-right:1px solid rgba(59,130,246,.28);display:flex;flex-direction:column}
+.swatch:last-child{border-right:0}
+.swatch .chip{flex:1;border-bottom:1px solid rgba(59,130,246,.28)}
+.swatch .meta{padding:12px 16px;font-family:var(--mono);font-size:10px;color:rgba(234,242,255,.7)}
+.swatch .meta b{display:block;font-family:var(--sans);font-size:13px;color:var(--frost);margin-bottom:2px}
+
+.components{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid rgba(59,130,246,.28)}
+.card{border-right:1px solid rgba(59,130,246,.28);padding:20px;min-height:255px}
+.card:last-child{border-right:0}
+.card h3{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:var(--cryo);margin-bottom:14px}
+.bell{border:1px solid rgba(59,130,246,.35);padding:14px;background:rgba(10,16,32,.65)}
+.qline{display:flex;align-items:center;justify-content:space-between;position:relative;margin:8px 0;font-family:var(--mono);font-size:11px}
+.qline::before{content:"";position:absolute;left:24px;right:10px;top:50%;height:1px;background:var(--cryo)}
+.qline span{position:relative;z-index:1;background:var(--kelvin);padding:2px 6px;border:1px solid var(--cryo)}
+.btn{display:inline-block;padding:10px 20px;background:var(--cryo);color:var(--kelvin);font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;text-decoration:none}
+.btn.alt{background:transparent;color:var(--copper);border:1px solid var(--copper)}
+.stages div{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(59,130,246,.16);font-family:var(--mono);font-size:10px}
+.stages div:last-child{border-bottom:0}
+.stages b{color:var(--copper)}
+.meta{font-size:11px;line-height:1.65;color:rgba(234,242,255,.64);margin-top:12px}
+
+.sig{border-bottom:1px solid rgba(59,130,246,.28);padding:52px 24px;text-align:center;background:radial-gradient(circle,rgba(59,130,246,.12),var(--kelvin) 62%)}
+.sig h2{font-family:var(--mono);font-weight:400;font-size:clamp(26px,4.4vw,50px);color:var(--frost)}
+.sig p{margin-top:10px;font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--copper);text-transform:uppercase}
+
+footer{display:grid;grid-template-columns:repeat(4,1fr);font-family:var(--mono);font-size:10px;color:rgba(234,242,255,.64)}
+footer span{padding:13px 18px;border-right:1px solid rgba(59,130,246,.28);border-top:1px solid rgba(59,130,246,.28)}
+footer span:last-child{border-right:0}
+</style>
+</head>
+<body>
+
+<nav><b>QUBIT // 15mK</b><a href="#">QPU</a><a href="#">Circuits</a><a href="#">Cryostat</a><a href="#">Papers</a></nav>
+
+<section class="hero">
+  <div class="kicker">Showcase · Style 78 — Quantum Data Obsidian</div>
+  <h1>Bloch spheres &amp;<br><em>qubit</em><br>coherence.</h1>
+  <p class="sub">Cryogenic dilution console at 15 millikelvin: zero-kelvin void, glacial sapphire wireframe Bloch spheres, cryostat copper coax stages, and Bra-Ket precision.</p>
+  <div class="qstage">
+    <div class="bloch"><div class="axis-z"></div><div class="vec"></div></div>
+    <div class="qcirc"><span>q0</span><span class="gate">H</span><span class="gate cnot">●</span><span class="gate">M</span></div>
+    <div class="qcirc"><span>q1</span><span class="gate">I</span><span class="gate cnot">⊕</span><span class="gate">M</span></div>
+  </div>
+</section>
+
+<section class="spec">
+  <div class="label">Typography<br>Scientific Sans<br>+ Bra-Ket Mono<br><br>15 mK Restraint</div>
+  <div class="body">
+    <div class="tline"><div><div class="tok">display / scientific</div><div class="m">500 · −.03em tracking</div></div><div style="font-size:44px;font-weight:500;letter-spacing:-.03em">Coherence 240 μs</div></div>
+    <div class="tline"><div><div class="tok">notation / bra-ket</div><div class="m">mono · frost white</div></div><div style="font-family:var(--mono);font-size:17px;color:var(--cryo)">|ψ⟩ = α|0⟩ + β|1⟩ · |α|² + |β|² = 1</div></div>
+    <div class="tline"><div><div class="tok">body / 1.8</div><div class="m">frost white on void</div></div><div><p style="font-size:13px;line-height:1.8;color:rgba(234,242,255,.78);max-width:36em">Preserve quiet zero-kelvin negative space. Use sapphire hairlines for Hilbert-space diagrams and copper exclusively for cryogenic stages.</p></div></div>
+    <div class="tline"><div><div class="tok">cryo / stage</div><div class="m">1px cryostat copper</div></div><div><span class="cryopill">MIXING CHAMBER · 15.2 mK</span></div></div>
+  </div>
+</section>
+
+<section class="palette">
+  <div class="swatch"><div class="chip" style="background:var(--kelvin)"></div><div class="meta"><b>Zero Kelvin Void</b>#04070E · chamber</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--cryo)"></div><div class="meta"><b>Sapphire Cryo</b>#3B82F6 · Bloch sphere</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--copper)"></div><div class="meta"><b>Cryostat Copper</b>#D99B66 · coax stage</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--frost)"></div><div class="meta"><b>Frost White</b>#EAF2FF · Bra-Ket ink</div></div>
+</section>
+
+<section class="components">
+  <div class="card">
+    <h3>Entangled Wire Gate</h3>
+    <div class="bell">
+      <div class="qline"><span>q0</span><span>H</span><span>●</span><span>M</span></div>
+      <div class="qline"><span>q1</span><span>—</span><span>⊕</span><span>M</span></div>
+    </div>
+    <p class="meta">Horizontal waveguide wires with Hadamard, CNOT, and projective measurement gates.</p>
+  </div>
+  <div class="card">
+    <h3>Telemetry Actions</h3>
+    <p><a class="btn" href="#">Compile Circuit</a></p>
+    <p style="margin-top:12px"><a class="btn alt" href="#">Calibrate QPU</a></p>
+    <p class="meta">Sapphire action over zero-kelvin void; copper outline for cryostat ops.</p>
+  </div>
+  <div class="card">
+    <h3>Dilution Stages</h3>
+    <div class="stages">
+      <div><span>50K RADIATION</span><b>48.4 K</b></div>
+      <div><span>4K PULSE TUBE</span><b>3.9 K</b></div>
+      <div><span>STILL STAGE</span><b>812 mK</b></div>
+      <div><span>MIXING PLATE</span><b>15.2 mK</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="sig">
+  <h2>|Φ⁺⟩ = (|00⟩ + |11⟩) / √2</h2>
+  <p>Superconducting Transmon Array · 127 Qubits · 99.6% Fidelity</p>
+</section>
+
+<footer>
+  <span>Style 78 — Quantum Data Obsidian</span><span>Scientific sans · Bra-Ket</span><span>4 tokens · cryo sapphire</span><span>Self-contained · no JS</span>
+</footer>
+
+</body>
+</html>

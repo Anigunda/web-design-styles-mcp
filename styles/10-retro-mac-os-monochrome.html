@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Retro Mac OS Monochrome — Spec Sheet</title>
+<style>
+:root{
+  --paper:#FFFFFF; --ink:#000000; --grey:#A6A6A6;
+  --sys:"Geneva","Chicago",Menlo,Verdana,sans-serif;
+  --mono:"SF Mono",Menlo,Consolas,"Courier New",monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:#8C8C8C;background-image:radial-gradient(#000 1px, transparent 1px);background-size:6px 6px}
+body{font-family:var(--sys);color:var(--ink);-webkit-font-smoothing:none;font-smooth:never;padding:30px}
+
+.window{background:var(--paper);border:2px solid var(--ink);box-shadow:4px 4px 0 rgba(0,0,0,.55);max-width:900px;margin:0 auto}
+.title-bar{display:flex;align-items:center;gap:8px;border-bottom:2px solid var(--ink);padding:5px 8px}
+.title-bar .box{width:12px;height:12px;background:#fff;border:2px solid var(--ink)}
+.title-bar .lines{flex:1;height:8px;background:repeating-linear-gradient(0deg,#000 0 1px,#fff 1px 3px)}
+.title{background:#fff;padding:0 10px;font-weight:700;font-size:13px}
+.menubar{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border-bottom:2px solid var(--ink);font-size:13px;background:#fff}
+.menubar span{padding:6px 10px;border-right:1px solid #999}
+.menubar span:first-child{font-weight:700}
+
+.hero{display:grid;grid-template-columns:repeat(12,1fr);padding:18px;border-bottom:2px solid var(--ink)}
+.hero .kicker{grid-column:1/7;font-family:var(--mono);font-size:12px}
+.hero h1{grid-column:1/13;font-size:clamp(44px,8vw,110px);font-weight:700;line-height:1;margin:14px 0 20px}
+.hero .sub{grid-column:9/13;font-family:var(--mono);font-size:12px;line-height:1.7;align-self:end;padding-bottom:8px}
+.hero .rule{grid-column:1/13;height:110px;border-left:2px solid var(--ink);border-bottom:2px solid var(--ink);position:relative;margin-top:24px}
+.hero .rule::after{content:"";position:absolute;left:0;bottom:0;width:33%;height:33%;background:repeating-conic-gradient(#000 0% 25%, #fff 0% 50%) 0 0/8px 8px}
+
+.spec{display:grid;grid-template-columns:repeat(12,1fr);border-bottom:2px solid var(--ink)}
+.spec .label{grid-column:1/3;font-family:var(--mono);font-size:12px;padding:18px;border-right:2px solid var(--ink)}
+.spec .body{grid-column:3/13;padding:18px}
+.a1{font-size:50px;font-weight:700;line-height:1.1}
+.a2{font-size:24px;font-weight:700}
+.a3{font-family:var(--mono);font-size:14px;line-height:1.8;max-width:48em}
+
+.palette{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:2px solid var(--ink)}
+.swatch{padding:18px;border-right:2px solid var(--ink);min-height:170px;display:flex;flex-direction:column;justify-content:space-between;font-size:12px}
+.swatch:last-child{border-right:0}
+.swatch.s1{background:#000;color:#fff}
+.swatch.s2{background:#fff}
+.swatch.s3{background:var(--grey)}
+.swatch.s4{background:repeating-conic-gradient(#000 0% 25%, #fff 0% 50%) 0 0/8px 8px}
+
+.components{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:2px solid var(--ink)}
+.card{border-right:2px solid var(--ink);padding:18px;min-height:230px}
+.card:last-child{border-right:0}
+.card h3{font-size:13px;font-weight:700;margin-bottom:14px}
+.btn{display:inline-block;border:2px solid var(--ink);background:#fff;padding:4px 18px;font-size:13px;margin:0 10px 10px 0;box-shadow:2px 2px 0 var(--ink)}
+.btn.default{outline:2px solid var(--ink);outline-offset:2px}
+.btn.pressed{background:var(--ink);color:#fff;box-shadow:none;transform:translate(2px,2px)}
+.btn.disabled{color:var(--grey);text-shadow:1px 1px 0 #fff}
+.chk{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:13px}
+.box{width:13px;height:13px;border:2px solid var(--ink);display:inline-block;position:relative;flex:none}
+.box.on::after{content:"";position:absolute;inset:2px;background:var(--ink)}
+.box.radio{border-radius:50%}
+.box.radio.on::after{border-radius:50%}
+.field{border:2px solid var(--ink);padding:5px 8px;font-family:var(--mono);font-size:13px;min-width:210px;display:inline-block;box-shadow:inset 2px 2px 0 rgba(0,0,0,.25)}
+table{border-collapse:collapse;width:100%;font-size:12px}
+td,th{border:2px solid var(--ink);padding:5px 9px;text-align:left}
+
+.sig{border-bottom:2px solid var(--ink);padding:34px 18px;display:flex;justify-content:center}
+.dlg{background:#fff;border:2px solid var(--ink);box-shadow:4px 4px 0 rgba(0,0,0,.5);width:min(380px,100%)}
+.dlg .t{display:flex;align-items:center;gap:8px;border-bottom:2px solid var(--ink);padding:5px 8px}
+.dlg .t .lines{flex:1;height:8px;background:repeating-linear-gradient(0deg,#000 0 1px,#fff 1px 3px)}
+.dlg .t .box{width:11px;height:11px}
+.dlg .c{padding:16px;font-size:13px}
+.dlg .b{text-align:right;padding:0 16px 14px}
+.dlg .b .btn{margin-left:8px}
+
+footer{display:grid;grid-template-columns:repeat(4,1fr);font-size:12px}
+footer span{padding:10px 12px;border-right:2px solid var(--ink);border-top:2px solid var(--ink)}
+footer span:last-child{border-right:0}
+</style>
+</head>
+<body>
+
+<div class="window">
+  <div class="title-bar">
+    <div class="box"></div><div class="box"></div>
+    <span class="title">System 6 — Spec Sheet</span>
+    <div class="lines"></div>
+    <div class="box"></div>
+  </div>
+  <div class="menubar"><span>File</span><span>Edit</span><span>View</span><span>Special</span><span>Help</span></div>
+
+  <section class="hero">
+    <div class="kicker">Showcase · Style 10 — Retro Mac OS Monochrome</div>
+    <h1>System 6</h1>
+    <p class="sub">1-bit everything. 2px rules, dithered fills, hard offset shadows. A design system faithful to 1984.</p>
+    <div class="rule"></div>
+  </section>
+
+  <section class="spec">
+    <div class="label">Typography<br>Chicago + Mono</div>
+    <div class="body">
+      <div class="a1">Aa Bb □ 0123</div>
+      <div class="a2" style="margin-top:12px">Bits, not grays.</div>
+      <p class="a3" style="margin-top:14px">One bitmap-minded sans for chrome, one mono for data. No anti-aliasing, no color: depth is faked with 50% dither patterns, and every control carries a 2px ink border with a hard offset shadow. Disabled text gets a 1px white emboss.</p>
+    </div>
+  </section>
+
+  <section class="palette">
+    <div class="swatch s1"><span>1-Bit Black</span><span>#000000</span></div>
+    <div class="swatch s2"><span>Paper White</span><span>#FFFFFF</span></div>
+    <div class="swatch s3"><span>50% Grey</span><span>#A6A6A6</span></div>
+    <div class="swatch s4"><span>Dither</span><span>checker 8px</span></div>
+  </section>
+
+  <section class="components">
+    <div class="card">
+      <h3>Buttons</h3>
+      <span class="btn">Cancel</span><span class="btn default">OK</span><br>
+      <span class="btn pressed">Active</span><span class="btn disabled">Disabled</span>
+      <p class="a3" style="margin-top:10px;font-size:12px">// default button gets a double outline; pressed sinks into its own shadow</p>
+    </div>
+    <div class="card">
+      <h3>Checkboxes &amp; Radios</h3>
+      <span class="chk"><span class="box on"></span> Show desktop</span>
+      <span class="chk"><span class="box"></span> Animate windows</span>
+      <span class="chk"><span class="box radio on"></span> 512 × 342</span>
+      <span class="chk"><span class="box radio"></span> 640 × 480</span>
+    </div>
+    <div class="card">
+      <h3>Directory table</h3>
+      <table>
+        <tr><th>Name</th><th>Size</th></tr>
+        <tr><td>Macintosh HD</td><td>20 MB</td></tr>
+        <tr><td>MacPaint</td><td>48 K</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="sig">
+    <div class="dlg">
+      <div class="t"><div class="box"></div><span style="font-weight:700;font-size:12px">Save changes?</span><div class="lines"></div><div class="box"></div></div>
+      <div class="c">Changes to "spec-sheet" will be lost. This dialog is the whole style in one window.</div>
+      <div class="b"><span class="btn">Cancel</span><span class="btn default">OK</span></div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Style 10 — Retro Mac OS Monochrome</span><span>Chicago · mono</span><span>2 bits · 12-col grid</span><span>Self-contained · no JS</span>
+  </footer>
+</div>
+
+</body>
+</html>

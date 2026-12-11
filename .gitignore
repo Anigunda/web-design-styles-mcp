@@ -1,0 +1,20 @@
+# Dependencies & build
+node_modules/
+.wrangler/
+
+# Secrets & local-only config (never committed)
+.dev.vars
+.env*
+GEMINI.md
+
+# Local-only ingest data (third-party brand scraping — never committed)
+private/
+
+# Build output (regenerated from styles/ + data/metadata/)
+src/generated-styles.ts
+
+# Videos
+videos/
+
+# OS noise
+.DS_Store

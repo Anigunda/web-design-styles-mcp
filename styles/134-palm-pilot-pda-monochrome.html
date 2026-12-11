@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Palm Pilot PDA Monochrome — Spec Sheet</title>
+<style>
+:root{
+  --sage:#C5CEB8; --hi:#D7E0CC; --ink:#161B14; --olive:#5C6653;
+  --disp:Geneva,Verdana,"SF Mono",Menlo,sans-serif;
+  --sans:Geneva,Verdana,-apple-system,sans-serif;
+  --mono:"SF Mono",Menlo,Consolas,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--sage)}
+body{font-family:var(--sans);color:var(--ink);background:var(--sage);-webkit-font-smoothing:none;overflow-x:hidden}
+
+nav{display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr 1fr;align-items:center;padding:10px 22px;border-bottom:2px solid var(--ink);background:var(--hi);font-size:12px;font-weight:700}
+nav b{display:inline-flex;align-items:center;gap:8px;font-size:13px}
+nav b i{display:inline-block;background:var(--ink);color:var(--hi);padding:2px 7px;border-radius:3px 8px 0 0;font-style:normal;font-size:11px}
+nav a{color:var(--ink);text-decoration:none;border-left:1px solid var(--olive);padding-left:10px}
+nav a:hover{text-decoration:underline}
+
+.hero{display:grid;grid-template-columns:repeat(12,1fr);gap:18px;padding:28px 22px 34px;border-bottom:2px solid var(--ink);min-height:445px}
+.hero .kicker{grid-column:1/7;font-family:var(--mono);font-size:11px;font-weight:700;background:var(--ink);color:var(--hi);padding:4px 10px;border-radius:4px 10px 0 0;width:max-content;height:max-content}
+.hero h1{grid-column:1/7;align-self:center;font-family:var(--disp);font-weight:700;font-size:clamp(34px,5.2vw,66px);line-height:.98;letter-spacing:-.025em;margin:10px 0}
+.hero h1 span{border-bottom:4px solid var(--ink)}
+.hero .sub{grid-column:1/7;align-self:end;font-size:13px;line-height:1.6;max-width:34em}
+
+.palm-lcd{grid-column:7/13;grid-row:1/4;align-self:center;background:var(--hi);border:2px solid var(--ink);border-radius:6px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.palm-status{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:10px;font-weight:700;border-bottom:1px solid var(--ink);padding-bottom:6px}
+.batt-icon{display:inline-flex;align-items:center;gap:2px}
+.batt-icon span{display:inline-block;width:20px;height:9px;border:1px solid var(--ink);padding:1px}
+.batt-icon i{display:block;width:78%;height:100%;background:var(--ink)}
+.palm-tab-row{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid var(--ink)}
+.palm-tab{background:var(--ink);color:var(--hi);padding:4px 14px 3px 10px;font-size:12px;font-weight:700;border-radius:3px 12px 0 0}
+.palm-cat{font-size:11px;padding-bottom:3px;color:var(--olive);font-weight:700}
+
+.memo-lines{background:var(--sage);border:1px solid var(--ink);padding:8px 10px}
+.memo-row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px dotted var(--ink);font-size:12px}
+.memo-row:last-child{border-bottom:0}
+.chk{display:inline-grid;place-items:center;width:12px;height:12px;border:1px solid var(--ink);background:var(--hi);font-size:9px;font-weight:700;margin-right:8px}
+.memo-time{font-family:var(--mono);font-size:10px;color:var(--olive)}
+
+.graffiti{border:1px solid var(--ink);background:var(--sage);display:grid;grid-template-columns:46px 1fr 1fr 46px;min-height:84px}
+.silk-col{display:flex;flex-direction:column;justify-content:space-around;align-items:center;border-right:1px solid var(--ink);font-family:var(--mono);font-size:9px;font-weight:700}
+.silk-col.r{border-right:0;border-left:1px solid var(--ink)}
+.silk-btn{width:28px;height:20px;border:1px solid var(--ink);background:var(--hi);display:grid;place-items:center;border-radius:3px}
+.g-pad{display:flex;flex-direction:column;justify-content:space-between;padding:6px 10px;border-right:1px dashed var(--olive)}
+.g-pad:nth-child(3){border-right:0}
+.g-pad span{font-family:var(--mono);font-size:9px;color:var(--olive);font-weight:700}
+.g-stroke{height:30px;border-left:2px solid var(--ink);border-top:2px solid var(--ink);width:26px;margin:4px auto;transform:skewX(-12deg)}
+.g-num{height:30px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);width:22px;margin:4px auto}
+
+.spec{display:grid;grid-template-columns:repeat(12,1fr);border-bottom:2px solid var(--ink);background:var(--hi)}
+.spec .label{grid-column:1/3;padding:20px;border-right:2px solid var(--ink);font-family:var(--mono);font-size:10px;font-weight:700;text-transform:uppercase;line-height:1.9;background:var(--sage)}
+.spec .body{grid-column:3/13;padding:18px 22px}
+.tline{display:grid;grid-template-columns:190px 1fr;align-items:center;padding:13px 0;border-bottom:1px dotted var(--ink)}
+.tline:last-child{border-bottom:0}
+.tok{font-family:var(--mono);font-size:10px;font-weight:700;text-transform:uppercase;background:var(--ink);color:var(--hi);padding:2px 7px;width:max-content}
+.m{font-size:11px;color:var(--olive);margin-top:4px}
+.disp-sample{font-family:var(--disp);font-weight:700;letter-spacing:-.02em;line-height:1}
+.bodycopy{font-size:13px;line-height:1.65;max-width:38em}
+.palm-pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--ink);border-radius:4px;background:var(--sage);padding:5px 11px;font-family:var(--mono);font-size:11px;font-weight:700}
+
+.palette{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:2px solid var(--ink)}
+.swatch{min-height:172px;border-right:2px solid var(--ink);display:flex;flex-direction:column;background:var(--hi)}
+.swatch:last-child{border-right:0}
+.swatch .chip{flex:1;border-bottom:2px solid var(--ink)}
+.swatch .meta{padding:12px 14px;font-family:var(--mono);font-size:10px;line-height:1.6}
+.swatch .meta b{display:block;font-family:var(--sans);font-size:13px;margin-bottom:2px}
+
+.components{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:2px solid var(--ink)}
+.card{border-right:2px solid var(--ink);padding:20px 22px;min-height:245px;background:var(--sage)}
+.card:last-child{border-right:0}
+.card h3{font-family:var(--mono);font-size:10px;text-transform:uppercase;background:var(--ink);color:var(--hi);padding:3px 9px;border-radius:3px 9px 0 0;width:max-content;margin-bottom:14px}
+.btn{display:inline-block;padding:6px 15px;border:1px solid var(--ink);border-radius:4px;background:var(--hi);color:var(--ink);font-size:12px;font-weight:700;text-decoration:none}
+.btn.inv{background:var(--ink);color:var(--hi)}
+.meta{font-size:12px;line-height:1.6;color:var(--ink);margin-top:12px}
+
+.datebook{background:var(--hi);border:1px solid var(--ink);padding:8px 10px}
+.db-row{display:grid;grid-template-columns:52px 1fr;padding:6px 0;border-bottom:1px dotted var(--olive);font-size:11px}
+.db-row:last-child{border-bottom:0}
+.db-row b{font-family:var(--mono);font-size:10px}
+
+.prefs{background:var(--hi);border:1px solid var(--ink);padding:10px 12px}
+.pref-item{margin-bottom:10px;font-size:11px}
+.pref-item:last-child{margin-bottom:0}
+.p-bar{height:10px;border:1px solid var(--ink);background:var(--sage);margin-top:4px;padding:1px}
+.p-bar i{display:block;height:100%;width:86%;background:var(--ink)}
+
+.sig{border-bottom:2px solid var(--ink);padding:50px 22px;display:flex;justify-content:center;background:var(--hi)}
+.plate{max-width:680px;width:100%;background:var(--sage);border:2px solid var(--ink);border-radius:6px;padding:28px 36px;text-align:center}
+.plate h2{font-family:var(--disp);font-weight:700;font-size:clamp(28px,4.2vw,46px);letter-spacing:-.02em;line-height:1.06}
+.plate p{margin-top:12px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--olive);font-weight:700}
+
+footer{display:grid;grid-template-columns:repeat(4,1fr);font-family:var(--mono);font-size:10px;background:var(--hi)}
+footer span{padding:12px 18px;border-right:2px solid var(--ink)}
+footer span:last-child{border-right:0}
+@media(max-width:900px){nav,.hero,.spec,.palette,.components,footer{grid-template-columns:1fr}.hero>*,.spec>*{grid-column:1/-1;grid-row:auto}.spec .label,.swatch,.card,footer span{border-right:0;border-bottom:2px solid var(--ink)}}
+</style>
+</head>
+<body>
+
+<nav><b><i>PalmOS 3.0</i>Organizer</b><a href="#">Date Book</a><a href="#">Address</a><a href="#">To Do</a><a href="#">Memo Pad</a></nav>
+
+<section class="hero">
+  <div class="kicker">Showcase · Style 134 — Palm Pilot PDA Monochrome</div>
+  <h1>Pocket stylus<br><span>clarity</span> on<br>sage LCD.</h1>
+  <p class="sub">1998 Palm III passive-matrix organizer with notched inverted black title tabs, 1px stylus chrome, dotted notebook rules, and Graffiti stroke pad.</p>
+  <div class="palm-lcd">
+    <div class="palm-status"><span>9:41 AM · HotSync Ready</span><span class="batt-icon">78% <span><i></i></span></span></div>
+    <div class="palm-tab-row"><span class="palm-tab">To Do List</span><span class="palm-cat">▼ Business</span></div>
+    <div class="memo-lines">
+      <div class="memo-row"><span><span class="chk">✓</span>Sync cradle serial port</span><span class="memo-time">09:00</span></div>
+      <div class="memo-row"><span><span class="chk">✓</span>IR beam vCard contact</span><span class="memo-time">11:30</span></div>
+      <div class="memo-row"><span><span class="chk">&nbsp;</span>Calibrate Graffiti pad</span><span class="memo-time">15:00</span></div>
+    </div>
+    <div class="graffiti">
+      <div class="silk-col"><div class="silk-btn">⌂</div><div class="silk-btn">☰</div></div>
+      <div class="g-pad"><span>abc</span><div class="g-stroke"></div></div>
+      <div class="g-pad"><span>123</span><div class="g-num"></div></div>
+      <div class="silk-col r"><div class="silk-btn">Calc</div><div class="silk-btn">Find</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="spec">
+  <div class="label">Typography<br>Geneva / Mono<br>11–13px Scale<br><br>1px Ink Rules<br>Zero Gradients</div>
+  <div class="body">
+    <div class="tline"><div><div class="tok">display / organizer</div><div class="m">700 · notched black tab</div></div><div class="disp-sample" style="font-size:40px">Palm III · 2MB</div></div>
+    <div class="tline"><div><div class="tok">header / inverted</div><div class="m">12px · solid stylus black</div></div><div class="disp-sample" style="font-size:22px"><span style="background:var(--ink);color:var(--hi);padding:4px 12px;border-radius:3px 10px 0 0">Memo Pad · 14 Records</span></div></div>
+    <div class="tline"><div><div class="tok">body / 13px</div><div class="m">dotted rule · 160×160 LCD</div></div><div><p class="bodycopy">Every boundary is a crisp 1px stylus ink line or dotted notebook divider on backlit sage grey, keeping compact organizer lists legible without anti-aliasing.</p></div></div>
+    <div class="tline"><div><div class="tok">status / hotsync</div><div class="m">pixel battery &amp; IR badge</div></div><div><span class="palm-pill">IR Beam: Receive ON · 57.6 kbps</span></div></div>
+  </div>
+</section>
+
+<section class="palette">
+  <div class="swatch"><div class="chip" style="background:var(--sage)"></div><div class="meta"><b>LCD Sage Grey</b>#C5CEB8 · passive LCD ground</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--hi)"></div><div class="meta"><b>LCD Highlight</b>#D7E0CC · dialog &amp; input</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--ink)"></div><div class="meta"><b>Stylus Black</b>#161B14 · 1px ink &amp; text</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--olive)"></div><div class="meta"><b>Muted Olive</b>#5C6653 · divider ticks</div></div>
+</section>
+
+<section class="components">
+  <div class="card">
+    <h3>Dialog actions</h3>
+    <p><a class="btn inv" href="#">Done</a> <a class="btn" href="#" style="margin-left:6px">New</a></p>
+    <p style="margin-top:10px"><a class="btn" href="#">Beam Category…</a></p>
+    <p class="meta">4px rounded rectangular buttons with 1px solid ink strokes and inverted active fill.</p>
+  </div>
+  <div class="card">
+    <h3>Date book grid</h3>
+    <div class="datebook">
+      <div class="db-row"><b>09:00</b><span>Standup &amp; HotSync</span></div>
+      <div class="db-row"><b>12:30</b><span>Lunch · Market St</span></div>
+      <div class="db-row"><b>16:00</b><span>Ship PalmOS build</span></div>
+    </div>
+    <p class="meta">Dotted olive hour rules maximize row density on small displays.</p>
+  </div>
+  <div class="card">
+    <h3>Memory &amp; contrast</h3>
+    <div class="prefs">
+      <div class="pref-item"><span>Free RAM: 1720K / 2048K</span><div class="p-bar"><i></i></div></div>
+      <div class="pref-item"><span>LCD Backlight: Enabled</span><div class="p-bar"><i style="width:62%"></i></div></div>
+    </div>
+    <p class="meta">Monochrome bar meters use crisp 1px borders without soft shadows.</p>
+  </div>
+</section>
+
+<section class="sig">
+  <div class="plate"><h2>Tap, scribble, sync — nothing wasted.</h2><p>Style 134 · 1998 PalmOS Monochrome · Graffiti Ready</p></div>
+</section>
+
+<footer>
+  <span>Style 134 — Palm Pilot PDA Monochrome</span><span>Geneva · SF Mono 11–13px</span><span>4 sage-ink tokens</span><span>Self-contained · no JS</span>
+</footer>
+
+</body>
+</html>

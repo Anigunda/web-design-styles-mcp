@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aviation Cockpit Avionics — Spec Sheet</title>
+<style>
+:root{
+  --black:#05070A; --cyan:#28C2FF; --amber:#E68A1E; --green:#39E56E;
+  --bezel:rgba(40,194,255,.28); --panel:#0A0E14; --white:#EDF4FA;
+  --disp:"SF Mono",Menlo,Consolas,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  --mono:"SF Mono",Menlo,Consolas,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box;border-radius:0}
+html{background:var(--black)}
+body{font-family:var(--mono);color:var(--white);background:var(--black);overflow-x:hidden}
+
+nav{display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr 1fr;align-items:center;padding:12px 24px;border-bottom:1px solid var(--bezel);background:var(--panel);font-size:10px;text-transform:uppercase;letter-spacing:.12em}
+nav b{font-size:14px;color:var(--cyan);display:inline-flex;align-items:center;gap:8px}
+nav b::before{content:"";width:10px;height:10px;border:2px solid var(--green)}
+nav a{color:var(--white);text-decoration:none;opacity:.78}
+nav a:hover{color:var(--green);opacity:1}
+
+.hero{display:grid;grid-template-columns:repeat(12,1fr);gap:18px;padding:30px 24px 36px;border-bottom:1px solid var(--bezel);min-height:470px}
+.hero .kicker{grid-column:1/6;font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--green);border:1px solid var(--green);padding:4px 10px;width:max-content;height:max-content}
+.hero h1{grid-column:1/6;align-self:center;font-size:clamp(34px,4.8vw,60px);font-weight:700;line-height:.98;letter-spacing:-.03em;margin:10px 0}
+.hero h1 em{font-style:normal;color:var(--cyan)}
+.hero .sub{grid-column:1/6;align-self:end;font-family:var(--sans);font-size:13px;line-height:1.65;color:#B6C6D6;max-width:32em}
+
+.pfd{grid-column:6/13;grid-row:1/4;align-self:center;background:var(--panel);border:1px solid var(--bezel);padding:12px;position:relative;display:flex;flex-direction:column;gap:10px}
+.screw{position:absolute;width:6px;height:6px;border:1px solid rgba(237,244,250,.4);background:var(--black)}
+.s-tl{top:4px;left:4px}.s-tr{top:4px;right:4px}.s-bl{bottom:4px;left:4px}.s-br{bottom:4px;right:4px}
+
+.fma{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.fma div{border:1px solid rgba(57,229,110,.45);background:rgba(57,229,110,.08);color:var(--green);text-align:center;padding:5px 4px;font-size:11px;font-weight:700}
+
+.pfd-core{display:grid;grid-template-columns:68px 1fr 78px;gap:8px;align-items:stretch;height:210px}
+.tape{border:1px solid var(--bezel);background:var(--black);display:flex;flex-direction:column;justify-content:space-between;padding:8px 6px;font-size:10px;font-variant-numeric:tabular-nums}
+.tape-box{border:1px solid var(--white);background:var(--panel);padding:4px 5px;font-size:13px;font-weight:700;color:var(--green);text-align:center}
+
+.horizon{position:relative;border:2px solid var(--white);overflow:hidden;background:linear-gradient(180deg,rgba(40,194,255,.72) 0 50%,rgba(230,138,30,.78) 50% 100%)}
+.horizon-line{position:absolute;left:0;right:0;top:50%;height:2px;background:var(--white)}
+.pitch-ladder{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-around;align-items:center;padding:18px 0}
+.rung{width:64px;border-top:2px solid var(--white);display:flex;justify-content:space-between;font-size:9px;font-weight:700;padding-top:1px}
+.rung.sm{width:34px}
+.datum{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:54px;height:12px;border-top:3px solid var(--amber);border-left:3px solid var(--amber);border-right:3px solid var(--amber)}
+
+.hdg-strip{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--bezel);background:var(--black);padding:6px 12px;font-size:10px}
+.hdg-bug{border:1px solid var(--cyan);color:var(--cyan);padding:2px 8px;font-weight:700}
+
+.spec{display:grid;grid-template-columns:repeat(12,1fr);border-bottom:1px solid var(--bezel);background:var(--panel)}
+.spec .label{grid-column:1/3;padding:22px;border-right:1px solid var(--bezel);font-size:10px;text-transform:uppercase;letter-spacing:.1em;line-height:1.95;color:var(--cyan)}
+.spec .body{grid-column:3/13;padding:18px 24px}
+.tline{display:grid;grid-template-columns:195px 1fr;align-items:center;padding:14px 0;border-bottom:1px solid rgba(40,194,255,.16)}
+.tline:last-child{border-bottom:0}
+.tok{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--amber)}
+.m{font-size:11px;color:#8FA2B5;margin-top:4px}
+.disp-sample{font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.bodycopy{font-family:var(--sans);font-size:13px;line-height:1.65;color:#B6C6D6;max-width:38em}
+.ap-pill{display:inline-block;border:1px solid var(--green);color:var(--green);padding:5px 12px;font-size:11px;font-weight:700}
+
+.palette{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--bezel)}
+.swatch{min-height:176px;border-right:1px solid var(--bezel);display:flex;flex-direction:column;background:var(--panel)}
+.swatch:last-child{border-right:0}
+.swatch .chip{flex:1;border-bottom:1px solid var(--bezel)}
+.swatch .meta{padding:13px 15px;font-size:10px;color:#9DB0C2;line-height:1.6}
+.swatch .meta b{display:block;font-family:var(--sans);font-size:13px;color:var(--white);margin-bottom:2px}
+
+.components{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--bezel)}
+.card{border-right:1px solid var(--bezel);padding:22px 24px;min-height:250px}
+.card:last-child{border-right:0}
+.card h3{font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--cyan);margin-bottom:16px}
+.btn{display:inline-block;padding:9px 16px;border:1px solid var(--green);background:rgba(57,229,110,.12);color:var(--green);font-size:11px;font-weight:700;text-transform:uppercase;text-decoration:none}
+.btn.caution{border-color:var(--amber);background:rgba(230,138,30,.14);color:var(--amber)}
+.meta{font-family:var(--sans);font-size:12px;line-height:1.6;color:#9DB0C2;margin-top:14px}
+
+.inst-table{border:1px solid var(--bezel);background:var(--panel)}
+.inst-row{display:flex;justify-content:space-between;padding:9px 12px;border-bottom:1px solid rgba(40,194,255,.16);font-size:11px;font-variant-numeric:tabular-nums}
+.inst-row:last-child{border-bottom:0}
+
+.sig{border-bottom:1px solid var(--bezel);padding:52px 24px;display:flex;justify-content:center;background:var(--panel)}
+.plate{max-width:700px;width:100%;border:1px solid var(--cyan);background:var(--black);padding:32px 38px;text-align:center}
+.plate h2{font-weight:700;font-size:clamp(28px,4.4vw,48px);letter-spacing:-.03em;line-height:1.05}
+.plate h2 span{color:var(--cyan)}
+.plate p{margin-top:12px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--green)}
+
+footer{display:grid;grid-template-columns:repeat(4,1fr);font-size:10px}
+footer span{padding:13px 20px;border-right:1px solid var(--bezel);color:#9DB0C2}
+footer span:last-child{border-right:0}
+@media(max-width:900px){
+  nav,.hero,.spec,.palette,.components,footer{grid-template-columns:1fr}
+  .hero .kicker,.hero h1,.hero .sub,.pfd,.spec .label,.spec .body{grid-column:1/-1;grid-row:auto}
+  .spec .label,.swatch,.card,footer span{border-right:0;border-bottom:1px solid var(--bezel)}
+}
+</style>
+</head>
+<body>
+
+<nav><b>AVIONICS // PFD-01</b><a href="#">Attitude</a><a href="#">Tapes</a><a href="#">FMA</a><a href="#">Nav</a></nav>
+
+<section class="hero">
+  <div class="kicker">Showcase · Style 139 — Aviation Cockpit Avionics</div>
+  <h1>Glass cockpit<br><em>horizon</em> and<br>flight tapes.</h1>
+  <p class="sub">Modern Primary Flight Display (PFD) on anti-glare avionics black featuring sky-cyan and earth-amber pitch ladders, airspeed tapes, and green autopilot modes.</p>
+  <div class="pfd">
+    <i class="screw s-tl"></i><i class="screw s-tr"></i><i class="screw s-bl"></i><i class="screw s-br"></i>
+    <div class="fma"><div>MACH .82</div><div>LNAV</div><div>VNAV PTH</div><div>AP1 CMD</div></div>
+    <div class="pfd-core">
+      <div class="tape" style="color:var(--cyan)">
+        <span>270</span><span>260</span><div class="tape-box">254</div><span>240</span><span>230</span>
+      </div>
+      <div class="horizon">
+        <div class="horizon-line"></div>
+        <div class="pitch-ladder">
+          <div class="rung"><span>10</span><span>10</span></div>
+          <div class="rung sm"></div>
+          <div class="rung sm"></div>
+          <div class="rung"><span>10</span><span>10</span></div>
+        </div>
+        <div class="datum"></div>
+      </div>
+      <div class="tape" style="color:var(--cyan);text-align:right">
+        <span>34400</span><span>34200</span><div class="tape-box">34000</div><span>33800</span><span>33600</span>
+      </div>
+    </div>
+    <div class="hdg-strip"><span>260°</span><span class="hdg-bug">HDG 274°</span><span>290°</span><span style="color:var(--amber)">QNH 1013</span></div>
+  </div>
+</section>
+
+<section class="spec">
+  <div class="label">Typography<br>Instrument Mono<br>Tabular Tapes<br><br>1px Bezel Screws<br>Zero Soft Blur</div>
+  <div class="body">
+    <div class="tline"><div><div class="tok">display / pfd</div><div class="m">700 · crisp anti-glare</div></div><div class="disp-sample" style="font-size:44px;color:var(--cyan)">FL340 · 254 KT</div></div>
+    <div class="tline"><div><div class="tok">annunciator / fma</div><div class="m">boxed flight green</div></div><div class="disp-sample" style="font-size:22px;color:var(--green)">SPD | HDG | ALT | AP1</div></div>
+    <div class="tline"><div><div class="tok">body / 13px</div><div class="m">instrument clarity</div></div><div><p class="bodycopy">Horizon Cyan separates sky pitch from Ground Amber earth ticks across a 2px white artificial horizon, while Flight Green isolates armed autopilot states.</p></div></div>
+    <div class="tline"><div><div class="tok">mode / armed</div><div class="m">1px instrument border</div></div><div><span class="ap-pill">AUTOPILOT ENGAGED · CMD A</span></div></div>
+  </div>
+</section>
+
+<section class="palette">
+  <div class="swatch"><div class="chip" style="background:var(--black)"></div><div class="meta"><b>Avionics Black</b>#05070A · anti-glare ground</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--cyan)"></div><div class="meta"><b>Horizon Cyan</b>#28C2FF · sky arc &amp; tapes</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--amber)"></div><div class="meta"><b>Ground Amber</b>#E68A1E · pitch ground &amp; flags</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--green)"></div><div class="meta"><b>Flight Green</b>#39E56E · active AP modes</div></div>
+</section>
+
+<section class="components">
+  <div class="card">
+    <h3>Autopilot actuators</h3>
+    <p><a class="btn" href="#">Engage AP1 CMD</a></p>
+    <p style="margin-top:10px"><a class="btn caution" href="#">Master Caution</a></p>
+    <p class="meta">Crisp 1px bezels with zero border radius eliminate glare confusion in cockpit HUDs.</p>
+  </div>
+  <div class="card">
+    <h3>Mode annunciator</h3>
+    <div class="fma" style="grid-template-columns:1fr 1fr;gap:6px">
+      <div>SPD · 254</div><div>HDG · 274°</div><div>ALT · 34000</div><div>AP1 · ACTIVE</div>
+    </div>
+    <p class="meta">Boxed Flight Green mode cells confirm armed guidance states instantaneously.</p>
+  </div>
+  <div class="card">
+    <h3>Nav telemetry tape</h3>
+    <div class="inst-table">
+      <div class="inst-row"><span>GROUND SPD</span><b style="color:var(--cyan)">468 KT</b></div>
+      <div class="inst-row"><span>VERT SPD</span><b style="color:var(--green)">+000 FPM</b></div>
+      <div class="inst-row"><span>BARO SET</span><b style="color:var(--amber)">1013 hPa</b></div>
+    </div>
+    <p class="meta">Tabular instrument numerals stay fixed across altitude and heading sweeps.</p>
+  </div>
+</section>
+
+<section class="sig">
+  <div class="plate"><h2>Attitude, airspeed, and <span>heading</span> in one frame.</h2><p>Style 139 · Glass Cockpit PFD · Cyan, Amber &amp; Flight Green</p></div>
+</section>
+
+<footer>
+  <span>Style 139 — Aviation Cockpit Avionics</span><span>Instrument Mono · Tabular</span><span>4 tokens · PFD horizon</span><span>Self-contained · no JS</span>
+</footer>
+
+</body>
+</html>

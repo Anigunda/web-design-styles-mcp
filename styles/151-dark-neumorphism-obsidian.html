@@ -1,0 +1,683 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dark Neumorphism Obsidian — Spec Sheet</title>
+<style>
+:root{
+  --obsidian:#1C1F26;
+  --rim:#2B303B;
+  --occlusion:#101217;
+  --cyan:#00E5FF;
+  --sans:"Avenir Next","Inter","SF Pro Display","Helvetica Neue",Arial,sans-serif;
+  --disp:var(--sans);
+  --mono:"SF Mono",Menlo,Consolas,"Courier New",monospace;
+  --neu-out:-8px -8px 16px var(--rim),8px 8px 16px var(--occlusion);
+  --neu-out-lg:-12px -12px 24px var(--rim),12px 12px 26px var(--occlusion);
+  --neu-in:inset 6px 6px 12px var(--occlusion),inset -6px -6px 12px var(--rim);
+  --neu-in-deep:inset 9px 9px 18px var(--occlusion),inset -7px -7px 14px var(--rim);
+  --cyan-glow:0 0 14px rgba(0,229,255,.55),0 0 4px rgba(0,229,255,.85);
+  --ink-dim:rgba(232,238,248,.62);
+  --ink-hi:rgba(244,248,255,.94);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--obsidian)}
+body{
+  font-family:var(--sans);
+  background:var(--obsidian);
+  color:var(--ink-hi);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  padding-bottom:28px;
+}
+
+nav{
+  display:grid;
+  grid-template-columns:1.8fr 1fr 1fr 1fr 1fr;
+  align-items:center;
+  padding:20px 30px;
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+nav b{
+  font-family:var(--disp);
+  font-size:15px;
+  letter-spacing:.16em;
+  color:var(--ink-hi);
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+}
+nav b::before{
+  content:"";
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:var(--cyan);
+  box-shadow:var(--cyan-glow);
+}
+nav a{
+  color:var(--ink-dim);
+  text-decoration:none;
+  transition:color .2s ease;
+}
+nav a:hover{color:var(--cyan)}
+
+.hero{
+  padding:18px 30px 30px;
+  display:grid;
+  grid-template-columns:repeat(12,1fr);
+  gap:28px;
+  align-items:center;
+}
+.hero-left{grid-column:1/7}
+.kicker{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:9px 18px;
+  border-radius:999px;
+  background:var(--obsidian);
+  box-shadow:var(--neu-out);
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--ink-dim);
+}
+.kicker i{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--cyan);
+  box-shadow:var(--cyan-glow);
+}
+.hero h1{
+  font-family:var(--disp);
+  font-weight:600;
+  font-size:clamp(40px,6.1vw,82px);
+  line-height:.98;
+  letter-spacing:-.025em;
+  margin:22px 0 18px;
+  text-shadow:0 2px 10px rgba(0,0,0,.5);
+}
+.hero h1 em{
+  font-style:normal;
+  color:var(--cyan);
+  text-shadow:0 0 24px rgba(0,229,255,.35);
+}
+.hero .sub{
+  font-size:14px;
+  line-height:1.8;
+  color:var(--ink-dim);
+  max-width:35em;
+}
+
+.monolith-deck{
+  grid-column:7/13;
+  border-radius:32px;
+  background:linear-gradient(145deg,rgba(255,255,255,.022),rgba(0,0,0,.06)),var(--obsidian);
+  box-shadow:var(--neu-out-lg);
+  padding:30px;
+  display:grid;
+  grid-template-columns:auto 1fr;
+  gap:26px;
+  align-items:center;
+}
+.dial-well{
+  width:206px;
+  height:206px;
+  border-radius:50%;
+  background:var(--obsidian);
+  box-shadow:var(--neu-out);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+}
+.dial-ring{
+  position:absolute;
+  inset:12px;
+  border-radius:50%;
+  background:repeating-conic-gradient(from -135deg,rgba(0,229,255,.75) 0deg 2deg,transparent 2deg 22.5deg);
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 7px),#000 calc(100% - 6px));
+  mask:radial-gradient(farthest-side,transparent calc(100% - 7px),#000 calc(100% - 6px));
+  opacity:.8;
+}
+.dial-trough{
+  width:154px;
+  height:154px;
+  border-radius:50%;
+  background:var(--obsidian);
+  box-shadow:var(--neu-in-deep);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.dial-knob{
+  width:102px;
+  height:102px;
+  border-radius:50%;
+  background:radial-gradient(circle at 28% 25%,rgba(255,255,255,.06),transparent 58%),var(--obsidian);
+  box-shadow:var(--neu-out);
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+}
+.dial-knob::before{
+  content:"";
+  position:absolute;
+  top:12px;
+  right:20px;
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  background:var(--cyan);
+  box-shadow:var(--cyan-glow);
+}
+.dial-knob strong{
+  font-family:var(--mono);
+  font-size:17px;
+  font-weight:600;
+  font-variant-numeric:tabular-nums;
+  letter-spacing:-.02em;
+}
+.dial-knob span{
+  font-family:var(--mono);
+  font-size:9px;
+  letter-spacing:.14em;
+  color:var(--cyan);
+  margin-top:3px;
+}
+
+.trough-stack{
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+}
+.trough-row{
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+}
+.trough-head{
+  display:flex;
+  justify-content:space-between;
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.08em;
+  color:var(--ink-dim);
+  font-variant-numeric:tabular-nums;
+}
+.trough-head em{
+  font-style:normal;
+  color:var(--cyan);
+}
+.trough-bar{
+  height:18px;
+  border-radius:999px;
+  background:var(--obsidian);
+  box-shadow:var(--neu-in);
+  padding:4px;
+}
+.trough-fill{
+  height:100%;
+  border-radius:999px;
+  background:linear-gradient(90deg,rgba(0,229,255,.35),var(--cyan));
+  box-shadow:0 0 12px rgba(0,229,255,.45);
+}
+.deck-status{
+  margin-top:4px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  padding:11px 16px;
+  border-radius:999px;
+  background:var(--obsidian);
+  box-shadow:var(--neu-in);
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.12em;
+  color:var(--ink-hi);
+}
+.deck-status i{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--cyan);
+  box-shadow:var(--cyan-glow);
+}
+
+.spec{
+  margin:14px 30px;
+  border-radius:28px;
+  background:var(--obsidian);
+  box-shadow:var(--neu-out);
+  display:grid;
+  grid-template-columns:repeat(12,1fr);
+}
+.spec .label{
+  grid-column:1/3;
+  padding:28px 24px;
+  font-family:var(--mono);
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:.12em;
+  color:var(--ink-dim);
+  line-height:2.1;
+  box-shadow:inset -1px 0 0 rgba(255,255,255,.04);
+}
+.spec .body{
+  grid-column:3/13;
+  padding:20px 28px;
+}
+.tline{
+  display:grid;
+  grid-template-columns:200px 1fr;
+  align-items:center;
+  gap:18px;
+  padding:16px 0;
+  box-shadow:0 1px 0 rgba(255,255,255,.03);
+}
+.tline:last-child{box-shadow:none}
+.tok{
+  font-family:var(--mono);
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:.1em;
+  color:var(--cyan);
+}
+.m{
+  font-size:11px;
+  color:var(--ink-dim);
+  margin-top:4px;
+}
+.disp-sample{
+  font-family:var(--disp);
+  font-weight:600;
+  letter-spacing:-.025em;
+  line-height:1;
+}
+.bodycopy{
+  font-size:14px;
+  line-height:1.8;
+  color:var(--ink-dim);
+  max-width:38em;
+}
+.debossed-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  padding:10px 18px;
+  border-radius:999px;
+  background:var(--obsidian);
+  box-shadow:var(--neu-in);
+  font-family:var(--mono);
+  font-size:11px;
+  color:var(--ink-hi);
+}
+.debossed-pill i{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--cyan);
+  box-shadow:var(--cyan-glow);
+}
+
+.palette{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:22px;
+  padding:24px 30px;
+}
+.swatch{
+  border-radius:26px;
+  background:var(--obsidian);
+  box-shadow:var(--neu-out);
+  padding:14px;
+  display:flex;
+  flex-direction:column;
+  min-height:186px;
+}
+.swatch .chip{
+  flex:1;
+  border-radius:18px;
+  box-shadow:var(--neu-in);
+}
+.swatch .meta{
+  padding:14px 6px 4px;
+  font-family:var(--mono);
+  font-size:10px;
+  line-height:1.5;
+  color:var(--ink-dim);
+}
+.swatch .meta b{
+  display:block;
+  font-family:var(--sans);
+  font-size:13px;
+  font-weight:600;
+  color:var(--ink-hi);
+  margin-bottom:2px;
+}
+
+.components{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:22px;
+  padding:8px 30px 26px;
+}
+.card{
+  border-radius:28px;
+  background:var(--obsidian);
+  box-shadow:var(--neu-out);
+  padding:26px;
+  min-height:256px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+.card h3{
+  font-family:var(--mono);
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:.12em;
+  color:var(--ink-dim);
+  margin-bottom:18px;
+}
+.btn-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  align-items:center;
+}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:12px 20px;
+  border-radius:24px;
+  background:var(--obsidian);
+  box-shadow:var(--neu-out);
+  color:var(--ink-hi);
+  font-size:12px;
+  font-weight:600;
+  text-decoration:none;
+  transition:box-shadow .18s ease,color .18s ease;
+}
+.btn:hover{
+  color:var(--cyan);
+}
+.btn.pressed{
+  box-shadow:var(--neu-in);
+  color:var(--cyan);
+}
+.btn.pressed::before{
+  content:"";
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--cyan);
+  box-shadow:var(--cyan-glow);
+}
+.btn.cta{
+  background:var(--cyan);
+  color:var(--occlusion);
+  box-shadow:-6px -6px 14px var(--rim),6px 6px 16px var(--occlusion),0 0 18px rgba(0,229,255,.32);
+}
+
+.fader-trough{
+  height:16px;
+  border-radius:999px;
+  background:var(--obsidian);
+  box-shadow:var(--neu-in);
+  position:relative;
+  margin:22px 0 16px;
+  padding:4px;
+}
+.fader-fill{
+  width:64%;
+  height:100%;
+  border-radius:999px;
+  background:linear-gradient(90deg,rgba(0,229,255,.3),var(--cyan));
+  box-shadow:0 0 10px rgba(0,229,255,.45);
+}
+.fader-thumb{
+  position:absolute;
+  left:62%;
+  top:-8px;
+  width:32px;
+  height:32px;
+  border-radius:50%;
+  background:var(--obsidian);
+  box-shadow:var(--neu-out);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.fader-thumb::after{
+  content:"";
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  background:var(--cyan);
+  box-shadow:var(--cyan-glow);
+}
+
+.pad{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+}
+.key{
+  height:48px;
+  border-radius:16px;
+  background:var(--obsidian);
+  box-shadow:var(--neu-out);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  font-family:var(--mono);
+  font-size:11px;
+  font-weight:600;
+  color:var(--ink-dim);
+}
+.key.on{
+  box-shadow:var(--neu-in);
+  color:var(--cyan);
+}
+.key.on::before{
+  content:"";
+  width:5px;
+  height:5px;
+  border-radius:50%;
+  background:var(--cyan);
+  box-shadow:var(--cyan-glow);
+}
+
+.meta{
+  font-size:12px;
+  line-height:1.7;
+  color:var(--ink-dim);
+  margin-top:14px;
+}
+
+.sig{padding:14px 30px 26px}
+.plate{
+  border-radius:32px;
+  background:var(--obsidian);
+  box-shadow:var(--neu-out-lg);
+  padding:38px 32px;
+  text-align:center;
+}
+.plate h2{
+  font-family:var(--disp);
+  font-weight:600;
+  font-size:clamp(30px,4.6vw,54px);
+  letter-spacing:-.025em;
+  line-height:1.04;
+}
+.plate p{
+  margin-top:12px;
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--cyan);
+}
+
+footer{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  margin:0 30px;
+  border-radius:24px;
+  background:var(--obsidian);
+  box-shadow:var(--neu-out);
+  font-family:var(--mono);
+  font-size:10px;
+  color:var(--ink-dim);
+}
+footer span{padding:15px 20px}
+
+@media (max-width:960px){
+  .hero,.spec,.palette,.components,footer{grid-template-columns:1fr}
+  .hero-left,.monolith-deck,.spec .label,.spec .body{grid-column:1/-1}
+  .monolith-deck{grid-template-columns:1fr;justify-items:center}
+  .trough-stack{width:100%}
+  .tline{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <b>OBSIDIAN // 151</b>
+  <a href="#">Monolith</a>
+  <a href="#">Rotary</a>
+  <a href="#">Relief</a>
+  <a href="#">Studio</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="kicker"><i></i>Style 151 — Dark Neumorphism Obsidian</div>
+    <h1>Sculpted from one <em>obsidian</em> block.</h1>
+    <p class="sub">Nocturnal soft-UI hardware milled from a unified #1C1F26 monolith. Opposing #2B303B rim catchlights and #101217 occlusion carve dials and troughs without a single border.</p>
+  </div>
+  <div class="monolith-deck">
+    <div class="dial-well">
+      <div class="dial-ring"></div>
+      <div class="dial-trough">
+        <div class="dial-knob">
+          <strong>42.0</strong>
+          <span>GAIN dB</span>
+        </div>
+      </div>
+    </div>
+    <div class="trough-stack">
+      <div class="trough-row">
+        <div class="trough-head"><span>CH-01 // MASTER</span><em>76%</em></div>
+        <div class="trough-bar"><div class="trough-fill" style="width:76%"></div></div>
+      </div>
+      <div class="trough-row">
+        <div class="trough-head"><span>CH-02 // SUB BUS</span><em>48%</em></div>
+        <div class="trough-bar"><div class="trough-fill" style="width:48%"></div></div>
+      </div>
+      <div class="trough-row">
+        <div class="trough-head"><span>TEMP // STAGE</span><em>38°C</em></div>
+        <div class="trough-bar"><div class="trough-fill" style="width:61%"></div></div>
+      </div>
+      <div class="deck-status"><i></i>SYNC LOCKED · 96 KHZ</div>
+    </div>
+  </div>
+</section>
+
+<section class="spec">
+  <div class="label">Typography<br>Neo-Grotesque<br>+ Tabular Mono<br><br>Parity #1C1F26<br>Zero Borders</div>
+  <div class="body">
+    <div class="tline">
+      <div><div class="tok">display / monolith</div><div class="m">600 · -.025em tracking</div></div>
+      <div class="disp-sample" style="font-size:44px">Nocturnal Hardware</div>
+    </div>
+    <div class="tline">
+      <div><div class="tok">telemetry / cyan</div><div class="m">tabular mono · active</div></div>
+      <div style="font-family:var(--mono);font-size:22px;color:var(--cyan);font-variant-numeric:tabular-nums">00:14:28.04 · +3.5 dB</div>
+    </div>
+    <div class="tline">
+      <div><div class="tok">surface / parity</div><div class="m">0px borders · dual shadow</div></div>
+      <div><p class="bodycopy">Every card, trough, and bezel shares exact #1C1F26 canvas parity. Depth emerges exclusively from -8px -8px 16px #2B303B highlights and 8px 8px 16px #101217 occlusion.</p></div>
+    </div>
+    <div class="tline">
+      <div><div class="tok">state / depressed</div><div class="m">inset occlusion · cyan dot</div></div>
+      <div><span class="debossed-pill"><i></i>Phantom Power · 48V Engaged</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="palette">
+  <div class="swatch"><div class="chip" style="background:var(--obsidian)"></div><div class="meta"><b>Obsidian Monolith</b>#1C1F26 · Unified dark soft-UI canvas and surface</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--rim)"></div><div class="meta"><b>Rim Highlight</b>#2B303B · Soft top-left specular bevel catchlight</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--occlusion)"></div><div class="meta"><b>Deep Occlusion</b>#101217 · Bottom-right extruded and inset shadow tone</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--cyan)"></div><div class="meta"><b>Electric Cyan</b>#00E5FF · Active knob indicator, progress fill, and CTA</div></div>
+</section>
+
+<section class="components">
+  <div class="card">
+    <div>
+      <h3>Extruded &amp; inset triggers</h3>
+      <div class="btn-row">
+        <a class="btn" href="#">Standby</a>
+        <a class="btn pressed" href="#">Armed</a>
+        <a class="btn cta" href="#">Engage</a>
+      </div>
+    </div>
+    <p class="meta">Resting switches lift off the obsidian slab; engaged toggles press inward with a glowing Electric Cyan pin.</p>
+  </div>
+  <div class="card">
+    <div>
+      <h3>Debossed gain fader</h3>
+      <div class="fader-trough">
+        <div class="fader-fill"></div>
+        <div class="fader-thumb"></div>
+      </div>
+    </div>
+    <p class="meta">24px-radius recessed channel guiding a raised circular thumb with cyan indicator core.</p>
+  </div>
+  <div class="card">
+    <div>
+      <h3>Obsidian pad matrix</h3>
+      <div class="pad">
+        <div class="key">M1</div>
+        <div class="key on">M2</div>
+        <div class="key">M3</div>
+        <div class="key on">FX</div>
+        <div class="key">EQ</div>
+        <div class="key">BYP</div>
+      </div>
+    </div>
+    <p class="meta">Zero hard borders across resting and depressed hardware keys on a continuous dark surface.</p>
+  </div>
+</section>
+
+<section class="sig">
+  <div class="plate">
+    <h2>Depth carved in nocturnal silence.</h2>
+    <p>obsidian monolith · rim highlight · deep occlusion · electric cyan</p>
+  </div>
+</section>
+
+<footer>
+  <span>Style 151 — Dark Neumorphism Obsidian</span>
+  <span>Neo-grotesque · tabular mono</span>
+  <span>4 tokens · zero hard borders</span>
+  <span>Self-contained · no JS</span>
+</footer>
+
+</body>
+</html>

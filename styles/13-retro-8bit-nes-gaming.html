@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Retro 8-bit NES Gaming — Spec Sheet</title>
+<style>
+:root{
+  --paper:#FFFFFF; --ink:#212529; --blue:#209CEE; --green:#92CC41; --yellow:#F7D51D; --red:#E76E55;
+  --px:"SF Mono",Menlo,Consolas,"Courier New",monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--paper)}
+body{font-family:var(--px);color:var(--ink);-webkit-font-smoothing:none;font-smooth:never;letter-spacing:.02em}
+
+nav{display:grid;grid-template-columns:repeat(5,1fr);align-items:center;padding:16px 20px;border-bottom:4px solid var(--ink)}
+nav a{text-decoration:none;color:var(--ink)}
+nav b{font-size:20px;font-weight:700;letter-spacing:.04em}
+nav b::before{content:"█ ";color:var(--ink)}
+
+.hero{display:grid;grid-template-columns:repeat(12,1fr);padding:18px 20px;border-bottom:4px solid var(--ink)}
+.hero .kicker{grid-column:1/7;font-size:13px}
+.hero h1{grid-column:1/13;font-size:clamp(44px,8vw,110px);font-weight:700;line-height:1.05;margin:14px 0 20px}
+.hero .sub{grid-column:9/13;font-size:13px;line-height:1.8;align-self:end}
+.hero .rule{grid-column:1/13;height:110px;border:4px solid var(--ink);box-shadow:-6px 6px 0 var(--ink);position:relative;margin-top:24px}
+.hero .rule::after{content:"";position:absolute;left:0;bottom:0;width:33%;height:33%;background:var(--green)}
+
+.spec{display:grid;grid-template-columns:repeat(12,1fr);border-bottom:4px solid var(--ink)}
+.spec .label{grid-column:1/3;font-size:13px;padding:18px;border-right:4px solid var(--ink)}
+.spec .body{grid-column:3/13;padding:18px}
+.a1{font-size:48px;font-weight:700;line-height:1.15}
+.a2{font-size:24px;font-weight:700}
+.a3{font-size:14px;line-height:1.9;max-width:48em}
+.blink{display:inline-block;width:9px;height:14px;background:var(--ink);vertical-align:-2px}
+
+.palette{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:4px solid var(--ink)}
+.swatch{padding:18px;border-right:4px solid var(--ink);min-height:160px;display:flex;flex-direction:column;justify-content:space-between;font-size:12px}
+.swatch:last-child{border-right:0}
+.swatch.s1{background:var(--blue);color:#fff}
+.swatch.s2{background:var(--green)}
+.swatch.s3{background:var(--yellow)}
+.swatch.s4{background:var(--red);color:#fff}
+
+.components{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:4px solid var(--ink)}
+.card{border-right:4px solid var(--ink);padding:18px;min-height:230px}
+.card:last-child{border-right:0}
+.card h3{font-size:16px;font-weight:700;margin-bottom:14px}
+.card h3::before{content:"█ ";color:var(--blue)}
+.btn{display:inline-block;padding:8px 18px;border:3px solid var(--ink);background:var(--paper);font-family:var(--px);font-size:13px;font-weight:700;box-shadow:-3px 3px 0 var(--ink);text-decoration:none;color:var(--ink);margin:0 10px 10px 0}
+.btn.blue{background:var(--blue);color:#fff}
+.btn.green{background:var(--green)}
+.btn.yellow{background:var(--yellow)}
+.btn.red{background:var(--red);color:#fff}
+.btn.disabled{background:#D3D3D3;color:#A9A9A9;box-shadow:none;border-color:#A9A9A9}
+.input{width:100%;padding:9px 12px;border:3px solid var(--green);font-family:var(--px);font-size:14px;color:var(--green);box-sizing:border-box}
+.hp{display:flex;gap:10px;align-items:center;margin:10px 0;font-size:12px}
+.bar{width:60%;height:22px;border:3px solid var(--ink);box-shadow:-3px 3px 0 var(--ink);position:relative;background:#fff}
+.bar i{position:absolute;inset:3px;width:78%;background:repeating-linear-gradient(90deg, var(--green) 0 6px, transparent 6px 9px)}
+
+.sig{border-bottom:4px solid var(--ink);padding:40px 20px;display:flex;justify-content:center}
+.dialog{border:4px solid var(--ink);box-shadow:-6px 6px 0 var(--ink);padding:18px 20px;font-size:14px;line-height:1.9;width:min(560px,100%)}
+.dialog .who{font-weight:700}
+
+footer{display:grid;grid-template-columns:repeat(4,1fr);font-size:12px}
+footer span{padding:16px 20px;border-right:4px solid var(--ink)}
+footer span:last-child{border-right:0}
+</style>
+</head>
+<body>
+
+<nav><b>NES.css</b><a href="#">About</a><a href="#">Buttons</a><a href="#">Forms</a><a href="#">Dialog</a></nav>
+
+<section class="hero">
+  <div class="kicker">Showcase · Style 13 — Retro 8-bit NES Gaming</div>
+  <h1>It's dangerous to go alone</h1>
+  <p class="sub">Fat 4px borders, hard −6px shadows, a candy NES palette. Everything snaps to the pixel grid.</p>
+  <div class="rule"></div>
+</section>
+
+<section class="spec">
+  <div class="label">Typography<br>System Mono 700</div>
+  <div class="body">
+    <div class="a1">Aa Bb █ 0123</div>
+    <div class="a2" style="margin-top:12px">Every heading starts with a block glyph<span class="blink"></span></div>
+    <p class="a3" style="margin-top:14px">One monospace family, bolded and letter-spaced, reads like a cartridge label. Sections open with a █ marker like a menu cursor. No gradients, no easing: states are instant, shadows are flat offsets, color is the NES candy set.</p>
+  </div>
+</section>
+
+<section class="palette">
+  <div class="swatch s1"><span>NES Blue</span><span>#209CEE</span></div>
+  <div class="swatch s2"><span>NES Green</span><span>#92CC41</span></div>
+  <div class="swatch s3"><span>NES Yellow</span><span>#F7D51D</span></div>
+  <div class="swatch s4"><span>NES Red</span><span>#E76E55</span></div>
+</section>
+
+<section class="components">
+  <div class="card">
+    <h3>Buttons</h3>
+    <a class="btn blue" href="#">Primary</a><a class="btn green" href="#">Success</a><br>
+    <a class="btn yellow" href="#">Warning</a><a class="btn red" href="#">Error</a><br>
+    <a class="btn disabled" href="#">Disabled</a>
+  </div>
+  <div class="card">
+    <h3>Input</h3>
+    <label style="font-size:12px;display:block;margin-bottom:6px">YOUR NAME</label>
+    <input class="input" value="ITSA ME" style="border-color:var(--green);color:var(--green)">
+    <p style="font-size:12px;margin-top:10px">// valid state: green 3px border + green text</p>
+  </div>
+  <div class="card">
+    <h3>HP bar</h3>
+    <div class="hp"><span>PLAYER</span><span class="bar"><i></i></span></div>
+    <p style="font-size:12px;margin-top:8px">// striped fill: 6px dash, 3px gap, inset 3px</p>
+  </div>
+</section>
+
+<section class="sig">
+  <div class="dialog"><span class="who">OLD MAN:</span> It's dangerous to go alone! Take this. <span class="blink"></span></div>
+</section>
+
+<footer>
+  <span>Style 13 — Retro 8-bit NES Gaming</span><span>Mono 700 · block cursors</span><span>4 colors · 12-col grid</span><span>Self-contained · no JS</span>
+</footer>
+
+</body>
+</html>

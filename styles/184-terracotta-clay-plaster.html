@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Terracotta Clay Plaster — Spec Sheet</title>
+<style>
+:root{
+  --bg:#F3E7DB;
+  --sand:#E8D7C5;
+  --terracotta:#C96442;
+  --olive:#5A6B4C;
+  --ink:#2A1D18;
+  --ink-soft:rgba(42,29,24,.7);
+  --disp:"Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --sans:-apple-system,"Avenir Next","Helvetica Neue",Arial,sans-serif;
+  --mono:"SF Mono",Menlo,Consolas,monospace;
+  --sun-shadow:14px 20px 40px rgba(102,54,32,.12),0 2px 6px rgba(102,54,32,.07);
+  --plaster-grain:
+    radial-gradient(circle at 18% 12%,rgba(255,250,244,.75),transparent 46%),
+    radial-gradient(circle at 82% 22%,rgba(201,100,66,.08),transparent 42%),
+    radial-gradient(circle at 46% 88%,rgba(90,107,76,.07),transparent 48%);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--bg)}
+body{
+  font-family:var(--sans);
+  color:var(--ink);
+  background-color:var(--bg);
+  background-image:var(--plaster-grain);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  padding-bottom:48px;
+}
+
+.container{max-width:1180px;margin:0 auto;padding:0 28px}
+
+/* Warm Limewash Header */
+nav{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:26px 0 20px;
+  border-bottom:1px solid rgba(42,29,24,.12);
+}
+nav .brand{
+  font-family:var(--disp);
+  font-size:22px;
+  letter-spacing:.04em;
+  color:var(--ink);
+}
+nav .brand em{color:var(--terracotta);font-style:italic}
+nav .links{display:flex;gap:28px}
+nav .links a{
+  font-size:12px;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--ink-soft);
+  text-decoration:none;
+}
+nav .links a:hover{color:var(--terracotta)}
+
+/* Hero with Mediterranean Arch Courtyard */
+.hero{
+  display:grid;
+  grid-template-columns:1.05fr .95fr;
+  gap:44px;
+  padding:46px 0 38px;
+  align-items:center;
+}
+.kicker{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:7px 16px;
+  border-radius:999px;
+  background:var(--sand);
+  color:var(--terracotta);
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+}
+.hero h1{
+  font-family:var(--disp);
+  font-weight:400;
+  font-size:clamp(44px,6vw,78px);
+  line-height:1.02;
+  letter-spacing:-.02em;
+  margin:22px 0 18px;
+  color:var(--ink);
+}
+.hero h1 em{color:var(--terracotta);font-style:italic}
+.hero .sub{
+  font-size:15px;
+  line-height:1.82;
+  color:var(--ink-soft);
+  max-width:34em;
+}
+.hero-stats{
+  display:flex;
+  gap:28px;
+  margin-top:28px;
+  padding-top:18px;
+  border-top:1px solid rgba(42,29,24,.12);
+}
+.hero-stats div b{display:block;font-family:var(--disp);font-size:24px;font-weight:400;color:var(--terracotta)}
+.hero-stats div span{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+
+/* Architectural Arch Niche */
+.arch-frame{
+  background:linear-gradient(180deg,#EEDCC9,#E3CEB8);
+  border-radius:180px 180px 18px 18px;
+  padding:26px 26px 24px;
+  box-shadow:var(--sun-shadow),inset 0 2px 0 rgba(255,255,255,.55);
+  border:1px solid rgba(42,29,24,.08);
+}
+.arch-niche{
+  border-radius:160px 160px 10px 10px;
+  background:linear-gradient(180deg,#D57754 0%,#C96442 56%,#AE5031 100%);
+  padding:28px 24px 20px;
+  box-shadow:inset 10px 14px 28px rgba(42,29,24,.22);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+.arch-svg{width:100%;max-width:320px;height:auto;display:block}
+.arch-caption{
+  margin-top:14px;
+  display:flex;
+  justify-content:space-between;
+  width:100%;
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--ink-soft);
+}
+
+/* Section Label */
+.sec-label{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  margin:40px 0 20px;
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--olive);
+}
+.sec-label::after{content:"";flex:1;height:1px;background:rgba(42,29,24,.14)}
+
+/* Typography Specimen */
+.type-card{
+  background:var(--sand);
+  border-radius:30px;
+  padding:30px 34px;
+  box-shadow:var(--sun-shadow);
+  border:1px solid rgba(255,255,255,.55);
+}
+.tline{
+  display:grid;
+  grid-template-columns:190px 1fr;
+  gap:18px;
+  align-items:center;
+  padding:16px 0;
+  border-bottom:1px solid rgba(42,29,24,.1);
+}
+.tline:last-child{border-bottom:0}
+.tmeta b{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--terracotta)}
+.tmeta small{font-family:var(--mono);font-size:10px;color:var(--ink-soft)}
+.disp-sample{font-family:var(--disp);font-size:44px;line-height:1.04;color:var(--ink)}
+.italic-sample{font-family:var(--disp);font-style:italic;font-size:30px;color:var(--terracotta)}
+.body-sample{font-size:14px;line-height:1.8;color:var(--ink-soft);max-width:40em}
+.olive-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:8px 18px;
+  border-radius:999px;
+  background:var(--olive);
+  color:#F6F1E9;
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+}
+
+/* Arch Swatches */
+.palette{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:20px;
+}
+.clay-swatch{
+  background:var(--sand);
+  border-radius:120px 120px 18px 18px;
+  padding:14px 14px 18px;
+  box-shadow:var(--sun-shadow);
+  border:1px solid rgba(255,255,255,.5);
+  text-align:center;
+}
+.clay-swatch .chip{
+  height:118px;
+  border-radius:110px 110px 10px 10px;
+  margin-bottom:14px;
+  box-shadow:inset 4px 6px 14px rgba(42,29,24,.12);
+}
+.clay-swatch b{display:block;font-family:var(--disp);font-size:17px;font-weight:400;color:var(--ink)}
+.clay-swatch code{display:block;font-family:var(--mono);font-size:10px;color:var(--terracotta);margin:4px 0 6px}
+.clay-swatch p{font-size:12px;line-height:1.55;color:var(--ink-soft)}
+
+/* Components */
+.components{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+.plaster-card{
+  background:var(--sand);
+  border-radius:26px;
+  padding:26px;
+  box-shadow:var(--sun-shadow);
+  border:1px solid rgba(255,255,255,.52);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  min-height:244px;
+}
+.plaster-card h3{
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--olive);
+  margin-bottom:16px;
+}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px}
+.btn-clay{
+  padding:12px 22px;
+  border-radius:999px;
+  background:var(--terracotta);
+  color:#FFF6EE;
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:.06em;
+  text-decoration:none;
+  box-shadow:0 10px 20px rgba(201,100,66,.26);
+}
+.btn-lime{
+  padding:12px 22px;
+  border-radius:999px;
+  background:var(--bg);
+  color:var(--ink);
+  border:1px solid rgba(42,29,24,.18);
+  font-size:12px;
+  font-weight:600;
+  text-decoration:none;
+}
+
+.arch-pills{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.arch-pill{
+  border-radius:60px 60px 10px 10px;
+  padding:18px 8px 12px;
+  text-align:center;
+  background:var(--bg);
+  border:1px solid rgba(42,29,24,.12);
+  font-family:var(--disp);
+  font-size:14px;
+  color:var(--ink);
+}
+.arch-pill.active{
+  background:var(--terracotta);
+  color:#FFF7F0;
+  border-color:transparent;
+}
+
+.sun-meter{
+  height:12px;
+  border-radius:999px;
+  background:var(--bg);
+  overflow:hidden;
+  margin:14px 0 10px;
+  box-shadow:inset 0 2px 4px rgba(42,29,24,.12);
+}
+.sun-fill{height:100%;width:74%;border-radius:999px;background:linear-gradient(90deg,var(--olive),var(--terracotta))}
+.sun-meta{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;color:var(--ink-soft)}
+.card-note{font-size:12px;line-height:1.68;color:var(--ink-soft);margin-top:16px}
+
+/* Signature Plate */
+.sig-plate{
+  margin-top:36px;
+  border-radius:160px 160px 28px 28px;
+  background:linear-gradient(180deg,#E8D7C5,#DFC9B3);
+  padding:52px 32px 40px;
+  text-align:center;
+  box-shadow:var(--sun-shadow);
+  border:1px solid rgba(255,255,255,.55);
+}
+.sig-plate h2{font-family:var(--disp);font-weight:400;font-size:clamp(30px,4.6vw,54px);line-height:1.08;color:var(--ink)}
+.sig-plate p{margin-top:14px;font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--terracotta)}
+
+footer{
+  margin-top:26px;
+  padding-top:18px;
+  border-top:1px solid rgba(42,29,24,.14);
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:14px;
+  font-family:var(--mono);
+  font-size:10px;
+  color:var(--ink-soft);
+}
+
+@media(max-width:960px){
+  .hero,.palette,.components,footer{grid-template-columns:1fr}
+  .tline{grid-template-columns:1fr;gap:8px}
+  nav .links{display:none}
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <nav>
+    <div class="brand">Casa <em>Terracotta</em></div>
+    <div class="links">
+      <a href="#">Limewash</a>
+      <a href="#">Arches</a>
+      <a href="#">Vessels</a>
+      <a href="#">Courtyard</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div>
+      <div class="kicker">Style 184 — Terracotta Clay Plaster</div>
+      <h1>Sun-baked <em>arches</em> &amp; warm limewash.</h1>
+      <p class="sub">Architectural Mediterranean warmth sculpted from hand-troweled limewash plaster, kiln-fired terracotta niches, olive-sage botanicals, and soft afternoon sun-cast shadows.</p>
+      <div class="hero-stats">
+        <div><b>160px</b><span>Arch Radius</span></div>
+        <div><b>#C96442</b><span>Raw Clay</span></div>
+        <div><b>32°C</b><span>Sun Warmth</span></div>
+      </div>
+    </div>
+
+    <div class="arch-frame">
+      <div class="arch-niche">
+        <svg class="arch-svg" viewBox="0 0 320 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mediterranean terracotta arch and clay amphora">
+          <defs>
+            <linearGradient id="sunWash" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#F7ECE0"/>
+              <stop offset="100%" stop-color="#E2CBB5"/>
+            </linearGradient>
+          </defs>
+          <!-- Inner recessed arch -->
+          <path d="M56 248 L56 122 A104 104 0 0 1 264 122 L264 248 Z" fill="url(#sunWash)"/>
+          <!-- Sun-cast shadow wedge -->
+          <path d="M56 122 A104 104 0 0 1 182 22 L114 248 L56 248 Z" fill="rgba(42,29,24,0.09)"/>
+          <!-- Clay Amphora silhouette -->
+          <path d="M138 242 C118 220 116 174 134 150 C144 136 146 124 144 112 L176 112 C174 124 176 136 186 150 C204 174 202 220 182 242 Z" fill="#C96442"/>
+          <ellipse cx="160" cy="112" rx="18" ry="5" fill="#A84B2D"/>
+          <!-- Olive branch -->
+          <path d="M164 110 C174 86 196 66 220 56" fill="none" stroke="#5A6B4C" stroke-width="2.6" stroke-linecap="round"/>
+          <ellipse cx="186" cy="78" rx="12" ry="5" transform="rotate(-38 186 78)" fill="#5A6B4C"/>
+          <ellipse cx="204" cy="70" rx="11" ry="4.5" transform="rotate(-16 204 70)" fill="#6D7F5D"/>
+          <ellipse cx="198" cy="54" rx="10" ry="4.5" transform="rotate(-54 198 54)" fill="#5A6B4C"/>
+          <!-- Plinth line -->
+          <rect x="34" y="242" width="252" height="10" rx="5" fill="#9E482B"/>
+        </svg>
+      </div>
+      <div class="arch-caption">
+        <span>COURTYARD NICHE · NO. 184</span>
+        <span>LIMEWASH &amp; CLAY</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="sec-label">01 / Typography Specimen</div>
+  <section class="type-card">
+    <div class="tline">
+      <div class="tmeta"><b>Display / Editorial</b><small>Iowan Old Style · 44px</small></div>
+      <div class="disp-sample">Sunlit Limewash</div>
+    </div>
+    <div class="tline">
+      <div class="tmeta"><b>Accent / Italic</b><small>Terracotta · #C96442</small></div>
+      <div class="italic-sample">Mediterranean Plaster &amp; Arch</div>
+    </div>
+    <div class="tline">
+      <div class="tmeta"><b>Body / Warm Ink</b><small>14px · Espresso #2A1D18</small></div>
+      <p class="body-sample">Generous organic radii and warm earthen tones replace cold grey surfaces, creating an unhurried editorial rhythm inspired by sun-drenched coastal villas.</p>
+    </div>
+    <div class="tline">
+      <div class="tmeta"><b>Botanical / Tag</b><small>Olive Sage · 999px pill</small></div>
+      <div><span class="olive-pill">OLIVE GROVE · HARVEST</span></div>
+    </div>
+  </section>
+
+  <div class="sec-label">02 / Earthen Palette</div>
+  <section class="palette">
+    <div class="clay-swatch"><div class="chip" style="background:var(--bg)"></div><b>Limewash</b><code>#F3E7DB</code><p>Sun-bleached plaster canvas.</p></div>
+    <div class="clay-swatch"><div class="chip" style="background:var(--sand)"></div><b>Warm Sand</b><code>#E8D7C5</code><p>Soft limestone card surface.</p></div>
+    <div class="clay-swatch"><div class="chip" style="background:var(--terracotta)"></div><b>Raw Terracotta</b><code>#C96442</code><p>Kiln-fired clay focal accent.</p></div>
+    <div class="clay-swatch"><div class="chip" style="background:var(--olive)"></div><b>Olive Sage</b><code>#5A6B4C</code><p>Botanical contrast &amp; labels.</p></div>
+  </section>
+
+  <div class="sec-label">03 / Architectural Components</div>
+  <section class="components">
+    <div class="plaster-card">
+      <div>
+        <h3>Tactile Clay Actions</h3>
+        <div class="btn-row">
+          <a class="btn-clay" href="#">Book Retreat</a>
+          <a class="btn-lime" href="#">Explore Rooms</a>
+        </div>
+      </div>
+      <p class="card-note">Warm terracotta pills cast gentle afternoon shadows over matte limewash surfaces.</p>
+    </div>
+
+    <div class="plaster-card">
+      <div>
+        <h3>Archway Suite Selector</h3>
+        <div class="arch-pills">
+          <div class="arch-pill">Patio</div>
+          <div class="arch-pill active">Loggia</div>
+          <div class="arch-pill">Atrium</div>
+        </div>
+      </div>
+      <p class="card-note">Rounded archway tiles echo vernacular Mediterranean doorways and alcoves.</p>
+    </div>
+
+    <div class="plaster-card">
+      <div>
+        <h3>Afternoon Daylight Index</h3>
+        <div class="sun-meter"><div class="sun-fill"></div></div>
+        <div class="sun-meta"><span>DAWN 06:15</span><span>GOLDEN 17:40</span></div>
+      </div>
+      <p class="card-note">Soft olive-to-terracotta gradient tracks natural courtyard warmth across the day.</p>
+    </div>
+  </section>
+
+  <section class="sig-plate">
+    <h2>Warm earth shaped into quiet arches.</h2>
+    <p>sun-baked limewash · warm sand · raw terracotta · olive sage</p>
+  </section>
+
+  <footer>
+    <span>Style 184 — Terracotta Clay Plaster</span>
+    <span>Editorial serif · warm sans</span>
+    <span>160px arches · sun-cast shadow</span>
+    <span>Self-contained · zero JS</span>
+  </footer>
+</div>
+</body>
+</html>

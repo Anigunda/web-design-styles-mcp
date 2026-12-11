@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Isometric 3D Voxel Blocks — Spec Sheet</title>
+<style>
+:root{
+  --cream:#F6F5F0; --mint:#4FD1A5; --coral:#FF785A; --ink:#1B2230;
+  --disp:"Inter","Futura","Avenir Next",Arial,sans-serif;
+  --sans:"Inter","Avenir Next","Helvetica Neue",Arial,sans-serif;
+  --mono:"SF Mono",Menlo,Consolas,"Courier New",monospace;
+  --slab-3d:6px 6px 0 var(--ink),0 18px 28px rgba(27,34,48,.10);
+  --slab-sm:4px 4px 0 var(--ink);
+  --iso-grid:
+    repeating-linear-gradient(30deg,rgba(27,34,48,.045) 0 1px,transparent 1px 28px),
+    repeating-linear-gradient(-30deg,rgba(27,34,48,.045) 0 1px,transparent 1px 28px);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--cream)}
+body{
+  font-family:var(--sans);color:var(--ink);
+  background:var(--iso-grid),var(--cream);
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;padding-bottom:24px;
+}
+
+nav{
+  display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr 1fr;align-items:center;
+  margin:14px 26px 0;padding:14px 22px;border-radius:12px;
+  background:var(--cream);border:2px solid var(--ink);box-shadow:var(--slab-sm);
+  font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+}
+nav b{font-family:var(--disp);font-size:15px;letter-spacing:.06em;color:var(--ink)}
+nav a{color:rgba(27,34,48,.72);text-decoration:none;text-align:right;transition:color .14s ease}
+nav a:hover{color:var(--coral)}
+
+.hero{padding:28px 26px 22px;display:grid;grid-template-columns:repeat(12,1fr);gap:26px;align-items:center}
+.hero-left{grid-column:1/7}
+.hero .kicker{
+  display:inline-flex;align-items:center;gap:9px;padding:7px 14px;border-radius:8px;
+  background:var(--mint);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);
+  font-family:var(--mono);font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink);font-weight:800;
+}
+.hero .kicker i{width:8px;height:8px;background:var(--coral);border:1.5px solid var(--ink)}
+.hero h1{
+  font-family:var(--disp);font-weight:800;font-size:clamp(42px,6vw,84px);
+  line-height:.95;letter-spacing:-.03em;margin:20px 0 16px;color:var(--ink);
+}
+.hero h1 span{color:var(--coral)}
+.hero .sub{font-size:15px;line-height:1.72;color:rgba(27,34,48,.76);max-width:34em}
+
+.voxel-stage{
+  grid-column:7/13;min-height:336px;border-radius:16px;padding:24px;position:relative;
+  background:var(--iso-grid),rgba(255,255,255,.52);
+  border:2px solid var(--ink);box-shadow:var(--slab-3d);
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+}
+.iso-tower{position:relative;width:250px;height:250px}
+.cube{position:absolute;width:88px;height:100px}
+.cube .face{position:absolute;border:2px solid var(--ink)}
+.cube .top{
+  width:50px;height:50px;top:0;left:19px;
+  transform:rotate(45deg) skew(-15deg,-15deg);
+  transform-origin:center;
+}
+.cube .left{
+  width:46px;height:52px;top:37px;left:0;
+  transform:skewY(28deg);
+}
+.cube .right{
+  width:46px;height:52px;top:37px;left:44px;
+  transform:skewY(-28deg);
+}
+/* Mint voxel */
+.c-mint .top{background:var(--mint)}
+.c-mint .left{background:rgba(79,209,165,.78)}
+.c-mint .right{background:rgba(46,160,122,.92)}
+/* Coral voxel */
+.c-coral .top{background:var(--coral)}
+.c-coral .left{background:rgba(255,120,90,.82)}
+.c-coral .right{background:rgba(208,76,48,.94)}
+/* Cream voxel */
+.c-cream .top{background:var(--cream)}
+.c-cream .left{background:rgba(224,221,210,.95)}
+.c-cream .right{background:rgba(196,192,180,.95)}
+
+.c1{left:36px;bottom:20px;z-index:1}
+.c2{left:124px;bottom:20px;z-index:1}
+.c3{left:80px;bottom:46px;z-index:2}
+.c4{left:80px;bottom:98px;z-index:3}
+.c5{left:36px;bottom:72px;z-index:2}
+.c6{left:80px;bottom:150px;z-index:4}
+
+.coord-tag{
+  position:absolute;right:18px;bottom:16px;padding:6px 10px;border-radius:7px;
+  background:var(--cream);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);
+  font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:.08em;
+}
+
+.spec{
+  margin:14px 26px;border-radius:14px;background:var(--cream);
+  border:2px solid var(--ink);box-shadow:var(--slab-3d);
+  display:grid;grid-template-columns:repeat(12,1fr);overflow:hidden;
+}
+.spec .label{
+  grid-column:1/3;padding:24px;font-family:var(--mono);font-size:10px;
+  text-transform:uppercase;letter-spacing:.11em;color:var(--ink);font-weight:800;line-height:2;
+  background:rgba(79,209,165,.22);border-right:2px solid var(--ink);
+}
+.spec .body{grid-column:3/13;padding:22px 26px}
+.tline{
+  display:grid;grid-template-columns:200px 1fr;align-items:center;padding:15px 0;
+  border-bottom:1.5px solid rgba(27,34,48,.14);
+}
+.tline:last-child{border-bottom:0}
+.tok{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.09em;color:var(--coral);font-weight:800}
+.m{font-size:11px;color:rgba(27,34,48,.66);margin-top:4px;font-family:var(--mono)}
+.vox-disp{font-family:var(--disp);font-weight:800;letter-spacing:-.03em;line-height:1}
+.bodycopy{font-size:14px;line-height:1.72;color:rgba(27,34,48,.80);max-width:37em}
+.vox-pill{
+  display:inline-flex;align-items:center;gap:9px;padding:8px 16px;border-radius:8px;
+  background:var(--coral);color:var(--cream);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);
+  font-family:var(--mono);font-size:11px;font-weight:800;letter-spacing:.06em;
+}
+
+.palette{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding:18px 26px}
+.swatch{
+  border-radius:14px;background:var(--cream);border:2px solid var(--ink);box-shadow:var(--slab-3d);
+  padding:12px;display:flex;flex-direction:column;min-height:186px;
+}
+.swatch .chip{
+  flex:1;border-radius:8px;border:2px solid var(--ink);
+  box-shadow:inset 4px 4px 0 rgba(255,255,255,.3),inset -4px -4px 0 rgba(27,34,48,.14);
+}
+.swatch .meta{padding:12px 4px 2px;font-family:var(--mono);font-size:10px;color:rgba(27,34,48,.72);line-height:1.5}
+.swatch .meta b{display:block;font-family:var(--disp);font-size:13px;color:var(--ink);margin-bottom:2px}
+
+.components{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:8px 26px 24px}
+.card{
+  border-radius:14px;background:var(--cream);border:2px solid var(--ink);box-shadow:var(--slab-3d);
+  padding:22px;min-height:252px;display:flex;flex-direction:column;justify-content:space-between;
+}
+.card h3{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.11em;color:var(--ink);font-weight:800;margin-bottom:14px}
+.btn-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:10px;
+  background:var(--mint);color:var(--ink);border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink);
+  font-family:var(--disp);font-weight:800;font-size:12px;text-decoration:none;
+  transition:transform .12s ease,box-shadow .12s ease;
+}
+.btn:hover{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+.btn.coral{background:var(--coral);color:var(--cream)}
+.meta-note{font-size:12px;line-height:1.65;color:rgba(27,34,48,.74);margin-top:14px}
+
+.topo-stack{display:flex;flex-direction:column;gap:8px}
+.topo-slab{
+  display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-radius:8px;
+  border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);font-family:var(--mono);font-size:10px;font-weight:800;
+}
+.topo-slab.mint{background:var(--mint)}
+.topo-slab.coral{background:var(--coral);color:var(--cream)}
+.topo-slab.base{background:var(--cream)}
+
+.shade-trio{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.shade-face{
+  padding:14px 8px;border-radius:8px;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);
+  text-align:center;font-family:var(--mono);font-size:9px;font-weight:800;
+}
+.shade-face b{display:block;font-size:12px;margin-bottom:3px}
+.sf-top{background:var(--mint)}
+.sf-left{background:rgba(79,209,165,.72)}
+.sf-right{background:rgba(46,160,122,.92);color:var(--cream)}
+
+.sig{padding:14px 26px 22px}
+.plate{
+  border-radius:16px;padding:38px 30px;text-align:center;
+  background:var(--iso-grid),var(--cream);border:2px solid var(--ink);box-shadow:var(--slab-3d);
+}
+.plate h2{font-family:var(--disp);font-weight:800;font-size:clamp(30px,4.8vw,56px);letter-spacing:-.03em;line-height:1.02}
+.plate p{margin-top:12px;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--coral);font-weight:800}
+
+footer{
+  display:grid;grid-template-columns:repeat(4,1fr);margin:0 26px;border-radius:12px;
+  background:var(--cream);border:2px solid var(--ink);box-shadow:var(--slab-sm);
+  font-family:var(--mono);font-size:10px;color:rgba(27,34,48,.78);font-weight:700;
+}
+footer span{padding:14px 18px;border-right:2px solid var(--ink)}
+footer span:last-child{border-right:0}
+
+@media(max-width:960px){
+  .hero,.spec,.palette,.components,footer,nav{grid-template-columns:1fr}
+  .hero-left,.voxel-stage,.spec .label,.spec .body{grid-column:1/-1}
+  nav a{text-align:left}
+  .tline{grid-template-columns:1fr;gap:8px}
+  footer span{border-right:0;border-bottom:2px solid var(--ink)}
+  footer span:last-child{border-bottom:0}
+}
+</style>
+</head>
+<body>
+
+<nav><b>VOXEL // 168</b><a href="#">Isometry</a><a href="#">Topology</a><a href="#">3-Face</a><a href="#">Grid</a></nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="kicker"><i></i>Showcase · Style 168 — Isometric 3D Voxel Blocks</div>
+    <h1>Extruded <span>3D</span> pastel slabs &amp; crisp faces.</h1>
+    <p class="sub">Playful architectural isometric geometry built from stacked 3-face shaded voxel blocks over 30° drafting grids, mint and coral slabs, and tactile press-down bevels.</p>
+  </div>
+  <div class="voxel-stage">
+    <div class="iso-tower">
+      <div class="cube c-cream c1"><div class="face top"></div><div class="face left"></div><div class="face right"></div></div>
+      <div class="cube c-mint c2"><div class="face top"></div><div class="face left"></div><div class="face right"></div></div>
+      <div class="cube c-mint c5"><div class="face top"></div><div class="face left"></div><div class="face right"></div></div>
+      <div class="cube c-cream c3"><div class="face top"></div><div class="face left"></div><div class="face right"></div></div>
+      <div class="cube c-mint c4"><div class="face top"></div><div class="face left"></div><div class="face right"></div></div>
+      <div class="cube c-coral c6"><div class="face top"></div><div class="face left"></div><div class="face right"></div></div>
+    </div>
+    <div class="coord-tag">X:12 Y:08 Z:04</div>
+  </div>
+</section>
+
+<section class="spec">
+  <div class="label">Typography<br>Geometric 800<br>+ Grid Mono<br><br>30° Isometric<br>6px Extrusion</div>
+  <div class="body">
+    <div class="tline"><div><div class="tok">display / geometric</div><div class="m">800 · -.03em · crisp ink</div></div><div class="vox-disp" style="font-size:46px">Isometric Stack</div></div>
+    <div class="tline"><div><div class="tok">accent / coral voxel</div><div class="m">800 · apex cube highlight</div></div><div class="vox-disp" style="font-size:30px;color:var(--coral)">Three-Face Shading</div></div>
+    <div class="tline"><div><div class="tok">body / drafting grid</div><div class="m">400 · line 1.72 · 2px edge</div></div><div><p class="bodycopy">Every voxel separates sunlit top, mid-tone left, and shaded right planes over faint 30° isometric lines with solid bottom-right beveled slab depth.</p></div></div>
+    <div class="tline"><div><div class="tok">coords / telemetry</div><div class="m">mono · 3px extruded chip</div></div><div><span class="vox-pill">NODE Z:04 · ACTIVE</span></div></div>
+  </div>
+</section>
+
+<section class="palette">
+  <div class="swatch"><div class="chip" style="background:var(--cream)"></div><div class="meta"><b>Drafting Cream</b>#F6F5F0 · clean isometric studio canvas</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--mint)"></div><div class="meta"><b>Voxel Mint</b>#4FD1A5 · extruded mint block &amp; CTA</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--coral)"></div><div class="meta"><b>Voxel Coral</b>#FF785A · accent cube &amp; highlight badge</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--ink)"></div><div class="meta"><b>Outline Ink</b>#1B2230 · crisp 2px edges &amp; studio ink</div></div>
+</section>
+
+<section class="components">
+  <div class="card">
+    <h3>Press-down voxel slabs</h3>
+    <div class="btn-row">
+      <a class="btn" href="#">Deploy Block</a>
+      <a class="btn coral" href="#">Extrude Z+1</a>
+    </div>
+    <p class="meta-note">Solid 5px bottom-right beveled bases sink smoothly into the canvas plane on hover.</p>
+  </div>
+  <div class="card">
+    <h3>Mesh topology layers</h3>
+    <div class="topo-stack">
+      <div class="topo-slab coral"><span>01 · INGRESS</span><span>Z:04</span></div>
+      <div class="topo-slab mint"><span>02 · COMPUTE</span><span>Z:02</span></div>
+      <div class="topo-slab base"><span>03 · STORAGE</span><span>Z:00</span></div>
+    </div>
+    <p class="meta-note">Stacked extruded layer slabs map cloud or spatial pipelines along vertical Z-index tiers.</p>
+  </div>
+  <div class="card">
+    <h3>3-face lighting law</h3>
+    <div class="shade-trio">
+      <div class="shade-face sf-top"><b>100%</b>TOP SUN</div>
+      <div class="shade-face sf-left"><b>78%</b>LEFT MID</div>
+      <div class="shade-face sf-right"><b>58%</b>RIGHT</div>
+    </div>
+    <p class="meta-note">Strict top/left/right luminance hierarchy makes pure CSS polygons read immediately as 3D cubes.</p>
+  </div>
+</section>
+
+<section class="sig">
+  <div class="plate"><h2>Architecture built block by block.</h2><p>drafting cream · voxel mint · voxel coral · outline ink</p></div>
+</section>
+
+<footer>
+  <span>Style 168 — Isometric 3D Voxel Blocks</span><span>Geometric 800 · grid mono</span><span>4 tokens · 3-face cubes</span><span>Self-contained · no JS</span>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BlockFrame Neobrutalist — Spec Sheet</title>
+<style>
+:root{
+  --offwhite:#FFFDF5; --ink:#000000; --white:#FFFFFF;
+  --pink:#FE90E8; --blue:#C0F7FE; --green:#99E885; --yellow:#F7CB46; --cream:#FFDC8B;
+  --disp:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:"SF Mono",Menlo,Consolas,"Courier New",monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:#111}
+body{font-family:var(--disp);color:var(--ink);background:var(--offwhite);-webkit-font-smoothing:antialiased}
+
+nav{display:grid;grid-template-columns:repeat(5,1fr);padding:14px 18px;font-size:13px;border-bottom:4px solid var(--ink)}
+nav a{text-decoration:none;color:var(--ink);text-transform:uppercase;font-weight:700;letter-spacing:.02em}
+nav b{font-weight:900}
+
+.hero{display:grid;grid-template-columns:repeat(12,1fr);padding:18px;border-bottom:4px solid var(--ink);
+  background-image:radial-gradient(circle,var(--ink) 1.2px,transparent 1.2px);background-size:24px 24px}
+.hero .kicker{grid-column:1/7;align-self:start;justify-self:start;display:inline-block;border:3px solid var(--ink);background:var(--white);box-shadow:4px 4px 0 var(--ink);padding:6px 16px;font-family:var(--mono);font-weight:600;text-transform:uppercase;letter-spacing:.08em;font-size:12px}
+.hero h1{grid-column:1/13;font-weight:900;text-transform:uppercase;letter-spacing:-.04em;line-height:.9;font-size:clamp(52px,9.5vw,150px);margin:20px 0 22px}
+.hero .sub{grid-column:9/13;font-weight:500;font-size:14px;line-height:1.55;align-self:end;padding-bottom:8px;background:var(--offwhite);outline:0}
+.hero .rule{grid-column:1/13;height:120px;border:4px solid var(--ink);box-shadow:8px 8px 0 var(--ink);position:relative;margin-top:26px;background:var(--white)}
+.hero .rule::after{content:"";position:absolute;left:0;bottom:0;width:33%;height:33%;background:var(--yellow)}
+
+.spec{display:grid;grid-template-columns:repeat(12,1fr);border-bottom:4px solid var(--ink)}
+.spec .label{grid-column:1/3;font-family:var(--mono);font-weight:600;text-transform:uppercase;letter-spacing:.08em;font-size:11px;padding:18px;border-right:4px solid var(--ink)}
+.spec .body{grid-column:3/13;padding:18px}
+.trow{display:grid;grid-template-columns:200px 1fr;align-items:center;padding:18px 0;border-bottom:3px solid var(--ink)}
+.trow:last-child{border-bottom:0}
+.trow .tok{font-family:var(--mono);font-weight:600;text-transform:uppercase;letter-spacing:.08em;font-size:11px}
+.trow .m{font-weight:500;font-size:11px;color:#444;margin-top:6px;line-height:1.5}
+.d{font-weight:900;text-transform:uppercase;letter-spacing:-.03em;line-height:.95}
+.pill{display:inline-block;border:3px solid var(--ink);background:var(--white);box-shadow:4px 4px 0 var(--ink);padding:5px 14px;font-family:var(--mono);font-weight:600;text-transform:uppercase;letter-spacing:.08em;font-size:12px}
+
+.palette{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:4px solid var(--ink)}
+.swatch{border-right:4px solid var(--ink);min-height:190px;display:flex;flex-direction:column}
+.swatch:last-child{border-right:0}
+.swatch .chip{flex:1;border-bottom:4px solid var(--ink)}
+.swatch .meta{padding:14px 16px}
+.swatch .name{font-weight:800;text-transform:uppercase;font-size:15px;letter-spacing:-.01em}
+.swatch .hex{font-family:var(--mono);font-size:11px;letter-spacing:.04em;margin-top:5px}
+
+.components{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:4px solid var(--ink)}
+.card{border-right:4px solid var(--ink);padding:18px;min-height:250px}
+.card:last-child{border-right:0}
+.card h3{font-family:var(--mono);font-weight:600;text-transform:uppercase;letter-spacing:.08em;font-size:11px;margin-bottom:14px}
+.fcard{border:4px solid var(--ink);background:var(--white);box-shadow:8px 8px 0 var(--ink);padding:22px;position:relative}
+.fcard .notch{position:absolute;top:-11px;right:18px;width:40px;height:40px;background:var(--yellow);border:3px solid var(--ink)}
+.fcard .ic{width:52px;height:52px;border:3px solid var(--ink);background:var(--pink);display:grid;place-items:center;font-weight:700;font-size:22px;margin-bottom:14px}
+.fcard .t{font-weight:700;text-transform:uppercase;font-size:18px;line-height:1.2}
+.fcard .bd{font-weight:500;font-size:13px;line-height:1.6;color:#222;margin-top:8px}
+.sc{border:3px solid var(--ink);background:var(--white);box-shadow:4px 4px 0 var(--ink);padding:16px;position:relative;display:inline-block;margin:4px 14px 14px 0}
+.sc .dot{position:absolute;top:10px;right:10px;width:10px;height:10px;border-radius:50%;border:2px solid var(--ink)}
+.sc .n{font-weight:900;font-size:38px;line-height:1}
+.sc .l{font-family:var(--mono);font-weight:600;text-transform:uppercase;letter-spacing:.08em;font-size:10px;margin-top:6px}
+.btn{display:inline-block;border:3px solid var(--ink);background:var(--yellow);box-shadow:4px 4px 0 var(--ink);padding:12px 26px;font-weight:700;font-size:15px;text-decoration:none;color:var(--ink)}
+.meta{font-size:12px;color:#444;line-height:1.6;margin-top:12px}
+.listnum{display:inline-grid;place-items:center;width:32px;height:32px;border:3px solid var(--ink);background:var(--yellow);font-family:var(--mono);font-weight:700;font-size:12px}
+
+.sig{border-bottom:4px solid var(--ink);background:var(--ink);padding:64px 20px;display:flex;justify-content:center}
+.plate{border:3px solid var(--white);box-shadow:10px 10px 0 var(--yellow);padding:44px 56px;position:relative;text-align:center}
+.plate .pill{background:var(--ink);color:var(--white);box-shadow:4px 4px 0 var(--white);border-color:var(--white)}
+.plate h2{font-weight:900;text-transform:uppercase;letter-spacing:-.03em;font-size:clamp(44px,6vw,84px);line-height:.95;color:var(--white);margin-top:16px}
+.plate .star{position:absolute;top:-26px;right:-26px;width:76px;height:76px;background:var(--pink);border:3px solid var(--white);
+  clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+
+footer{display:grid;grid-template-columns:repeat(4,1fr);font-size:12px;background:var(--offwhite)}
+footer span{padding:14px 18px;border-right:4px solid var(--ink);border-top:0;font-weight:500}
+footer span:last-child{border-right:0}
+</style>
+</head>
+<body>
+
+<nav><b>BlockFrame®</b><a href="#">Tokens</a><a href="#">Atoms</a><a href="#">Frames</a><a href="#">Rules</a></nav>
+
+<section class="hero">
+  <span class="kicker">Showcase · Style 16 — BlockFrame Neobrutalist</span>
+  <h1>Loud,<br>bordered,<br>crooked.</h1>
+  <p class="sub">A maximalist frame system: 4px ink borders, 8px hard shadows, five candy pastels, tilted decorations that puncture the grid. Everything sits on warm off-white.</p>
+  <div class="rule"></div>
+</section>
+
+<section class="spec">
+  <div class="label">Typography<br>Inter 900 + Grotesk</div>
+  <div class="body">
+    <div class="trow"><div><div class="tok">heading-xl</div><div class="m">900 · uppercase · −.03em</div></div><div class="spc"><span class="d" style="font-size:72px">Maximal.</span></div></div>
+    <div class="trow"><div><div class="tok">stat-number</div><div class="m">900 · line 1</div></div><div class="spc"><span class="d" style="font-size:60px;letter-spacing:-.02em">240</span></div></div>
+    <div class="trow"><div><div class="tok">body</div><div class="m">500 · sentence case · 1.6</div></div><div class="spc"><p style="font-weight:500;font-size:16px;line-height:1.6;max-width:34em">Body runs at weight 500, sentence case — the calm against the heavy uppercase display.</p></div></div>
+    <div class="trow"><div><div class="tok">label</div><div class="m">600 · uppercase · .08em</div></div><div class="spc"><span class="pill">Section Eyebrow</span></div></div>
+  </div>
+</section>
+
+<section class="palette">
+  <div class="swatch"><div class="chip" style="background:var(--offwhite)"></div><div class="meta"><div class="name">Off-White</div><div class="hex">#FFFDF5 · canvas</div></div></div>
+  <div class="swatch"><div class="chip" style="background:var(--ink)"></div><div class="meta"><div class="name">Ink Black</div><div class="hex">#000000 · all borders</div></div></div>
+  <div class="swatch"><div class="chip" style="background:var(--yellow)"></div><div class="meta"><div class="name">CTA Yellow</div><div class="hex">#F7CB46 · actions</div></div></div>
+  <div class="swatch"><div class="chip" style="background:var(--pink)"></div><div class="meta"><div class="name">Pop Pink</div><div class="hex">#FE90E8 · accents</div></div></div>
+</section>
+
+<section class="components">
+  <div class="card">
+    <h3>Feature card + notch</h3>
+    <div class="fcard"><div class="notch"></div><div class="ic">A</div><div class="t">Bordered Block</div><div class="bd">4px ink border + 8px hard offset shadow, square corners.</div></div>
+  </div>
+  <div class="card">
+    <h3>Tilted stat cards</h3>
+    <div><span class="sc" style="transform:rotate(-2deg)"><span class="dot" style="background:var(--pink)"></span><div class="n">240</div><div class="l">Output</div></span><span class="sc" style="transform:rotate(2deg)"><span class="dot" style="background:var(--blue)"></span><div class="n">3.4×</div><div class="l">Faster</div></span></div>
+    <p class="meta">Alternate ±2° tilts; deco dots cycle the pastels. Never blur a shadow.</p>
+  </div>
+  <div class="card">
+    <h3>CTA · number · pastels</h3>
+    <p><span class="btn">Click Here →</span></p>
+    <p style="margin-top:14px"><span class="listnum">01</span>&nbsp; <span style="font-weight:500;font-size:14px">Numbered bullet</span></p>
+    <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
+      <span class="pill" style="background:var(--blue);font-size:10px;padding:4px 10px">Blue</span>
+      <span class="pill" style="background:var(--green);font-size:10px;padding:4px 10px">Green</span>
+      <span class="pill" style="background:var(--cream);font-size:10px;padding:4px 10px">Cream</span>
+    </div>
+  </div>
+</section>
+
+<section class="sig">
+  <div class="plate">
+    <div class="star"></div>
+    <span class="pill">The End</span>
+    <h2>Stay loud.</h2>
+  </div>
+</section>
+
+<footer>
+  <span>Style 16 — BlockFrame Neobrutalist</span><span>Inter 900 caps · 4px / 8px shadows</span><span>8 tokens · 12-col grid</span><span>Self-contained · no JS</span>
+</footer>
+
+</body>
+</html>

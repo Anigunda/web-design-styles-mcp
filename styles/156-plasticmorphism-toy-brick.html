@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plasticmorphism Toy Brick — Spec Sheet</title>
+<style>
+:root{
+  --baseplate:#F4F1EA;
+  --red:#E32619;
+  --yellow:#FFD000;
+  --cobalt:#0057B8;
+  --sans:"Futura","Arial Black","Inter","Helvetica Neue",Arial,sans-serif;
+  --disp:var(--sans);
+  --mono:"SF Mono",Menlo,Consolas,"Courier New",monospace;
+  --brick-card:0 6px 0 rgba(0,87,184,.16),0 12px 24px rgba(0,0,0,.1),inset 0 2px 0 rgba(255,255,255,.9);
+  --brick-red:0 6px 0 rgba(154,18,10,1),0 14px 22px rgba(227,38,25,.28),inset 0 2px 0 rgba(255,255,255,.55);
+  --brick-yellow:0 6px 0 rgba(186,144,0,1),0 14px 22px rgba(255,208,0,.28),inset 0 2px 0 rgba(255,255,255,.72);
+  --brick-cobalt:0 6px 0 rgba(0,52,118,1),0 14px 22px rgba(0,87,184,.28),inset 0 2px 0 rgba(255,255,255,.48);
+  --ink-soft:rgba(0,87,184,.74);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--baseplate)}
+body{
+  font-family:var(--sans);
+  color:var(--cobalt);
+  background:
+    radial-gradient(circle at 12px 12px,rgba(0,87,184,.07) 4px,transparent 5px) 0 0 / 28px 28px,
+    var(--baseplate);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  padding-bottom:30px;
+}
+
+.abs-card{
+  background:rgba(255,255,255,.94);
+  border-radius:8px;
+  border:1px solid rgba(0,87,184,.14);
+  box-shadow:var(--brick-card);
+}
+
+nav{
+  display:grid;
+  grid-template-columns:1.8fr 1fr 1fr 1fr 1fr;
+  align-items:center;
+  margin:18px 28px 12px;
+  padding:15px 24px;
+  border-radius:8px;
+  background:rgba(255,255,255,.96);
+  box-shadow:var(--brick-card);
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+nav b{
+  font-family:var(--disp);
+  font-size:15px;
+  letter-spacing:.06em;
+  color:var(--red);
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+}
+nav b::before{
+  content:"";
+  width:14px;
+  height:14px;
+  border-radius:50%;
+  background:var(--red);
+  box-shadow:0 3px 0 rgba(154,18,10,1),inset 2px 2px 0 rgba(255,255,255,.65);
+}
+nav a{
+  color:var(--cobalt);
+  text-decoration:none;
+  transition:color .15s ease;
+}
+nav a:hover{color:var(--red)}
+
+.hero{
+  padding:20px 28px 28px;
+  display:grid;
+  grid-template-columns:repeat(12,1fr);
+  gap:26px;
+  align-items:center;
+}
+.hero-left{grid-column:1/7}
+.kicker{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  padding:8px 14px;
+  border-radius:8px;
+  background:var(--yellow);
+  color:var(--cobalt);
+  box-shadow:0 4px 0 rgba(186,144,0,1),inset 0 2px 0 rgba(255,255,255,.7);
+  font-family:var(--mono);
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.hero h1{
+  font-family:var(--disp);
+  font-weight:800;
+  font-size:clamp(38px,5.8vw,78px);
+  line-height:.96;
+  letter-spacing:-.02em;
+  text-transform:uppercase;
+  margin:18px 0 16px;
+  color:var(--cobalt);
+}
+.hero h1 span{color:var(--red)}
+.hero .sub{
+  font-family:"Helvetica Neue",Arial,sans-serif;
+  font-size:15px;
+  font-weight:500;
+  line-height:1.7;
+  color:var(--ink-soft);
+  max-width:34em;
+}
+
+.stud-stage{
+  grid-column:7/13;
+  border-radius:10px;
+  background:rgba(255,255,255,.92);
+  box-shadow:var(--brick-card);
+  padding:28px;
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+  align-items:center;
+}
+.brick-2x4{
+  width:100%;
+  max-width:360px;
+  padding:22px 24px;
+  border-radius:8px;
+  background:linear-gradient(180deg,rgba(255,255,255,.22),transparent 26%),var(--red);
+  box-shadow:var(--brick-red);
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:18px;
+  justify-items:center;
+}
+.stud{
+  width:46px;
+  height:46px;
+  border-radius:50%;
+  background:linear-gradient(145deg,rgba(255,255,255,.28),rgba(0,0,0,.08)),var(--red);
+  box-shadow:0 5px 0 rgba(145,16,8,1),0 7px 10px rgba(0,0,0,.22),inset 2px 2px 2px rgba(255,255,255,.65);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:var(--mono);
+  font-size:8px;
+  font-weight:700;
+  color:rgba(255,255,255,.55);
+  letter-spacing:.06em;
+}
+.brick-pair{
+  width:100%;
+  max-width:360px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+}
+.brick-mini{
+  border-radius:8px;
+  padding:16px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.brick-mini.yel{
+  background:linear-gradient(180deg,rgba(255,255,255,.35),transparent 30%),var(--yellow);
+  box-shadow:var(--brick-yellow);
+  color:var(--cobalt);
+}
+.brick-mini.blu{
+  background:linear-gradient(180deg,rgba(255,255,255,.22),transparent 30%),var(--cobalt);
+  box-shadow:var(--brick-cobalt);
+  color:rgba(255,255,255,.96);
+}
+.stud-sm{
+  width:28px;
+  height:28px;
+  border-radius:50%;
+  background:inherit;
+  box-shadow:0 4px 0 rgba(0,0,0,.26),inset 1.5px 1.5px 1px rgba(255,255,255,.7);
+}
+.brick-mini span{
+  font-family:var(--mono);
+  font-size:10px;
+  font-weight:700;
+}
+
+.spec{
+  margin:14px 28px;
+  display:grid;
+  grid-template-columns:repeat(12,1fr);
+  overflow:hidden;
+}
+.spec .label{
+  grid-column:1/3;
+  padding:24px;
+  font-family:var(--mono);
+  font-size:10px;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.1em;
+  color:var(--red);
+  line-height:2.1;
+  background:rgba(244,241,234,.6);
+  border-right:2px solid rgba(0,87,184,.1);
+}
+.spec .body{
+  grid-column:3/13;
+  padding:18px 26px;
+}
+.tline{
+  display:grid;
+  grid-template-columns:195px 1fr;
+  align-items:center;
+  gap:18px;
+  padding:15px 0;
+  border-bottom:1px solid rgba(0,87,184,.1);
+}
+.tline:last-child{border-bottom:0}
+.tok{
+  font-family:var(--mono);
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  color:var(--red);
+  font-weight:700;
+}
+.m{
+  font-family:"Helvetica Neue",Arial,sans-serif;
+  font-size:11px;
+  color:var(--ink-soft);
+  margin-top:4px;
+}
+.abs-disp{
+  font-family:var(--disp);
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:-.01em;
+  line-height:1;
+}
+.bodycopy{
+  font-family:"Helvetica Neue",Arial,sans-serif;
+  font-size:14px;
+  line-height:1.72;
+  color:var(--ink-soft);
+  max-width:38em;
+}
+.part-stamp{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:9px 16px;
+  border-radius:8px;
+  background:var(--yellow);
+  color:var(--cobalt);
+  box-shadow:0 4px 0 rgba(186,144,0,1),inset 0 2px 0 rgba(255,255,255,.7);
+  font-family:var(--mono);
+  font-size:11px;
+  font-weight:700;
+}
+
+.palette{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:18px;
+  padding:24px 28px;
+}
+.swatch{
+  border-radius:8px;
+  padding:12px;
+  display:flex;
+  flex-direction:column;
+  min-height:184px;
+}
+.swatch .chip{
+  flex:1;
+  border-radius:6px;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.5),inset 0 -4px 0 rgba(0,0,0,.15);
+}
+.swatch .meta{
+  padding:12px 4px 2px;
+  font-family:var(--mono);
+  font-size:10px;
+  line-height:1.5;
+  color:var(--ink-soft);
+}
+.swatch .meta b{
+  display:block;
+  font-family:var(--sans);
+  font-size:13px;
+  color:var(--cobalt);
+  text-transform:uppercase;
+  margin-bottom:2px;
+}
+
+.components{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+  padding:8px 28px 26px;
+}
+.card{
+  border-radius:8px;
+  padding:24px;
+  min-height:252px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+.card h3{
+  font-family:var(--mono);
+  font-size:10px;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.1em;
+  color:var(--red);
+  margin-bottom:16px;
+}
+.btn-row{display:flex;flex-wrap:wrap;gap:12px}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:12px 20px;
+  border-radius:8px;
+  background:linear-gradient(180deg,rgba(255,255,255,.25),transparent 30%),var(--red);
+  color:rgba(255,255,255,.98);
+  box-shadow:var(--brick-red);
+  font-size:11px;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.06em;
+  text-decoration:none;
+  transition:transform .12s ease;
+}
+.btn:hover{transform:translateY(2px)}
+.btn.yel{
+  background:linear-gradient(180deg,rgba(255,255,255,.4),transparent 30%),var(--yellow);
+  color:var(--cobalt);
+  box-shadow:var(--brick-yellow);
+}
+
+.brick-toggle{
+  width:104px;
+  height:48px;
+  border-radius:8px;
+  background:var(--cobalt);
+  box-shadow:var(--brick-cobalt);
+  padding:7px 9px;
+  display:flex;
+  justify-content:flex-end;
+  align-items:center;
+}
+.brick-knob{
+  width:32px;
+  height:32px;
+  border-radius:50%;
+  background:var(--yellow);
+  box-shadow:0 4px 0 rgba(186,144,0,1),inset 1.5px 1.5px 1px rgba(255,255,255,.78);
+}
+
+.snap-stack{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+.snap-unit{
+  border-radius:8px;
+  padding:12px;
+  background:var(--red);
+  box-shadow:var(--brick-red);
+  display:flex;
+  justify-content:space-around;
+}
+.snap-unit.blu{
+  background:var(--cobalt);
+  box-shadow:var(--brick-cobalt);
+}
+.snap-stud{
+  width:22px;
+  height:22px;
+  border-radius:50%;
+  background:inherit;
+  box-shadow:0 3px 0 rgba(0,0,0,.3),inset 1.5px 1.5px 0 rgba(255,255,255,.68);
+}
+
+.meta{
+  font-family:"Helvetica Neue",Arial,sans-serif;
+  font-size:12px;
+  line-height:1.68;
+  color:var(--ink-soft);
+  margin-top:14px;
+}
+
+.sig{padding:14px 28px 26px}
+.plate{
+  border-radius:8px;
+  padding:38px 32px;
+  text-align:center;
+}
+.plate h2{
+  font-family:var(--disp);
+  font-weight:800;
+  font-size:clamp(30px,4.5vw,54px);
+  text-transform:uppercase;
+  letter-spacing:-.01em;
+  line-height:1.04;
+}
+.plate p{
+  margin-top:12px;
+  font-family:var(--mono);
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--red);
+}
+
+footer{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  margin:0 28px;
+  border-radius:8px;
+  font-family:var(--mono);
+  font-size:10px;
+  color:var(--ink-soft);
+}
+footer span{padding:15px 18px}
+
+@media (max-width:960px){
+  .hero,.spec,.palette,.components,footer{grid-template-columns:1fr}
+  .hero-left,.stud-stage,.spec .label,.spec .body{grid-column:1/-1}
+  .brick-2x4{grid-template-columns:repeat(2,1fr)}
+  .tline{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <b>BRICK // 156</b>
+  <a href="#">Studs</a>
+  <a href="#">Blocks</a>
+  <a href="#">Snap Grid</a>
+  <a href="#">Parts</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="kicker">Style 156 — Plasticmorphism Toy Brick</div>
+    <h1>Molded <span>ABS</span> blocks &amp; raised studs.</h1>
+    <p class="sub">Injection-molded toy-brick materiality on Baseplate Cream with 8px corners, 6px extruded bottom lips, crisp specular streaks, and CSS-drawn raised circular studs.</p>
+  </div>
+  <div class="stud-stage">
+    <div class="brick-2x4">
+      <div class="stud">ABS</div>
+      <div class="stud">ABS</div>
+      <div class="stud">ABS</div>
+      <div class="stud">ABS</div>
+      <div class="stud">ABS</div>
+      <div class="stud">ABS</div>
+      <div class="stud">ABS</div>
+      <div class="stud">ABS</div>
+    </div>
+    <div class="brick-pair">
+      <div class="brick-mini yel"><div class="stud-sm"></div><span>2×2 · 3003</span></div>
+      <div class="brick-mini blu"><div class="stud-sm"></div><span>1×2 · 3004</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="spec abs-card">
+  <div class="label">Typography<br>Chunky Geometric<br>+ Part Mono<br><br>8px Brick Radii<br>6px Extrusion</div>
+  <div class="body">
+    <div class="tline">
+      <div><div class="tok">display / molded</div><div class="m">800 · uppercase geometric</div></div>
+      <div class="abs-disp" style="font-size:40px">Snap-Fit Modular</div>
+    </div>
+    <div class="tline">
+      <div><div class="tok">stamp / part no</div><div class="m">mono · molded relief</div></div>
+      <div style="font-family:var(--mono);font-size:21px;color:var(--red);font-weight:700">PART #3001 · 2×4 PLATE · ABS</div>
+    </div>
+    <div class="tline">
+      <div><div class="tok">material / gloss</div><div class="m">crisp specular · zero blur</div></div>
+      <div><p class="bodycopy">Every ABS brick uses an 8px corner radius, a solid 6px extruded lower lip, and crisp top-edge white highlights—never fuzzy blurred backdrops.</p></div>
+    </div>
+    <div class="tline">
+      <div><div class="tok">plate / stamp</div><div class="m">yellow molded badge</div></div>
+      <div><span class="part-stamp">2×4 INTERLOCK · READY</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="palette">
+  <div class="swatch abs-card"><div class="chip" style="background:var(--baseplate)"></div><div class="meta"><b>Baseplate Cream</b>#F4F1EA · Clean tabletop baseplate canvas</div></div>
+  <div class="swatch abs-card"><div class="chip" style="background:var(--red)"></div><div class="meta"><b>ABS Red</b>#E32619 · Molded glossy crimson brick and primary CTA</div></div>
+  <div class="swatch abs-card"><div class="chip" style="background:var(--yellow)"></div><div class="meta"><b>ABS Yellow</b>#FFD000 · Bright molded stud block and highlight card</div></div>
+  <div class="swatch abs-card"><div class="chip" style="background:var(--cobalt)"></div><div class="meta"><b>ABS Cobalt</b>#0057B8 · Structural blue brick and crisp dark ink</div></div>
+</section>
+
+<section class="components">
+  <div class="card abs-card">
+    <div>
+      <h3>Extruded brick triggers</h3>
+      <div class="btn-row">
+        <a class="btn" href="#">Snap Block</a>
+        <a class="btn yel" href="#">Add Stud</a>
+      </div>
+    </div>
+    <p class="meta">8px molded buttons carrying a 6px solid bottom extrusion lip that depresses cleanly on hover.</p>
+  </div>
+  <div class="card abs-card">
+    <div>
+      <h3>Raised stud switch</h3>
+      <div class="brick-toggle"><div class="brick-knob"></div></div>
+    </div>
+    <p class="meta">ABS Cobalt 1×2 brick base topped with a raised circular yellow stud slider knob.</p>
+  </div>
+  <div class="card abs-card">
+    <div>
+      <h3>Interlocking 1×2 units</h3>
+      <div class="snap-stack">
+        <div class="snap-unit"><div class="snap-stud"></div><div class="snap-stud"></div></div>
+        <div class="snap-unit blu"><div class="snap-stud"></div><div class="snap-stud"></div></div>
+      </div>
+    </div>
+    <p class="meta">Snap-fit modular grid blocks echoing classic 2×4 and 2×2 ABS stud geometry.</p>
+  </div>
+</section>
+
+<section class="sig">
+  <div class="plate abs-card">
+    <h2>Precision snap-fit in molded ABS.</h2>
+    <p>baseplate cream · abs red · abs yellow · abs cobalt</p>
+  </div>
+</section>
+
+<footer class="abs-card">
+  <span>Style 156 — Plasticmorphism Toy Brick</span>
+  <span>Geometric sans · part mono</span>
+  <span>4 tokens · raised CSS studs</span>
+  <span>Self-contained · no JS</span>
+</footer>
+
+</body>
+</html>

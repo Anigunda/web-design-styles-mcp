@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scandi Sauna Cedar — Spec Sheet</title>
+<style>
+:root{
+  --birch:#F4EFE6; --cedar:#B87A4B; --stone:#6E7471; --pine:#262320;
+  --hair:rgba(184,122,75,.32); --soft:rgba(184,122,75,.12);
+  --disp:"Avenir Next","Gill Sans","Helvetica Neue",sans-serif;
+  --sans:"Avenir Next","Segoe UI","Helvetica Neue",sans-serif;
+  --mono:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--birch)}
+body{font-family:var(--sans);color:var(--pine);background:radial-gradient(ellipse 70% 45% at 80% 10%,rgba(184,122,75,.11),transparent 65%),var(--birch);-webkit-font-smoothing:antialiased;overflow-x:hidden;letter-spacing:.01em}
+
+nav{display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr 1fr;align-items:center;padding:18px 32px;border-bottom:1px solid var(--hair)}
+nav b{font-family:var(--disp);font-size:17px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;display:inline-flex;align-items:center;gap:10px}
+nav b::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--cedar);opacity:.85}
+nav a{color:var(--stone);text-decoration:none;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+nav a:hover{color:var(--cedar)}
+
+.hero{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;padding:40px 32px 44px;border-bottom:1px solid var(--hair);min-height:470px;align-items:center}
+.hero .kicker{grid-column:1/8;align-self:start;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--stone);padding:6px 14px;border-radius:999px;border:1px solid var(--hair);background:rgba(255,255,255,.45);width:max-content}
+.hero h1{grid-column:1/8;font-family:var(--disp);font-weight:500;font-size:clamp(42px,6.2vw,84px);line-height:1.02;letter-spacing:.01em;margin:16px 0}
+.hero h1 em{font-style:normal;color:var(--cedar)}
+.hero .sub{grid-column:1/7;align-self:end;font-size:15px;line-height:1.85;color:var(--stone);max-width:35em}
+
+.sauna-chamber{grid-column:8/13;grid-row:1/4;background:rgba(255,255,255,.46);border:1px solid var(--hair);border-radius:24px;padding:22px;display:flex;flex-direction:column;gap:18px}
+.chamber-head{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--stone)}
+.temp-dial{display:flex;align-items:center;justify-content:space-between;background:var(--birch);border:1px solid var(--hair);border-radius:18px;padding:16px 18px}
+.dial-ring{width:92px;height:92px;border-radius:50%;border:6px solid rgba(184,122,75,.25);border-top-color:var(--cedar);border-right-color:var(--cedar);display:grid;place-items:center;background:rgba(255,255,255,.5)}
+.dial-ring b{font-family:var(--mono);font-size:20px;font-weight:600;color:var(--pine)}
+.dial-metrics{display:grid;gap:6px;text-align:right;font-family:var(--mono);font-size:11px;color:var(--stone)}
+.dial-metrics strong{font-size:15px;color:var(--cedar)}
+.cedar-bench{border-radius:16px;overflow:hidden;border:1px solid var(--hair);padding:12px;background:var(--soft);display:grid;gap:8px}
+.slat{height:14px;border-radius:7px;background:linear-gradient(180deg,#C98C5E,var(--cedar))}
+.slat.lower{width:88%;margin-left:auto;opacity:.82}
+.slat.steam{height:6px;width:62%;background:rgba(110,116,113,.22)}
+.chamber-foot{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--stone)}
+
+.cedar-divider{height:22px;border-bottom:1px solid var(--hair);background:repeating-linear-gradient(180deg,var(--birch) 0 4px,rgba(184,122,75,.28) 4px 7px)}
+
+.spec{display:grid;grid-template-columns:repeat(12,1fr);border-bottom:1px solid var(--hair)}
+.spec .label{grid-column:1/3;padding:26px 28px;border-right:1px solid var(--hair);font-family:var(--mono);font-size:10px;line-height:2.1;letter-spacing:.14em;text-transform:uppercase;color:var(--stone);background:rgba(184,122,75,.07)}
+.spec .body{grid-column:3/13;padding:20px 32px}
+.tline{display:grid;grid-template-columns:205px 1fr;align-items:center;padding:17px 0;border-bottom:1px solid var(--hair)}
+.tline:last-child{border-bottom:0}
+.tok{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--cedar)}
+.m{font-size:11px;color:var(--stone);margin-top:4px}
+.disp-sample{font-family:var(--disp);font-weight:500;letter-spacing:.02em;line-height:1.05}
+.bodycopy{font-size:14px;line-height:1.85;color:var(--stone);max-width:40em}
+.steam-pill{display:inline-flex;align-items:center;gap:10px;border-radius:999px;border:1px solid var(--hair);background:rgba(255,255,255,.55);padding:8px 16px;font-family:var(--mono);font-size:11px;color:var(--pine)}
+.steam-pill i{width:8px;height:8px;border-radius:50%;background:var(--cedar)}
+
+.palette{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--hair)}
+.swatch{min-height:184px;border-right:1px solid var(--hair);display:flex;flex-direction:column}
+.swatch:last-child{border-right:0}
+.swatch .chip{flex:1;border-bottom:1px solid var(--hair)}
+.swatch .meta{padding:15px 18px;font-family:var(--mono);font-size:10px;line-height:1.65;color:var(--stone)}
+.swatch .meta b{display:block;font-family:var(--disp);font-size:14px;font-weight:600;color:var(--pine);margin-bottom:2px}
+
+.components{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--hair)}
+.card{border-right:1px solid var(--hair);padding:26px 28px;min-height:270px}
+.card:last-child{border-right:0}
+.card h3{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--stone);margin-bottom:16px}
+.btn{display:inline-block;padding:11px 22px;border-radius:999px;background:var(--cedar);color:var(--birch);font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
+.btn.stone{background:transparent;color:var(--pine);border:1px solid var(--hair)}
+.meta{font-size:12px;line-height:1.75;color:var(--stone);margin-top:14px}
+
+.telemetry-box{background:rgba(255,255,255,.5);border:1px solid var(--hair);border-radius:18px;padding:12px 16px}
+.tel-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--hair);font-family:var(--mono);font-size:11px;font-variant-numeric:tabular-nums}
+.tel-row:last-child{border-bottom:0}
+.tel-row b{color:var(--cedar)}
+
+.ritual-list{display:grid;gap:10px}
+.ritual-step{background:rgba(255,255,255,.45);border:1px solid var(--hair);border-radius:16px;padding:10px 14px}
+.ritual-head{display:flex;justify-content:space-between;font-size:12px;margin-bottom:7px}
+.ritual-head span{font-family:var(--mono);font-size:11px;color:var(--stone)}
+.ritual-bar{height:6px;border-radius:999px;background:rgba(110,116,113,.18);overflow:hidden}
+.ritual-bar i{display:block;height:100%;border-radius:999px;background:var(--cedar)}
+
+.sig{padding:56px 32px;border-bottom:1px solid var(--hair);display:flex;justify-content:center;background:rgba(184,122,75,.08)}
+.plate{max-width:720px;width:100%;background:var(--birch);border:1px solid var(--hair);border-radius:24px;padding:38px 46px;text-align:center}
+.plate h2{font-family:var(--disp);font-weight:500;font-size:clamp(30px,4.5vw,52px);line-height:1.1}
+.plate h2 em{font-style:normal;color:var(--cedar)}
+.plate p{margin-top:14px;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--stone)}
+
+footer{display:grid;grid-template-columns:repeat(4,1fr);font-family:var(--mono);font-size:11px;color:var(--stone)}
+footer span{padding:15px 24px;border-right:1px solid var(--hair)}
+footer span:last-child{border-right:0}
+</style>
+</head>
+<body>
+
+<nav><b>LÖYLY·HELSINKI</b><a href="#">Baths</a><a href="#">Cedar</a><a href="#">Rituals</a><a href="#">Reserve</a></nav>
+
+<section class="hero">
+  <div class="kicker">Showcase · Style 126 — Scandi Sauna Cedar</div>
+  <h1>Warm birch,<br>cedar <em>steam.</em></h1>
+  <p class="sub">Nordic bathhouse and spa aesthetic blending pale birch wood tones, toasted cedar slats, soft river-stone grey, and gentle rounded architectural forms.</p>
+  <div class="sauna-chamber">
+    <div class="chamber-head"><span>CHAMBER 02 · DRY HEARTH</span><span>HELSINKI 60°N</span></div>
+    <div class="temp-dial">
+      <div class="dial-ring"><b>85°C</b></div>
+      <div class="dial-metrics"><span>HUMIDITY</span><strong>15% RH</strong><span>OLIVINE STONES</span></div>
+    </div>
+    <div class="cedar-bench">
+      <div class="slat steam"></div>
+      <div class="slat"></div>
+      <div class="slat lower"></div>
+      <div class="slat"></div>
+    </div>
+    <div class="chamber-foot"><span>TOASTED CEDAR BENCH</span><span>12M LÖYLY CYCLE</span></div>
+  </div>
+</section>
+
+<div class="cedar-divider"></div>
+
+<section class="spec">
+  <div class="label">Typography<br>Humanist Sans<br>1.85 Leading<br><br>18px–24px Radii<br>Tonal Layers</div>
+  <div class="body">
+    <div class="tline"><div><div class="tok">display / calm 500</div><div class="m">Avenir Next · airy track</div></div><div class="disp-sample" style="font-size:46px">Löyly Sanctuary</div></div>
+    <div class="tline"><div><div class="tok">subtitle / cedar</div><div class="m">400 · unhurried</div></div><div class="disp-sample" style="font-size:27px;color:var(--cedar)">Birch Timber &amp; River Steam</div></div>
+    <div class="tline"><div><div class="tok">body / 1.85</div><div class="m">river stone · soft layering</div></div><div><p class="bodycopy">Zero harsh black outlines and zero drop shadows. Warm 1px cedar hairlines and generous organic radii let timber tones breathe calmly.</p></div></div>
+    <div class="tline"><div><div class="tok">telemetry / mono</div><div class="m">tabular · pill shell</div></div><div><span class="steam-pill"><i></i>85°C · 15% RH · HEARTH READY</span></div></div>
+  </div>
+</section>
+
+<section class="palette">
+  <div class="swatch"><div class="chip" style="background:var(--birch)"></div><div class="meta"><b>Pale Birch</b>#F4EFE6 · Light Scandinavian timber canvas</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--cedar)"></div><div class="meta"><b>Toasted Cedar</b>#B87A4B · Warm slatted bench panels and CTA accents</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--stone)"></div><div class="meta"><b>River Stone</b>#6E7471 · Muted steam labels and secondary metadata</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--pine)"></div><div class="meta"><b>Charred Pine</b>#262320 · Soft warm dark typography and rules</div></div>
+</section>
+
+<section class="components">
+  <div class="card">
+    <h3>Bathhouse actions</h3>
+    <p><a class="btn" href="#">Book Steam Session</a></p>
+    <p style="margin-top:12px"><a class="btn stone" href="#">Timber Guide</a></p>
+    <p class="meta">Pill-rounded toasted cedar fills and calm birch tonal outlines.</p>
+  </div>
+  <div class="card">
+    <h3>Chamber telemetry</h3>
+    <div class="telemetry-box">
+      <div class="tel-row"><span>Hearth Temp</span><b>85.0°C</b></div>
+      <div class="tel-row"><span>Relative Steam</span><b>15% RH</b></div>
+      <div class="tel-row"><span>Fjord Plunge</span><b>06.5°C</b></div>
+      <div class="tel-row"><span>Birch Whisk</span><b>FRESH</b></div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Ritual cadence</h3>
+    <div class="ritual-list">
+      <div class="ritual-step"><div class="ritual-head"><b>Dry Cedar Warm</b><span>15m</span></div><div class="ritual-bar"><i style="width:78%"></i></div></div>
+      <div class="ritual-step"><div class="ritual-head"><b>Löyly Steam Ladle</b><span>10m</span></div><div class="ritual-bar"><i style="width:52%"></i></div></div>
+      <div class="ritual-step"><div class="ritual-head"><b>Cold Fjord Rinse</b><span>02m</span></div><div class="ritual-bar"><i style="width:22%"></i></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sig">
+  <div class="plate"><h2>Stillness carved in <em>warm cedar.</em></h2><p>Style 126 · Nordic Sauna · Pale Birch &amp; Toasted Cedar</p></div>
+</section>
+
+<footer>
+  <span>Style 126 — Scandi Sauna Cedar</span><span>Humanist Sans · 1.85</span><span>4 tokens · 24px radii</span><span>Self-contained · no JS</span>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Matcha Kyoto Teahouse — Spec Sheet</title>
+<style>
+:root{
+  --stone:#F3EFE4; --matcha:#4F772D; --sprout:#A7C957; --hojicha:#2B241D;
+  --disp:"Hiragino Mincho ProN","Yu Mincho",Georgia,"Times New Roman",serif;
+  --sans:"Helvetica Neue",Arial,sans-serif;
+  --mono:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--stone)}
+body{font-family:var(--sans);color:var(--hojicha);background:var(--stone);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+nav{display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr 1fr;align-items:center;padding:15px 28px;border-bottom:1.5px solid var(--hojicha)}
+nav b{font-family:var(--disp);font-size:18px;font-weight:700;letter-spacing:.08em;display:inline-flex;align-items:center;gap:10px}
+nav b::before{content:"";width:12px;height:12px;border-radius:2px;background:var(--matcha);border:1.5px solid var(--hojicha)}
+nav a{color:var(--hojicha);text-decoration:none;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+nav a:hover{color:var(--matcha)}
+
+.hero{display:grid;grid-template-columns:repeat(12,1fr);gap:22px;padding:36px 28px 40px;border-bottom:1.5px solid var(--hojicha);min-height:465px;align-items:center}
+.hero .kicker{grid-column:1/8;align-self:start;padding:5px 12px;background:var(--matcha);color:var(--stone);border-radius:3px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;width:max-content}
+.hero h1{grid-column:1/8;font-family:var(--disp);font-weight:700;font-size:clamp(44px,6.6vw,88px);line-height:.96;letter-spacing:-.02em;margin:14px 0}
+.hero h1 em{font-style:normal;color:var(--matcha)}
+.hero .sub{grid-column:1/7;align-self:end;font-size:14px;line-height:1.72;border-left:3px solid var(--matcha);padding-left:14px;max-width:35em}
+
+.chawan-tin{grid-column:8/13;grid-row:1/4;border:1.5px solid var(--hojicha);border-radius:4px;background:var(--stone);display:grid;grid-template-rows:auto 1fr auto}
+.tin-top{display:flex;justify-content:space-between;padding:10px 14px;background:var(--matcha);color:var(--stone);border-bottom:1.5px solid var(--hojicha);font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.chawan-stage{padding:24px;display:grid;place-items:center;position:relative;min-height:265px}
+.bowl-outer{width:214px;height:214px;border-radius:50%;background:var(--hojicha);padding:14px;display:grid;place-items:center}
+.bowl-tea{width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 50% 50%,var(--sprout) 0 18%,var(--matcha) 19% 78%,#3E5F22 79% 100%);display:grid;place-items:center;position:relative}
+.ripple-1,.ripple-2,.ripple-3{position:absolute;border-radius:50%;border:1.5px solid rgba(243,239,228,.55)}
+.ripple-1{width:152px;height:152px;border-style:dashed}
+.ripple-2{width:110px;height:110px;border-color:rgba(167,201,87,.85)}
+.ripple-3{width:64px;height:64px;background:radial-gradient(circle,rgba(243,239,228,.4),transparent 70%)}
+.seal-box{position:absolute;right:18px;bottom:18px;border:1.5px solid var(--hojicha);background:var(--sprout);padding:4px 8px;border-radius:2px;font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.1em}
+.tin-foot{display:flex;justify-content:space-between;padding:10px 14px;border-top:1.5px solid var(--hojicha);font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+
+.spec{display:grid;grid-template-columns:repeat(12,1fr);border-bottom:1.5px solid var(--hojicha)}
+.spec .label{grid-column:1/3;padding:24px;border-right:1.5px solid var(--hojicha);background:var(--matcha);color:var(--stone);font-family:var(--mono);font-size:10px;line-height:2;letter-spacing:.12em;text-transform:uppercase}
+.spec .body{grid-column:3/13;padding:18px 28px}
+.tline{display:grid;grid-template-columns:195px 1fr;align-items:center;padding:15px 0;border-bottom:1px solid rgba(43,36,29,.25)}
+.tline:last-child{border-bottom:0}
+.tok{font-family:var(--mono);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--matcha)}
+.m{font-size:11px;margin-top:4px;opacity:.75}
+.disp-sample{font-family:var(--disp);font-weight:700;line-height:.98}
+.bodycopy{font-size:14px;line-height:1.7;max-width:39em}
+.cultivar-tag{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1.5px solid var(--hojicha);border-radius:3px;background:var(--sprout);font-family:var(--mono);font-size:11px;font-weight:700}
+
+.palette{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1.5px solid var(--hojicha)}
+.swatch{min-height:184px;border-right:1.5px solid var(--hojicha);display:flex;flex-direction:column}
+.swatch:last-child{border-right:0}
+.swatch .chip{flex:1;border-bottom:1.5px solid var(--hojicha)}
+.swatch .meta{padding:14px 16px;font-family:var(--mono);font-size:10px;line-height:1.6}
+.swatch .meta b{display:block;font-family:var(--disp);font-size:15px;margin-bottom:2px}
+
+.components{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1.5px solid var(--hojicha)}
+.card{border-right:1.5px solid var(--hojicha);padding:24px;min-height:265px}
+.card:last-child{border-right:0}
+.card h3{font-family:var(--mono);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--matcha);margin-bottom:16px}
+.btn{display:inline-block;padding:10px 20px;border-radius:4px;background:var(--matcha);color:var(--stone);border:1.5px solid var(--hojicha);font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;text-decoration:none}
+.btn.outline{background:transparent;color:var(--hojicha)}
+.meta{font-size:12px;line-height:1.65;margin-top:14px;opacity:.85}
+
+.tin-grid{border:1.5px solid var(--hojicha);border-radius:3px;background:#FBF9F3}
+.tin-row{display:flex;justify-content:space-between;padding:9px 12px;border-bottom:1.5px solid var(--hojicha);font-family:var(--mono);font-size:11px;font-variant-numeric:tabular-nums}
+.tin-row:last-child{border-bottom:0}
+.tin-row b{color:var(--matcha)}
+
+.umami-panel{border:1.5px solid var(--hojicha);border-radius:3px;padding:12px 14px;background:#FBF9F3;display:grid;gap:10px}
+.u-item{display:grid;gap:5px;font-family:var(--mono);font-size:10px}
+.u-head{display:flex;justify-content:space-between}
+.u-bar{height:8px;border:1px solid var(--hojicha);background:var(--stone);border-radius:2px;overflow:hidden}
+.u-bar i{display:block;height:100%;background:var(--matcha)}
+.u-bar i.sprout{background:var(--sprout)}
+
+.sig{padding:54px 28px;border-bottom:1.5px solid var(--hojicha);display:flex;justify-content:center;background:var(--matcha);color:var(--stone)}
+.plate{max-width:720px;width:100%;border:1.5px solid var(--stone);border-radius:4px;padding:36px 42px;text-align:center}
+.plate h2{font-family:var(--disp);font-weight:700;font-size:clamp(32px,4.8vw,56px);line-height:1.02}
+.plate h2 span{color:var(--sprout)}
+.plate p{margin-top:12px;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--stone)}
+
+footer{display:grid;grid-template-columns:repeat(4,1fr);font-family:var(--mono);font-size:11px}
+footer span{padding:14px 20px;border-right:1.5px solid var(--hojicha)}
+footer span:last-child{border-right:0}
+</style>
+</head>
+<body>
+
+<nav><b>UJI·CHASHITSU</b><a href="#">Cultivars</a><a href="#">Ceremony</a><a href="#">Tin Specs</a><a href="#">Harvest</a></nav>
+
+<section class="hero">
+  <div class="kicker">Showcase · Style 128 — Matcha Kyoto Teahouse</div>
+  <h1>Stone-milled<br>Uji <em>calm.</em></h1>
+  <p class="sub">Contemporary Kyoto tea-packaging aesthetic balancing warm stone-cream paper with rich ceremonial matcha-green blocks, roasted hojicha ink, and crisp grid labels.</p>
+  <div class="chawan-tin">
+    <div class="tin-top"><span>SAMIDORI · FIRST FLUSH</span><span>76°C · 80ML</span></div>
+    <div class="chawan-stage">
+      <div class="bowl-outer">
+        <div class="bowl-tea">
+          <div class="ripple-1"></div>
+          <div class="ripple-2"></div>
+          <div class="ripple-3"></div>
+        </div>
+      </div>
+      <div class="seal-box">UJI · KYOTO</div>
+    </div>
+    <div class="tin-foot"><span>SHADE GROWN 28D</span><span>30G TIN CANISTER</span></div>
+  </div>
+</section>
+
+<section class="spec">
+  <div class="label">Typography<br>Neo-Mincho<br>+ Packaging Sans<br><br>1.5px Hojicha<br>0–4px Radii</div>
+  <div class="body">
+    <div class="tline"><div><div class="tok">display / mincho</div><div class="m">Mincho 700 · botanical</div></div><div class="disp-sample" style="font-size:48px">Samidori Uji</div></div>
+    <div class="tline"><div><div class="tok">headline / matcha</div><div class="m">ceremonial green</div></div><div class="disp-sample" style="font-size:28px;color:var(--matcha)">Stone-Milled Tencha Leaf</div></div>
+    <div class="tline"><div><div class="tok">body / 14px</div><div class="m">1.7 · uncoated paper</div></div><div><p class="bodycopy">Crisp 1.5px hojicha rules and zero drop shadows frame botanical matcha solids against uncoated stone-cream packaging paper.</p></div></div>
+    <div class="tline"><div><div class="tok">label / cultivar</div><div class="m">4px tin badge · sprout</div></div><div><span class="cultivar-tag">GRADE A · CEREMONIAL</span></div></div>
+  </div>
+</section>
+
+<section class="palette">
+  <div class="swatch"><div class="chip" style="background:var(--stone)"></div><div class="meta"><b>Stone Cream</b>#F3EFE4 · Uncoated tea-tin paper background</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--matcha)"></div><div class="meta"><b>Ceremonial Matcha</b>#4F772D · Primary botanical green blocks and CTA</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--sprout)"></div><div class="meta"><b>Uji Sprout</b>#A7C957 · Fresh cultivar accent bars and tags</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--hojicha)"></div><div class="meta"><b>Hojicha Ink</b>#2B241D · Roasted-tea dark brown typography and rules</div></div>
+</section>
+
+<section class="components">
+  <div class="card">
+    <h3>Tea house actions</h3>
+    <p><a class="btn" href="#">Select Tin · 30g</a></p>
+    <p style="margin-top:12px"><a class="btn outline" href="#">Brewing Notes</a></p>
+    <p class="meta">Zero drop shadows; crisp 1.5px hojicha borders and 4px tin-label corners.</p>
+  </div>
+  <div class="card">
+    <h3>Tea-tin harvest specs</h3>
+    <div class="tin-grid">
+      <div class="tin-row"><span>Cultivar</span><b>SAMIDORI</b></div>
+      <div class="tin-row"><span>Grade</span><b>CEREMONIAL</b></div>
+      <div class="tin-row"><span>Steep Temp</span><b>76°C / 169°F</b></div>
+      <div class="tin-row"><span>Origin</span><b>UJI, KYOTO</b></div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Cultivar flavor profile</h3>
+    <div class="umami-panel">
+      <div class="u-item"><div class="u-head"><span>UMAMI DEPTH</span><b>92%</b></div><div class="u-bar"><i style="width:92%"></i></div></div>
+      <div class="u-item"><div class="u-head"><span>SHADE DURATION</span><b>28 DAYS</b></div><div class="u-bar"><i class="sprout" style="width:84%"></i></div></div>
+      <div class="u-item"><div class="u-head"><span>ASTRINGENCY</span><b>14%</b></div><div class="u-bar"><i style="width:14%"></i></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sig">
+  <div class="plate"><h2>Whisked foam, <span>quiet precision.</span></h2><p>Style 128 · Kyoto Matcha · Stone Cream &amp; Hojicha Ink</p></div>
+</section>
+
+<footer>
+  <span>Style 128 — Matcha Kyoto Teahouse</span><span>Mincho · Packaging Sans</span><span>4 tokens · 1.5px ink</span><span>Self-contained · no JS</span>
+</footer>
+
+</body>
+</html>

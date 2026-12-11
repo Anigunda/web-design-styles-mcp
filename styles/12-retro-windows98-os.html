@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Retro Windows 98 — Spec Sheet</title>
+<style>
+:root{
+  --silver:#C0C0C0; --navy:#000080; --ink:#000; --teal:#008080;
+  --sys:"MS Sans Serif",Tahoma,Geneva,Verdana,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--teal)}
+body{font-family:var(--sys);color:var(--ink);-webkit-font-smoothing:none;font-smooth:never;padding:26px}
+
+.window{background:var(--silver);border:2px solid #DFDFDF;border-right-color:#404040;border-bottom-color:#404040;box-shadow:1px 1px 0 #000;max-width:900px;margin:0 auto}
+.title-bar{background:linear-gradient(90deg,var(--navy),#1084D0);color:#fff;display:flex;align-items:center;padding:3px 4px;font-weight:700;font-size:13px}
+.title-bar .t{flex:1;padding-left:3px}
+.title-bar .b{width:16px;height:14px;background:var(--silver);border:1px solid #DFDFDF;border-right-color:#404040;border-bottom-color:#404040;color:#000;font-size:10px;display:inline-flex;align-items:center;justify-content:center;margin-left:2px}
+.menubar{display:grid;grid-template-columns:repeat(5,1fr);padding:4px 6px;font-size:13px;border-bottom:1px solid #808080}
+.menubar span:first-letter{text-decoration:underline}
+
+.hero{display:grid;grid-template-columns:repeat(12,1fr);padding:18px 16px;border-bottom:1px solid #808080}
+.hero .kicker{grid-column:1/7;font-size:12px;color:#404040}
+.hero h1{grid-column:1/13;font-size:clamp(38px,6.5vw,84px);font-weight:400;letter-spacing:-1px;margin:14px 0 20px}
+.hero h1 b{font-weight:700}
+.hero .sub{grid-column:9/13;font-size:12px;line-height:1.6;align-self:end;padding-bottom:8px}
+.hero .rule{grid-column:1/13;height:110px;border-left:1px solid #808080;border-bottom:1px solid #808080;position:relative;margin-top:24px}
+.hero .rule::after{content:"";position:absolute;left:0;bottom:0;width:33%;height:33%;background:var(--navy)}
+
+.spec{display:grid;grid-template-columns:repeat(12,1fr);border-bottom:1px solid #808080}
+.spec .label{grid-column:1/3;font-size:12px;padding:16px;border-right:1px solid #808080}
+.spec .body{grid-column:3/13;padding:16px}
+.a1{font-size:44px;font-weight:400;letter-spacing:-1px}
+.a2{font-size:22px;font-weight:700}
+.a3{font-size:13px;line-height:1.7;max-width:50em}
+
+.palette{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid #808080}
+.swatch{padding:16px;border-right:1px solid #808080;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;font-size:12px}
+.swatch:last-child{border-right:0}
+.swatch.s1{background:var(--silver)}
+.swatch.s2{background:var(--navy);color:#fff}
+.swatch.s3{background:var(--teal);color:#fff}
+.swatch.s4{background:#fff}
+
+.components{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid #808080}
+.card{border-right:1px solid #808080;padding:16px;min-height:220px}
+.card:last-child{border-right:0}
+.card h3{font-size:13px;font-weight:700;margin-bottom:12px}
+fieldset{border:1px solid #808080;border-left-color:#fff;border-top-color:#fff;padding:10px}
+fieldset legend{padding:0 6px;font-size:12px}
+.btn{display:inline-block;min-width:70px;padding:4px 12px;background:var(--silver);font-size:13px;text-align:center;margin:0 8px 8px 0;border:1px solid #DFDFDF;border-right-color:#404040;border-bottom-color:#404040;box-shadow:1px 1px 0 #000}
+.btn.default{box-shadow:inset 0 0 0 2px #000,1px 1px 0 #000}
+.field{background:#fff;border:2px solid;border-color:#808080 #DFDFDF #DFDFDF #808080;padding:4px 8px;font-size:13px;display:inline-block;min-width:190px}
+.chkrow{display:flex;align-items:center;gap:6px;margin:5px 0;font-size:13px}
+.cb{width:13px;height:13px;background:#fff;border:2px solid;border-color:#808080 #DFDFDF #DFDFDF #808080;display:inline-flex;align-items:center;justify-content:center;font-size:10px;flex:none}
+.status{display:flex;border-top:1px solid #fff;padding:3px 4px;gap:3px;font-size:12px}
+.status .cell{border:1px solid #808080;border-right-color:#fff;border-bottom-color:#fff;padding:2px 10px}
+
+.sig{padding:16px}
+.nested{background:var(--silver);border:2px solid;border-color:#DFDFDF #404040 #404040 #DFDFDF;box-shadow:1px 1px 0 #000;max-width:420px}
+.nested .t2{background:var(--navy);color:#fff;font-weight:700;font-size:12px;padding:3px 6px;display:flex;justify-content:space-between}
+.nested .c2{padding:14px;font-size:13px}
+.nested .b2{display:flex;justify-content:flex-end;gap:8px;padding:0 12px 12px}
+.sig .cap{font-size:11px;color:#404040;margin-top:10px}
+
+footer{display:grid;grid-template-columns:repeat(4,1fr);font-size:12px}
+footer span{padding:10px 12px;border-right:1px solid #808080;border-top:1px solid #808080}
+footer span:last-child{border-right:0}
+</style>
+</head>
+<body>
+
+<div class="window">
+  <div class="title-bar"><span class="t">98.css — Spec Sheet for faithful recreations of old UIs</span>
+    <div><span class="b">_</span><span class="b">□</span><span class="b">✕</span></div>
+  </div>
+  <div class="menubar"><span>File</span><span>Edit</span><span>View</span><span>Help</span><span style="text-align:right">◆ 1998</span></div>
+
+  <section class="hero">
+    <div class="kicker">Showcase · Style 12 — Retro Windows 98</div>
+    <h1><b>98.css</b> for the web</h1>
+    <p class="sub">Bevels included. Semantic HTML, no JavaScript — every control drawn with four border tricks.</p>
+    <div class="rule"></div>
+  </section>
+
+  <section class="spec">
+    <div class="label">Typography<br>MS Sans Serif</div>
+    <div class="body">
+      <div class="a1">Aa Bb Gg 0123</div>
+      <div class="a2" style="margin-top:12px">Sharpened, unsmoothed, honest pixels.</div>
+      <p class="a3" style="margin-top:14px">One UI font at 13px carries menus, labels and body alike. Titles drop to regular weight with tight tracking — the era's way of going "big". Chrome is drawn with bevel pairs: light top-left, dark bottom-right. Depth is optical, not layered.</p>
+    </div>
+  </section>
+
+  <section class="palette">
+    <div class="swatch s1"><span>3D Face Silver</span><span>#C0C0C0</span></div>
+    <div class="swatch s2"><span>Title Navy</span><span>#000080</span></div>
+    <div class="swatch s3"><span>Desktop Teal</span><span>#008080</span></div>
+    <div class="swatch s4"><span>Field White</span><span>#FFFFFF</span></div>
+  </section>
+
+  <section class="components">
+    <div class="card">
+      <h3>Command buttons</h3>
+      <fieldset><legend>&nbsp;Bevel + default ring&nbsp;</legend>
+        <span class="btn">OK</span><span class="btn">Cancel</span><span class="btn default">Default</span>
+      </fieldset>
+    </div>
+    <div class="card">
+      <h3>Checkboxes</h3>
+      <fieldset><legend>&nbsp;Independent choices&nbsp;</legend>
+        <span class="chkrow"><span class="cb">✓</span> System sounds</span>
+        <span class="chkrow"><span class="cb"></span> Show window contents while dragging</span>
+        <span class="chkrow"><span class="cb">✓</span> Smooth edges of screen fonts</span>
+      </fieldset>
+    </div>
+    <div class="card">
+      <h3>Text field</h3>
+      <fieldset><legend>&nbsp;Sunken white field&nbsp;</legend>
+        <span class="field">C:\WINDOWS\DESKTOP&gt;</span>
+      </fieldset>
+    </div>
+  </section>
+
+  <section class="sig">
+    <div class="nested">
+      <div class="t2"><span>My First VB4 Program</span><span>_ □ ✕</span></div>
+      <div class="c2">Hello, world! The classic modal — title bar, beveled body, right-aligned buttons.</div>
+      <div class="b2"><span class="btn">OK</span><span class="btn">Cancel</span></div>
+    </div>
+    <div class="cap">// the signature element: a nested window with its own title bar</div>
+  </section>
+
+  <div class="status">
+    <span class="cell" style="flex:1">Style 12 — Retro Windows 98</span>
+    <span class="cell">4 colors</span><span class="cell">12-col grid</span><span class="cell">100% · no JS</span>
+  </div>
+
+  <footer>
+    <span>Raised: light TL, dark BR</span><span>Sunken: dark TL, light BR</span><span>Fields always white</span><span>Self-contained · no JS</span>
+  </footer>
+</div>
+
+</body>
+</html>

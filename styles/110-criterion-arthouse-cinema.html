@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Criterion Arthouse Cinema — Spec Sheet</title>
+<style>
+:root{
+  --white:#FFFFFF; --black:#0B0B0B; --crimson:#D9232E; --silver:#E6E6E6; --muted:#555555;
+  --disp:Futura,"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --sans:Futura,"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --serif:Georgia,"Times New Roman",serif;
+  --mono:"SF Mono",Menlo,Consolas,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box;border-radius:0}
+html{background:var(--white);color:var(--black)}
+body{font-family:var(--sans);color:var(--black);background:var(--white);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+nav{display:grid;grid-template-columns:1.8fr repeat(4,1fr);align-items:center;padding:15px 26px;border-bottom:2px solid var(--black);font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase}
+nav b{font-family:var(--disp);font-size:15px;font-weight:800;letter-spacing:0.08em;display:inline-flex;align-items:center;gap:10px}
+.cm{position:relative;width:22px;height:22px;border:4px solid var(--black);border-radius:50%;display:inline-block;flex-shrink:0}
+.cm::after{content:"";position:absolute;right:-5px;top:3px;width:9px;height:8px;background:var(--white)}
+nav a{color:var(--black);text-decoration:none}
+nav a:hover{color:var(--crimson)}
+.hero{display:grid;grid-template-columns:repeat(12,1fr);gap:22px;padding:36px 26px 42px;border-bottom:2px solid var(--black);min-height:445px}
+.hc{grid-column:1/7;display:flex;flex-direction:column;justify-content:space-between}
+.hero .kicker{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase}
+.sb{background:var(--black);color:var(--white);padding:4px 9px;font-variant-numeric:tabular-nums}
+.ub{background:var(--crimson);color:var(--white);padding:4px 9px}
+.hero h1{font-family:var(--disp);font-weight:800;font-size:clamp(44px,6vw,78px);line-height:0.9;letter-spacing:-0.025em;text-transform:uppercase;margin:16px 0}
+.hero h1 em{display:block;font-family:var(--serif);font-style:italic;font-weight:400;font-size:0.42em;letter-spacing:0.02em;text-transform:none;color:var(--crimson);margin-top:10px}
+.hero .sub{font-family:var(--serif);font-size:15px;line-height:1.68;color:var(--muted);max-width:34em}
+.cp{grid-column:7/13;border:2px solid var(--black);background:var(--white);display:grid;grid-template-columns:60px 1fr}
+.sr{background:var(--black);color:var(--white);padding:15px 8px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center}
+.sn{font-family:var(--mono);font-size:16px;font-weight:700;font-variant-numeric:tabular-nums;border-top:2px solid var(--crimson);padding-top:7px}
+.st{writing-mode:vertical-rl;transform:rotate(180deg);font-size:11px;font-weight:800;letter-spacing:0.18em;text-transform:uppercase}
+.cb{position:relative;width:28px;height:28px;border:5px solid var(--white);border-radius:50%}
+.cb::after{content:"";position:absolute;right:-6px;top:4px;width:11px;height:10px;background:var(--black)}
+.fs{padding:18px;display:flex;flex-direction:column;justify-content:space-between;background:var(--silver)}
+.ft{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:0.1em}
+.sf{margin:14px 0;aspect-ratio:2.39/1;background:linear-gradient(115deg,#0B0B0B,#1E1E1E 48%,#3A3A3A 72%,#0B0B0B);border:2px solid var(--black);position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.bm{position:absolute;inset:0;background:radial-gradient(circle at 68% 35%,rgba(255,255,255,0.28),transparent 52%)}
+.sc{position:relative;color:var(--white);font-family:var(--mono);font-size:11px;letter-spacing:0.22em;text-transform:uppercase}
+.fm{display:flex;justify-content:space-between;border-top:2px solid var(--black);padding-top:9px;font-family:var(--mono);font-size:10px;font-weight:700}
+.spec{display:grid;grid-template-columns:repeat(12,1fr);border-bottom:2px solid var(--black)}
+.spec .label{grid-column:1/3;padding:24px 26px;border-right:2px solid var(--black);background:var(--black);color:var(--white);font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:0.14em;line-height:2}
+.spec .body{grid-column:3/13;padding:18px 26px}
+.tline{display:grid;grid-template-columns:195px 1fr;align-items:center;padding:13px 0;border-bottom:1px solid var(--silver)}.tline:last-child{border-bottom:0}
+.tok{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:0.1em;color:var(--crimson);font-weight:700}
+.m{font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:4px}
+.ds{font-family:var(--disp);font-weight:800;text-transform:uppercase;letter-spacing:-0.02em;line-height:0.95}
+.cs{font-family:var(--serif);font-style:italic;font-size:24px}
+.bc{font-family:var(--serif);font-size:15px;line-height:1.68;color:var(--muted);max-width:40em}
+.ct{display:inline-flex;align-items:center;gap:10px;border:2px solid var(--black);padding:6px 12px;font-family:var(--mono);font-size:11px;font-weight:700}
+.ct b{color:var(--crimson)}
+.palette{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:2px solid var(--black)}
+.swatch{min-height:176px;border-right:2px solid var(--black);display:flex;flex-direction:column}.swatch:last-child{border-right:0}
+.swatch .chip{flex:1;border-bottom:2px solid var(--black)}
+.swatch .meta{padding:14px 18px;font-family:var(--mono);font-size:10px;color:var(--muted);line-height:1.6}
+.swatch .meta b{display:block;font-family:var(--sans);font-size:13px;font-weight:800;text-transform:uppercase;color:var(--black);margin-bottom:2px}
+.components{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:2px solid var(--black)}
+.card{border-right:2px solid var(--black);padding:22px 24px;min-height:245px;display:flex;flex-direction:column;justify-content:space-between}.card:last-child{border-right:0}
+.card h3{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:0.14em;color:var(--black);margin-bottom:13px;font-weight:700}
+.btn{display:inline-block;padding:10px 18px;background:var(--black);color:var(--white);border:2px solid var(--black);font-size:11px;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;text-decoration:none}
+.btn.c{background:var(--crimson);border-color:var(--crimson)}.btn.g{background:var(--white);color:var(--black)}
+.meta{font-family:var(--serif);font-size:13px;line-height:1.6;color:var(--muted);margin-top:12px}
+.lt{border:2px solid var(--black);font-family:var(--mono);font-size:11px}
+.lr{display:flex;justify-content:space-between;padding:7px 10px;border-bottom:1px solid var(--silver)}.lr:last-child{border-bottom:0}
+.lr span:first-child{color:var(--muted);text-transform:uppercase;font-size:10px}.lr b{font-weight:700}
+.rs{border:2px solid var(--black);background:var(--silver);padding:12px;display:flex;flex-direction:column;gap:7px}
+.rb{background:var(--white);border:2px solid var(--black);padding:7px 10px;display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;font-weight:700}
+.r1{width:76%}.r2{width:88%}.r3{width:100%;background:var(--black);color:var(--white)}
+.sig{padding:52px 26px;border-bottom:2px solid var(--black);display:flex;justify-content:center}
+.plate{border:2px solid var(--black);padding:34px 46px;text-align:center;max-width:700px;width:100%}
+.plate h2{font-family:var(--disp);font-weight:800;font-size:clamp(32px,4.8vw,52px);text-transform:uppercase;letter-spacing:-0.025em;line-height:0.95}
+.plate h2 span{color:var(--crimson)}
+.plate p{margin-top:14px;font-family:var(--mono);font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted)}
+footer{display:grid;grid-template-columns:repeat(4,1fr);font-family:var(--mono);font-size:10px;text-transform:uppercase;color:var(--muted);background:var(--silver)}
+footer span{padding:14px 20px;border-right:2px solid var(--black)}footer span:last-child{border-right:0}
+@media (max-width:900px){.hero,.spec,.palette,.components,footer,nav,.cp{grid-template-columns:1fr}.hc,.cp,.spec>*{grid-column:1/-1}.sr{flex-direction:row;padding:12px 16px}.st{writing-mode:horizontal-tb;transform:none}.swatch,.card,footer span{border-right:0;border-bottom:2px solid var(--black)}}
+</style>
+</head>
+<body>
+<nav><b><i class="cm"></i>ARCHIVE // 110</b><a href="#">Collection</a><a href="#">Restorations</a><a href="#">Essays</a><a href="#">Spine Index</a></nav>
+<section class="hero">
+  <div class="hc">
+    <div class="kicker"><span class="sb">SPINE #110</span><span class="ub">4K RESTORATION</span><span>Style 110 · Criterion Arthouse Cinema</span></div>
+    <h1>Spine-numbered editions in stark ink.<em>A film catalog restored for the gallery.</em></h1>
+    <p class="sub">Pure museum catalog white framed by 2px celluloid black rules, bold condensed uppercase titles, broken-C spine emblems, and vermilion restoration tags.</p>
+  </div>
+  <div class="cp">
+    <div class="sr"><div class="cb"></div><div class="st">THE ARCHIVE EDITION</div><div class="sn">110</div></div>
+    <div class="fs">
+      <div class="ft"><span>CELLULOID TRANSFER · 35MM</span><span class="ub">4K UHD</span></div>
+      <div class="sf"><div class="bm"></div><div class="sc">2.39 : 1 ANAMORPHIC</div></div>
+      <div class="fm"><span>DIR. A. TARKOVSKY / 1972</span><span>167 MIN · MONO</span></div>
+    </div>
+  </div>
+</section>
+<section class="spec">
+  <div class="label">Typography<br>Futura 800<br>+ Italic Serif<br><br>2px Black<br>Spine #110</div>
+  <div class="body">
+    <div class="tline"><div><div class="tok">title / 800</div><div class="m">uppercase · Celluloid Black</div></div><div class="ds" style="font-size:48px">LA NOTTE</div></div>
+    <div class="tline"><div><div class="tok">credit / italic</div><div class="m">Georgia · director attribution</div></div><div class="cs">Directed by Michelangelo Antonioni</div></div>
+    <div class="tline"><div><div class="tok">body / 1.68</div><div class="m">0px corners · 2px frame</div></div><div><p class="bc">Every plate is anchored by square geometry, crisp 2px black catalog borders, Silver Nitrate mattes, and sparse Cinema Crimson restoration callouts.</p></div></div>
+    <div class="tline"><div><div class="tok">spine / tabular</div><div class="m">broken-C emblem · mono</div></div><div><span class="ct"><b>#110</b> CRITERION ARCHIVE EDITION</span></div></div>
+  </div>
+</section>
+<section class="palette">
+  <div class="swatch"><div class="chip" style="background:var(--white)"></div><div class="meta"><b>Gallery White</b>#FFFFFF · Pure museum catalog canvas</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--black)"></div><div class="meta"><b>Celluloid Black</b>#0B0B0B · Stark C-ring emblems, spine blocks, and ink</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--crimson)"></div><div class="meta"><b>Cinema Crimson</b>#D9232E · 4K restoration badges and director callouts</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--silver)"></div><div class="meta"><b>Silver Nitrate</b>#E6E6E6 · Catalog index dividers and plate mattes</div></div>
+</section>
+<section class="components">
+  <div class="card"><div><h3>Catalog Actions</h3><p><a class="btn" href="#">Add to Collection</a></p><p style="margin-top:10px"><a class="btn c" href="#">4K UHD</a> <a class="btn g" href="#">Liner Notes</a></p></div><p class="meta">2px square buttons alternate stark Celluloid Black with Cinema Crimson.</p></div>
+  <div class="card"><div><h3>Liner-Notes Specification</h3><div class="lt"><div class="lr"><span>Spine</span><b>#110</b></div><div class="lr"><span>Year</span><b>1966</b></div><div class="lr"><span>Runtime</span><b>108 MIN</b></div><div class="lr"><span>Aspect</span><b>1.85 : 1</b></div></div></div><p class="meta">Tabular technical notes standardize director, year, runtime, and transfer specs.</p></div>
+  <div class="card"><div><h3>Aspect Ratio Matte</h3><div class="rs"><div class="rb r1"><span>1.37 : 1</span><span>ACADEMY</span></div><div class="rb r2"><span>1.85 : 1</span><span>WIDESCREEN</span></div><div class="rb r3"><span>2.39 : 1</span><span>CINEMASCOPE</span></div></div></div><p class="meta">Proportional matte blocks compare theatrical projection ratios on Silver Nitrate.</p></div>
+</section>
+<section class="sig"><div class="plate"><h2>Important classic and contemporary <span>cinema</span>, restored.</h2><p>Gallery White · Celluloid Black · Cinema Crimson · Silver Nitrate</p></div></section>
+<footer><span>Style 110 — Criterion Arthouse Cinema</span><span>Futura 800 · Italic Serif</span><span>4 tokens · 2px catalog rules</span><span>Self-contained · no JS</span></footer>
+</body>
+</html>

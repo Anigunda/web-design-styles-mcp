@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Woodcut Print — Spec Sheet</title>
+<style>
+:root{
+  --ivory:#F2EBDC; --teal:#155E5A; --umber:#B58950; --ink:#23201A;
+  --disp:"Rockwell","Cooper Black","Clarendon",Georgia,serif;
+  --sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:"SF Mono",Menlo,Consolas,"Courier New",monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--ivory)}
+body{font-family:var(--sans);color:var(--ink);background:var(--ivory);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+nav{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1fr;align-items:center;padding:16px 28px;border-bottom:4px solid var(--ink);font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.12em}
+nav b{font-family:var(--disp);font-size:20px;letter-spacing:.06em;text-transform:uppercase}
+nav a{color:var(--ink);text-decoration:none;text-align:right;font-weight:700}
+nav a:hover{color:var(--teal)}
+
+.hero{position:relative;display:grid;grid-template-columns:repeat(12,1fr);padding:34px 28px 42px;border-bottom:4px solid var(--ink);min-height:460px;overflow:hidden}
+.hero .kicker{grid-column:1/8;font-family:var(--mono);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.16em;color:var(--teal)}
+.hero h1{grid-column:1/8;margin:20px 0;font-family:var(--disp);font-weight:700;text-transform:uppercase;letter-spacing:.03em;line-height:1.05;font-size:clamp(46px,7.5vw,104px)}
+.hero h1 span{display:inline-block;border-bottom:6px double var(--teal)}
+.hero .sub{grid-column:1/7;font-size:14px;line-height:1.65;max-width:34em}
+.hero .woodblock{position:absolute;right:28px;top:30px;width:320px;height:360px;background:var(--ink);border:4px solid var(--ink);box-shadow:4px 4px 0 var(--teal);padding:16px;
+  clip-path:polygon(0 2%,6% 0,94% 0,100% 3%,100% 97%,95% 100%,4% 100%,0 96%)}
+.hero .woodblock .sky{height:150px;background:repeating-linear-gradient(90deg,var(--ivory) 0 4px,var(--ink) 4px 9px);border:3px solid var(--ivory);position:relative;overflow:hidden}
+.hero .woodblock .sun{position:absolute;left:50%;bottom:-36px;width:110px;height:110px;border-radius:50%;background:var(--umber);border:4px solid var(--ink);transform:translateX(-50%)}
+.hero .woodblock .ridge{height:110px;margin-top:10px;background:var(--teal);border:3px solid var(--ivory);
+  clip-path:polygon(0 100%,0 55%,22% 18%,46% 60%,72% 12%,100% 48%,100% 100%)}
+.hero .woodblock .plate-cap{margin-top:14px;color:var(--ivory);font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-align:center;border-top:2px dashed var(--umber);padding-top:10px}
+
+.hatch-band{height:22px;border-bottom:4px solid var(--ink);background:
+  repeating-linear-gradient(45deg,var(--ink) 0 2px,transparent 2px 8px),
+  repeating-linear-gradient(-45deg,var(--teal) 0 1px,transparent 1px 8px)}
+
+.spec{display:grid;grid-template-columns:repeat(12,1fr);border-bottom:4px solid var(--ink)}
+.spec .label{grid-column:1/3;padding:24px 20px;border-right:4px solid var(--ink);font-family:var(--mono);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;line-height:2.1;color:var(--teal)}
+.spec .body{grid-column:3/13;padding:22px 28px}
+.tline{display:grid;grid-template-columns:190px 1fr;align-items:center;padding:15px 0;border-bottom:2px solid var(--ink)}
+.tline:last-child{border-bottom:0}
+.tok{font-family:var(--mono);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--teal)}
+.m{font-family:var(--mono);font-size:10px;opacity:.75;margin-top:4px}
+.disp{font-family:var(--disp);font-weight:700;text-transform:uppercase;letter-spacing:.04em;line-height:1.05}
+.bodycopy{font-size:14px;line-height:1.7;max-width:36em}
+.chip{display:inline-block;border:3px solid var(--ink);border-radius:8px;padding:6px 14px;font-family:var(--mono);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;background:var(--umber);color:var(--ivory);box-shadow:3px 3px 0 var(--ink)}
+
+.palette{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:4px solid var(--ink)}
+.swatch{min-height:185px;border-right:4px solid var(--ink);display:flex;flex-direction:column}
+.swatch:last-child{border-right:0}
+.swatch .fill{flex:1;border-bottom:4px solid var(--ink)}
+.swatch .meta{padding:12px 14px;font-family:var(--mono);font-size:10px;line-height:1.6}
+.swatch .meta b{display:block;font-family:var(--disp);font-size:14px;text-transform:uppercase;margin-bottom:2px}
+
+.components{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:4px solid var(--ink)}
+.card{border-right:4px solid var(--ink);padding:24px;min-height:285px}
+.card:last-child{border-right:0}
+.card h3{font-family:var(--mono);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--teal);margin-bottom:16px}
+.btn{display:inline-block;background:var(--ink);color:var(--ivory);border:3px solid var(--ink);padding:11px 22px;font-family:var(--mono);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;text-decoration:none;box-shadow:4px 4px 0 var(--teal)}
+.btn.alt{background:var(--teal);margin-top:14px;box-shadow:4px 4px 0 var(--ink)}
+.meta{font-size:12px;line-height:1.65;margin-top:14px}
+.carved-card{border:4px solid var(--ink);background:var(--ivory);padding:16px;box-shadow:4px 4px 0 var(--ink);clip-path:polygon(0 0,97% 0,100% 6%,100% 100%,3% 100%,0 94%)}
+.carved-card .stipple{height:58px;border:2px solid var(--ink);background:radial-gradient(var(--ink) 1.5px,transparent 1.6px);background-size:6px 6px;margin-bottom:10px}
+.carved-card strong{font-family:var(--disp);font-size:19px;text-transform:uppercase;letter-spacing:.04em}
+.hatch-demo{height:92px;border:4px solid var(--ink);background:
+  repeating-linear-gradient(45deg,var(--ink) 0 2px,transparent 2px 7px),
+  repeating-linear-gradient(-45deg,var(--umber) 0 2px,transparent 2px 7px);
+  box-shadow:4px 4px 0 var(--ink)}
+
+.sig{border-bottom:4px solid var(--ink);padding:54px 24px;display:flex;justify-content:center;background:var(--teal)}
+.plate{background:var(--ivory);border:4px solid var(--ink);padding:34px 44px;text-align:center;box-shadow:6px 6px 0 var(--ink);max-width:650px}
+.plate h2{font-family:var(--disp);font-size:clamp(34px,5.2vw,64px);text-transform:uppercase;letter-spacing:.03em;line-height:1.05;border-bottom:4px double var(--teal);padding-bottom:12px}
+.plate p{margin-top:14px;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--umber)}
+
+footer{display:grid;grid-template-columns:repeat(4,1fr);font-family:var(--mono);font-size:10px}
+footer span{padding:14px 18px;border-right:4px solid var(--ink);text-transform:uppercase;letter-spacing:.05em}
+footer span:last-child{border-right:0}
+</style>
+</head>
+<body>
+
+<nav><b>BLOCK·XXXII</b><a href="#">Cuts</a><a href="#">Plates</a><a href="#">Press</a><a href="#">Folio</a></nav>
+
+<section class="hero">
+  <div class="kicker">Showcase · Style 32 — Woodcut Print</div>
+  <h1>Carved,<br><span>printed,</span><br>bold.</h1>
+  <p class="sub">Hand-carved relief blocks on warm ivory stock — angular silhouettes, cross-hatched skies, notched edges, and stark two-ink contrast.</p>
+  <div class="woodblock">
+    <div class="sky"><div class="sun"></div></div>
+    <div class="ridge"></div>
+    <div class="plate-cap">RELIEF PLATE · NO. 32</div>
+  </div>
+</section>
+
+<div class="hatch-band"></div>
+
+<section class="spec">
+  <div class="label">Typography<br>Slab serif 700<br>+ Dense mono<br><br>All-caps<br>1.05 leading</div>
+  <div class="body">
+    <div class="tline"><div><div class="tok">display / carved</div><div class="m">700 · uppercase · 1.05</div></div><div class="disp" style="font-size:48px">WOODBLOCK</div></div>
+    <div class="tline"><div><div class="tok">headline / double</div><div class="m">700 · teal rule</div></div><div class="disp" style="font-size:28px;border-bottom:4px double var(--teal);display:inline-block">FIRST IMPRESSION</div></div>
+    <div class="tline"><div><div class="tok">body / 14</div><div class="m">400 · stark contrast</div></div><div><p class="bodycopy">Texture comes purely from carved hatch lines and stipple dots. Keep fills flat, borders 4px heavy, and relief shadows razor sharp.</p></div></div>
+    <div class="tline"><div><div class="tok">chip / 8px</div><div class="m">only rounded element</div></div><div><span class="chip">Hand-press · 1892</span></div></div>
+  </div>
+</section>
+
+<section class="palette">
+  <div class="swatch"><div class="fill" style="background:var(--ivory)"></div><div class="meta"><b>Ivory</b>#F2EBDC · ground</div></div>
+  <div class="swatch"><div class="fill" style="background:var(--teal)"></div><div class="meta"><b>Deep Teal</b>#155E5A · accent</div></div>
+  <div class="swatch"><div class="fill" style="background:var(--umber)"></div><div class="meta"><b>Umber</b>#B58950 · secondary</div></div>
+  <div class="swatch"><div class="fill" style="background:var(--ink)"></div><div class="meta"><b>Charcoal</b>#23201A · ink</div></div>
+</section>
+
+<section class="components">
+  <div class="card">
+    <h3>Relief buttons</h3>
+    <p><a class="btn" href="#">Pull proof</a></p>
+    <p><a class="btn alt" href="#">Inked block</a></p>
+    <p class="meta">4px solid relief shadow with 0px corners and chunky 3px borders.</p>
+  </div>
+  <div class="card">
+    <h3>Notched plate</h3>
+    <div class="carved-card">
+      <div class="stipple"></div>
+      <strong>Proof IV</strong>
+    </div>
+    <p class="meta">Clip-path notched corners paired with stippled dot-matrix fills.</p>
+  </div>
+  <div class="card">
+    <h3>Cross-hatch fill</h3>
+    <div class="hatch-demo"></div>
+    <p class="meta">Intersecting 45° ink and umber cuts emulate hand-gouged grain.</p>
+  </div>
+</section>
+
+<section class="sig">
+  <div class="plate"><h2>Gouged in grain,<br>inked by hand.</h2><p>Ivory · teal · umber · charcoal</p></div>
+</section>
+
+<footer>
+  <span>Style 32 — Woodcut Print</span><span>Slab 700 · dense mono</span><span>4 tokens · relief hatch</span><span>Self-contained · no JS</span>
+</footer>
+
+</body>
+</html>

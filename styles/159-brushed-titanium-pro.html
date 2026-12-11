@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brushed Titanium Pro — Spec Sheet</title>
+<style>
+:root{
+  --titanium:#1B1D21;
+  --steel:#33373F;
+  --amber:#FF7A00;
+  --silver:#E2E6EC;
+  --sans:"Helvetica Neue","SF Pro Display","Inter",Arial,sans-serif;
+  --disp:var(--sans);
+  --mono:"SF Mono",Menlo,Consolas,"Courier New",monospace;
+  --cnc-plate:0 16px 32px rgba(0,0,0,.55),inset 0 1px 0 rgba(226,230,236,.3),inset 0 -1px 0 rgba(0,0,0,.78);
+  --cnc-recess:inset 0 3px 8px rgba(0,0,0,.75),inset 0 -1px 0 rgba(226,230,236,.16);
+  --amber-led:0 0 10px rgba(255,122,0,.8),0 0 3px rgba(255,190,90,.9);
+  --silver-dim:rgba(226,230,236,.62);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--titanium)}
+body{
+  font-family:var(--sans);
+  color:var(--silver);
+  background:
+    repeating-linear-gradient(90deg,rgba(255,255,255,.012) 0px,rgba(255,255,255,.012) 1px,transparent 1px,transparent 3px),
+    linear-gradient(180deg,rgba(255,255,255,.03),transparent 35%),
+    var(--titanium);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  padding-bottom:30px;
+}
+
+.machined{
+  position:relative;
+  border-radius:10px;
+  background:
+    repeating-linear-gradient(90deg,rgba(255,255,255,.02) 0px,rgba(255,255,255,.02) 1px,transparent 1px,transparent 3px),
+    linear-gradient(180deg,rgba(255,255,255,.06),rgba(0,0,0,.18)),
+    var(--steel);
+  box-shadow:var(--cnc-plate);
+}
+.screws::before,.screws::after{
+  content:"";
+  position:absolute;
+  top:12px;
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,rgba(226,230,236,.4),var(--titanium) 70%);
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.85),0 1px 0 rgba(226,230,236,.2);
+}
+.screws::before{left:12px}
+.screws::after{right:12px}
+
+nav{
+  display:grid;
+  grid-template-columns:1.8fr 1fr 1fr 1fr 1fr;
+  align-items:center;
+  padding:16px 28px;
+  border-bottom:1px solid rgba(226,230,236,.12);
+  background:rgba(27,29,33,.92);
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+}
+nav b{
+  font-family:var(--disp);
+  font-size:14px;
+  letter-spacing:.18em;
+  color:var(--silver);
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+}
+nav b::before{
+  content:"";
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:var(--amber);
+  box-shadow:var(--amber-led);
+}
+nav a{
+  color:var(--silver-dim);
+  text-decoration:none;
+  transition:color .15s ease;
+}
+nav a:hover{color:var(--amber)}
+
+.hero{
+  padding:24px 28px 30px;
+  display:grid;
+  grid-template-columns:repeat(12,1fr);
+  gap:26px;
+  align-items:center;
+}
+.hero-left{grid-column:1/7}
+.kicker{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  padding:7px 14px;
+  border-radius:6px;
+  background:var(--steel);
+  box-shadow:var(--cnc-plate);
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--silver);
+}
+.kicker i{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--amber);
+  box-shadow:var(--amber-led);
+}
+.hero h1{
+  font-family:var(--disp);
+  font-weight:600;
+  font-size:clamp(38px,5.6vw,74px);
+  line-height:.98;
+  letter-spacing:-.02em;
+  text-transform:uppercase;
+  margin:20px 0 16px;
+}
+.hero h1 span{color:var(--amber)}
+.hero .sub{
+  font-size:14px;
+  line-height:1.78;
+  color:var(--silver-dim);
+  max-width:35em;
+}
+
+.cnc-chassis{
+  grid-column:7/13;
+  padding:28px;
+  display:grid;
+  grid-template-columns:auto 1fr;
+  gap:24px;
+  align-items:center;
+}
+.knurl-bezel{
+  width:186px;
+  height:186px;
+  border-radius:50%;
+  background:var(--titanium);
+  box-shadow:var(--cnc-recess);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+}
+.knurl-scale{
+  position:absolute;
+  inset:8px;
+  border-radius:50%;
+  background:repeating-conic-gradient(from -135deg,rgba(226,230,236,.55) 0deg 1.5deg,transparent 1.5deg 15deg);
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 6px),#000 calc(100% - 5px));
+  mask:radial-gradient(farthest-side,transparent calc(100% - 6px),#000 calc(100% - 5px));
+}
+.knurl-knob{
+  width:132px;
+  height:132px;
+  border-radius:50%;
+  background:repeating-conic-gradient(rgba(226,230,236,.24) 0deg 2deg,rgba(27,29,33,.9) 2deg 6deg);
+  box-shadow:0 12px 24px rgba(0,0,0,.7),inset 0 2px 3px rgba(226,230,236,.35);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+}
+.knurl-face{
+  width:98px;
+  height:98px;
+  border-radius:50%;
+  background:
+    repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0px,rgba(255,255,255,.03) 1px,transparent 1px,transparent 2px),
+    radial-gradient(circle at 32% 28%,rgba(226,230,236,.24),var(--steel) 55%,var(--titanium) 100%);
+  box-shadow:inset 0 1px 0 rgba(226,230,236,.4),0 2px 6px rgba(0,0,0,.6);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+}
+.knurl-face::before{
+  content:"";
+  position:absolute;
+  top:10px;
+  right:20px;
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:var(--amber);
+  box-shadow:var(--amber-led);
+}
+.knurl-face strong{
+  font-family:var(--mono);
+  font-size:17px;
+  font-weight:700;
+}
+.knurl-face span{
+  font-family:var(--mono);
+  font-size:8px;
+  letter-spacing:.14em;
+  color:var(--silver-dim);
+  margin-top:2px;
+}
+
+.cnc-panel{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.cnc-readout{
+  padding:12px 14px;
+  border-radius:6px;
+  background:var(--titanium);
+  box-shadow:var(--cnc-recess);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-family:var(--mono);
+  font-size:11px;
+}
+.cnc-readout b{color:var(--amber);text-shadow:0 0 8px rgba(255,122,0,.45)}
+.led-bank{
+  display:flex;
+  gap:6px;
+  padding:10px 12px;
+  border-radius:6px;
+  background:var(--titanium);
+  box-shadow:var(--cnc-recess);
+}
+.led-bar{
+  flex:1;
+  height:8px;
+  border-radius:2px;
+  background:rgba(226,230,236,.12);
+}
+.led-bar.on{
+  background:var(--amber);
+  box-shadow:var(--amber-led);
+}
+
+.spec{
+  margin:14px 28px;
+  display:grid;
+  grid-template-columns:repeat(12,1fr);
+  overflow:hidden;
+}
+.spec .label{
+  grid-column:1/3;
+  padding:28px 24px;
+  font-family:var(--mono);
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:.12em;
+  color:var(--silver-dim);
+  line-height:2.1;
+  border-right:1px solid rgba(226,230,236,.12);
+}
+.spec .body{
+  grid-column:3/13;
+  padding:20px 28px;
+}
+.tline{
+  display:grid;
+  grid-template-columns:200px 1fr;
+  align-items:center;
+  gap:18px;
+  padding:15px 0;
+  border-bottom:1px solid rgba(226,230,236,.1);
+}
+.tline:last-child{border-bottom:0}
+.tok{
+  font-family:var(--mono);
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:.1em;
+  color:var(--amber);
+}
+.m{
+  font-size:11px;
+  color:var(--silver-dim);
+  margin-top:4px;
+}
+.engraved-disp{
+  font-family:var(--disp);
+  font-weight:600;
+  text-transform:uppercase;
+  letter-spacing:.04em;
+  line-height:1;
+}
+.bodycopy{
+  font-size:14px;
+  line-height:1.78;
+  color:var(--silver-dim);
+  max-width:38em;
+}
+.alloy-tag{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  padding:9px 16px;
+  border-radius:6px;
+  background:var(--titanium);
+  box-shadow:var(--cnc-recess);
+  font-family:var(--mono);
+  font-size:11px;
+  color:var(--silver);
+}
+.alloy-tag i{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--amber);
+  box-shadow:var(--amber-led);
+}
+
+.palette{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:18px;
+  padding:24px 28px;
+}
+.swatch{
+  padding:13px;
+  display:flex;
+  flex-direction:column;
+  min-height:184px;
+}
+.swatch .chip{
+  flex:1;
+  border-radius:6px;
+  box-shadow:inset 0 1px 0 rgba(226,230,236,.32),inset 0 -2px 4px rgba(0,0,0,.55);
+}
+.swatch .meta{
+  padding:13px 4px 2px;
+  font-family:var(--mono);
+  font-size:10px;
+  line-height:1.5;
+  color:var(--silver-dim);
+}
+.swatch .meta b{
+  display:block;
+  font-family:var(--sans);
+  font-size:13px;
+  text-transform:uppercase;
+  letter-spacing:.06em;
+  color:var(--silver);
+  margin-bottom:2px;
+}
+
+.components{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+  padding:8px 28px 26px;
+}
+.card{
+  padding:26px;
+  min-height:252px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+.card h3{
+  font-family:var(--mono);
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:.14em;
+  color:var(--amber);
+  margin-bottom:16px;
+}
+.btn-row{display:flex;flex-wrap:wrap;gap:12px}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:11px 18px;
+  border-radius:6px;
+  background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(0,0,0,.2)),var(--steel);
+  color:var(--silver);
+  box-shadow:var(--cnc-plate);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  text-decoration:none;
+}
+.btn::before{
+  content:"";
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:var(--amber);
+  box-shadow:var(--amber-led);
+}
+.btn.amber{
+  background:linear-gradient(180deg,rgba(255,220,160,.35),transparent 30%),var(--amber);
+  color:var(--titanium);
+  box-shadow:0 8px 18px rgba(255,122,0,.35),inset 0 1px 0 rgba(255,255,255,.65);
+}
+.btn.amber::before{display:none}
+
+.mini-knurl{
+  display:flex;
+  align-items:center;
+  gap:18px;
+}
+.mini-dial{
+  width:72px;
+  height:72px;
+  border-radius:50%;
+  background:repeating-conic-gradient(rgba(226,230,236,.26) 0deg 3deg,rgba(27,29,33,.9) 3deg 8deg);
+  box-shadow:0 8px 18px rgba(0,0,0,.65),inset 0 1px 2px rgba(226,230,236,.45);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.mini-dial::after{
+  content:"";
+  width:50px;
+  height:50px;
+  border-radius:50%;
+  background:radial-gradient(circle at 30% 30%,rgba(226,230,236,.2),var(--steel) 70%);
+  box-shadow:inset 0 1px 0 rgba(226,230,236,.4);
+}
+.dial-specs{
+  font-family:var(--mono);
+  font-size:11px;
+  line-height:1.7;
+}
+.dial-specs b{color:var(--amber)}
+
+.cnc-rack{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.rack-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:9px 12px;
+  border-radius:6px;
+  background:var(--titanium);
+  box-shadow:var(--cnc-recess);
+  font-family:var(--mono);
+  font-size:10px;
+}
+.rack-row i{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--amber);
+  box-shadow:var(--amber-led);
+}
+
+.meta{
+  font-size:12px;
+  line-height:1.7;
+  color:var(--silver-dim);
+  margin-top:14px;
+}
+
+.sig{padding:14px 28px 26px}
+.plate{
+  padding:40px 32px;
+  text-align:center;
+}
+.plate h2{
+  font-family:var(--disp);
+  font-weight:600;
+  font-size:clamp(28px,4.4vw,52px);
+  text-transform:uppercase;
+  letter-spacing:.02em;
+  line-height:1.05;
+}
+.plate p{
+  margin-top:12px;
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--amber);
+}
+
+footer{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  margin:0 28px;
+  font-family:var(--mono);
+  font-size:10px;
+  color:var(--silver-dim);
+}
+footer span{padding:15px 18px}
+
+@media (max-width:960px){
+  .hero,.spec,.palette,.components,footer{grid-template-columns:1fr}
+  .hero-left,.cnc-chassis,.spec .label,.spec .body{grid-column:1/-1}
+  .cnc-chassis{grid-template-columns:1fr;justify-items:center}
+  .cnc-panel{width:100%}
+  .tline{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <b>TITANIUM // 159</b>
+  <a href="#">Chassis</a>
+  <a href="#">Knurling</a>
+  <a href="#">Telemetry</a>
+  <a href="#">CNC</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="kicker"><i></i>Style 159 — Brushed Titanium Pro</div>
+    <h1>CNC-machined <span>alloy</span> &amp; knurled dials.</h1>
+    <p class="sub">Grade-5 dark anodized titanium panels textured with horizontal micro-brushed metal grain, crisp 1px silver chamfer bevels, recessed hex screws, and glowing Amber LEDs.</p>
+  </div>
+  <div class="cnc-chassis machined screws">
+    <div class="knurl-bezel">
+      <div class="knurl-scale"></div>
+      <div class="knurl-knob">
+        <div class="knurl-face">
+          <strong>-6.0</strong>
+          <span>dBFS GAIN</span>
+        </div>
+      </div>
+    </div>
+    <div class="cnc-panel">
+      <div class="cnc-readout"><span>ALLOY GRADE</span><b>TI-6AL-4V</b></div>
+      <div class="cnc-readout"><span>TOLERANCE</span><b>±0.02 MM</b></div>
+      <div class="led-bank">
+        <div class="led-bar on"></div>
+        <div class="led-bar on"></div>
+        <div class="led-bar on"></div>
+        <div class="led-bar on"></div>
+        <div class="led-bar on"></div>
+        <div class="led-bar"></div>
+        <div class="led-bar"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="spec machined">
+  <div class="label">Typography<br>Industrial Sans<br>+ CNC Mono<br><br>1px Silver Bevel<br>Micro-Brushed</div>
+  <div class="body">
+    <div class="tline">
+      <div><div class="tok">display / engraved</div><div class="m">600 · uppercase industrial</div></div>
+      <div class="engraved-disp" style="font-size:38px">Grade-5 Instrument</div>
+    </div>
+    <div class="tline">
+      <div><div class="tok">telemetry / cnc</div><div class="m">mono · gain &amp; tolerance</div></div>
+      <div style="font-family:var(--mono);font-size:20px;color:var(--amber)">48V PHANTOM · 192KHZ · +24 DBU</div>
+    </div>
+    <div class="tline">
+      <div><div class="tok">surface / grain</div><div class="m">repeating-linear-gradient</div></div>
+      <div><p class="bodycopy">Fine horizontal micro-grain brushed across Machined Steel plates, framed by a 1px bright-silver top bevel and deep dark bottom recess.</p></div>
+    </div>
+    <div class="tline">
+      <div><div class="tok">status / led</div><div class="m">amber indicator pin</div></div>
+      <div><span class="alloy-tag"><i></i>Master Clock · Locked</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="palette">
+  <div class="swatch machined"><div class="chip" style="background:var(--titanium)"></div><div class="meta"><b>Anodized Titanium</b>#1B1D21 · Brushed dark alloy chassis ground</div></div>
+  <div class="swatch machined"><div class="chip" style="background:var(--steel)"></div><div class="meta"><b>Machined Steel</b>#33373F · Chamfered plate surface and metallic bevels</div></div>
+  <div class="swatch machined"><div class="chip" style="background:var(--amber)"></div><div class="meta"><b>Amber LED</b>#FF7A00 · Precision hardware indicator and action switch</div></div>
+  <div class="swatch machined"><div class="chip" style="background:var(--silver)"></div><div class="meta"><b>Engraved Silver</b>#E2E6EC · Laser-etched metallic typography and scale ticks</div></div>
+</section>
+
+<section class="components">
+  <div class="card machined screws">
+    <div>
+      <h3>Machined actuator switches</h3>
+      <div class="btn-row">
+        <a class="btn" href="#">Arm Bus</a>
+        <a class="btn amber" href="#">Master Run</a>
+      </div>
+    </div>
+    <p class="meta">Chamfered steel triggers with crisp 1px top silver catchlights and glowing Amber LED indicator pins.</p>
+  </div>
+  <div class="card machined screws">
+    <div>
+      <h3>Knurled rotary encoder</h3>
+      <div class="mini-knurl">
+        <div class="mini-dial"></div>
+        <div class="dial-specs"><div>STEP: <b>0.5 dB</b></div><div>DETENT: <b>32-POS</b></div></div>
+      </div>
+    </div>
+    <p class="meta">CSS repeating-conic-gradient ridges encircling a radially brushed titanium control cap.</p>
+  </div>
+  <div class="card machined screws">
+    <div>
+      <h3>Recessed telemetry rack</h3>
+      <div class="cnc-rack">
+        <div class="rack-row"><span>CHANNEL A · PREAMP</span><i></i></div>
+        <div class="rack-row"><span>SYNC · WORDCLOCK</span><i></i></div>
+      </div>
+    </div>
+    <p class="meta">Anodized recessed instrument bays anchored by machined corner hex screws.</p>
+  </div>
+</section>
+
+<section class="sig">
+  <div class="plate machined screws">
+    <h2>Milled from solid alloy with zero slack.</h2>
+    <p>anodized titanium · machined steel · amber led · engraved silver</p>
+  </div>
+</section>
+
+<footer class="machined">
+  <span>Style 159 — Brushed Titanium Pro</span>
+  <span>Industrial sans · CNC mono</span>
+  <span>4 tokens · knurled conic dial</span>
+  <span>Self-contained · no JS</span>
+</footer>
+
+</body>
+</html>

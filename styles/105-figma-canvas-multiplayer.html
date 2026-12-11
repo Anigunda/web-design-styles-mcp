@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Figma Canvas Multiplayer — Spec Sheet</title>
+<style>
+:root{
+  --artboard:#F5F5F5; --inspector:#FFFFFF; --sel:#0D99FF; --coral:#FF7262;
+  --ink:#1E1E1E; --muted:#6B6B6B; --line:#E5E5E5;
+  --disp:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Helvetica,Arial,sans-serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Helvetica,Arial,sans-serif;
+  --mono:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--artboard);color:var(--ink)}
+body{font-family:var(--sans);color:var(--ink);background:radial-gradient(circle,rgba(30,30,30,0.12) 1px,transparent 1px) 0 0 / 18px 18px,var(--artboard);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+nav{display:grid;grid-template-columns:1.8fr repeat(4,1fr);align-items:center;padding:11px 24px;border-bottom:1px solid var(--line);background:var(--inspector);font-size:12px}
+nav b{font-family:var(--disp);font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:8px}
+nav b::before{content:"";width:12px;height:12px;border:2px solid var(--sel);border-radius:2px;box-shadow:4px 4px 0 var(--coral)}
+nav a{color:var(--muted);text-decoration:none;font-weight:500}
+nav a:hover{color:var(--sel)}
+.hero{display:grid;grid-template-columns:repeat(12,1fr);gap:20px;padding:36px 26px 42px;border-bottom:1px solid var(--line);min-height:445px}
+.hero .kicker{grid-column:1/6;align-self:start;display:inline-flex;align-items:center;gap:8px;padding:5px 10px;border-radius:6px;background:var(--inspector);border:1px solid var(--line);font-family:var(--mono);font-size:10px;color:var(--sel);font-weight:600;width:max-content}
+.hero .kicker i{width:6px;height:6px;background:var(--coral);border-radius:50%}
+.hero h1{grid-column:1/6;align-self:center;font-family:var(--disp);font-weight:700;font-size:clamp(40px,5.4vw,68px);line-height:0.98;letter-spacing:-0.03em;margin:14px 0}
+.hero h1 em{font-style:normal;display:inline-block;padding:2px 8px;border:2px solid var(--sel);color:var(--sel);background:rgba(13,153,255,0.06)}
+.hero .sub{grid-column:1/6;align-self:end;font-size:14px;line-height:1.65;color:var(--muted);max-width:34em}
+.stage{grid-column:6/13;grid-row:1/4;align-self:center;position:relative;padding:24px 22px 32px;background:var(--inspector);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 28px rgba(0,0,0,0.06)}
+.fl{font-family:var(--mono);font-size:10px;color:var(--sel);margin-bottom:6px;font-weight:600}
+.sb{position:relative;border:2px solid var(--sel);padding:20px 16px;background:rgba(13,153,255,0.03)}
+.h{position:absolute;width:7px;height:7px;background:var(--inspector);border:1.5px solid var(--sel)}
+.tl{top:-4px;left:-4px}.tr{top:-4px;right:-4px}.bl{bottom:-4px;left:-4px}.br{bottom:-4px;right:-4px}
+.dp{position:absolute;left:50%;bottom:-21px;transform:translateX(-50%);background:var(--sel);color:#FFF;font-family:var(--mono);font-size:10px;padding:2px 8px;border-radius:4px;font-variant-numeric:tabular-nums}
+.ic{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.mu{background:var(--inspector);border:1px solid var(--line);border-radius:6px;padding:10px}
+.mu strong{display:block;font-size:12px;margin-bottom:4px}
+.mu span{font-family:var(--mono);font-size:10px;color:var(--muted)}
+.ct{position:absolute;display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;font-size:11px;font-weight:600;color:#FFF;box-shadow:0 4px 10px rgba(0,0,0,0.14)}
+.ct::before{content:"";width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:9px solid currentColor;transform:rotate(-35deg)}
+.cc{top:12px;right:16px;background:var(--coral)}.cc::before{color:var(--coral)}
+.cb{bottom:14px;left:20px;background:var(--sel)}.cb::before{color:var(--sel)}
+.spec{display:grid;grid-template-columns:repeat(12,1fr);border-bottom:1px solid var(--line);background:var(--inspector)}
+.spec .label{grid-column:1/3;padding:24px;border-right:1px solid var(--line);background:var(--artboard);font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);line-height:1.95}
+.spec .body{grid-column:3/13;padding:18px 26px}
+.tline{display:grid;grid-template-columns:195px 1fr;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}
+.tline:last-child{border-bottom:0}
+.tok{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:var(--sel);font-weight:700}
+.m{font-size:11px;color:var(--muted);margin-top:4px}
+.ds{font-family:var(--disp);font-weight:700;letter-spacing:-0.025em;line-height:1.05}
+.bc{font-size:14px;line-height:1.62;color:var(--muted);max-width:40em}
+.cp{display:inline-flex;align-items:center;gap:10px;padding:6px 11px;border-radius:6px;border:1px solid var(--line);background:var(--artboard);font-family:var(--mono);font-size:11px;font-variant-numeric:tabular-nums}
+.cp b{color:var(--sel)}
+.palette{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line);background:var(--inspector)}
+.swatch{min-height:176px;border-right:1px solid var(--line);display:flex;flex-direction:column}
+.swatch:last-child{border-right:0}
+.swatch .chip{flex:1;border-bottom:1px solid var(--line)}
+.swatch .meta{padding:14px 18px;font-family:var(--mono);font-size:10px;color:var(--muted);line-height:1.6}
+.swatch .meta b{display:block;font-family:var(--sans);font-size:13px;font-weight:700;color:var(--ink);margin-bottom:2px}
+.components{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:22px 26px;border-bottom:1px solid var(--line)}
+.card{background:var(--inspector);border:1px solid var(--line);border-radius:8px;padding:20px;min-height:245px;box-shadow:0 4px 14px rgba(0,0,0,0.04);display:flex;flex-direction:column;justify-content:space-between}
+.card h3{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);margin-bottom:12px}
+.btn{display:inline-flex;align-items:center;padding:9px 15px;border-radius:6px;background:var(--sel);color:#FFF;font-size:12px;font-weight:600;text-decoration:none}
+.btn.c{background:var(--coral)}.btn.s{background:var(--artboard);color:var(--ink);border:1px solid var(--line)}
+.meta{font-size:12px;line-height:1.6;color:var(--muted);margin-top:12px}
+.ig{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ix{display:flex;justify-content:space-between;padding:7px 10px;border-radius:5px;background:var(--artboard);border:1px solid var(--line);font-family:var(--mono);font-size:11px;font-variant-numeric:tabular-nums}
+.ix span{color:var(--muted)}
+.fb{margin-top:8px;display:flex;align-items:center;justify-content:space-between;padding:7px 10px;border-radius:5px;border:1px solid var(--line);font-family:var(--mono);font-size:11px}
+.fs{display:inline-flex;align-items:center;gap:8px}
+.fs i{width:14px;height:14px;border-radius:3px;background:var(--sel);display:inline-block}
+.ll{border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.lr{display:flex;justify-content:space-between;padding:7px 10px;border-bottom:1px solid var(--line);font-size:12px}
+.lr:last-child{border-bottom:0}.lr.sel{background:rgba(13,153,255,0.1);color:var(--sel);font-weight:600}.lr.ch{padding-left:22px}
+.g{font-family:var(--mono);font-size:10px;margin-right:6px}
+.sig{padding:52px 26px;border-bottom:1px solid var(--line);display:flex;justify-content:center}
+.plate{position:relative;background:var(--inspector);border:2px solid var(--sel);padding:34px 44px;text-align:center;max-width:680px;width:100%}
+.plate h2{font-family:var(--disp);font-weight:700;font-size:clamp(30px,4.5vw,50px);letter-spacing:-0.025em;line-height:1.05}
+.plate p{margin-top:12px;font-family:var(--mono);font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted)}
+footer{display:grid;grid-template-columns:repeat(4,1fr);background:var(--inspector);font-family:var(--mono);font-size:11px;color:var(--muted)}
+footer span{padding:14px 20px;border-right:1px solid var(--line)}
+footer span:last-child{border-right:0}
+@media (max-width:900px){.hero,.spec,.palette,.components,footer,nav{grid-template-columns:1fr}.hero>*,.spec>*{grid-column:1/-1;grid-row:auto}.swatch,footer span{border-right:0;border-bottom:1px solid var(--line)}}
+</style>
+</head>
+<body>
+<nav><b>VECTOR/LIVE</b><a href="#">Design</a><a href="#">Dev Mode</a><a href="#">Components</a><a href="#">Variables</a></nav>
+<section class="hero">
+  <div class="kicker"><i></i>Style 105 · Figma Canvas Multiplayer</div>
+  <h1>Live vector <em>frames</em> &amp; multiplayer cursors.</h1>
+  <p class="sub">Neutral dot-grid studio artboard filled with crisp 2px Selection Blue bounding boxes, square corner resize handles, inspector coordinates, and coral cursor badges.</p>
+  <div class="stage">
+    <div class="fl"># Frame / Hero_Desktop</div>
+    <div class="sb">
+      <i class="h tl"></i><i class="h tr"></i><i class="h bl"></i><i class="h br"></i>
+      <div class="ic"><div class="mu"><strong>Auto Layout</strong><span>Gap 16 · Pad 24</span></div><div class="mu"><strong>◇ Button/Primary</strong><span>Fill #0D99FF</span></div></div>
+      <div class="dp">1440 × 900</div>
+    </div>
+    <div class="ct cc">Maya</div><div class="ct cb">Leo</div>
+  </div>
+</section>
+<section class="spec">
+  <div class="label">Typography<br>Compact UI Sans<br>−0.02em Track<br><br>10px Tabular<br>Coordinates</div>
+  <div class="body">
+    <div class="tline"><div><div class="tok">display / 700</div><div class="m">−0.03em · studio sans</div></div><div class="ds" style="font-size:44px">Design Systems</div></div>
+    <div class="tline"><div><div class="tok">panel / 600</div><div class="m">−0.02em · Inspector White</div></div><div class="ds" style="font-size:26px;font-weight:600">Shared variables across every frame.</div></div>
+    <div class="tline"><div><div class="tok">body / 1.62</div><div class="m">400 · 1px #E5E5E5 lines</div></div><div><p class="bc">Floating white toolbars sit above a dot-grid canvas while 2px #0D99FF outlines and 6px square handles anchor live spatial editing.</p></div></div>
+    <div class="tline"><div><div class="tok">readout / mono</div><div class="m">tabular-nums · W × H</div></div><div><span class="cp"><b>W</b> 360 <b>H</b> 240 · <b>R</b> 8px</span></div></div>
+  </div>
+</section>
+<section class="palette">
+  <div class="swatch"><div class="chip" style="background:var(--artboard)"></div><div class="meta"><b>Artboard Grey</b>#F5F5F5 · Infinite canvas background with faint dot grid</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--inspector)"></div><div class="meta"><b>Inspector White</b>#FFFFFF · Floating toolbars and property panels</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--sel)"></div><div class="meta"><b>Selection Blue</b>#0D99FF · Active frame outlines, corner handles, and CTA</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--coral)"></div><div class="meta"><b>Cursor Coral</b>#FF7262 · Multiplayer cursor tag and accent badge</div></div>
+</section>
+<section class="components">
+  <div class="card"><div><h3>Canvas Controls</h3><p><a class="btn" href="#">Share Prototype</a> <a class="btn c" href="#">Live</a></p><p style="margin-top:10px"><a class="btn s" href="#">Zoom 100%</a></p></div><p class="meta">6px–8px crisp UI radii in Selection Blue and Cursor Coral over #E5E5E5 borders.</p></div>
+  <div class="card"><div><h3>Property Inspector</h3><div class="ig"><div class="ix"><span>X</span>128</div><div class="ix"><span>Y</span>96</div><div class="ix"><span>W</span>1440</div><div class="ix"><span>H</span>900</div></div><div class="fb"><span class="fs"><i></i>0D99FF</span><span>100%</span></div></div><p class="meta">Compact 11px tabular coordinate inputs lock X/Y/W/H and token fills.</p></div>
+  <div class="card"><div><h3>Layer Hierarchy</h3><div class="ll"><div class="lr sel"><span><span class="g">#</span>Hero_Artboard</span><span>◈</span></div><div class="lr ch"><span><span class="g">◇</span>Header_Nav</span><span>○</span></div><div class="lr ch"><span><span class="g">T</span>Display_Headline</span><span>○</span></div><div class="lr ch"><span><span class="g">□</span>Cursor_Overlay</span><span>🔒</span></div></div></div><p class="meta">Selection Blue highlight tracks active artboard frames and component instances.</p></div>
+</section>
+<section class="sig"><div class="plate"><i class="h tl"></i><i class="h tr"></i><i class="h bl"></i><i class="h br"></i><h2>Think, design, and build together in real time.</h2><p>Artboard Grey · Inspector White · Selection Blue · Cursor Coral</p></div></section>
+<footer><span>Style 105 — Figma Canvas Multiplayer</span><span>Compact UI Sans · Tabular Mono</span><span>4 tokens · 2px selection physics</span><span>Self-contained · no JS</span></footer>
+</body>
+</html>

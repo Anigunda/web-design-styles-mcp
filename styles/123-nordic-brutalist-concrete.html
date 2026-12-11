@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nordic Brutalist Concrete — Spec Sheet</title>
+<style>
+:root{
+  --concrete:#D8DADC; --formwork:#ECEEEF; --monolith:#111315; --glacial:#4BA3C7;
+  --disp:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box;border-radius:0}
+html{background:var(--concrete)}
+body{font-family:var(--sans);color:var(--monolith);background:linear-gradient(90deg,rgba(17,19,21,.06) 1px,transparent 1px) 0 0/120px 120px,linear-gradient(rgba(17,19,21,.06) 1px,transparent 1px) 0 0/120px 120px,var(--concrete);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+nav{display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr 1fr;align-items:center;padding:16px 28px;background:var(--formwork);border-bottom:2px solid var(--monolith)}
+nav b{font-family:var(--disp);font-size:18px;font-weight:800;letter-spacing:-.04em;text-transform:uppercase;display:inline-flex;align-items:center;gap:10px}
+nav b::before{content:"";width:10px;height:18px;background:var(--glacial);border:2px solid var(--monolith)}
+nav a{color:var(--monolith);text-decoration:none;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+nav a:hover{color:var(--glacial)}
+
+.hero{display:grid;grid-template-columns:repeat(12,1fr);border-bottom:2px solid var(--monolith);min-height:460px}
+.hero-copy{grid-column:1/8;padding:34px 28px;border-right:2px solid var(--monolith);display:flex;flex-direction:column;justify-content:space-between}
+.hero .kicker{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;display:inline-flex;align-items:center;gap:8px;padding:5px 10px;background:var(--formwork);border:2px solid var(--monolith);width:max-content}
+.hero .kicker i{width:8px;height:8px;background:var(--glacial)}
+.hero h1{font-family:var(--disp);font-weight:800;font-size:clamp(50px,7.6vw,104px);line-height:.88;letter-spacing:-.045em;text-transform:uppercase;margin:22px 0}
+.hero h1 span{display:block;color:var(--glacial)}
+.hero .sub{font-size:14px;line-height:1.68;max-width:36em;border-left:4px solid var(--glacial);padding-left:14px}
+
+.monolith-slab{grid-column:8/13;background:var(--formwork);padding:22px;display:flex;flex-direction:column;justify-content:space-between}
+.slab-elev{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding-bottom:10px;border-bottom:2px solid var(--monolith)}
+.slab-elev strong{font-family:var(--disp);font-size:32px;font-weight:800;letter-spacing:-.04em}
+.slab-block{position:relative;height:252px;margin:16px 0;border:2px solid var(--monolith);background:repeating-linear-gradient(90deg,transparent 0 44px,rgba(17,19,21,.12) 44px 46px),linear-gradient(180deg,var(--concrete) 0%,var(--formwork) 55%,var(--concrete) 100%);display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+.slab-cell{position:relative;border-right:2px solid var(--monolith);border-bottom:2px solid var(--monolith)}
+.slab-cell:nth-child(2n){border-right:0}
+.slab-cell:nth-child(n+3){border-bottom:0}
+.tie-hole{position:absolute;width:14px;height:14px;border-radius:50%;border:2px solid var(--monolith);background:radial-gradient(circle at 35% 35%,var(--monolith) 0 4px,var(--concrete) 5px)}
+.th-tl{top:12px;left:12px}
+.th-tr{top:12px;right:12px}
+.th-bl{bottom:12px;left:12px}
+.th-br{bottom:12px;right:12px}
+.glacial-slit{position:absolute;left:18%;right:18%;top:50%;height:20px;transform:translateY(-50%);background:var(--glacial);border:2px solid var(--monolith);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:10px;font-weight:700;color:var(--monolith);letter-spacing:.14em}
+.slab-foot{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding-top:10px;border-top:2px solid var(--monolith)}
+
+.spec{display:grid;grid-template-columns:repeat(12,1fr);border-bottom:2px solid var(--monolith)}
+.spec .label{grid-column:1/3;padding:24px;border-right:2px solid var(--monolith);background:var(--monolith);color:var(--formwork);font-family:var(--mono);font-size:10px;line-height:2;text-transform:uppercase;letter-spacing:.12em}
+.spec .body{grid-column:3/13;padding:18px 28px;background:var(--formwork)}
+.tline{display:grid;grid-template-columns:200px 1fr;align-items:center;padding:16px 0;border-bottom:2px solid var(--monolith)}
+.tline:last-child{border-bottom:0}
+.tok{font-family:var(--mono);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em}
+.m{font-size:11px;margin-top:4px;opacity:.7}
+.disp-sample{font-family:var(--disp);font-weight:800;letter-spacing:-.045em;text-transform:uppercase;line-height:.92}
+.bodycopy{font-size:14px;line-height:1.68;max-width:38em}
+.datum-badge{display:inline-flex;align-items:center;gap:10px;border:2px solid var(--monolith);background:var(--concrete);padding:7px 14px;font-family:var(--mono);font-size:11px;font-weight:700}
+.datum-badge i{width:10px;height:10px;background:var(--glacial);border:1.5px solid var(--monolith)}
+
+.palette{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:2px solid var(--monolith)}
+.swatch{min-height:184px;border-right:2px solid var(--monolith);display:flex;flex-direction:column;background:var(--formwork)}
+.swatch:last-child{border-right:0}
+.swatch .chip{flex:1;border-bottom:2px solid var(--monolith)}
+.swatch .meta{padding:14px 16px;font-family:var(--mono);font-size:10px;line-height:1.6}
+.swatch .meta b{display:block;font-family:var(--disp);font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:-.02em;margin-bottom:2px}
+
+.components{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:2px solid var(--monolith)}
+.card{border-right:2px solid var(--monolith);padding:24px;min-height:265px;background:var(--concrete)}
+.card:last-child{border-right:0}
+.card h3{font-family:var(--mono);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;margin-bottom:16px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:11px 20px;background:var(--monolith);color:var(--formwork);border:2px solid var(--monolith);font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;text-decoration:none}
+.btn.ice{background:var(--glacial);color:var(--monolith)}
+.meta{font-size:12px;line-height:1.65;margin-top:14px}
+
+.mix-grid{border:2px solid var(--monolith);background:var(--formwork)}
+.mix-row{display:grid;grid-template-columns:1fr auto;padding:9px 12px;border-bottom:2px solid var(--monolith);font-family:var(--mono);font-size:11px;font-variant-numeric:tabular-nums}
+.mix-row:last-child{border-bottom:0}
+.mix-row b{color:var(--monolith)}
+
+.elev-stack{border:2px solid var(--monolith);background:var(--formwork)}
+.elev-tier{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-bottom:2px solid var(--monolith);font-family:var(--mono);font-size:11px}
+.elev-tier:last-child{border-bottom:0}
+.elev-tier.datum{background:var(--glacial);font-weight:700}
+
+.sig{padding:56px 28px;border-bottom:2px solid var(--monolith);background:var(--monolith);color:var(--formwork);display:flex;justify-content:center}
+.plate{max-width:740px;width:100%;border:2px solid var(--formwork);padding:36px 42px;text-align:center;position:relative}
+.plate::before{content:"";position:absolute;top:0;left:0;right:0;height:6px;background:var(--glacial)}
+.plate h2{font-family:var(--disp);font-weight:800;font-size:clamp(34px,5.2vw,62px);letter-spacing:-.045em;text-transform:uppercase;line-height:.92}
+.plate h2 span{color:var(--glacial)}
+.plate p{margin-top:14px;font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--concrete)}
+
+footer{display:grid;grid-template-columns:repeat(4,1fr);font-family:var(--mono);font-size:11px;background:var(--formwork)}
+footer span{padding:14px 20px;border-right:2px solid var(--monolith)}
+footer span:last-child{border-right:0}
+</style>
+</head>
+<body>
+
+<nav><b>BETON//OSLO</b><a href="#">Elevations</a><a href="#">Formwork</a><a href="#">Structures</a><a href="#">Dossier</a></nav>
+
+<section class="hero">
+  <div class="hero-copy">
+    <div class="kicker"><i></i>Showcase · Style 123 — Nordic Brutalist Concrete</div>
+    <h1>Poured mass,<span>glacial sky.</span></h1>
+    <p class="sub">Scandinavian architectural concrete aesthetic pairing raw cool-grey poured slabs and monumental black grotesk type with a single crisp glacial-ice highlight.</p>
+  </div>
+  <div class="monolith-slab">
+    <div class="slab-elev"><span>SECT. NORTH WALL</span><strong>ELEV. +12.4M</strong></div>
+    <div class="slab-block">
+      <div class="slab-cell"><span class="tie-hole th-tl"></span><span class="tie-hole th-tr"></span><span class="tie-hole th-bl"></span></div>
+      <div class="slab-cell"><span class="tie-hole th-tl"></span><span class="tie-hole th-tr"></span><span class="tie-hole th-br"></span></div>
+      <div class="slab-cell"><span class="tie-hole th-tl"></span><span class="tie-hole th-bl"></span><span class="tie-hole th-br"></span></div>
+      <div class="slab-cell"><span class="tie-hole th-tr"></span><span class="tie-hole th-bl"></span><span class="tie-hole th-br"></span></div>
+      <div class="glacial-slit">DAYLIGHT CLERESTORY</div>
+    </div>
+    <div class="slab-foot"><span>BOARD-FORMED C45/55</span><span>60°N OSLO</span></div>
+  </div>
+</section>
+
+<section class="spec">
+  <div class="label">Typography<br>Grotesque 800<br>−0.045em<br><br>2px Seams<br>Tie-Hole Grid</div>
+  <div class="body">
+    <div class="tline"><div><div class="tok">display / monolith</div><div class="m">800 · −0.045em · stark</div></div><div class="disp-sample" style="font-size:50px">Fjord Pavilion</div></div>
+    <div class="tline"><div><div class="tok">elevation / glacial</div><div class="m">800 · architectural</div></div><div class="disp-sample" style="font-size:28px;color:var(--glacial)">Datum Level +12.40M</div></div>
+    <div class="tline"><div><div class="tok">body / 14px</div><div class="m">1.68 · zero drop shadow</div></div><div><p class="bodycopy">Zero border radius and zero soft shadows. Raw concrete formwork cells divide space with 2px black structural joints and solitary glacial-ice markers.</p></div></div>
+    <div class="tline"><div><div class="tok">marker / datum</div><div class="m">mono · tabular elevation</div></div><div><span class="datum-badge"><i></i>SLAB GRID · 120MM</span></div></div>
+  </div>
+</section>
+
+<section class="palette">
+  <div class="swatch"><div class="chip" style="background:var(--concrete)"></div><div class="meta"><b>Poured Concrete</b>#D8DADC · Raw architectural concrete canvas</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--formwork)"></div><div class="meta"><b>Formwork Light</b>#ECEEEF · Elevated panel surface and grid cells</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--monolith)"></div><div class="meta"><b>Monolith Black</b>#111315 · Heavy architectural display type and 2px seams</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--glacial)"></div><div class="meta"><b>Glacial Ice</b>#4BA3C7 · Single cool Nordic sky accent and status mark</div></div>
+</section>
+
+<section class="components">
+  <div class="card"><h3>Structural actions</h3><p><a class="btn" href="#">Open Blueprints</a></p><p style="margin-top:12px"><a class="btn ice" href="#">Check Elevation</a></p><p class="meta">Rectilinear 2px formwork frames with zero shadow and stark surface contrast.</p></div>
+  <div class="card"><h3>Concrete mix spec</h3><div class="mix-grid"><div class="mix-row"><span>Grade Class</span><b>C45/55</b></div><div class="mix-row"><span>Exposure</span><b>XF4 FROST</b></div><div class="mix-row"><span>Slump Target</span><b>140 MM</b></div><div class="mix-row"><span>Cure Cycle</span><b>28 DAYS</b></div></div></div>
+  <div class="card"><h3>Cantilever datum stack</h3><div class="elev-stack"><div class="elev-tier"><span>Roof Parapet</span><b>+16.8M</b></div><div class="elev-tier datum"><span>Clerestory Beam</span><b>+12.4M</b></div><div class="elev-tier"><span>Gallery Slab</span><b>+04.2M</b></div><div class="elev-tier"><span>Bedrock Plinth</span><b>±00.0M</b></div></div></div>
+</section>
+
+<section class="sig">
+  <div class="plate"><h2>Mass carved by <span>Nordic light.</span></h2><p>Style 123 · Poured Concrete · Monolith &amp; Glacial Ice</p></div>
+</section>
+
+<footer>
+  <span>Style 123 — Nordic Brutalist Concrete</span><span>Grotesque 800 · −.045em</span><span>4 tokens · 2px seams</span><span>Self-contained · no JS</span>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Game Boy DMG Olive LCD — Spec Sheet</title>
+<style>
+:root{
+  --l0:#9BBC0F; --l1:#8BAC0F; --l2:#306230; --l3:#0F380F;
+  --disp:"SF Mono",Menlo,Consolas,"Courier New",monospace;
+  --sans:"SF Mono",Menlo,Consolas,"Courier New",monospace;
+  --mono:"SF Mono",Menlo,Consolas,"Courier New",monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box;border-radius:0}
+html{background:var(--l0)}
+body{font-family:var(--mono);color:var(--l3);background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(48,98,48,.12) 3px 4px),repeating-linear-gradient(90deg,transparent 0 3px,rgba(48,98,48,.12) 3px 4px),var(--l0);overflow-x:hidden}
+
+nav{display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr 1fr;align-items:center;padding:14px 24px;border-bottom:4px solid var(--l3);background:var(--l1);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+nav b{font-size:15px;letter-spacing:.04em}
+nav b span{background:var(--l3);color:var(--l0);padding:2px 6px;margin-left:4px}
+nav a{color:var(--l3);text-decoration:none}
+nav a:hover{background:var(--l3);color:var(--l0);padding:3px 6px}
+
+.hero{display:grid;grid-template-columns:repeat(12,1fr);gap:18px;padding:30px 24px 36px;border-bottom:4px solid var(--l3);min-height:460px}
+.hero .kicker{grid-column:1/7;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;background:var(--l3);color:var(--l0);padding:5px 10px;width:max-content;height:max-content}
+.hero h1{grid-column:1/7;align-self:center;font-size:clamp(36px,5.4vw,68px);font-weight:700;line-height:.95;letter-spacing:-.04em;text-transform:uppercase;margin:12px 0}
+.hero h1 em{font-style:normal;background:var(--l2);color:var(--l0);padding:0 8px}
+.hero .sub{grid-column:1/7;align-self:end;font-size:13px;line-height:1.65;font-weight:700;max-width:34em}
+
+.dmg-shell{grid-column:7/13;grid-row:1/4;align-self:center;border:4px solid var(--l3);background:var(--l1);padding:14px;box-shadow:6px 6px 0 var(--l3);display:flex;flex-direction:column;gap:14px}
+.lcd-bezel{border:4px solid var(--l3);background:var(--l2);padding:12px}
+.bezel-top{display:flex;justify-content:space-between;align-items:center;color:var(--l0);font-size:9px;font-weight:700;letter-spacing:.08em;margin-bottom:8px}
+.batt-led{display:inline-flex;align-items:center;gap:5px}
+.batt-led i{width:8px;height:8px;background:var(--l0);border:2px solid var(--l3)}
+.lcd-screen{background:var(--l0);border:3px solid var(--l3);padding:12px;display:flex;flex-direction:column;gap:10px}
+.hud-bar{display:flex;justify-content:space-between;font-size:11px;font-weight:700;border-bottom:3px solid var(--l3);padding-bottom:6px}
+.stage-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end;background:var(--l1);border:2px solid var(--l3);padding:10px}
+.sprite-box{display:flex;flex-direction:column;gap:6px}
+.pixel-hero{width:44px;height:44px;background:var(--l3);box-shadow:8px 0 0 var(--l2),0 8px 0 var(--l2);position:relative}
+.pixel-hero::after{content:"";position:absolute;top:10px;left:10px;width:8px;height:8px;background:var(--l0);box-shadow:14px 0 0 var(--l0)}
+.stat-box{font-size:10px;font-weight:700}
+.hp-track{height:12px;border:2px solid var(--l3);background:var(--l0);margin-top:4px;padding:1px}
+.hp-track i{display:block;width:72%;height:100%;background:var(--l2)}
+
+.dmg-controls{display:flex;justify-content:space-between;align-items:center;padding:4px 8px}
+.dpad{position:relative;width:72px;height:72px}
+.dpad-h,.dpad-v{position:absolute;background:var(--l3);border:2px solid var(--l3)}
+.dpad-h{left:0;top:24px;width:72px;height:24px;box-shadow:3px 3px 0 var(--l2)}
+.dpad-v{left:24px;top:0;width:24px;height:72px;box-shadow:3px 3px 0 var(--l2)}
+.dpad-c{position:absolute;left:28px;top:28px;width:16px;height:16px;background:var(--l2)}
+.sys-btns{display:flex;gap:8px;align-self:flex-end}
+.sys-pill{background:var(--l2);color:var(--l0);border:2px solid var(--l3);padding:3px 7px;font-size:8px;font-weight:700;box-shadow:2px 2px 0 var(--l3)}
+.ab-btns{display:flex;gap:12px;align-items:center}
+.ab-key{width:34px;height:34px;background:var(--l2);color:var(--l0);border:3px solid var(--l3);display:grid;place-items:center;font-size:12px;font-weight:700;box-shadow:3px 3px 0 var(--l3)}
+
+.spec{display:grid;grid-template-columns:repeat(12,1fr);border-bottom:4px solid var(--l3)}
+.spec .label{grid-column:1/3;padding:22px;border-right:4px solid var(--l3);background:var(--l2);color:var(--l0);font-size:10px;font-weight:700;text-transform:uppercase;line-height:1.9}
+.spec .body{grid-column:3/13;padding:20px 24px;background:var(--l0)}
+.tline{display:grid;grid-template-columns:195px 1fr;align-items:center;padding:14px 0;border-bottom:3px solid var(--l3)}
+.tline:last-child{border-bottom:0}
+.tok{font-size:10px;text-transform:uppercase;font-weight:700;background:var(--l1);border:2px solid var(--l3);padding:3px 7px;width:max-content}
+.m{font-size:11px;font-weight:700;margin-top:5px}
+.disp-sample{font-size:40px;font-weight:700;text-transform:uppercase;letter-spacing:-.04em;line-height:1}
+.bodycopy{font-size:13px;line-height:1.65;font-weight:700;max-width:38em}
+.px-badge{display:inline-block;border:3px solid var(--l3);background:var(--l1);padding:6px 12px;font-size:11px;font-weight:700;box-shadow:3px 3px 0 var(--l3)}
+
+.palette{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:4px solid var(--l3)}
+.swatch{min-height:175px;border-right:4px solid var(--l3);display:flex;flex-direction:column;background:var(--l1)}
+.swatch:last-child{border-right:0}
+.swatch .chip{flex:1;border-bottom:4px solid var(--l3)}
+.swatch .meta{padding:13px 15px;font-size:10px;font-weight:700;line-height:1.6}
+.swatch .meta b{display:block;font-size:13px;text-transform:uppercase;margin-bottom:2px}
+
+.components{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:4px solid var(--l3)}
+.card{border-right:4px solid var(--l3);padding:22px 24px;min-height:250px;background:var(--l0)}
+.card:last-child{border-right:0}
+.card h3{font-size:10px;text-transform:uppercase;letter-spacing:.1em;background:var(--l3);color:var(--l0);padding:4px 8px;width:max-content;margin-bottom:16px}
+.btn{display:inline-block;padding:10px 18px;border:3px solid var(--l3);background:var(--l2);color:var(--l0);font-size:12px;font-weight:700;text-transform:uppercase;text-decoration:none;box-shadow:4px 4px 0 var(--l3)}
+.btn.alt{background:var(--l1);color:var(--l3)}
+.meta{font-size:12px;line-height:1.6;font-weight:700;margin-top:14px}
+
+.party-box{border:3px solid var(--l3);background:var(--l1);padding:10px 12px;box-shadow:4px 4px 0 var(--l3)}
+.party-row{padding:7px 0;border-bottom:2px solid var(--l3);font-size:11px;font-weight:700}
+.party-row:last-child{border-bottom:0}
+.seg-bar{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;margin-top:5px;height:10px}
+.seg-bar i{background:var(--l3)}
+.seg-bar i.mid{background:var(--l2)}
+.seg-bar i.off{background:var(--l0);border:1px solid var(--l3)}
+
+.rom-table{border:3px solid var(--l3);background:var(--l1)}
+.rom-table div{display:flex;justify-content:space-between;padding:8px 10px;border-bottom:2px solid var(--l3);font-size:11px;font-weight:700}
+.rom-table div:last-child{border-bottom:0}
+
+.sig{border-bottom:4px solid var(--l3);padding:52px 24px;display:flex;justify-content:center;background:var(--l2)}
+.plate{max-width:700px;width:100%;background:var(--l0);border:4px solid var(--l3);padding:32px 38px;text-align:center;box-shadow:8px 8px 0 var(--l3)}
+.plate h2{font-size:clamp(28px,4.4vw,48px);font-weight:700;text-transform:uppercase;letter-spacing:-.03em;line-height:1}
+.plate p{margin-top:12px;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;background:var(--l3);color:var(--l0);display:inline-block;padding:4px 10px}
+
+footer{display:grid;grid-template-columns:repeat(4,1fr);font-size:10px;font-weight:700;text-transform:uppercase;background:var(--l1)}
+footer span{padding:14px 20px;border-right:4px solid var(--l3)}
+footer span:last-child{border-right:0}
+@media(max-width:900px){nav,.hero,.spec,.palette,.components,footer{grid-template-columns:1fr}.hero>*,.spec>*{grid-column:1/-1;grid-row:auto}.spec .label,.swatch,.card,footer span{border-right:0;border-bottom:4px solid var(--l3)}}
+</style>
+</head>
+<body>
+
+<nav><b>DMG-01<span>1989</span></b><a href="#">Cartridge</a><a href="#">Sprites</a><a href="#">Sound</a><a href="#">Manual</a></nav>
+
+<section class="hero">
+  <div class="kicker">Showcase · Style 133 — Game Boy DMG Olive LCD</div>
+  <h1>Four olive<br>shades, <em>zero</em><br>compromise.</h1>
+  <p class="sub">Authentic 1989 DMG-01 dot-matrix LCD screen built strictly from four olive-pea green shades, faint pixel grid lines, and stepped 4px borders.</p>
+  <div class="dmg-shell">
+    <div class="lcd-bezel">
+      <div class="bezel-top"><span class="batt-led"><i></i>BATTERY</span><span>DOT MATRIX WITH STEREO SOUND</span></div>
+      <div class="lcd-screen">
+        <div class="hud-bar"><span>STAGE 1-4</span><span>SCORE 08420</span></div>
+        <div class="stage-grid">
+          <div class="sprite-box"><div class="pixel-hero"></div><span>PLAYER 01</span></div>
+          <div class="stat-box"><div>HP 24 / 32</div><div class="hp-track"><i></i></div><div style="margin-top:8px">TIME 198 · x3</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="dmg-controls">
+      <div class="dpad"><div class="dpad-h"></div><div class="dpad-v"></div><div class="dpad-c"></div></div>
+      <div class="sys-btns"><div class="sys-pill">SELECT</div><div class="sys-pill">START</div></div>
+      <div class="ab-btns"><div class="ab-key">B</div><div class="ab-key">A</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="spec">
+  <div class="label">Typography<br>100% Monospace<br>0px Radius<br><br>4 Shades Only<br>160 × 144 px</div>
+  <div class="body">
+    <div class="tline"><div><div class="tok">display / pixel</div><div class="m">700 · uppercase · 0px</div></div><div class="disp-sample">PRESS START</div></div>
+    <div class="tline"><div><div class="tok">heading / 24px</div><div class="m">block shadow · stepped</div></div><div class="disp-sample" style="font-size:24px">WORLD 01 · CHIPTUNE BUS</div></div>
+    <div class="tline"><div><div class="tok">body / 13px</div><div class="m">bold mono · strict 4-tone</div></div><div><p class="bodycopy">No anti-aliased blurs, no rounded corners, and zero colors outside the four DMG olive registers. Contrast lives inside crisp 3px–4px solid borders.</p></div></div>
+    <div class="tline"><div><div class="tok">badge / sram</div><div class="m">hard 3px offset shadow</div></div><div><span class="px-badge">4.19 MHz · 8-BIT CPU</span></div></div>
+  </div>
+</section>
+
+<section class="palette">
+  <div class="swatch"><div class="chip" style="background:var(--l0)"></div><div class="meta"><b>LCD Lightest</b>#9BBC0F · screen canvas</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--l1)"></div><div class="meta"><b>LCD Mid Light</b>#8BAC0F · pixel grid fill</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--l2)"></div><div class="meta"><b>LCD Mid Dark</b>#306230 · bevels &amp; shadows</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--l3)"></div><div class="meta"><b>LCD Darkest</b>#0F380F · ink &amp; 3px borders</div></div>
+</section>
+
+<section class="components">
+  <div class="card">
+    <h3>Cartridge triggers</h3>
+    <p><a class="btn" href="#">START GAME</a></p>
+    <p style="margin-top:12px"><a class="btn alt" href="#">CONTINUE SRAM</a></p>
+    <p class="meta">Chunky 3px borders with 4px stepped hard drop shadows.</p>
+  </div>
+  <div class="card">
+    <h3>Pixel HP &amp; EXP bars</h3>
+    <div class="party-box">
+      <div class="party-row"><span>HP · 24/32</span><div class="seg-bar"><i></i><i></i><i></i><i></i><i></i><i class="mid"></i><i class="off"></i><i class="off"></i></div></div>
+      <div class="party-row"><span>MP · 12/16</span><div class="seg-bar"><i></i><i></i><i></i><i></i><i class="mid"></i><i class="mid"></i><i class="off"></i><i class="off"></i></div></div>
+    </div>
+    <p class="meta">Stepped 8-block meters quantized strictly to the 4 olive registers.</p>
+  </div>
+  <div class="card">
+    <h3>APU sound channels</h3>
+    <div class="rom-table">
+      <div><span>CH1 · PULSE SWEEP</span><span>ON</span></div>
+      <div><span>CH2 · SQUARE DUTY</span><span>50%</span></div>
+      <div><span>CH3 · WAVE RAM</span><span>4-BIT</span></div>
+    </div>
+    <p class="meta">Four hardware voices rendered with sharp 2px table dividers.</p>
+  </div>
+</section>
+
+<section class="sig">
+  <div class="plate"><h2>160 × 144 pixels of pure olive joy.</h2><p>Style 133 · DMG-01 Dot Matrix · 1989</p></div>
+</section>
+
+<footer>
+  <span>Style 133 — Game Boy DMG Olive LCD</span><span>100% Monospace · 0px</span><span>4 olive tokens strictly</span><span>Self-contained · no JS</span>
+</footer>
+
+</body>
+</html>

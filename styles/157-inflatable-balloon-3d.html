@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inflatable Balloon 3D — Spec Sheet</title>
+<style>
+:root{
+  --studio:#F2F6FF;
+  --bubblegum:#FF5CA8;
+  --sky:#3BB4FF;
+  --navy:#1B1E38;
+  --sans:"Avenir Next","Nunito","Arial Black","Helvetica Neue",Arial,sans-serif;
+  --disp:var(--sans);
+  --mono:"SF Mono",Menlo,Consolas,"Courier New",monospace;
+  --pillow-white:0 22px 44px rgba(27,30,56,.1),inset 0 -14px 24px rgba(176,198,240,.35),inset 0 12px 18px rgba(255,255,255,.98);
+  --balloon-pink:0 22px 38px rgba(255,92,168,.36),inset 0 -14px 22px rgba(255,222,240,.58),inset 10px 14px 22px rgba(255,255,255,.55);
+  --balloon-sky:0 22px 38px rgba(59,180,255,.36),inset 0 -14px 22px rgba(214,242,255,.58),inset 10px 14px 22px rgba(255,255,255,.58);
+  --navy-soft:rgba(27,30,56,.68);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--studio)}
+body{
+  font-family:var(--sans);
+  color:var(--navy);
+  background:
+    radial-gradient(circle at 18% 12%,rgba(59,180,255,.16),transparent 38%),
+    radial-gradient(circle at 86% 18%,rgba(255,92,168,.16),transparent 38%),
+    var(--studio);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  padding-bottom:32px;
+}
+
+.pillow{
+  background:radial-gradient(circle at 28% 20%,rgba(255,255,255,1),rgba(246,249,255,.95));
+  border-radius:40px;
+  box-shadow:var(--pillow-white);
+}
+
+nav{
+  display:grid;
+  grid-template-columns:1.8fr 1fr 1fr 1fr 1fr;
+  align-items:center;
+  margin:18px 28px 12px;
+  padding:15px 26px;
+  border-radius:999px;
+  background:rgba(255,255,255,.94);
+  box-shadow:var(--pillow-white);
+  font-size:12px;
+  font-weight:800;
+}
+nav b{
+  font-family:var(--disp);
+  font-size:16px;
+  font-weight:900;
+  letter-spacing:-.02em;
+  color:var(--bubblegum);
+}
+nav a{
+  color:var(--navy-soft);
+  text-decoration:none;
+  transition:color .18s ease;
+}
+nav a:hover{color:var(--sky)}
+
+.hero{
+  padding:20px 28px 30px;
+  display:grid;
+  grid-template-columns:repeat(12,1fr);
+  gap:26px;
+  align-items:center;
+}
+.hero-left{grid-column:1/7}
+.kicker{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:9px 18px;
+  border-radius:999px;
+  background:rgba(255,255,255,.96);
+  box-shadow:var(--pillow-white);
+  font-family:var(--mono);
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--sky);
+}
+.kicker i{
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.95),var(--bubblegum) 60%);
+  box-shadow:0 4px 10px rgba(255,92,168,.4);
+}
+.hero h1{
+  font-family:var(--disp);
+  font-weight:900;
+  font-size:clamp(42px,6.3vw,86px);
+  line-height:.94;
+  letter-spacing:-.035em;
+  margin:18px 0 16px;
+}
+.hero h1 span{color:var(--bubblegum)}
+.hero h1 em{font-style:normal;color:var(--sky)}
+.hero .sub{
+  font-size:15px;
+  font-weight:600;
+  line-height:1.72;
+  color:var(--navy-soft);
+  max-width:34em;
+}
+
+.balloon-stage{
+  grid-column:7/13;
+  min-height:340px;
+  padding:30px;
+  border-radius:42px;
+  background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.98),rgba(234,242,255,.94));
+  box-shadow:var(--pillow-white);
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:18px;
+}
+.foil-row{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:22px;
+}
+.foil-capsule{
+  width:148px;
+  height:148px;
+  border-radius:999px;
+  background:radial-gradient(circle at 30% 24%,rgba(255,255,255,.88),rgba(255,92,168,.84) 30%,var(--bubblegum) 76%);
+  box-shadow:var(--balloon-pink);
+  transform:rotate(-3deg);
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  color:rgba(255,255,255,.98);
+  font-weight:900;
+}
+.foil-capsule::before{
+  content:"";
+  position:absolute;
+  top:14px;
+  left:24px;
+  width:56px;
+  height:22px;
+  border-radius:999px;
+  background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(255,255,255,.08));
+  transform:rotate(-24deg);
+}
+.foil-capsule span{font-size:32px;line-height:1}
+.foil-capsule small{font-family:var(--mono);font-size:10px;letter-spacing:.1em;margin-top:4px}
+
+.vinyl-pillow{
+  width:154px;
+  height:124px;
+  border-radius:44px;
+  background:radial-gradient(circle at 28% 22%,rgba(255,255,255,.9),rgba(59,180,255,.85) 30%,var(--sky) 76%);
+  box-shadow:var(--balloon-sky);
+  transform:rotate(3deg);
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  color:rgba(255,255,255,.98);
+  font-weight:900;
+}
+.vinyl-pillow::before{
+  content:"";
+  position:absolute;
+  top:12px;
+  left:20px;
+  width:68px;
+  height:18px;
+  border-radius:999px;
+  background:linear-gradient(180deg,rgba(255,255,255,.94),rgba(255,255,255,.1));
+  transform:rotate(-10deg);
+}
+.vinyl-pillow span{font-size:24px;line-height:1}
+.vinyl-pillow small{font-family:var(--mono);font-size:10px;letter-spacing:.08em;margin-top:5px}
+
+.psi-float{
+  padding:11px 22px;
+  border-radius:999px;
+  background:radial-gradient(circle at 25% 25%,rgba(255,255,255,1),rgba(240,245,255,.96));
+  box-shadow:var(--pillow-white);
+  transform:rotate(-2deg);
+  font-family:var(--mono);
+  font-size:11px;
+  font-weight:700;
+  color:var(--navy);
+}
+
+.spec{
+  margin:14px 28px;
+  display:grid;
+  grid-template-columns:repeat(12,1fr);
+  overflow:hidden;
+}
+.spec .label{
+  grid-column:1/3;
+  padding:28px 24px;
+  font-family:var(--mono);
+  font-size:10px;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.1em;
+  color:var(--bubblegum);
+  line-height:2.1;
+}
+.spec .body{
+  grid-column:3/13;
+  padding:20px 28px;
+}
+.tline{
+  display:grid;
+  grid-template-columns:195px 1fr;
+  align-items:center;
+  gap:18px;
+  padding:16px 0;
+  border-bottom:2px solid rgba(59,180,255,.1);
+}
+.tline:last-child{border-bottom:0}
+.tok{
+  font-family:var(--mono);
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  color:var(--sky);
+  font-weight:700;
+}
+.m{
+  font-size:11px;
+  color:var(--navy-soft);
+  margin-top:4px;
+}
+.plump-disp{
+  font-family:var(--disp);
+  font-weight:900;
+  letter-spacing:-.035em;
+  line-height:1;
+}
+.bodycopy{
+  font-size:14px;
+  font-weight:600;
+  line-height:1.75;
+  color:var(--navy-soft);
+  max-width:38em;
+}
+.air-badge{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:11px 22px;
+  border-radius:999px;
+  background:radial-gradient(circle at 26% 20%,rgba(255,255,255,.8),var(--sky) 55%);
+  color:rgba(255,255,255,.98);
+  box-shadow:var(--balloon-sky);
+  font-size:12px;
+  font-weight:900;
+}
+.air-badge::before{
+  content:"";
+  position:absolute;
+  top:4px;
+  left:18px;
+  right:18px;
+  height:7px;
+  border-radius:999px;
+  background:linear-gradient(180deg,rgba(255,255,255,.85),transparent);
+}
+
+.palette{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:18px;
+  padding:22px 28px;
+}
+.swatch{
+  border-radius:36px;
+  padding:14px;
+  display:flex;
+  flex-direction:column;
+  min-height:190px;
+}
+.swatch .chip{
+  flex:1;
+  border-radius:26px;
+  box-shadow:inset 0 10px 16px rgba(255,255,255,.65),inset 0 -10px 16px rgba(27,30,56,.14);
+}
+.swatch .meta{
+  padding:13px 6px 4px;
+  font-family:var(--mono);
+  font-size:10px;
+  line-height:1.5;
+  color:var(--navy-soft);
+}
+.swatch .meta b{
+  display:block;
+  font-family:var(--sans);
+  font-size:14px;
+  font-weight:800;
+  color:var(--navy);
+  margin-bottom:2px;
+}
+
+.components{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+  padding:8px 28px 26px;
+}
+.card{
+  border-radius:38px;
+  padding:26px;
+  min-height:256px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+.card h3{
+  font-family:var(--mono);
+  font-size:10px;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.1em;
+  color:var(--sky);
+  margin-bottom:16px;
+}
+.btn-row{display:flex;flex-wrap:wrap;gap:12px}
+.btn{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:14px 24px;
+  border-radius:999px;
+  background:radial-gradient(circle at 26% 20%,rgba(255,255,255,.78),var(--bubblegum) 54%);
+  color:rgba(255,255,255,.98);
+  box-shadow:var(--balloon-pink);
+  font-size:13px;
+  font-weight:900;
+  text-decoration:none;
+}
+.btn::before{
+  content:"";
+  position:absolute;
+  top:5px;
+  left:18px;
+  right:18px;
+  height:7px;
+  border-radius:999px;
+  background:linear-gradient(180deg,rgba(255,255,255,.88),transparent);
+}
+.btn.sky{
+  background:radial-gradient(circle at 26% 20%,rgba(255,255,255,.8),var(--sky) 54%);
+  box-shadow:var(--balloon-sky);
+}
+
+.valve-toggle{
+  width:100px;
+  height:50px;
+  border-radius:999px;
+  background:radial-gradient(circle at 25% 22%,rgba(255,255,255,.6),var(--sky) 58%);
+  box-shadow:var(--balloon-sky);
+  padding:6px;
+  display:flex;
+  justify-content:flex-end;
+  align-items:center;
+  position:relative;
+}
+.valve-toggle::before{
+  content:"";
+  position:absolute;
+  top:5px;
+  left:16px;
+  width:42px;
+  height:8px;
+  border-radius:999px;
+  background:linear-gradient(180deg,rgba(255,255,255,.86),transparent);
+}
+.valve-knob{
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  background:radial-gradient(circle at 30% 25%,rgba(255,255,255,1),rgba(232,244,255,.95));
+  box-shadow:0 6px 14px rgba(27,30,56,.22),inset 0 -5px 8px rgba(59,180,255,.25);
+}
+
+.float-cluster{
+  display:flex;
+  gap:12px;
+  align-items:center;
+}
+.float-pill{
+  padding:12px 18px;
+  border-radius:999px;
+  background:radial-gradient(circle at 28% 22%,rgba(255,255,255,.78),var(--bubblegum) 56%);
+  color:rgba(255,255,255,.98);
+  box-shadow:var(--balloon-pink);
+  transform:rotate(-2deg);
+  font-family:var(--mono);
+  font-size:11px;
+  font-weight:700;
+}
+.float-pill.alt{
+  background:radial-gradient(circle at 28% 22%,rgba(255,255,255,.82),var(--sky) 56%);
+  box-shadow:var(--balloon-sky);
+  transform:rotate(3deg);
+}
+
+.meta{
+  font-size:12px;
+  font-weight:600;
+  line-height:1.68;
+  color:var(--navy-soft);
+  margin-top:14px;
+}
+
+.sig{padding:14px 28px 26px}
+.plate{
+  border-radius:42px;
+  padding:42px 32px;
+  text-align:center;
+}
+.plate h2{
+  font-family:var(--disp);
+  font-weight:900;
+  font-size:clamp(32px,4.8vw,58px);
+  letter-spacing:-.035em;
+  line-height:1.02;
+}
+.plate p{
+  margin-top:12px;
+  font-family:var(--mono);
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--bubblegum);
+}
+
+footer{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  margin:0 28px;
+  border-radius:30px;
+  background:rgba(255,255,255,.94);
+  box-shadow:var(--pillow-white);
+  font-family:var(--mono);
+  font-size:10px;
+  color:var(--navy-soft);
+}
+footer span{padding:15px 18px}
+
+@media (max-width:960px){
+  .hero,.spec,.palette,.components,footer{grid-template-columns:1fr}
+  .hero-left,.balloon-stage,.spec .label,.spec .body{grid-column:1/-1}
+  .foil-row{flex-direction:column}
+  .tline{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <b>VINYL // 157</b>
+  <a href="#">Mylar</a>
+  <a href="#">Pillows</a>
+  <a href="#">Floats</a>
+  <a href="#">Studio</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="kicker"><i></i>Style 157 — Inflatable Balloon 3D</div>
+    <h1>Hyper-inflated <span>vinyl</span> &amp; buoyant <em>foil</em>.</h1>
+    <p class="sub">Plump 3D mylar capsules and sky-blue vinyl pillows over Airy Studio daylight, illuminated by curved white shine crescents and soft studio floor bounce rims.</p>
+  </div>
+  <div class="balloon-stage">
+    <div class="foil-row">
+      <div class="foil-capsule"><span>157</span><small>MYLAR 3D</small></div>
+      <div class="vinyl-pillow"><span>AIR</span><small>14.2 PSI</small></div>
+    </div>
+    <div class="psi-float">PRESSURE · +3DEG BUOYANCY · BOUNCE RIM</div>
+  </div>
+</section>
+
+<section class="spec pillow">
+  <div class="label">Typography<br>Plump Display 900<br>+ PSI Mono<br><br>40px–999px<br>Shine Crescents</div>
+  <div class="body">
+    <div class="tline">
+      <div><div class="tok">display / plump</div><div class="m">900 · heavy rounded rhythm</div></div>
+      <div class="plump-disp" style="font-size:44px">Buoyant Volume</div>
+    </div>
+    <div class="tline">
+      <div><div class="tok">pressure / mono</div><div class="m">tabular · psi &amp; volume</div></div>
+      <div style="font-family:var(--mono);font-size:21px;color:var(--bubblegum);font-weight:700">14.2 PSI · 999PX RADIUS · VINYL</div>
+    </div>
+    <div class="tline">
+      <div><div class="tok">shading / studio</div><div class="m">radial light · bounce rim</div></div>
+      <div><p class="bodycopy">Every balloon form uses 40px–999px pillow radii shaded with volumetric radial gradients, crisp white top crescents, and bottom floor-bounce highlights.</p></div>
+    </div>
+    <div class="tline">
+      <div><div class="tok">badge / inflated</div><div class="m">tilted float · soft drop</div></div>
+      <div><span class="air-badge">Helium Grade · Sealed</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="palette">
+  <div class="swatch pillow"><div class="chip" style="background:var(--studio)"></div><div class="meta"><b>Airy Studio</b>#F2F6FF · Bright gallery daylight studio ground</div></div>
+  <div class="swatch pillow"><div class="chip" style="background:var(--bubblegum)"></div><div class="meta"><b>Bubblegum Foil</b>#FF5CA8 · Inflated glossy pink balloon capsule</div></div>
+  <div class="swatch pillow"><div class="chip" style="background:var(--sky)"></div><div class="meta"><b>Sky Vinyl</b>#3BB4FF · Buoyant sky-blue pillow block and CTA</div></div>
+  <div class="swatch pillow"><div class="chip" style="background:var(--navy)"></div><div class="meta"><b>Deep Navy</b>#1B1E38 · Crisp high-contrast sans typography</div></div>
+</section>
+
+<section class="components">
+  <div class="card pillow">
+    <div>
+      <h3>Inflated capsule CTAs</h3>
+      <div class="btn-row">
+        <a class="btn" href="#">Inflate Drop</a>
+        <a class="btn sky" href="#">Float Mode</a>
+      </div>
+    </div>
+    <p class="meta">999px foil pills carrying bright upper-left white shine crescents and studio floor bounce rims.</p>
+  </div>
+  <div class="card pillow">
+    <div>
+      <h3>Buoyant air-valve switch</h3>
+      <div class="valve-toggle"><div class="valve-knob"></div></div>
+    </div>
+    <p class="meta">Plump Sky Vinyl pillow cylinder guiding a glossy white studio sphere.</p>
+  </div>
+  <div class="card pillow">
+    <div>
+      <h3>Tilted float badges</h3>
+      <div class="float-cluster">
+        <div class="float-pill">14.2 PSI</div>
+        <div class="float-pill alt">100% AIR</div>
+      </div>
+    </div>
+    <p class="meta">Playful -2deg to +3deg capsule tags floating above diffused daylight shadows.</p>
+  </div>
+</section>
+
+<section class="sig">
+  <div class="plate pillow">
+    <h2>Weightless volume in studio daylight.</h2>
+    <p>airy studio · bubblegum foil · sky vinyl · deep navy</p>
+  </div>
+</section>
+
+<footer>
+  <span>Style 157 — Inflatable Balloon 3D</span>
+  <span>Plump display 900 · PSI mono</span>
+  <span>4 tokens · bounce &amp; crescent shine</span>
+  <span>Self-contained · no JS</span>
+</footer>
+
+</body>
+</html>

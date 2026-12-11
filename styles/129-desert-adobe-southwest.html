@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Desert Adobe Southwest — Spec Sheet</title>
+<style>
+:root{
+  --sand:#F2E6D4; --rust:#B84A27; --turquoise:#2CA6A4; --umber:#3B281E;
+  --disp:Rockwell,"American Typewriter",Georgia,serif;
+  --sans:"Avenir Next","Trebuchet MS",Helvetica,Arial,sans-serif;
+  --mono:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--sand)}
+body{font-family:var(--sans);color:var(--umber);background:linear-gradient(180deg,rgba(184,74,39,.05) 0,transparent 240px),var(--sand);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+nav{display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr 1fr;align-items:center;padding:15px 28px;border-bottom:2px solid var(--umber);background:var(--sand)}
+nav b{font-family:var(--disp);font-size:20px;font-weight:700;letter-spacing:.03em;display:inline-flex;align-items:center;gap:10px}
+nav b::before{content:"";width:12px;height:12px;background:var(--turquoise);border:2px solid var(--umber);transform:rotate(45deg)}
+nav b span{color:var(--rust)}
+nav a{color:var(--umber);text-decoration:none;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+nav a:hover{color:var(--rust)}
+
+.hero{display:grid;grid-template-columns:repeat(12,1fr);gap:22px;padding:36px 28px 40px;border-bottom:2px solid var(--umber);min-height:465px;align-items:center}
+.hero .kicker{grid-column:1/8;align-self:start;padding:6px 14px;background:var(--turquoise);color:#FFF;border:2px solid var(--umber);box-shadow:3px 3px 0 var(--umber);font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;width:max-content}
+.hero h1{grid-column:1/8;font-family:var(--disp);font-weight:700;font-size:clamp(46px,6.8vw,90px);line-height:.94;letter-spacing:-.01em;margin:14px 0}
+.hero h1 em{font-style:normal;color:var(--rust)}
+.hero .sub{grid-column:1/7;align-self:end;font-size:15px;line-height:1.7;border-left:4px solid var(--rust);padding-left:14px;max-width:35em}
+
+.mesa-frame{grid-column:8/13;grid-row:1/4;border:2px solid var(--umber);box-shadow:5px 5px 0 var(--umber);background:var(--sand);padding:20px;display:flex;flex-direction:column;gap:14px}
+.mesa-top{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;border-bottom:2px solid var(--umber);padding-bottom:8px}
+.pueblo-sky{height:242px;border:2px solid var(--umber);background:linear-gradient(180deg,#F6ECDC 0,#EED8BA 100%);position:relative;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;padding:0 16px}
+.desert-sun{position:absolute;top:24px;right:32px;width:64px;height:64px;border-radius:50%;background:var(--rust);border:2px solid var(--umber);box-shadow:3px 3px 0 var(--umber)}
+.turq-inlay{position:absolute;top:26px;left:26px;width:36px;height:36px;background:var(--turquoise);border:2px solid var(--umber);transform:rotate(45deg);box-shadow:2px 2px 0 var(--umber);display:grid;place-items:center}
+.turq-inlay i{width:12px;height:12px;border:2px solid var(--umber);background:var(--sand)}
+.mesa-blocks{width:100%;display:grid;grid-template-columns:1fr 1.25fr .9fr;align-items:end;gap:0}
+.pueblo{border:2px solid var(--umber);border-bottom:0;position:relative}
+.p1{height:82px;background:var(--umber)}
+.p2{height:132px;background:var(--rust);display:grid;place-items:center}
+.p3{height:102px;background:#9A3B1E}
+.kiva-win{width:26px;height:38px;background:var(--sand);border:2px solid var(--umber);box-shadow:inset 0 6px 0 var(--umber)}
+.mesa-foot{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border-top:2px solid var(--umber);padding-top:8px}
+
+.spec{display:grid;grid-template-columns:repeat(12,1fr);border-bottom:2px solid var(--umber)}
+.spec .label{grid-column:1/3;padding:24px;border-right:2px solid var(--umber);background:var(--rust);color:var(--sand);font-family:var(--mono);font-size:10px;font-weight:700;line-height:2;letter-spacing:.12em;text-transform:uppercase}
+.spec .body{grid-column:3/13;padding:18px 28px}
+.tline{display:grid;grid-template-columns:195px 1fr;align-items:center;padding:15px 0;border-bottom:1.5px dashed rgba(59,40,30,.4)}
+.tline:last-child{border-bottom:0}
+.tok{font-family:var(--mono);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--rust)}
+.m{font-size:11px;margin-top:4px;opacity:.8}
+.disp-sample{font-family:var(--disp);font-weight:700;line-height:.98}
+.bodycopy{font-size:14px;line-height:1.7;max-width:39em}
+.inlay-pill{display:inline-flex;align-items:center;gap:10px;padding:7px 14px;border:2px solid var(--umber);background:var(--sand);box-shadow:3px 3px 0 var(--umber);font-family:var(--mono);font-size:11px;font-weight:700}
+.inlay-pill i{width:10px;height:10px;background:var(--turquoise);border:1.5px solid var(--umber);transform:rotate(45deg)}
+
+.palette{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:2px solid var(--umber)}
+.swatch{min-height:184px;border-right:2px solid var(--umber);display:flex;flex-direction:column}
+.swatch:last-child{border-right:0}
+.swatch .chip{flex:1;border-bottom:2px solid var(--umber)}
+.swatch .meta{padding:14px 16px;font-family:var(--mono);font-size:10px;line-height:1.6}
+.swatch .meta b{display:block;font-family:var(--disp);font-size:15px;margin-bottom:2px}
+
+.components{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:2px solid var(--umber)}
+.card{border-right:2px solid var(--umber);padding:24px;min-height:265px}
+.card:last-child{border-right:0}
+.card h3{font-family:var(--mono);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--rust);margin-bottom:16px}
+.btn{display:inline-block;padding:10px 20px;background:var(--rust);color:var(--sand);border:2px solid var(--umber);box-shadow:4px 4px 0 var(--umber);font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;text-decoration:none}
+.btn.turq{background:var(--turquoise);color:#FFF}
+.meta{font-size:12px;line-height:1.65;margin-top:14px;opacity:.88}
+
+.elev-log{border:2px solid var(--umber);box-shadow:4px 4px 0 var(--umber);background:#FAF2E4}
+.elev-row{display:flex;justify-content:space-between;padding:9px 12px;border-bottom:2px solid var(--umber);font-family:var(--mono);font-size:11px}
+.elev-row:last-child{border-bottom:0}
+.elev-row b{color:var(--rust)}
+
+.cabochon-panel{border:2px solid var(--umber);box-shadow:4px 4px 0 var(--umber);padding:14px;background:#FAF2E4}
+.fret-band{height:16px;margin-bottom:16px;border:2px solid var(--umber);background:repeating-linear-gradient(90deg,var(--rust) 0 16px,var(--sand) 16px 24px,var(--umber) 24px 40px)}
+.stone-row{display:flex;justify-content:space-around;padding:6px 0}
+.cab{width:38px;height:38px;background:var(--turquoise);border:2px solid var(--umber);transform:rotate(45deg);box-shadow:3px 3px 0 var(--umber);display:grid;place-items:center}
+.cab i{width:12px;height:12px;background:var(--sand);border:1.5px solid var(--umber)}
+
+.sig{padding:54px 28px;border-bottom:2px solid var(--umber);display:flex;justify-content:center;background:var(--umber);color:var(--sand)}
+.plate{max-width:720px;width:100%;border:2px solid var(--sand);box-shadow:8px 8px 0 var(--rust);padding:36px 42px;text-align:center}
+.plate h2{font-family:var(--disp);font-weight:700;font-size:clamp(32px,4.8vw,56px);line-height:1.02}
+.plate h2 span{color:var(--turquoise)}
+.plate p{margin-top:12px;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--sand)}
+
+footer{display:grid;grid-template-columns:repeat(4,1fr);font-family:var(--mono);font-size:11px}
+footer span{padding:14px 20px;border-right:2px solid var(--umber)}
+footer span:last-child{border-right:0}
+</style>
+</head>
+<body>
+
+<nav><b>TAOS<span>//MESA</span></b><a href="#">Pueblo</a><a href="#">Canyon</a><a href="#">Ceramics</a><a href="#">Trail</a></nav>
+
+<section class="hero">
+  <div class="kicker">Showcase · Style 129 — Desert Adobe Southwest</div>
+  <h1>Sun-baked sand,<br>canyon <em>rust.</em></h1>
+  <p class="sub">Santa Fe desert modernism blending sun-bleached adobe sand with canyon rust, silver-and-turquoise inlay badges, deep umber borders, and stepped pueblo silhouettes.</p>
+  <div class="mesa-frame">
+    <div class="mesa-top"><span>TAOS PLATEAU · 36°N</span><span>2,124M</span></div>
+    <div class="pueblo-sky">
+      <div class="turq-inlay"><i></i></div>
+      <div class="desert-sun"></div>
+      <div class="mesa-blocks">
+        <div class="pueblo p1"></div>
+        <div class="pueblo p2"><div class="kiva-win"></div></div>
+        <div class="pueblo p3"></div>
+      </div>
+    </div>
+    <div class="mesa-foot"><span>STEPPED ADOBE SILHOUETTE</span><span>TURQUOISE INLAY</span></div>
+  </div>
+</section>
+
+<section class="spec">
+  <div class="label">Typography<br>Rockwell 700<br>+ Signage Sans<br><br>2px Umber<br>4px Offset</div>
+  <div class="body">
+    <div class="tline"><div><div class="tok">display / slab 700</div><div class="m">Rockwell · desert serif</div></div><div class="disp-sample" style="font-size:48px">Santa Fe Mesa</div></div>
+    <div class="tline"><div><div class="tok">headline / rust</div><div class="m">canyon red-rock</div></div><div class="disp-sample" style="font-size:28px;color:var(--rust)">High Desert Adobe Modernism</div></div>
+    <div class="tline"><div><div class="tok">body / 15px</div><div class="m">1.7 · warm sun plaster</div></div><div><p class="bodycopy">Zero cool tech gloss. Sun-bleached sand margins, stepped adobe silhouettes, and 4px umber offset shadows anchor warm Southwestern pigment.</p></div></div>
+    <div class="tline"><div><div class="tok">inlay / diamond</div><div class="m">turquoise · 2px umber</div></div><div><span class="inlay-pill"><i></i>HIGH DESERT · 2,124M</span></div></div>
+  </div>
+</section>
+
+<section class="palette">
+  <div class="swatch"><div class="chip" style="background:var(--sand)"></div><div class="meta"><b>Desert Sand</b>#F2E6D4 · Sun-bleached plaster canvas</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--rust)"></div><div class="meta"><b>Canyon Rust</b>#B84A27 · Red-rock mesa blocks and primary CTAs</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--turquoise)"></div><div class="meta"><b>Navajo Turquoise</b>#2CA6A4 · Inlay stone badges and focal highlights</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--umber)"></div><div class="meta"><b>Adobe Umber</b>#3B281E · Earthy dark typography and 2px borders</div></div>
+</section>
+
+<section class="components">
+  <div class="card">
+    <h3>Outpost actions</h3>
+    <p><a class="btn" href="#">Reserve Casita</a></p>
+    <p style="margin-top:12px"><a class="btn turq" href="#">Canyon Guide</a></p>
+    <p class="meta">Warm 2px adobe umber frames with 4px hard offset shadows.</p>
+  </div>
+  <div class="card">
+    <h3>Desert elevation log</h3>
+    <div class="elev-log">
+      <div class="elev-row"><span>Mesa Elevation</span><b>2,124 M</b></div>
+      <div class="elev-row"><span>Solar Index</span><b>10 UV</b></div>
+      <div class="elev-row"><span>Kiln Firing</span><b>PIT ASH</b></div>
+      <div class="elev-row"><span>Latitude</span><b>36°24'N</b></div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Turquoise stone inlays</h3>
+    <div class="cabochon-panel">
+      <div class="fret-band"></div>
+      <div class="stone-row">
+        <div class="cab"><i></i></div>
+        <div class="cab"><i></i></div>
+        <div class="cab"><i></i></div>
+      </div>
+    </div>
+    <p class="meta">Diamond cabochon badges paired with stepped canyon fretwork bands.</p>
+  </div>
+</section>
+
+<section class="sig">
+  <div class="plate"><h2>Earth shaped by <span>desert wind.</span></h2><p>Style 129 · Desert Adobe · Canyon Rust &amp; Turquoise</p></div>
+</section>
+
+<footer>
+  <span>Style 129 — Desert Adobe Southwest</span><span>Rockwell · Mono Elev</span><span>4 tokens · 2px umber</span><span>Self-contained · no JS</span>
+</footer>
+
+</body>
+</html>

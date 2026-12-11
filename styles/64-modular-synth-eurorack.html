@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Modular Synth Eurorack — Spec Sheet</title>
+<style>
+:root{
+  --black:#141517; --charcoal:#1F2126; --orange:#FF6A00; --white:#ECEEF2; --seam:#2E323A; --mute:#8E94A0;
+  --disp:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:"SF Mono",Menlo,Consolas,"Courier New",monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--black)}
+body{font-family:var(--sans);color:var(--white);background:
+  repeating-linear-gradient(90deg,rgba(255,255,255,.012) 0 1px,transparent 1px 3px),var(--black);
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+nav{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1fr;align-items:center;padding:13px 20px;border-bottom:1px solid var(--seam);background:var(--charcoal);font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+nav b{font-family:var(--disp);font-size:14px;font-weight:800;letter-spacing:.08em;color:var(--white)}
+nav a{color:var(--mute);text-decoration:none}
+nav a:hover{color:var(--orange)}
+
+.hero{position:relative;display:grid;grid-template-columns:repeat(12,1fr);padding:26px 20px 34px;border-bottom:1px solid var(--seam);min-height:460px;overflow:hidden}
+.hero .kicker{grid-column:1/7;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--orange)}
+.hero h1{grid-column:1/8;align-self:center;font-family:var(--disp);font-weight:800;text-transform:uppercase;font-size:clamp(42px,6.8vw,94px);line-height:.92;letter-spacing:-.03em;margin:22px 0}
+.hero h1 em{font-style:normal;color:var(--orange)}
+.hero .sub{grid-column:1/7;font-size:13px;line-height:1.7;color:#B4BAC4;max-width:34em}
+
+.panel{position:absolute;right:24px;top:24px;bottom:24px;width:292px;background:var(--charcoal);border:1px solid var(--seam);padding:18px 16px;display:flex;flex-direction:column;justify-content:space-between}
+.screw{position:absolute;width:12px;height:12px;border-radius:50%;border:1px solid var(--mute);background:var(--black)}
+.screw::after{content:"";position:absolute;left:2px;top:5px;width:6px;height:1px;background:var(--mute);transform:rotate(-28deg)}
+.screw.tl{left:7px;top:7px}.screw.tr{right:7px;top:7px}.screw.bl{left:7px;bottom:7px}.screw.br{right:7px;bottom:7px}
+.panel-hdr{display:flex;justify-content:space-between;align-items:center;padding:0 12px;font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--mute);border-bottom:1px solid var(--seam);padding-bottom:8px}
+.knobs{display:flex;justify-content:space-around;padding:14px 0}
+.knob-wrap{text-align:center}
+.knob{width:64px;height:64px;border-radius:50%;border:1px solid var(--seam);background:radial-gradient(circle,#292C33 0 64%,var(--black) 65%);position:relative;margin:0 auto 8px}
+.knob::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px dashed rgba(236,238,242,.3)}
+.knob::after{content:"";position:absolute;left:50%;top:6px;width:3px;height:22px;background:var(--orange);transform-origin:50% 26px;transform:translateX(-50%) rotate(34deg)}
+.knob.b::after{transform:translateX(-50%) rotate(-42deg);background:var(--white)}
+.knob-lbl{font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--white)}
+.leds{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;padding:10px 6px;border-top:1px solid var(--seam);border-bottom:1px solid var(--seam)}
+.leds i{height:14px;background:var(--orange);display:block}
+.leds i:nth-child(n+8){background:#2E323A}
+.jacks{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding-top:8px}
+.jack{text-align:center}
+.jack b{display:block;width:28px;height:28px;margin:0 auto 5px;border-radius:50%;border:3px solid #757C88;background:var(--black);box-shadow:inset 0 0 0 2px var(--seam)}
+.jack span{display:inline-block;font-family:var(--mono);font-size:8px;letter-spacing:.1em;padding:2px 5px;border:1px solid var(--white);color:var(--white)}
+.jack.out span{background:var(--white);color:var(--black);font-weight:700}
+
+.spec{display:grid;grid-template-columns:repeat(12,1fr);border-bottom:1px solid var(--seam)}
+.spec .label{grid-column:1/3;padding:22px 20px;border-right:1px solid var(--seam);font-family:var(--mono);font-size:10px;line-height:2;text-transform:uppercase;letter-spacing:.12em;color:var(--mute)}
+.spec .body{grid-column:3/13;padding:22px 24px}
+.tline{display:grid;grid-template-columns:190px 1fr;align-items:center;padding:14px 0;border-bottom:1px solid var(--seam)}
+.tline:last-child{border-bottom:0}
+.tok{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--orange)}
+.m{font-family:var(--mono);font-size:10px;color:var(--mute);margin-top:4px}
+.disp{font-family:var(--disp);font-weight:800;text-transform:uppercase;letter-spacing:-.02em;line-height:.95}
+.bodycopy{font-size:13px;line-height:1.7;color:#B4BAC4;max-width:38em}
+.cvtag{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--white);padding:6px 12px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+.cvtag b{background:var(--orange);color:var(--black);padding:2px 6px;font-weight:700}
+
+.palette{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--seam)}
+.swatch{min-height:180px;border-right:1px solid var(--seam);display:flex;flex-direction:column}
+.swatch:last-child{border-right:0}
+.swatch .chip{flex:1;border-bottom:1px solid var(--seam)}
+.swatch .meta{padding:12px 16px;font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--mute)}
+.swatch .meta b{display:block;font-family:var(--disp);font-size:13px;letter-spacing:.02em;color:var(--white);margin-bottom:3px}
+
+.components{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--seam)}
+.card{border-right:1px solid var(--seam);padding:22px;min-height:260px;background:var(--charcoal)}
+.card:last-child{border-right:0}
+.card h3{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:var(--mute);margin-bottom:18px}
+.meter{display:flex;gap:6px;align-items:flex-end;height:86px;padding:12px;background:var(--black);border:1px solid var(--seam)}
+.meter span{flex:1;background:var(--seam);height:100%;display:flex;flex-direction:column-reverse;gap:3px;padding:3px}
+.meter i{height:10px;background:var(--white);display:block}
+.meter span:nth-child(3) i:last-child{background:var(--orange)}
+.btn{display:inline-block;padding:10px 18px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;background:var(--orange);color:var(--black);font-weight:700;border:1px solid var(--orange)}
+.btn.in{background:transparent;color:var(--white);border-color:var(--white)}
+.meta{font-family:var(--mono);font-size:10px;line-height:1.7;color:var(--mute);margin-top:14px}
+.patch-row{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border:1px solid var(--seam);background:var(--black);margin-bottom:8px;font-family:var(--mono);font-size:10px}
+.patch-row b{background:var(--white);color:var(--black);padding:2px 6px}
+
+.sig{border-bottom:1px solid var(--seam);padding:54px 20px;display:flex;justify-content:center;background:var(--black)}
+.plate{position:relative;max-width:640px;width:100%;text-align:center;border:1px solid var(--seam);background:var(--charcoal);padding:34px 40px}
+.plate h2{font-family:var(--disp);font-weight:800;text-transform:uppercase;font-size:clamp(30px,4.8vw,56px);line-height:.95;letter-spacing:-.02em}
+.plate p{margin-top:12px;font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--orange)}
+
+footer{display:grid;grid-template-columns:repeat(4,1fr);font-family:var(--mono);font-size:10px;color:var(--mute);background:var(--charcoal)}
+footer span{padding:13px 18px;border-right:1px solid var(--seam);border-top:1px solid var(--seam);letter-spacing:.04em}
+footer span:last-child{border-right:0}
+</style>
+</head>
+<body>
+
+<nav><b>VOLT // 84HP</b><a href="#">Oscillators</a><a href="#">Filters</a><a href="#">Patchbay</a><a href="#">Schematics</a></nav>
+
+<section class="hero">
+  <div class="kicker">Showcase · Style 64 — Modular Synth Eurorack</div>
+  <h1>Patch cables,<br><em>attenuverters,</em><br>control voltage.</h1>
+  <p class="sub">Brushed anodized black aluminum faceplate, hex-nut 3.5mm patch jacks, inverted output silkscreens, and signal-orange rotary potentiometers.</p>
+  <div class="panel">
+    <span class="screw tl"></span><span class="screw tr"></span><span class="screw bl"></span><span class="screw br"></span>
+    <div class="panel-hdr"><span>VCO-64</span><span>440.0 HZ</span></div>
+    <div class="knobs"><div class="knob-wrap"><div class="knob"></div><div class="knob-lbl">COARSE</div></div><div class="knob-wrap"><div class="knob b"></div><div class="knob-lbl">FM INDEX</div></div></div>
+    <div class="leds"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="jacks"><div class="jack"><b></b><span>1V/OCT</span></div><div class="jack"><b></b><span>GATE</span></div><div class="jack out"><b></b><span>OUT</span></div><div class="jack out"><b></b><span>CV</span></div></div>
+  </div>
+</section>
+
+<section class="spec">
+  <div class="label">Typography<br>Silkscreen Sans<br>+ Hz/V Mono<br><br>1px #2E323A seams</div>
+  <div class="body">
+    <div class="tline"><div><div class="tok">display / panel</div><div class="m">800 · uppercase · -.02em</div></div><div class="disp" style="font-size:50px">84HP // VCO</div></div>
+    <div class="tline"><div><div class="tok">readout / tabular</div><div class="m">mono · 10px · silkscreen</div></div><div class="disp" style="font-size:28px">+5.00V PEAK · 24DB/OCT</div></div>
+    <div class="tline"><div><div class="tok">body / legend</div><div class="m">400 · brushed aluminum</div></div><div><p class="bodycopy">Every boundary is a machined 1px aluminum seam. Outputs carry inverted solid white or orange silkscreen fills; inputs remain crisp outlined sockets.</p></div></div>
+    <div class="tline"><div><div class="tok">badge / jack</div><div class="m">inverted signal tag</div></div><div><span class="cvtag"><b>OUT</b>+10V BIPOLAR CV</span></div></div>
+  </div>
+</section>
+
+<section class="palette">
+  <div class="swatch"><div class="chip" style="background:var(--black)"></div><div class="meta"><b>Anodized Black</b>#141517 · module</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--charcoal)"></div><div class="meta"><b>Faceplate Charcoal</b>#1F2126 · bay</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--orange)"></div><div class="meta"><b>Signal Orange</b>#FF6A00 · CV peak</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--white)"></div><div class="meta"><b>Etched White</b>#ECEEF2 · legend</div></div>
+</section>
+
+<section class="components">
+  <div class="card">
+    <h3>LED voltage ladder</h3>
+    <div class="meter"><span><i></i><i></i><i></i></span><span><i></i><i></i><i></i><i></i></span><span><i></i><i></i><i></i><i></i><i></i></span><span><i></i><i></i></span></div>
+    <p class="meta">Segmented hardware meter bars inside recessed #141517 housing. Zero soft blur.</p>
+  </div>
+  <div class="card">
+    <h3>Signal triggers</h3>
+    <p><a class="btn" href="#">OUT // TRIG</a></p>
+    <p style="margin-top:12px"><a class="btn in" href="#">IN // GATE</a></p>
+    <p class="meta">Inverted solid labels for jack outputs vs crisp outlined inputs.</p>
+  </div>
+  <div class="card">
+    <h3>Patch matrix</h3>
+    <div class="patch-row"><span>ENV-1 → VCA</span><b>OUT</b></div>
+    <div class="patch-row"><span>LFO-2 → FOLD</span><b>CV</b></div>
+    <div class="patch-row"><span>CLK → SEQ-8</span><b>GATE</b></div>
+    <p class="meta">Direct tabular routing pairs with zero SaaS drop shadows.</p>
+  </div>
+</section>
+
+<section class="sig">
+  <div class="plate"><span class="screw tl"></span><span class="screw tr"></span><span class="screw bl"></span><span class="screw br"></span><h2>Calibrated for<br>analog voltage.</h2><p>±12V Eurorack · 3U · 84HP</p></div>
+</section>
+
+<footer>
+  <span>Style 64 — Modular Synth Eurorack</span><span>Silkscreen sans · Hz/V mono</span><span>4 tokens · hardware faceplate</span><span>Self-contained · no JS</span>
+</footer>
+
+</body>
+</html>

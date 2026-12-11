@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cassette Futurism CRT — Spec Sheet</title>
+<style>
+:root{
+  --charcoal:#171614; --brown:#26221E; --orange:#F05A28; --putty:#E5DEC9;
+  --olive:#4A4B3B; --amber:#D99B26; --green:#57C26B;
+  --disp:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:"SF Mono",Menlo,Consolas,"Courier New",monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--charcoal)}
+body{font-family:var(--sans);color:var(--putty);background:var(--charcoal);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+nav{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1fr;align-items:center;padding:14px 20px;background:var(--brown);border-bottom:2px solid #3D362F;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.12em}
+nav b{color:var(--orange);letter-spacing:.14em;font-size:14px}
+nav a{color:#ADA390;text-decoration:none}
+nav a:hover{color:var(--putty)}
+
+.hero{padding:26px 20px;border-bottom:2px solid #3D362F;display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+.hero .kicker{grid-column:1/8;font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.16em;color:var(--orange)}
+.hero h1{grid-column:1/7;font-weight:700;text-transform:uppercase;letter-spacing:-.02em;line-height:.92;font-size:clamp(42px,6.8vw,92px);margin:12px 0;align-self:center}
+.hero h1 span{color:var(--orange)}
+.hero .sub{grid-column:1/7;font-size:13px;line-height:1.75;color:#BFB6A0;max-width:36em}
+.deck{grid-column:7/13;grid-row:1/4;background:var(--brown);border:2px solid #4A4239;padding:18px;display:flex;flex-direction:column;justify-content:space-between}
+.tape-well{background:#12100E;border:2px solid #3D362F;padding:16px;position:relative}
+.tape-label{background:var(--putty);color:var(--charcoal);padding:6px 10px;font-family:var(--mono);font-size:10px;font-weight:700;display:flex;justify-content:space-between;border-left:6px solid var(--orange)}
+.reels{display:flex;justify-content:space-around;align-items:center;padding:18px 0 8px}
+.spool{width:68px;height:68px;border-radius:50%;border:4px solid var(--putty);background:repeating-conic-gradient(var(--charcoal) 0 25deg,var(--brown) 25deg 60deg);position:relative;display:flex;align-items:center;justify-content:center}
+.spool::after{content:"";width:20px;height:20px;border-radius:50%;background:var(--orange);border:3px solid var(--putty)}
+.window-bar{height:18px;width:72px;background:#2C2620;border:2px solid #4A4239;position:relative}
+.window-bar::after{content:"";position:absolute;left:0;top:0;bottom:0;width:58%;background:var(--orange)}
+.switches{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.sw{background:var(--olive);border:2px solid #686A54;border-bottom-width:4px;padding:8px 6px;text-align:center;font-family:var(--mono);font-size:10px;font-weight:700;color:var(--putty)}
+.sw.rec{background:var(--orange);border-color:#FF8B5E;color:var(--charcoal)}
+.led-row{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-family:var(--mono);font-size:10px;color:#ADA390}
+.leds{display:flex;gap:4px}
+.leds i{width:10px;height:6px;background:var(--green);display:block}.leds i.hi{background:var(--orange)}
+
+.spec{display:grid;grid-template-columns:repeat(12,1fr);border-bottom:2px solid #3D362F}
+.spec .label{grid-column:1/3;padding:20px;border-right:2px solid #3D362F;font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:var(--orange);background:var(--brown)}
+.spec .body{grid-column:3/13;padding:20px}
+.tline{display:grid;grid-template-columns:190px 1fr;align-items:center;padding:13px 0;border-bottom:1px solid #2F2A25}
+.tline:last-child{border-bottom:0}
+.tok{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--orange)}
+.m{font-size:11px;color:#9E9480;margin-top:4px}
+.legend{font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.bodycopy{font-size:13px;line-height:1.75;color:#BFB6A0;max-width:38em}
+.bias-pill{display:inline-flex;align-items:center;gap:8px;background:var(--brown);border:2px solid #4A4239;padding:6px 14px;font-family:var(--mono);font-size:11px;color:var(--putty)}
+.bias-pill i{width:8px;height:8px;background:var(--orange);display:inline-block}
+
+.palette{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:2px solid #3D362F}
+.swatch{min-height:180px;border-right:2px solid #3D362F;display:flex;flex-direction:column}
+.swatch:last-child{border-right:0}
+.swatch .chip{flex:1;border-bottom:2px solid #3D362F}
+.swatch .meta{padding:12px 14px;font-family:var(--mono);font-size:10px;color:#9E9480}
+.swatch .meta b{display:block;font-family:var(--sans);font-size:13px;color:var(--putty);margin-bottom:2px}
+
+.components{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:2px solid #3D362F}
+.card{border-right:2px solid #3D362F;padding:20px;min-height:250px;background:var(--brown)}
+.card:last-child{border-right:0}
+.card h3{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:var(--orange);margin-bottom:16px}
+.counter{background:#11100E;border:2px solid #4A4239;padding:12px 14px;font-family:var(--mono);display:flex;justify-content:space-between;align-items:center}
+.counter b{font-size:26px;color:var(--orange);letter-spacing:.12em}
+.btn{display:inline-block;padding:10px 20px;background:var(--orange);color:var(--charcoal);border:2px solid #FF8B5E;border-bottom-width:4px;font-family:var(--mono);font-size:11px;font-weight:700;text-transform:uppercase;text-decoration:none}
+.btn.alt{background:var(--olive);color:var(--putty);border-color:#686A54;margin-left:8px}
+.meta{font-size:11px;line-height:1.65;color:#9E9480;margin-top:12px}
+.vu-bars{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;padding:12px;background:#11100E;border:2px solid #4A4239}
+.vu-bars i{height:24px;background:var(--green);display:block}.vu-bars i:nth-child(n+6){background:var(--amber)}.vu-bars i:nth-child(8){background:var(--orange)}
+
+.sig{border-bottom:2px solid #3D362F;padding:48px 20px;display:flex;justify-content:center;background:var(--charcoal)}
+.plate{border:2px solid #4A4239;background:var(--brown);padding:30px 40px;text-align:center;max-width:660px;width:100%}
+.plate h2{font-size:clamp(30px,4.8vw,58px);text-transform:uppercase;letter-spacing:-.02em;line-height:.96}
+.plate p{margin-top:12px;font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--orange)}
+
+footer{display:grid;grid-template-columns:repeat(4,1fr);font-family:var(--mono);font-size:10px;color:#9E9480;background:var(--brown)}
+footer span{padding:14px 18px;border-right:2px solid #3D362F}
+footer span:last-child{border-right:0}
+</style>
+</head>
+<body>
+
+<nav><b>NOSTROMO / DECK-79</b><a href="#">Transport</a><a href="#">Bias</a><a href="#">Telemetry</a><a href="#">Manual</a></nav>
+
+<section class="hero">
+  <div class="kicker">Showcase · Style 86 — Cassette Futurism CRT</div>
+  <h1>1979 magnetic <span>tape</span> &amp; LEDs.</h1>
+  <p class="sub">Molded matte ABS plastic decks, recessed brown tape wells, toothed cassette spools, olive mechanical keycaps, and warm Nostromo orange indicator lamps.</p>
+  <div class="deck">
+    <div class="tape-well">
+      <div class="tape-label"><span>CR-O2 // CHROME TYPE II</span><span>70μS</span></div>
+      <div class="reels"><div class="spool"></div><div class="window-bar"></div><div class="spool"></div></div>
+    </div>
+    <div class="switches"><div class="sw">REW</div><div class="sw">PLAY</div><div class="sw rec">REC ●</div><div class="sw">STOP</div></div>
+    <div class="led-row"><span>TAPE COUNTER 0428</span><div class="leds"><i></i><i></i><i></i><i></i><i class="hi"></i><i class="hi"></i></div></div>
+  </div>
+</section>
+
+<section class="spec">
+  <div class="label">Typography<br>Square Sans<br>+ Tape Mono<br><br>2px Seams<br>Putty Ink</div>
+  <div class="body">
+    <div class="tline"><div><div class="tok">legend / molded</div><div class="m">700 · uppercase · .04em</div></div><div class="legend" style="font-size:38px">MU-TH-UR 6000</div></div>
+    <div class="tline"><div><div class="tok">counter / 7-seg</div><div class="m">mono · tabular</div></div><div style="font-family:var(--mono);font-size:26px;color:var(--orange)">0428 // TYPE II</div></div>
+    <div class="tline"><div><div class="tok">body / plastic</div><div class="m">400 · warm putty</div></div><div><p class="bodycopy">Zero cyber-violet gradients. Warm molded charcoal, brown tape wells, olive keycaps, and crisp putty legends define late-70s industrial hardware.</p></div></div>
+    <div class="tline"><div><div class="tok">tag / bias</div><div class="m">2px seam · orange LED</div></div><div><span class="bias-pill"><i></i>CR-O2 · 70μs EQ</span></div></div>
+  </div>
+</section>
+
+<section class="palette">
+  <div class="swatch"><div class="chip" style="background:var(--charcoal)"></div><div class="meta"><b>Magnetic Charcoal</b>#171614 · ABS deck chassis</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--brown)"></div><div class="meta"><b>Tape Brown</b>#26221E · cassette well</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--orange)"></div><div class="meta"><b>Nostromo Orange</b>#F05A28 · mechanical LED</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--putty)"></div><div class="meta"><b>Putty Phosphor</b>#E5DEC9 · molded legend</div></div>
+</section>
+
+<section class="components">
+  <div class="card">
+    <h3>Tape counter</h3>
+    <div class="counter"><span>INDEX</span><b>0428</b></div>
+    <p class="meta">Recessed dark housing framing high-contrast orange segmented numerals.</p>
+  </div>
+  <div class="card">
+    <h3>Tactile switches</h3>
+    <p><a class="btn" href="#">● Record</a><a class="btn alt" href="#">Play</a></p>
+    <p class="meta">4px bottom bevel lip gives physical mechanical keycap travel without JS.</p>
+  </div>
+  <div class="card">
+    <h3>7-Bar LED array</h3>
+    <div class="vu-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <p class="meta">Green-amber-orange segmented peak ladder housed inside a 2px panel recess.</p>
+  </div>
+</section>
+
+<section class="sig">
+  <div class="plate"><h2>Analog mass in deep orbit.</h2><p>magnetic charcoal · tape brown · nostromo orange</p></div>
+</section>
+
+<footer>
+  <span>Style 86 — Cassette Futurism CRT</span><span>Square grotesque · tape mono</span><span>4 tokens · mechanical switches</span><span>Self-contained · no JS</span>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stained Glass Cathedral — Spec Sheet</title>
+<style>
+:root{
+  --bg:#0D0E13;
+  --lead:#0A0B0F;
+  --surface:#14161F;
+  --ruby:#DF3650;
+  --sapphire:#2864E8;
+  --amber:#F2A522;
+  --emerald:#1CB074;
+  --ink:#F4F0E8;
+  --ink-dim:rgba(244,240,232,.72);
+  --disp:Georgia,"Times New Roman",serif;
+  --sans:-apple-system,"Segoe UI","Helvetica Neue",Arial,sans-serif;
+  --mono:"SF Mono",Menlo,Consolas,monospace;
+  --mullion:4px solid var(--lead);
+  --bevel:inset 0 0 0 1px rgba(255,255,255,.14),inset 0 16px 34px rgba(255,255,255,.06);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--bg)}
+body{
+  font-family:var(--sans);
+  color:var(--ink);
+  background:
+    radial-gradient(circle at 20% 10%,rgba(223,54,80,.18),transparent 36%),
+    radial-gradient(circle at 80% 14%,rgba(40,100,232,.22),transparent 38%),
+    radial-gradient(circle at 50% 82%,rgba(242,165,34,.14),transparent 42%),
+    var(--bg);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  padding:20px;
+}
+
+/* Lead-Came Cathedral Frame */
+.cathedral{
+  max-width:1220px;
+  margin:0 auto;
+  border:var(--mullion);
+  background:var(--lead);
+  box-shadow:0 30px 70px rgba(0,0,0,.85);
+}
+
+/* Top Mullion Nav */
+nav{
+  display:grid;
+  grid-template-columns:2fr repeat(4,1fr);
+  gap:4px;
+  background:var(--lead);
+  border-bottom:var(--mullion);
+}
+nav .brand, nav a{
+  padding:16px 20px;
+  text-decoration:none;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--ink);
+  box-shadow:var(--bevel);
+}
+nav .brand{
+  justify-content:flex-start;
+  font-family:var(--disp);
+  font-size:17px;
+  letter-spacing:.08em;
+  background:radial-gradient(circle at 18% 50%,rgba(242,165,34,.34),rgba(20,22,31,.94));
+  color:#FFE4AE;
+}
+nav a:nth-child(2){background:radial-gradient(circle at 50% 35%,rgba(223,54,80,.32),rgba(20,22,31,.92))}
+nav a:nth-child(3){background:radial-gradient(circle at 50% 35%,rgba(40,100,232,.34),rgba(20,22,31,.92))}
+nav a:nth-child(4){background:radial-gradient(circle at 50% 35%,rgba(28,176,116,.30),rgba(20,22,31,.92))}
+nav a:nth-child(5){background:radial-gradient(circle at 50% 35%,rgba(242,165,34,.32),rgba(20,22,31,.92))}
+nav a:hover{filter:brightness(1.22)}
+
+/* Hero: Leaded Mosaic + Rose Window */
+.hero{
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:4px;
+  background:var(--lead);
+  border-bottom:var(--mullion);
+}
+.hero-pane{
+  padding:46px 38px;
+  background:
+    radial-gradient(circle at 12% 16%,rgba(223,54,80,.26),transparent 46%),
+    radial-gradient(circle at 86% 84%,rgba(40,100,232,.26),transparent 52%),
+    var(--surface);
+  box-shadow:var(--bevel);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+.kicker{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  align-self:flex-start;
+  padding:7px 14px;
+  border:2px solid var(--lead);
+  background:radial-gradient(circle at 30% 30%,rgba(242,165,34,.42),rgba(242,165,34,.14));
+  box-shadow:inset 0 0 0 1px rgba(255,232,170,.35);
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:#FFE8B6;
+}
+.hero h1{
+  font-family:var(--disp);
+  font-weight:400;
+  font-size:clamp(42px,5.6vw,74px);
+  line-height:1.02;
+  letter-spacing:-.015em;
+  margin:22px 0 18px;
+  text-shadow:0 4px 24px rgba(0,0,0,.7);
+}
+.hero h1 span{
+  color:#FFD27D;
+}
+.hero .sub{
+  font-size:15px;
+  line-height:1.78;
+  color:var(--ink-dim);
+  max-width:34em;
+}
+.glass-strip{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:4px;
+  margin-top:28px;
+  background:var(--lead);
+  padding:4px;
+}
+.glass-strip div{
+  height:12px;
+  box-shadow:inset 0 0 8px rgba(255,255,255,.35);
+}
+
+.rose-pane{
+  padding:32px;
+  background:
+    radial-gradient(circle at 50% 50%,rgba(242,165,34,.22),rgba(13,14,19,.96) 72%);
+  box-shadow:var(--bevel);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+}
+.rose-svg{
+  width:100%;
+  max-width:360px;
+  height:auto;
+  filter:drop-shadow(0 0 26px rgba(40,100,232,.35));
+}
+.rose-label{
+  margin-top:14px;
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:rgba(244,240,232,.66);
+}
+
+/* Typography Specimen Panel */
+.spec-grid{
+  display:grid;
+  grid-template-columns:230px 1fr;
+  gap:4px;
+  background:var(--lead);
+  border-bottom:var(--mullion);
+}
+.spec-side{
+  padding:28px 24px;
+  background:radial-gradient(circle at 25% 20%,rgba(40,100,232,.34),rgba(16,18,27,.95));
+  box-shadow:var(--bevel);
+  font-family:var(--mono);
+  font-size:10px;
+  line-height:2.1;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:#BDD4FF;
+}
+.spec-main{
+  padding:18px 32px;
+  background:var(--surface);
+  box-shadow:var(--bevel);
+}
+.tline{
+  display:grid;
+  grid-template-columns:180px 1fr;
+  gap:18px;
+  align-items:center;
+  padding:16px 0;
+  border-bottom:2px solid var(--lead);
+}
+.tline:last-child{border-bottom:0}
+.tlabel b{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+.tlabel span{font-family:var(--mono);font-size:10px;color:var(--ink-dim)}
+.t-disp{font-family:var(--disp);font-size:42px;line-height:1.05;color:var(--ink)}
+.t-mono{font-family:var(--mono);font-size:18px;letter-spacing:.08em;color:#8BB4FF}
+.t-body{font-size:14px;line-height:1.76;color:var(--ink-dim);max-width:40em}
+.came-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:8px 16px;
+  border:3px solid var(--lead);
+  background:radial-gradient(circle at 30% 30%,rgba(28,176,116,.55),rgba(14,72,50,.85));
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.25),0 0 16px rgba(28,176,116,.28);
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:#E9FFF6;
+}
+
+/* Jewel Palette Mosaic */
+.palette{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:4px;
+  background:var(--lead);
+  border-bottom:var(--mullion);
+}
+.pane-swatch{
+  padding:22px 20px;
+  min-height:196px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  box-shadow:var(--bevel);
+  position:relative;
+}
+.pane-swatch.ruby{background:radial-gradient(circle at 50% 32%,rgba(223,54,80,.78),rgba(86,16,30,.94))}
+.pane-swatch.sapphire{background:radial-gradient(circle at 50% 32%,rgba(40,100,232,.78),rgba(14,34,92,.94))}
+.pane-swatch.amber{background:radial-gradient(circle at 50% 32%,rgba(242,165,34,.78),rgba(98,58,8,.94))}
+.pane-swatch.emerald{background:radial-gradient(circle at 50% 32%,rgba(28,176,116,.76),rgba(10,68,44,.94))}
+.pane-swatch .hex{
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.14em;
+  color:rgba(255,255,255,.88);
+}
+.pane-swatch b{
+  display:block;
+  font-family:var(--disp);
+  font-size:22px;
+  font-weight:400;
+  color:#FFF;
+  margin-bottom:4px;
+}
+.pane-swatch p{font-size:12px;line-height:1.55;color:rgba(255,255,255,.82)}
+
+/* Lancet Arch Component Cards */
+.components{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:4px;
+  background:var(--lead);
+  border-bottom:var(--mullion);
+}
+.lancet-cell{
+  padding:26px 24px;
+  background:var(--surface);
+  box-shadow:var(--bevel);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  min-height:264px;
+}
+.lancet-cell h3{
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--amber);
+  margin-bottom:16px;
+}
+.btn-stack{display:flex;flex-wrap:wrap;gap:10px}
+.btn-pane{
+  padding:12px 20px;
+  border:3px solid var(--lead);
+  text-decoration:none;
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:#FFF;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);
+}
+.btn-pane.ruby{background:radial-gradient(circle at 35% 25%,#F1566F,#A51E34)}
+.btn-pane.sapphire{background:radial-gradient(circle at 35% 25%,#4D84FF,#1940A2)}
+
+.lancet-trio{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:6px;
+}
+.arch-tile{
+  border-radius:48px 48px 2px 2px;
+  border:3px solid var(--lead);
+  padding:22px 8px 14px;
+  text-align:center;
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.12em;
+  color:#FFF;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.26);
+}
+.arch-tile.a1{background:radial-gradient(circle at 50% 35%,rgba(223,54,80,.72),rgba(70,14,26,.92))}
+.arch-tile.a2{background:radial-gradient(circle at 50% 35%,rgba(242,165,34,.75),rgba(90,54,10,.92))}
+.arch-tile.a3{background:radial-gradient(circle at 50% 35%,rgba(28,176,116,.72),rgba(12,64,42,.92))}
+
+.lumen-bars{display:flex;flex-direction:column;gap:10px}
+.lumen-row{display:grid;grid-template-columns:72px 1fr;align-items:center;gap:10px;font-family:var(--mono);font-size:10px;color:var(--ink-dim)}
+.lumen-track{height:12px;background:var(--lead);padding:2px}
+.lumen-fill{height:100%;box-shadow:inset 0 0 6px rgba(255,255,255,.35)}
+.cell-note{font-size:12px;line-height:1.68;color:var(--ink-dim);margin-top:16px}
+
+/* Signature Plate */
+.sig{
+  padding:44px 32px;
+  text-align:center;
+  background:
+    radial-gradient(circle at 20% 50%,rgba(223,54,80,.28),transparent 42%),
+    radial-gradient(circle at 50% 50%,rgba(242,165,34,.22),transparent 45%),
+    radial-gradient(circle at 80% 50%,rgba(40,100,232,.28),transparent 42%),
+    var(--surface);
+  box-shadow:var(--bevel);
+  border-bottom:var(--mullion);
+}
+.sig h2{font-family:var(--disp);font-weight:400;font-size:clamp(30px,4.5vw,52px);color:#FFF}
+.sig p{margin-top:12px;font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#FFE2A4}
+
+footer{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:4px;
+  background:var(--lead);
+  font-family:var(--mono);
+  font-size:10px;
+  color:var(--ink-dim);
+}
+footer span{
+  padding:15px 18px;
+  background:var(--surface);
+  box-shadow:var(--bevel);
+}
+
+@media(max-width:960px){
+  nav,.hero,.spec-grid,.palette,.components,footer{grid-template-columns:1fr}
+  .tline{grid-template-columns:1fr;gap:8px}
+}
+</style>
+</head>
+<body>
+<div class="cathedral">
+  <nav>
+    <div class="brand">CATHEDRAL // 182</div>
+    <a href="#">Rose Window</a>
+    <a href="#">Mullions</a>
+    <a href="#">Lancets</a>
+    <a href="#">Choir</a>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-pane">
+      <div class="kicker">Style 182 — Stained Glass Cathedral</div>
+      <h1>Backlit <span>jewel panes</span> bound in dark lead.</h1>
+      <p class="sub">Luminous cathedral glasswork framed by thick 4px obsidian lead mullions, where translucent ruby, sapphire, amber, and emerald mosaic cells glow from within.</p>
+      <div class="glass-strip">
+        <div style="background:var(--ruby)"></div>
+        <div style="background:var(--sapphire)"></div>
+        <div style="background:var(--amber)"></div>
+        <div style="background:var(--emerald)"></div>
+      </div>
+    </div>
+
+    <div class="rose-pane">
+      <svg class="rose-svg" viewBox="0 0 360 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Gothic stained glass rose window">
+        <defs>
+          <radialGradient id="gRuby" cx="50%" cy="50%" r="60%"><stop offset="0%" stop-color="#FF6B81"/><stop offset="100%" stop-color="#8C172B"/></radialGradient>
+          <radialGradient id="gSap" cx="50%" cy="50%" r="60%"><stop offset="0%" stop-color="#5B94FF"/><stop offset="100%" stop-color="#143284"/></radialGradient>
+          <radialGradient id="gAmb" cx="50%" cy="50%" r="60%"><stop offset="0%" stop-color="#FFD46B"/><stop offset="100%" stop-color="#9A5B0B"/></radialGradient>
+          <radialGradient id="gEme" cx="50%" cy="50%" r="60%"><stop offset="0%" stop-color="#48E5A2"/><stop offset="100%" stop-color="#0E6340"/></radialGradient>
+        </defs>
+        <circle cx="180" cy="180" r="168" fill="#0A0B0F" stroke="#222634" stroke-width="3"/>
+        <!-- Outer 8 petals -->
+        <path d="M180 180 L180 18 A162 162 0 0 1 294 66 Z" fill="url(#gRuby)" stroke="#0A0B0F" stroke-width="5"/>
+        <path d="M180 180 L294 66 A162 162 0 0 1 342 180 Z" fill="url(#gSap)" stroke="#0A0B0F" stroke-width="5"/>
+        <path d="M180 180 L342 180 A162 162 0 0 1 294 294 Z" fill="url(#gAmb)" stroke="#0A0B0F" stroke-width="5"/>
+        <path d="M180 180 L294 294 A162 162 0 0 1 180 342 Z" fill="url(#gEme)" stroke="#0A0B0F" stroke-width="5"/>
+        <path d="M180 180 L180 342 A162 162 0 0 1 66 294 Z" fill="url(#gRuby)" stroke="#0A0B0F" stroke-width="5"/>
+        <path d="M180 180 L66 294 A162 162 0 0 1 18 180 Z" fill="url(#gSap)" stroke="#0A0B0F" stroke-width="5"/>
+        <path d="M180 180 L18 180 A162 162 0 0 1 66 66 Z" fill="url(#gAmb)" stroke="#0A0B0F" stroke-width="5"/>
+        <path d="M180 180 L66 66 A162 162 0 0 1 180 18 Z" fill="url(#gEme)" stroke="#0A0B0F" stroke-width="5"/>
+        <!-- Mid Ring -->
+        <circle cx="180" cy="180" r="96" fill="none" stroke="#0A0B0F" stroke-width="6"/>
+        <polygon points="180,84 248,180 180,276 112,180" fill="url(#gSap)" fill-opacity="0.82" stroke="#0A0B0F" stroke-width="5"/>
+        <polygon points="180,108 228,180 180,252 132,180" fill="url(#gRuby)" fill-opacity="0.88" stroke="#0A0B0F" stroke-width="4.5"/>
+        <!-- Central Oculus -->
+        <circle cx="180" cy="180" r="36" fill="url(#gAmb)" stroke="#0A0B0F" stroke-width="5"/>
+        <circle cx="180" cy="180" r="14" fill="#FFF4D1" stroke="#0A0B0F" stroke-width="3"/>
+      </svg>
+      <div class="rose-label">NORTH TRANSEPT · 8-FOLD ROSE</div>
+    </div>
+  </section>
+
+  <section class="spec-grid">
+    <div class="spec-side">
+      Typography<br>
+      Cathedral Serif<br>
+      + Lead Mono<br><br>
+      4px Mullions<br>
+      Radial Backlight
+    </div>
+    <div class="spec-main">
+      <div class="tline">
+        <div class="tlabel"><b>Display / Nave</b><span>Georgia · 42px</span></div>
+        <div class="t-disp">Luminous Glasswork</div>
+      </div>
+      <div class="tline">
+        <div class="tlabel"><b>Index / Glazier</b><span>Mono · uppercase</span></div>
+        <div class="t-mono">LEAD CAME 4PX · TRANSMITTANCE 78%</div>
+      </div>
+      <div class="tline">
+        <div class="tlabel"><b>Body / Script</b><span>14px · warm ivory</span></div>
+        <p class="t-body">Every container sits inside a heavy #0A0B0F lead-came grid, allowing saturated jewel radial gradients to illuminate the interface without losing structural clarity.</p>
+      </div>
+      <div class="tline">
+        <div class="tlabel"><b>Seal / Emerald</b><span>Backlit glass badge</span></div>
+        <div><span class="came-badge">SANCTUARY LIGHT · ACTIVE</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="palette">
+    <div class="pane-swatch ruby"><div class="hex">#DF3650</div><div><b>Cathedral Ruby</b><p>Crimson leaded glass pane for primary highlights and alerts.</p></div></div>
+    <div class="pane-swatch sapphire"><div class="hex">#2864E8</div><div><b>Chartres Sapphire</b><p>Deep cobalt twilight glow for structural navigation panes.</p></div></div>
+    <div class="pane-swatch amber"><div class="hex">#F2A522</div><div><b>Oculus Amber</b><p>Warm sunlit gold radiance for focal headers and medallions.</p></div></div>
+    <div class="pane-swatch emerald"><div class="hex">#1CB074</div><div><b>Cloister Emerald</b><p>Botanical jewel glass for status seals and tranquil panes.</p></div></div>
+  </section>
+
+  <section class="components">
+    <div class="lancet-cell">
+      <div>
+        <h3>Leaded Glass Actions</h3>
+        <div class="btn-stack">
+          <a class="btn-pane ruby" href="#">Enter Nave</a>
+          <a class="btn-pane sapphire" href="#">Inspect Tracery</a>
+        </div>
+      </div>
+      <p class="cell-note">Thick obsidian lead borders with inner specular rim light give buttons physical glass depth.</p>
+    </div>
+
+    <div class="lancet-cell">
+      <div>
+        <h3>Lancet Window Tabs</h3>
+        <div class="lancet-trio">
+          <div class="arch-tile a1">MATINS</div>
+          <div class="arch-tile a2">NOON</div>
+          <div class="arch-tile a3">VESPERS</div>
+        </div>
+      </div>
+      <p class="cell-note">Pointed arch silhouettes recall triple-lancet cathedral windows backlit by changing daylight.</p>
+    </div>
+
+    <div class="lancet-cell">
+      <div>
+        <h3>Spectral Transmittance</h3>
+        <div class="lumen-bars">
+          <div class="lumen-row"><span>RUBY</span><div class="lumen-track"><div class="lumen-fill" style="width:84%;background:var(--ruby)"></div></div></div>
+          <div class="lumen-row"><span>SAPPHIRE</span><div class="lumen-track"><div class="lumen-fill" style="width:92%;background:var(--sapphire)"></div></div></div>
+          <div class="lumen-row"><span>AMBER</span><div class="lumen-track"><div class="lumen-fill" style="width:76%;background:var(--amber)"></div></div></div>
+        </div>
+      </div>
+      <p class="cell-note">Backlit jewel progress channels recessed inside solid 4px lead-came troughs.</p>
+    </div>
+  </section>
+
+  <section class="sig">
+    <h2>Color held captive in lead and light.</h2>
+    <p>obsidian lead · ruby · sapphire · amber · emerald</p>
+  </section>
+
+  <footer>
+    <span>Style 182 — Stained Glass Cathedral</span>
+    <span>Cathedral serif · glazier mono</span>
+    <span>4 jewel panes · 4px lead mullions</span>
+    <span>Self-contained · zero JS</span>
+  </footer>
+</div>
+</body>
+</html>

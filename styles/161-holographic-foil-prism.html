@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Holographic Foil Prism — Spec Sheet</title>
+<style>
+:root{
+  --pearl:#F3F2F8; --cyan:#4CE8FF; --magenta:#FF5CD6; --indigo:#1B1642;
+  --disp:"Futura","Avenir Next","Inter","Helvetica Neue",Arial,sans-serif;
+  --sans:"Avenir Next","Inter","Helvetica Neue",Arial,sans-serif;
+  --mono:"SF Mono",Menlo,Consolas,"Courier New",monospace;
+  --foil-sheen:linear-gradient(135deg,rgba(255,255,255,.92) 0%,rgba(76,232,255,.32) 24%,rgba(255,92,214,.30) 48%,rgba(255,232,138,.32) 68%,rgba(76,232,255,.35) 86%,rgba(255,255,255,.90) 100%);
+  --foil-diffract:repeating-linear-gradient(135deg,rgba(255,255,255,.22) 0 1px,rgba(76,232,255,.06) 1px 3px,rgba(255,92,214,.05) 3px 5px);
+  --emboss-card:0 18px 38px rgba(27,22,66,.12),0 4px 10px rgba(27,22,66,.07),inset 0 1.5px 0 rgba(255,255,255,.98),inset 0 -1.5px 0 rgba(168,164,196,.48),inset 1.5px 0 0 rgba(255,255,255,.85),inset -1.5px 0 0 rgba(178,174,206,.35);
+  --emboss-rim:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(27,22,66,.16),0 8px 18px rgba(27,22,66,.10);
+  --prism-conic:conic-gradient(from 32deg,rgba(76,232,255,.95),rgba(255,92,214,.92),rgba(255,228,122,.92),rgba(130,255,208,.92),rgba(76,232,255,.95));
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--pearl)}
+body{
+  font-family:var(--sans);color:var(--indigo);
+  background:
+    radial-gradient(circle at 12% 8%,rgba(76,232,255,.16),transparent 42%),
+    radial-gradient(circle at 88% 18%,rgba(255,92,214,.15),transparent 44%),
+    radial-gradient(circle at 50% 90%,rgba(76,232,255,.10),transparent 50%),
+    var(--pearl);
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;padding-bottom:22px;
+}
+
+nav{
+  display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr 1fr;align-items:center;
+  margin:14px 26px 0;padding:13px 22px;border-radius:16px;
+  background:var(--foil-sheen),var(--pearl);box-shadow:var(--emboss-card);
+  font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+}
+nav b{font-family:var(--disp);font-size:15px;letter-spacing:.08em;color:var(--indigo)}
+nav a{color:rgba(27,22,66,.68);text-decoration:none;text-align:right;transition:color .18s ease}
+nav a:hover{color:var(--magenta)}
+
+.hero{padding:28px 26px 22px;display:grid;grid-template-columns:repeat(12,1fr);gap:26px;align-items:center}
+.hero-left{grid-column:1/7}
+.hero .kicker{
+  display:inline-flex;align-items:center;gap:10px;padding:7px 16px;border-radius:999px;
+  background:var(--foil-sheen),var(--pearl);box-shadow:var(--emboss-rim);
+  font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--indigo);font-weight:700;
+}
+.hero .kicker i{
+  width:10px;height:10px;border-radius:50%;
+  background:var(--prism-conic);
+  box-shadow:0 0 8px rgba(76,232,255,.65),inset 0 1px 1px rgba(255,255,255,.9);
+}
+.hero h1{
+  font-family:var(--disp);font-weight:800;font-size:clamp(42px,6vw,84px);
+  line-height:.95;letter-spacing:-.03em;margin:20px 0 16px;color:var(--indigo);
+  text-shadow:0 1.5px 0 rgba(255,255,255,.92);
+}
+.hero h1 span{
+  background:linear-gradient(120deg,var(--indigo) 0%,var(--magenta) 48%,var(--cyan) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero .sub{font-size:15px;line-height:1.72;color:rgba(27,22,66,.76);max-width:35em}
+
+.foil-stage{
+  grid-column:7/13;position:relative;min-height:340px;border-radius:24px;padding:28px;
+  background:
+    radial-gradient(circle at 75% 24%,rgba(255,92,214,.22),transparent 48%),
+    radial-gradient(circle at 24% 76%,rgba(76,232,255,.24),transparent 52%),
+    var(--foil-diffract),var(--pearl);
+  box-shadow:var(--emboss-card);
+  display:flex;align-items:center;justify-content:center;
+}
+.foil-card{
+  width:276px;border-radius:16px;padding:12px;position:relative;transform:rotate(-2.5deg);
+  background:
+    linear-gradient(135deg,rgba(255,255,255,.96) 0%,rgba(226,225,238,.9) 46%,rgba(255,255,255,.98) 100%);
+  box-shadow:
+    0 24px 44px rgba(27,22,66,.22),
+    0 4px 10px rgba(76,232,255,.22),
+    inset 0 2px 0 rgba(255,255,255,1),
+    inset 0 -2px 0 rgba(162,158,194,.65);
+  transition:transform .25s ease;
+}
+.foil-card:hover{transform:rotate(0deg) translateY(-4px)}
+.foil-frame{
+  border-radius:11px;padding:14px;position:relative;overflow:hidden;
+  background:var(--foil-diffract),var(--foil-sheen),var(--pearl);
+  box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.92),inset 0 2px 8px rgba(27,22,66,.12);
+}
+.foil-frame::before{
+  content:"";position:absolute;inset:-40% -20%;
+  background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.72) 47%,rgba(76,232,255,.32) 52%,rgba(255,92,214,.28) 57%,transparent 68%);
+  pointer-events:none;
+}
+.foil-head{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:9px;letter-spacing:.12em;font-weight:700;color:var(--indigo)}
+.foil-art{
+  margin:12px 0;height:132px;border-radius:9px;position:relative;overflow:hidden;
+  background:
+    radial-gradient(circle at 28% 30%,rgba(76,232,255,.55),transparent 52%),
+    radial-gradient(circle at 75% 72%,rgba(255,92,214,.50),transparent 54%),
+    linear-gradient(140deg,rgba(27,22,66,.95),rgba(44,36,96,.92));
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.55),inset 0 -2px 6px rgba(0,0,0,.35);
+  display:flex;align-items:center;justify-content:center;
+}
+.foil-diamond{
+  width:74px;height:74px;transform:rotate(45deg);border-radius:10px;
+  background:var(--foil-diffract),var(--prism-conic);
+  box-shadow:0 0 24px rgba(76,232,255,.45),inset 0 1.5px 0 rgba(255,255,255,.95);
+  display:flex;align-items:center;justify-content:center;
+}
+.foil-diamond span{transform:rotate(-45deg);font-family:var(--mono);font-size:10px;font-weight:800;color:var(--indigo);letter-spacing:.08em}
+.foil-foot{display:flex;justify-content:space-between;align-items:flex-end}
+.foil-foot b{font-family:var(--disp);font-size:14px;letter-spacing:-.01em;display:block}
+.foil-foot small{font-family:var(--mono);font-size:9px;color:rgba(27,22,66,.68);letter-spacing:.08em}
+.prism-seal{
+  position:absolute;right:24px;bottom:22px;width:82px;height:82px;border-radius:50%;
+  background:
+    repeating-conic-gradient(from 0deg,rgba(255,255,255,.32) 0deg 6deg,transparent 6deg 12deg),
+    var(--prism-conic);
+  box-shadow:
+    0 10px 24px rgba(27,22,66,.22),
+    0 0 18px rgba(255,92,214,.32),
+    inset 0 2px 2px rgba(255,255,255,.95),
+    inset 0 -2px 3px rgba(27,22,66,.28);
+  display:flex;align-items:center;justify-content:center;
+}
+.prism-seal-core{
+  width:52px;height:52px;border-radius:50%;
+  background:var(--foil-sheen),var(--pearl);
+  box-shadow:inset 0 1.5px 2px rgba(27,22,66,.22),0 1px 0 rgba(255,255,255,.9);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-family:var(--mono);font-size:8px;font-weight:800;letter-spacing:.08em;color:var(--indigo);
+}
+
+.spec{
+  margin:14px 26px;border-radius:18px;
+  background:linear-gradient(180deg,rgba(255,255,255,.82),rgba(243,242,248,.96)),var(--pearl);
+  box-shadow:var(--emboss-card);display:grid;grid-template-columns:repeat(12,1fr);overflow:hidden;
+}
+.spec .label{
+  grid-column:1/3;padding:24px;font-family:var(--mono);font-size:10px;
+  text-transform:uppercase;letter-spacing:.11em;color:var(--indigo);font-weight:700;line-height:2;
+  background:var(--foil-diffract),var(--foil-sheen);
+  border-right:1px solid rgba(27,22,66,.10);
+}
+.spec .body{grid-column:3/13;padding:22px 26px}
+.tline{
+  display:grid;grid-template-columns:200px 1fr;align-items:center;padding:15px 0;
+  border-bottom:1px solid rgba(27,22,66,.09);
+}
+.tline:last-child{border-bottom:0}
+.tok{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--magenta);font-weight:700}
+.m{font-size:11px;color:rgba(27,22,66,.62);margin-top:4px;font-family:var(--mono)}
+.holo-disp{font-family:var(--disp);font-weight:800;letter-spacing:-.025em;line-height:1}
+.bodycopy{font-size:14px;line-height:1.72;color:rgba(27,22,66,.78);max-width:38em}
+.serial-badge{
+  display:inline-flex;align-items:center;gap:10px;padding:9px 16px;border-radius:10px;
+  background:var(--foil-diffract),var(--foil-sheen),var(--pearl);
+  box-shadow:var(--emboss-rim);font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.1em;
+}
+.serial-badge i{width:9px;height:9px;border-radius:50%;background:var(--prism-conic);box-shadow:0 0 6px rgba(76,232,255,.7)}
+
+.palette{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding:18px 26px}
+.swatch{
+  border-radius:16px;background:var(--pearl);box-shadow:var(--emboss-card);
+  padding:12px;display:flex;flex-direction:column;min-height:186px;position:relative;
+}
+.swatch .chip{
+  flex:1;border-radius:11px;position:relative;overflow:hidden;
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.75),inset 0 -2px 5px rgba(27,22,66,.18),0 2px 6px rgba(27,22,66,.08);
+}
+.swatch .chip::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(255,255,255,.32) 0%,transparent 48%,rgba(255,255,255,.16) 100%);
+}
+.swatch .meta{padding:12px 4px 2px;font-family:var(--mono);font-size:10px;color:rgba(27,22,66,.68);line-height:1.5}
+.swatch .meta b{display:block;font-family:var(--disp);font-size:13px;color:var(--indigo);margin-bottom:2px}
+
+.components{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:8px 26px 24px}
+.card{
+  border-radius:18px;background:linear-gradient(165deg,rgba(255,255,255,.84),rgba(243,242,248,.96)),var(--pearl);
+  box-shadow:var(--emboss-card);padding:22px;min-height:252px;display:flex;flex-direction:column;justify-content:space-between;
+}
+.card h3{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--indigo);margin-bottom:14px}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:12px;
+  background:linear-gradient(135deg,var(--indigo),rgba(44,36,102,.96));
+  color:var(--pearl);font-family:var(--disp);font-weight:700;font-size:12px;letter-spacing:.03em;text-decoration:none;
+  box-shadow:0 10px 22px rgba(27,22,66,.24),inset 0 1.5px 0 rgba(76,232,255,.65),inset 0 -1.5px 0 rgba(255,92,214,.45);
+  transition:transform .16s ease,box-shadow .16s ease;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 26px rgba(27,22,66,.28),0 0 14px rgba(76,232,255,.32),inset 0 1.5px 0 rgba(255,255,255,.85)}
+.btn.foil{
+  background:var(--foil-diffract),var(--foil-sheen),var(--pearl);
+  color:var(--indigo);box-shadow:var(--emboss-rim);
+}
+.meta-note{font-size:12px;line-height:1.65;color:rgba(27,22,66,.72);margin-top:14px}
+
+.slab-meter{
+  border-radius:12px;padding:14px;background:var(--foil-sheen),var(--pearl);
+  box-shadow:inset 0 1px 4px rgba(27,22,66,.12),inset 0 -1px 0 rgba(255,255,255,.95);
+}
+.slab-top{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:10px;font-weight:700}
+.slab-grade{
+  padding:4px 9px;border-radius:6px;background:var(--indigo);color:var(--cyan);
+  letter-spacing:.1em;box-shadow:inset 0 1px 0 rgba(255,255,255,.35);
+}
+.diffract-bar{
+  margin-top:12px;height:14px;border-radius:999px;padding:2px;
+  background:rgba(27,22,66,.10);box-shadow:inset 0 1px 3px rgba(27,22,66,.22);
+}
+.diffract-fill{
+  height:100%;width:84%;border-radius:999px;
+  background:linear-gradient(90deg,var(--cyan),var(--magenta),var(--cyan));
+  box-shadow:0 0 10px rgba(76,232,255,.55),inset 0 1px 0 rgba(255,255,255,.85);
+}
+
+.chip-stack{display:flex;gap:10px;align-items:center}
+.foil-token{
+  flex:1;padding:12px 10px;border-radius:12px;text-align:center;
+  background:var(--foil-diffract),var(--foil-sheen),var(--pearl);
+  box-shadow:var(--emboss-rim);font-family:var(--mono);font-size:10px;font-weight:700;
+}
+.foil-token b{display:block;font-family:var(--disp);font-size:16px;color:var(--indigo);margin-bottom:2px}
+.foil-token.prism{background:var(--prism-conic);color:var(--indigo)}
+
+.sig{padding:14px 26px 22px}
+.plate{
+  border-radius:20px;padding:38px 30px;text-align:center;position:relative;overflow:hidden;
+  background:var(--foil-diffract),var(--foil-sheen),var(--pearl);
+  box-shadow:var(--emboss-card);
+}
+.plate h2{font-family:var(--disp);font-weight:800;font-size:clamp(30px,4.8vw,56px);letter-spacing:-.03em;line-height:1.02;color:var(--indigo)}
+.plate p{margin-top:12px;font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--indigo);font-weight:700}
+
+footer{
+  display:grid;grid-template-columns:repeat(4,1fr);margin:0 26px;border-radius:14px;
+  background:var(--foil-sheen),var(--pearl);box-shadow:var(--emboss-card);
+  font-family:var(--mono);font-size:10px;color:rgba(27,22,66,.78);
+}
+footer span{padding:14px 18px;border-right:1px solid rgba(27,22,66,.08)}
+footer span:last-child{border-right:0}
+
+@media(max-width:960px){
+  .hero,.spec,.palette,.components,footer,nav{grid-template-columns:1fr}
+  .hero-left,.foil-stage,.spec .label,.spec .body{grid-column:1/-1}
+  nav a{text-align:left}
+  .tline{grid-template-columns:1fr;gap:8px}
+}
+</style>
+</head>
+<body>
+
+<nav><b>PRISM // 161</b><a href="#">Foil Stock</a><a href="#">Diffraction</a><a href="#">Seals</a><a href="#">Archive</a></nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="kicker"><i></i>Showcase · Style 161 — Holographic Foil Prism</div>
+    <h1>Iridescent <span>collector</span> foil &amp; embossed rims.</h1>
+    <p class="sub">Collectible trading-card holographic foil combining brushed pearl-silver stock with diagonal rainbow-prism sheen bands, conic authenticity seals, and crisp deep indigo ink.</p>
+  </div>
+  <div class="foil-stage">
+    <div class="foil-card">
+      <div class="foil-frame">
+        <div class="foil-head"><span>EDITION 0161 / 1000</span><span>PRISM FOIL</span></div>
+        <div class="foil-art">
+          <div class="foil-diamond"><span>HOLO</span></div>
+        </div>
+        <div class="foil-foot">
+          <div><b>Refractive Crest</b><small>135° DIFFRACTION · 16PT STOCK</small></div>
+          <small>S-161</small>
+        </div>
+      </div>
+    </div>
+    <div class="prism-seal">
+      <div class="prism-seal-core"><span>CERT</span><span>0161</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="spec">
+  <div class="label">Typography<br>Bold Geometric<br>+ Serial Mono<br><br>135° Sheen<br>Double Emboss</div>
+  <div class="body">
+    <div class="tline"><div><div class="tok">display / geometric</div><div class="m">800 · -.03em · pearl highlight</div></div><div class="holo-disp" style="font-size:46px">Prismatic Foil</div></div>
+    <div class="tline"><div><div class="tok">accent / diffraction</div><div class="m">800 · cyan-magenta gradient</div></div><div class="holo-disp" style="font-size:30px;color:var(--magenta)">Collector Grade Mint</div></div>
+    <div class="tline"><div><div class="tok">body / indigo ink</div><div class="m">400 · line 1.72 · crisp</div></div><div><p class="bodycopy">Diagonal 135deg pastel rainbow foil bands ride over micro-line diffraction stripes while double-embossed card borders maintain crisp indigo legibility.</p></div></div>
+    <div class="tline"><div><div class="tok">serial / embossed</div><div class="m">mono · conic prism pip</div></div><div><span class="serial-badge"><i></i>EDITION 0161 / 1000 · VERIFIED</span></div></div>
+  </div>
+</section>
+
+<section class="palette">
+  <div class="swatch"><div class="chip" style="background:var(--pearl)"></div><div class="meta"><b>Foil Pearl</b>#F3F2F8 · brushed metallic card stock</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--cyan)"></div><div class="meta"><b>Holo Cyan</b>#4CE8FF · primary prismatic cyan band</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--magenta)"></div><div class="meta"><b>Holo Magenta</b>#FF5CD6 · opposing rainbow streak &amp; seal</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--indigo)"></div><div class="meta"><b>Collector Indigo</b>#1B1642 · embossed serial &amp; body ink</div></div>
+</section>
+
+<section class="components">
+  <div class="card">
+    <h3>Embossed foil triggers</h3>
+    <div class="btn-row">
+      <a class="btn" href="#">Mint Edition</a>
+      <a class="btn foil" href="#">Inspect Slab</a>
+    </div>
+    <p class="meta-note">Indigo ink slabs carry top-cyan and bottom-magenta edge rims alongside pearl foil triggers.</p>
+  </div>
+  <div class="card">
+    <h3>Graded slab meter</h3>
+    <div class="slab-meter">
+      <div class="slab-top"><span>SURFACE REFRACTION</span><span class="slab-grade">10 PRISM</span></div>
+      <div class="diffract-bar"><div class="diffract-fill"></div></div>
+    </div>
+    <p class="meta-note">Conic and linear spectrum bars quantify foil sheen coverage across the 16px collector frame.</p>
+  </div>
+  <div class="card">
+    <h3>Edition token stack</h3>
+    <div class="chip-stack">
+      <div class="foil-token"><b>135°</b>ANGLE</div>
+      <div class="foil-token prism"><b>480nm</b>PEAK</div>
+      <div class="foil-token"><b>161</b>SERIAL</div>
+    </div>
+    <p class="meta-note">Micro-embossed foil plaques lock key edition metrics behind crisp double-bevel rims.</p>
+  </div>
+</section>
+
+<section class="sig">
+  <div class="plate"><h2>Refracted light pressed into foil.</h2><p>foil pearl · holo cyan · holo magenta · collector indigo</p></div>
+</section>
+
+<footer>
+  <span>Style 161 — Holographic Foil Prism</span><span>Geometric 800 · serial mono</span><span>4 tokens · conic prism</span><span>Self-contained · no JS</span>
+</footer>
+
+</body>
+</html>

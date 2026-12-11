@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teenage Engineering Field — Spec Sheet</title>
+<style>
+:root{
+  --bg:#E8E8E5;
+  --surface:#F4F4F1;
+  --accent:#FF5500;
+  --ochre:#E5A00D;
+  --steel:#4E6E81;
+  --ink:#1C1C1B;
+  --muted:#666661;
+  --rule:#C9C9C3;
+  --lcd:#151714;
+  --sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--bg);color:var(--ink)}
+body{
+  font-family:var(--sans);
+  background:var(--bg);
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+  line-height:1.52;
+}
+.chassis{max-width:1160px;margin:0 auto;padding:0 24px}
+
+/* Precision Top Rail */
+header.rail{
+  border-bottom:1px solid var(--rule);
+  background:var(--surface);
+}
+.rail-in{
+  max-width:1160px;
+  margin:0 auto;
+  padding:12px 24px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+}
+.model-id{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  font-family:var(--mono);
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.led-sq{
+  width:10px;
+  height:10px;
+  border-radius:2px;
+  background:var(--accent);
+  display:inline-block;
+}
+.rail-nav{
+  display:flex;
+  gap:22px;
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+}
+.rail-nav a{color:var(--muted);text-decoration:none}
+.rail-nav a:hover{color:var(--ink)}
+.serial-tag{
+  font-family:var(--mono);
+  font-size:10.5px;
+  color:var(--muted);
+  border:1px solid var(--rule);
+  padding:4px 9px;
+  border-radius:3px;
+  background:var(--bg);
+}
+
+/* Hero */
+.hero{
+  padding:46px 0;
+  display:grid;
+  grid-template-columns:.95fr 1.15fr;
+  gap:36px;
+  align-items:center;
+  border-bottom:1px solid var(--rule);
+}
+.micro-label{
+  font-family:var(--mono);
+  font-size:10.5px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-bottom:14px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.hero h1{
+  font-size:clamp(36px,5vw,60px);
+  font-weight:600;
+  line-height:1.02;
+  letter-spacing:-.04em;
+  margin-bottom:16px;
+}
+.hero h1 span{color:var(--accent)}
+.hero .sub{
+  font-size:14.5px;
+  line-height:1.68;
+  color:var(--muted);
+  max-width:34em;
+  margin-bottom:22px;
+}
+.spec-pills{display:flex;flex-wrap:wrap;gap:8px}
+.spec-pill{
+  font-family:var(--mono);
+  font-size:10.5px;
+  padding:5px 10px;
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:3px;
+  color:var(--ink);
+}
+
+/* Hero Visual: Portable Synth Faceplate */
+.synth-unit{
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:14px;
+  padding:18px;
+  box-shadow:0 12px 28px rgba(28,28,27,.08),inset 0 1px 0 #FFF;
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+}
+.lcd-bar{
+  background:var(--lcd);
+  border-radius:7px;
+  padding:12px 14px;
+  color:#ECECE7;
+  font-family:var(--mono);
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:14px;
+  align-items:center;
+  box-shadow:inset 0 2px 6px rgba(0,0,0,.65);
+}
+.lcd-top{
+  display:flex;
+  gap:14px;
+  font-size:10px;
+  letter-spacing:.08em;
+  color:#9DA198;
+  margin-bottom:6px;
+}
+.lcd-top b{color:var(--accent)}
+.lcd-readout{
+  text-align:right;
+  font-size:11px;
+  line-height:1.45;
+}
+.lcd-readout strong{
+  display:block;
+  font-size:18px;
+  color:#FFF;
+  letter-spacing:.02em;
+}
+.encoder-bank{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+  padding:12px;
+  background:var(--bg);
+  border:1px solid var(--rule);
+  border-radius:9px;
+}
+.enc-cell{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:7px;
+}
+.enc-well{
+  width:56px;
+  height:56px;
+  border-radius:50%;
+  background:#DADAD5;
+  box-shadow:inset 0 2px 4px rgba(0,0,0,.14),0 1px 0 #FFF;
+  display:grid;
+  place-items:center;
+}
+.knob{
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  background:var(--surface);
+  border:1px solid #BEBEB8;
+  box-shadow:0 3px 6px rgba(0,0,0,.16),inset 0 1px 1px #FFF;
+  position:relative;
+}
+.knob::after{
+  content:"";
+  position:absolute;
+  top:5px;
+  left:50%;
+  width:3px;
+  height:12px;
+  border-radius:2px;
+  transform:translateX(-50%);
+}
+.knob.k-orange{transform:rotate(-35deg)}
+.knob.k-orange::after{background:var(--accent)}
+.knob.k-ochre{transform:rotate(28deg)}
+.knob.k-ochre::after{background:var(--ochre)}
+.knob.k-steel{transform:rotate(65deg)}
+.knob.k-steel::after{background:var(--steel)}
+.knob.k-ink{transform:rotate(-10deg)}
+.knob.k-ink::after{background:var(--ink)}
+.enc-lbl{
+  font-family:var(--mono);
+  font-size:9.5px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+
+.key-grid{
+  display:grid;
+  grid-template-columns:repeat(8,1fr);
+  gap:6px;
+}
+.g-key{
+  background:var(--bg);
+  border:1px solid var(--rule);
+  border-radius:5px;
+  padding:10px 4px 7px;
+  text-align:center;
+  font-family:var(--mono);
+  font-size:10px;
+  color:var(--ink);
+  box-shadow:0 2px 0 #C5C5BF,inset 0 1px 0 #FFF;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:6px;
+}
+.g-key i{
+  width:5px;
+  height:5px;
+  border-radius:50%;
+  background:#C5C5BF;
+}
+.g-key.lit{
+  background:var(--surface);
+  border-color:var(--accent);
+}
+.g-key.lit i{
+  background:var(--accent);
+  box-shadow:0 0 6px var(--accent);
+}
+
+/* Sections */
+.sec{
+  padding:40px 0;
+  border-bottom:1px solid var(--rule);
+}
+.sec-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  margin-bottom:22px;
+}
+.sec-head h2{
+  font-family:var(--mono);
+  font-size:13px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  font-weight:700;
+}
+.sec-head span{font-family:var(--mono);font-size:11px;color:var(--muted)}
+
+/* Typography */
+.spec-panel{
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:10px;
+  overflow:hidden;
+}
+.spec-row{
+  display:grid;
+  grid-template-columns:200px 1fr;
+  gap:20px;
+  padding:18px 22px;
+  border-bottom:1px solid var(--rule);
+  align-items:center;
+}
+.spec-row:last-child{border-bottom:0}
+.tok{font-family:var(--mono);font-size:10.5px;color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.tok-sub{font-family:var(--mono);font-size:10.5px;color:var(--muted);margin-top:3px}
+
+/* Palette */
+.palette{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:14px;
+}
+.swatch{
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:10px;
+  padding:10px;
+}
+.chip{
+  height:88px;
+  border-radius:6px;
+  border:1px solid rgba(28,28,27,.12);
+  margin-bottom:10px;
+}
+.swatch b{display:block;font-size:13px;font-weight:600}
+.swatch code{font-family:var(--mono);font-size:11px;color:var(--accent)}
+.swatch p{font-size:11.5px;color:var(--muted);margin-top:3px}
+
+/* Components */
+.comp-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+}
+.card{
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:10px;
+  padding:20px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:16px;
+}
+.card h3{
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-bottom:14px;
+}
+.hw-btns{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.hw-btn{
+  padding:9px 16px;
+  border-radius:5px;
+  font-family:var(--mono);
+  font-size:11px;
+  font-weight:600;
+  text-transform:uppercase;
+  letter-spacing:.06em;
+  text-decoration:none;
+  border:1px solid var(--rule);
+  box-shadow:0 2px 0 #C2C2BC,inset 0 1px 0 #FFF;
+}
+.hw-btn.orange{
+  background:var(--accent);
+  color:#FFF;
+  border-color:#D84800;
+  box-shadow:0 2px 0 #B33B00,inset 0 1px 0 rgba(255,255,255,.35);
+}
+.hw-btn.alu{background:var(--bg);color:var(--ink)}
+.meter-bar{
+  background:var(--lcd);
+  border-radius:6px;
+  padding:10px 12px;
+  display:flex;
+  gap:4px;
+  align-items:center;
+}
+.meter-bar i{
+  height:16px;
+  flex:1;
+  border-radius:2px;
+  background:#2A2D28;
+}
+.meter-bar i.g{background:#9EE35B}
+.meter-bar i.o{background:var(--ochre)}
+.meter-bar i.r{background:var(--accent)}
+.card-note{font-size:12px;color:var(--muted);line-height:1.5;border-top:1px solid var(--rule);padding-top:12px}
+
+/* Signature Plate */
+.sig{padding:42px 0}
+.plate{
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:12px;
+  padding:44px 28px;
+  text-align:center;
+  box-shadow:inset 0 1px 0 #FFF;
+}
+.plate h2{
+  font-size:clamp(26px,4vw,44px);
+  font-weight:600;
+  letter-spacing:-.035em;
+}
+.plate p{
+  margin-top:10px;
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--accent);
+}
+
+footer{padding:20px 0 34px}
+.foot{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+  font-family:var(--mono);
+  font-size:10.5px;
+  color:var(--muted);
+}
+
+@media (max-width:920px){
+  .hero,.palette,.comp-grid,.foot,.spec-row{grid-template-columns:1fr}
+  .rail-nav{display:none}
+  .key-grid{grid-template-columns:repeat(4,1fr)}
+}
+</style>
+</head>
+<body>
+
+<header class="rail">
+  <div class="rail-in">
+    <div class="model-id"><i class="led-sq"></i>FIELD // OP-177</div>
+    <nav class="rail-nav">
+      <a href="#">Synth</a>
+      <a href="#">Tape</a>
+      <a href="#">Mixer</a>
+      <a href="#">Specs</a>
+    </nav>
+    <span class="serial-tag">SN 177-04 · ALU</span>
+  </div>
+</header>
+
+<main class="chassis">
+  <section class="hero">
+    <div>
+      <div class="micro-label"><i class="led-sq"></i>STYLE 177 · INDUSTRIAL AUDIO HARDWARE</div>
+      <h1>Precision <span>field</span> instruments in aluminum.</h1>
+      <p class="sub">Matte anodized #E8E8E5 aluminum panels, recessed color-coded rotary encoders, micro-numbered tactile grid keys, crisp hairline dividers, and a high-contrast miniature OLED waveform readout.</p>
+      <div class="spec-pills">
+        <span class="spec-pill">48 kHz / 32-bit</span>
+        <span class="spec-pill">CNC Aluminum</span>
+        <span class="spec-pill">4-Color Encoders</span>
+      </div>
+    </div>
+
+    <div class="synth-unit">
+      <div class="lcd-bar">
+        <div>
+          <div class="lcd-top"><span>TAPE <b>01</b></span><span>FILTER LP</span><span>SYNC INT</span></div>
+          <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="36" viewBox="0 0 240 36" fill="none">
+            <line x1="0" y1="18" x2="240" y2="18" stroke="#2D322B" stroke-dasharray="2 3"/>
+            <path d="M2 18 Q18 2 34 18 T66 18 T98 18 Q114 5 130 18 T162 18 T194 18 Q210 3 226 18 L238 18" stroke="#FF5500" stroke-width="2" fill="none"/>
+            <circle cx="130" cy="18" r="3.5" fill="#E5A00D"/>
+          </svg>
+        </div>
+        <div class="lcd-readout">
+          <strong>124.0</strong>
+          <span style="color:#9DA198">BPM · BAR 04</span>
+        </div>
+      </div>
+
+      <div class="encoder-bank">
+        <div class="enc-cell"><div class="enc-well"><div class="knob k-orange"></div></div><span class="enc-lbl">01 · Cutoff</span></div>
+        <div class="enc-cell"><div class="enc-well"><div class="knob k-ochre"></div></div><span class="enc-lbl">02 · Drive</span></div>
+        <div class="enc-cell"><div class="enc-well"><div class="knob k-steel"></div></div><span class="enc-lbl">03 · Decay</span></div>
+        <div class="enc-cell"><div class="enc-well"><div class="knob k-ink"></div></div><span class="enc-lbl">04 · Level</span></div>
+      </div>
+
+      <div class="key-grid">
+        <div class="g-key"><i></i>01</div>
+        <div class="g-key"><i></i>02</div>
+        <div class="g-key"><i></i>03</div>
+        <div class="g-key lit"><i></i>04</div>
+        <div class="g-key"><i></i>05</div>
+        <div class="g-key"><i></i>06</div>
+        <div class="g-key"><i></i>07</div>
+        <div class="g-key"><i></i>08</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head">
+      <h2>01 · Typography Specimen</h2>
+      <span>Swiss Micro-Sans + Technical Mono</span>
+    </div>
+    <div class="spec-panel">
+      <div class="spec-row">
+        <div><div class="tok">Display / Chassis</div><div class="tok-sub">600 · -0.04em tight</div></div>
+        <div style="font-size:36px;font-weight:600;letter-spacing:-.035em">Tactile Signal Path.</div>
+      </div>
+      <div class="spec-row">
+        <div><div class="tok">Micro / Index</div><div class="tok-sub">SF Mono · 11px · +0.1em</div></div>
+        <div style="font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase">CH 01 · +0.0 dB · CUTOFF 840 HZ · TAPE LOOP ON</div>
+      </div>
+      <div class="spec-row">
+        <div><div class="tok">Body / Manual</div><div class="tok-sub">14.5px · #666661 graphite</div></div>
+        <div style="font-size:14.5px;color:var(--muted);max-width:44em">Inspired by Scandinavian industrial electronics: every label earns its millimeter, color codes function instead of decoration, and recessed bevels invite physical touch.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head">
+      <h2>02 · Color Palette</h2>
+      <span>4 Field Hardware Tokens</span>
+    </div>
+    <div class="palette">
+      <div class="swatch"><div class="chip" style="background:var(--bg)"></div><b>Anodized Aluminum</b><code>#E8E8E5</code><p>Primary machined hardware enclosure.</p></div>
+      <div class="swatch"><div class="chip" style="background:var(--surface)"></div><b>Field Panel</b><code>#F4F4F1</code><p>Elevated module faceplates and keycaps.</p></div>
+      <div class="swatch"><div class="chip" style="background:var(--accent)"></div><b>Signal Orange</b><code>#FF5500</code><p>Record LED, primary encoder, and active waveform.</p></div>
+      <div class="swatch"><div class="chip" style="background:var(--ochre)"></div><b>Ochre Dial</b><code>#E5A00D</code><p>Secondary encoder coding and meter peak band.</p></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head">
+      <h2>03 · Bespoke Components</h2>
+      <span>Hardware Controls &amp; Meters</span>
+    </div>
+    <div class="comp-grid">
+      <div class="card">
+        <div>
+          <h3>Transport Keys</h3>
+          <div class="hw-btns">
+            <a href="#" class="hw-btn orange">● REC</a>
+            <a href="#" class="hw-btn alu">▶ PLAY</a>
+            <a href="#" class="hw-btn alu">■ STOP</a>
+          </div>
+        </div>
+        <p class="card-note">Low-profile sculpted keycaps with crisp 2px bottom shadow ledges and specular top rim.</p>
+      </div>
+
+      <div class="card">
+        <div>
+          <h3>Peak Level Meter</h3>
+          <div class="meter-bar">
+            <i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="o"></i><i class="o"></i><i class="r"></i><i></i><i></i>
+          </div>
+        </div>
+        <p class="card-note">Recessed dark OLED readout strip segmenting signal headroom across green, ochre, and orange.</p>
+      </div>
+
+      <div class="card">
+        <div>
+          <h3>Dual Encoder Pair</h3>
+          <div style="display:flex;gap:16px;align-items:center">
+            <div class="enc-well"><div class="knob k-orange"></div></div>
+            <div class="enc-well"><div class="knob k-ochre"></div></div>
+            <div style="font-family:var(--mono);font-size:11px;color:var(--muted)">RES 64%<br>PAN C00</div>
+          </div>
+        </div>
+        <p class="card-note">Color-keyed pointer ticks map physical rotation directly to parameter readouts.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sig">
+    <div class="plate">
+      <h2>Honest materials. Functional color. Zero excess.</h2>
+      <p>anodized aluminum · field panel · signal orange · ochre dial</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="chassis foot">
+    <span>Style 177 — Teenage Engineering Field</span>
+    <span>Micro Sans · Technical Mono</span>
+    <span>Recessed Encoders · OLED Bar</span>
+    <span>Self-contained · No JS</span>
+  </div>
+</footer>
+
+</body>
+</html>

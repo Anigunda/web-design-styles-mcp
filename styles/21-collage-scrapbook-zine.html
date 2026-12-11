@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Collage Scrapbook Zine — Spec Sheet</title>
+<style>
+:root{
+  --news:#F3EEE4; --red:#FF3B1F; --cobalt:#1F44FF; --ink:#111111; --kraft:#D9C7A8; --pink:#FFC4D6;
+  --disp:"Arial Narrow","Helvetica Neue Condensed",Impact,sans-serif;
+  --type:"Courier New",Courier,monospace;
+  --script:"Snell Roundhand","Brush Script MT","Segoe Script",cursive;
+  --sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--news)}
+body{font-family:var(--sans);color:var(--ink);background:var(--news);-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  background-image:radial-gradient(rgba(17,17,17,.07) .7px,transparent .7px);background-size:5px 5px}
+
+nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-bottom:2px solid var(--ink);font-family:var(--type);font-size:11px;text-transform:uppercase}
+nav b{font-family:var(--disp);font-size:26px;letter-spacing:-.03em;background:var(--red);color:var(--news);padding:2px 8px;transform:rotate(-1deg)}
+nav a{color:var(--ink);text-decoration:none;border-bottom:2px solid var(--red)}
+nav a:nth-child(2){transform:rotate(1deg)}nav a:nth-child(3){transform:rotate(-1deg)}
+
+.hero{position:relative;display:grid;grid-template-columns:repeat(12,1fr);padding:18px;border-bottom:2px solid var(--ink);min-height:440px}
+.hero .kicker{grid-column:1/8;font-family:var(--type);font-size:10px;letter-spacing:.08em;text-transform:uppercase;background:var(--ink);color:var(--news);display:inline-block;padding:5px 10px;justify-self:start;transform:rotate(-2deg)}
+.hero h1{grid-column:1/10;font-family:var(--disp);font-weight:900;text-transform:uppercase;letter-spacing:-.045em;line-height:.82;font-size:clamp(58px,11vw,152px);margin:24px 0 18px;position:relative;z-index:2}
+.hero h1 span{display:inline-block;background:var(--red);color:var(--news);padding:0 10px;transform:rotate(-1deg)}
+.hero h1 span:nth-child(2){background:var(--cobalt);transform:rotate(1.5deg);margin-left:26px}
+.hero .sub{grid-column:7/13;font-family:var(--type);font-size:12px;line-height:1.9;background:var(--news);border:2px solid var(--ink);padding:14px;transform:rotate(1deg);position:relative;z-index:2;box-shadow:5px 5px 0 var(--ink)}
+.hero .photo{position:absolute;right:34px;top:36px;width:180px;height:210px;background:
+  radial-gradient(circle at 52% 36%,#F7D9B8 0 18%,transparent 19%),
+  radial-gradient(circle at 50% 62%,#C84C3E 0 26%,transparent 27%),
+  linear-gradient(160deg,#9CC7D9,#E7C8B8 58%,#6E8FA3);
+  border:3px solid var(--ink);transform:rotate(6deg);box-shadow:8px 8px 0 rgba(17,17,17,.22);z-index:1}
+.hero .photo::before{content:"";position:absolute;left:12px;right:12px;top:50%;height:1px;background:rgba(17,17,17,.2)}
+.hero .tape{position:absolute;width:96px;height:26px;background:rgba(255,255,255,.62);border-left:1px dashed rgba(17,17,17,.2);border-right:1px dashed rgba(17,17,17,.2);transform:rotate(-8deg);z-index:3}
+.hero .tape.t1{right:16px;top:24px}.hero .tape.t2{left:42%;top:118px;transform:rotate(7deg);background:rgba(255,196,214,.7)}
+.hero .stamp{position:absolute;left:46%;bottom:26px;width:84px;height:84px;border:3px solid var(--cobalt);border-radius:50%;display:grid;place-items:center;font-family:var(--type);font-size:9px;text-align:center;line-height:1.3;color:var(--cobalt);transform:rotate(-12deg);text-transform:uppercase}
+
+.spec{display:grid;grid-template-columns:repeat(12,1fr);border-bottom:2px solid var(--ink)}
+.spec .label{grid-column:1/3;padding:16px;border-right:2px solid var(--ink);font-family:var(--type);font-size:9px;line-height:2;text-transform:uppercase}
+.spec .body{grid-column:3/13;padding:18px}
+.tline{display:grid;grid-template-columns:160px 1fr;align-items:center;padding:12px 0;border-bottom:1px dashed rgba(17,17,17,.35)}
+.tline:last-child{border-bottom:0}
+.tok{font-family:var(--type);font-size:9px;text-transform:uppercase;background:var(--cobalt);color:var(--news);padding:3px 7px;justify-self:start}
+.m{font-family:var(--type);font-size:9px;color:#555;margin-top:5px}
+.cut{font-family:var(--disp);font-weight:900;text-transform:uppercase;letter-spacing:-.04em;line-height:.86}
+.script{font-family:var(--script);font-size:44px;line-height:1;transform:rotate(-3deg);display:inline-block}
+.bodycopy{font-family:var(--type);font-size:12px;line-height:1.8;max-width:34em}
+.sticker{display:inline-block;background:var(--red);color:var(--news);font-family:var(--type);font-size:10px;text-transform:uppercase;padding:6px 10px;transform:rotate(-4deg);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
+
+.palette{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:2px solid var(--ink)}
+.swatch{min-height:170px;border-right:2px solid var(--ink);display:flex;flex-direction:column}
+.swatch:last-child{border-right:0}
+.swatch .chip{flex:1;border-bottom:2px solid var(--ink)}
+.swatch .meta{padding:10px 12px;font-family:var(--type);font-size:9px;line-height:1.7}
+.swatch .meta b{display:block;font-family:var(--sans);font-size:12px;text-transform:uppercase;margin-bottom:2px}
+
+.components{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:2px solid var(--ink)}
+.card{border-right:2px solid var(--ink);padding:16px;min-height:280px;position:relative}
+.card:last-child{border-right:0}
+.card h3{font-family:var(--type);font-size:9px;text-transform:uppercase;margin-bottom:16px;background:var(--ink);color:var(--news);display:inline-block;padding:3px 7px;transform:rotate(-1deg)}
+.btn{display:inline-block;background:var(--red);color:var(--news);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:10px 18px;font-family:var(--type);font-size:10px;text-transform:uppercase;text-decoration:none;transform:rotate(-2deg)}
+.btn.alt{background:var(--cobalt);transform:rotate(2deg)}
+.meta{font-family:var(--type);font-size:10px;line-height:1.7;color:#444;margin-top:12px}
+.polaroid{background:#FFF;border:1px solid #CCC;padding:7px 7px 26px;box-shadow:4px 4px 0 rgba(17,17,17,.16);transform:rotate(3deg);max-width:170px}
+.polaroid .img{height:96px;background:repeating-linear-gradient(45deg,#D9C7A8 0 6px,#E8DCC6 6px 12px);border:1px solid #BBB}
+.polaroid .cap{font-family:var(--script);font-size:18px;text-align:center;margin-top:6px}
+.torn{background:#FFF;border:2px solid var(--ink);padding:12px;transform:rotate(-2deg);position:relative;box-shadow:4px 4px 0 var(--ink)}
+.torn::before{content:"";position:absolute;left:-2px;top:-2px;right:-2px;height:6px;background:var(--news);
+  clip-path:polygon(0 0,100% 0,96% 100%,90% 40%,84% 100%,76% 35%,68% 100%,60% 42%,52% 100%,44% 38%,36% 100%,28% 44%,20% 100%,12% 36%,4% 100%,0 0)}
+.halftone{height:80px;background:radial-gradient(circle,var(--red) 1.4px,transparent 1.5px);background-size:8px 8px;border:2px solid var(--ink)}
+
+.sig{border-bottom:2px solid var(--ink);padding:46px 16px;display:flex;justify-content:center;background:var(--kraft);position:relative;overflow:hidden}
+.sig::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(17,17,17,.08) 0 1px,transparent 1px 18px)}
+.plate{position:relative;z-index:1;background:var(--news);border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink);padding:28px 34px;text-align:center;transform:rotate(-1deg);max-width:640px}
+.plate h2{font-family:var(--disp);font-weight:900;text-transform:uppercase;letter-spacing:-.04em;line-height:.86;font-size:clamp(36px,6vw,72px)}
+.plate p{margin-top:12px;font-family:var(--type);font-size:10px;text-transform:uppercase;letter-spacing:.08em}
+
+footer{display:grid;grid-template-columns:repeat(4,1fr);font-family:var(--type);font-size:9px;text-transform:uppercase}
+footer span{padding:12px 16px;border-right:2px solid var(--ink);border-top:2px solid var(--ink)}
+footer span:last-child{border-right:0}
+</style>
+</head>
+<body>
+
+<nav><b>PASTE/UP</b><a href="#">Issue 04</a><a href="#">Cutouts</a><a href="#">Archive</a></nav>
+
+<section class="hero">
+  <div class="kicker">Showcase · Style 21 — Collage Scrapbook Zine</div>
+  <h1><span>Cut</span><br><span>paste</span><br>repeat.</h1>
+  <p class="sub">Torn paper, masking tape, halftone photos, and cutout type. A scrappy zine collage that keeps a readable grid under the chaos.</p>
+  <div class="photo"></div><div class="tape t1"></div><div class="tape t2"></div><div class="stamp">100%<br>handmade<br>chaos</div>
+</section>
+
+<section class="spec">
+  <div class="label">Typography<br>Cutout<br>+ Typewriter<br>+ Script</div>
+  <div class="body">
+    <div class="tline"><div><div class="tok">cutout / headline</div><div class="m">900 · uppercase · −.04em</div></div><div class="cut" style="font-size:58px">Loud paper</div></div>
+    <div class="tline"><div><div class="tok">script / accent</div><div class="m">handwritten · rotated</div></div><div><span class="script">one of a kind</span></div></div>
+    <div class="tline"><div><div class="tok">body / typewriter</div><div class="m">12px · 1.8</div></div><div><p class="bodycopy">Type is never perfectly aligned. Mix a condensed cutout, a typewriter body, and one handwritten note — but keep the reading order obvious.</p></div></div>
+    <div class="tline"><div><div class="tok">sticker / label</div><div class="m">rotate ±4°</div></div><div><span class="sticker">limited run</span></div></div>
+  </div>
+</section>
+
+<section class="palette">
+  <div class="swatch"><div class="chip" style="background:var(--news)"></div><div class="meta"><b>Newsprint</b>#F3EEE4 · ground</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--red)"></div><div class="meta"><b>Fluoro Red</b>#FF3B1F · cutout</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--cobalt)"></div><div class="meta"><b>Cobalt</b>#1F44FF · stamp</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--ink)"></div><div class="meta"><b>Ink</b>#111111 · type</div></div>
+</section>
+
+<section class="components">
+  <div class="card">
+    <h3>Sticker buttons</h3>
+    <p><a class="btn" href="#">Read issue</a></p>
+    <p style="margin-top:14px"><a class="btn alt" href="#">Submit</a></p>
+    <p class="meta">Hard offset shadows, 2px ink borders, ±2° rotations. Never a soft shadow.</p>
+  </div>
+  <div class="card">
+    <h3>Polaroid stack</h3>
+    <div class="polaroid"><div class="img"></div><div class="cap">saturday, 4pm</div></div>
+    <p class="meta">White border, small caption, slight tilt. Layer two or three at most.</p>
+  </div>
+  <div class="card">
+    <h3>Torn note + halftone</h3>
+    <div class="torn"><div class="halftone"></div><p style="font-family:var(--type);font-size:10px;line-height:1.6;margin-top:8px">HALFTONE 45° · 8PX DOT</p></div>
+  </div>
+</section>
+
+<section class="sig">
+  <div class="plate"><h2>Made by hand.<br>Read by humans.</h2><p>Newsprint · fluoro red · cobalt · ink</p></div>
+</section>
+
+<footer>
+  <span>Style 21 — Collage Scrapbook Zine</span><span>Cutout · typewriter · script</span><span>4 tokens · layered grid</span><span>Self-contained · no JS</span>
+</footer>
+
+</body>
+</html>

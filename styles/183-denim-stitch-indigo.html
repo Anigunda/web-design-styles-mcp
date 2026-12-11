@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Denim Stitch Indigo — Spec Sheet</title>
+<style>
+:root{
+  --bg:#192742;
+  --twill:#111C31;
+  --ochre:#E5A93C;
+  --copper:#C87533;
+  --cream:#F5EFE4;
+  --cream-soft:rgba(245,239,228,.76);
+  --selvedge-red:#C9382E;
+  --leather:#9A5B2C;
+  --disp:Impact,"Arial Narrow","Helvetica Neue",Arial,sans-serif;
+  --sans:-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --mono:"SF Mono",Menlo,Consolas,monospace;
+  --twill-pattern:
+    repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 2px,rgba(9,15,28,.16) 2px 5px),
+    repeating-linear-gradient(45deg,rgba(255,255,255,.018) 0 1px,transparent 1px 4px);
+  --rivet:radial-gradient(circle at 34% 30%,#F2B87D 0%,#C87533 48%,#6F3913 100%);
+  --rivet-shadow:0 2px 5px rgba(5,10,20,.75),inset 0 1px 1px rgba(255,236,204,.8);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--bg)}
+body{
+  font-family:var(--sans);
+  color:var(--cream);
+  background-color:var(--bg);
+  background-image:var(--twill-pattern);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  padding:20px 24px 40px;
+}
+
+/* Selvedge ID Edge Bar */
+.selvedge-wrap{
+  max-width:1200px;
+  margin:0 auto;
+  position:relative;
+  padding-left:18px;
+}
+.selvedge-wrap::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:0;
+  bottom:0;
+  width:8px;
+  background:linear-gradient(90deg,#F5EFE4 0 3px,var(--selvedge-red) 3px 5px,#F5EFE4 5px 8px);
+  border-radius:2px;
+  box-shadow:0 0 12px rgba(0,0,0,.45);
+}
+
+/* Double-Topstitched Denim Panel Utility */
+.denim-box{
+  background-color:var(--twill);
+  background-image:var(--twill-pattern);
+  border:1.5px dashed rgba(229,169,60,.82);
+  outline:1.5px dashed rgba(229,169,60,.38);
+  outline-offset:-7px;
+  border-radius:10px;
+  box-shadow:0 16px 34px rgba(7,12,24,.52),inset 0 1px 0 rgba(255,255,255,.08);
+  position:relative;
+}
+.rivet{
+  position:absolute;
+  width:11px;
+  height:11px;
+  border-radius:50%;
+  background:var(--rivet);
+  box-shadow:var(--rivet-shadow);
+}
+.rivet.tl{top:10px;left:10px}.rivet.tr{top:10px;right:10px}
+.rivet.bl{bottom:10px;left:10px}.rivet.br{bottom:10px;right:10px}
+
+nav{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:16px 26px;
+  margin-bottom:22px;
+}
+nav .logo{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+nav .logo b{
+  font-family:var(--disp);
+  font-size:22px;
+  letter-spacing:.08em;
+  color:var(--cream);
+}
+nav .logo span{
+  background:var(--selvedge-red);
+  color:var(--cream);
+  font-family:var(--mono);
+  font-size:10px;
+  font-weight:700;
+  padding:3px 8px;
+  border-radius:2px;
+  letter-spacing:.1em;
+}
+.nav-links{display:flex;gap:24px}
+.nav-links a{
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--cream-soft);
+  text-decoration:none;
+}
+.nav-links a:hover{color:var(--ochre)}
+
+/* Hero */
+.hero{
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:24px;
+  align-items:stretch;
+  margin-bottom:24px;
+}
+.hero-copy{
+  padding:34px 32px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+.kicker{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--ochre);
+}
+.hero h1{
+  font-family:var(--disp);
+  font-size:clamp(46px,6.4vw,82px);
+  line-height:.94;
+  letter-spacing:.02em;
+  text-transform:uppercase;
+  margin:16px 0 18px;
+  color:var(--cream);
+}
+.hero h1 span{color:var(--ochre)}
+.hero .sub{
+  font-size:15px;
+  line-height:1.72;
+  color:var(--cream-soft);
+  max-width:34em;
+}
+.oz-tags{
+  display:flex;
+  gap:12px;
+  margin-top:24px;
+  flex-wrap:wrap;
+}
+.oz-tags span{
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.12em;
+  padding:6px 12px;
+  border:1px dashed var(--ochre);
+  border-radius:4px;
+  color:var(--ochre);
+  background:rgba(17,28,49,.65);
+}
+
+/* Leather Waist-Patch & Stitched Pocket Hero Visual */
+.patch-stage{
+  padding:28px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:18px;
+}
+.leather-patch{
+  background:
+    radial-gradient(circle at 28% 24%,rgba(235,172,108,.24),transparent 52%),
+    linear-gradient(150deg,#AD6A36,#7B431B);
+  border:2px dashed rgba(44,21,7,.72);
+  outline:1px solid rgba(255,222,184,.25);
+  outline-offset:-8px;
+  border-radius:8px;
+  padding:22px 24px;
+  color:#261206;
+  box-shadow:0 12px 24px rgba(6,11,22,.65),inset 0 2px 6px rgba(255,224,186,.26);
+  text-align:center;
+}
+.leather-patch small{
+  display:block;
+  font-family:var(--mono);
+  font-size:9px;
+  font-weight:700;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+}
+.leather-patch b{
+  display:block;
+  font-family:var(--disp);
+  font-size:30px;
+  letter-spacing:.06em;
+  margin:6px 0;
+  text-transform:uppercase;
+  text-shadow:0 1px 0 rgba(255,222,180,.35);
+}
+.leather-patch .lot{
+  display:flex;
+  justify-content:space-between;
+  border-top:1.5px solid rgba(38,18,6,.45);
+  padding-top:8px;
+  margin-top:8px;
+  font-family:var(--mono);
+  font-size:10px;
+  font-weight:700;
+}
+.pocket-svg{
+  width:100%;
+  height:auto;
+  display:block;
+}
+
+/* Typography Specimen */
+.spec{
+  padding:28px 30px;
+  margin-bottom:24px;
+}
+.sec-title{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--ochre);
+  padding-bottom:14px;
+  margin-bottom:14px;
+  border-bottom:1.5px dashed rgba(229,169,60,.45);
+}
+.tline{
+  display:grid;
+  grid-template-columns:190px 1fr;
+  gap:18px;
+  align-items:center;
+  padding:14px 0;
+  border-bottom:1px solid rgba(245,239,228,.09);
+}
+.tline:last-child{border-bottom:0}
+.tok b{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ochre)}
+.tok span{font-family:var(--mono);font-size:10px;color:var(--cream-soft)}
+.work-disp{font-family:var(--disp);font-size:44px;letter-spacing:.03em;text-transform:uppercase;line-height:1}
+.work-mono{font-family:var(--mono);font-size:18px;color:var(--ochre);letter-spacing:.08em}
+.work-body{font-size:14px;line-height:1.72;color:var(--cream-soft);max-width:42em}
+.tab-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:7px 14px;
+  background:var(--selvedge-red);
+  color:var(--cream);
+  font-family:var(--mono);
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  border-radius:3px;
+  box-shadow:0 4px 10px rgba(0,0,0,.4);
+}
+
+/* Palette */
+.palette{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:18px;
+  margin-bottom:24px;
+}
+.swatch{padding:18px}
+.swatch .chip{
+  height:96px;
+  border-radius:6px;
+  border:1.5px dashed rgba(245,239,228,.28);
+  margin-bottom:12px;
+}
+.swatch b{display:block;font-family:var(--disp);font-size:18px;letter-spacing:.04em;text-transform:uppercase}
+.swatch code{display:block;font-family:var(--mono);font-size:11px;color:var(--ochre);margin:3px 0 6px}
+.swatch p{font-size:12px;line-height:1.5;color:var(--cream-soft)}
+
+/* Components */
+.comp-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+  margin-bottom:24px;
+}
+.card{
+  padding:26px 24px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  min-height:240px;
+}
+.card h3{
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--ochre);
+  margin-bottom:16px;
+}
+.btn-group{display:flex;flex-wrap:wrap;gap:10px}
+.btn-ochre{
+  padding:11px 20px;
+  background:var(--ochre);
+  color:#111C31;
+  font-family:var(--mono);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  text-decoration:none;
+  border-radius:4px;
+  border:1.5px dashed #111C31;
+}
+.btn-copper{
+  padding:11px 20px;
+  background:linear-gradient(145deg,#D98541,#9C531D);
+  color:var(--cream);
+  font-family:var(--mono);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  text-decoration:none;
+  border-radius:4px;
+  box-shadow:inset 0 1px 0 rgba(255,232,200,.45);
+}
+
+.size-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.size-cell{
+  padding:12px 6px;
+  text-align:center;
+  border:1.5px dashed rgba(229,169,60,.45);
+  border-radius:5px;
+  font-family:var(--mono);
+  font-size:11px;
+  color:var(--cream-soft);
+}
+.size-cell.active{
+  background:var(--ochre);
+  color:#111C31;
+  font-weight:700;
+  border-style:solid;
+}
+
+.fade-bar{
+  height:14px;
+  border-radius:999px;
+  background:linear-gradient(90deg,#111C31,#263B63,#5E7BA8,#F5EFE4);
+  border:1.5px dashed rgba(229,169,60,.65);
+  margin:14px 0 8px;
+}
+.fade-labels{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9px;color:var(--cream-soft)}
+.card-note{font-size:12px;line-height:1.65;color:var(--cream-soft);margin-top:14px}
+
+.sig-plate{
+  padding:40px 30px;
+  text-align:center;
+  margin-bottom:18px;
+}
+.sig-plate h2{font-family:var(--disp);font-size:clamp(32px,4.8vw,56px);letter-spacing:.04em;text-transform:uppercase;color:var(--cream)}
+.sig-plate p{margin-top:10px;font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ochre)}
+
+footer{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  padding:16px 22px;
+  font-family:var(--mono);
+  font-size:10px;
+  color:var(--cream-soft);
+}
+
+@media(max-width:960px){
+  .hero,.palette,.comp-grid,footer{grid-template-columns:1fr}
+  .tline{grid-template-columns:1fr;gap:8px}
+  .nav-links{display:none}
+}
+</style>
+</head>
+<body>
+<div class="selvedge-wrap">
+  <nav class="denim-box">
+    <div class="logo"><b>SELVEDGE // 183</b><span>14.5 OZ</span></div>
+    <div class="nav-links">
+      <a href="#">Twill</a>
+      <a href="#">Topstitch</a>
+      <a href="#">Rivets</a>
+      <a href="#">Lot Spec</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-copy denim-box">
+      <i class="rivet tl"></i><i class="rivet tr"></i><i class="rivet bl"></i><i class="rivet br"></i>
+      <div class="kicker">Style 183 — Denim Stitch Indigo</div>
+      <h1>Raw selvedge <span>indigo</span> &amp; copper rivets.</h1>
+      <p class="sub">Heritage Japanese workwear translated to UI: diagonal shuttle-loom twill weave, double-needle gold-ochre topstitching, hammered copper corner rivets, and debossed leather waist patches.</p>
+      <div class="oz-tags">
+        <span>3x1 RIGHT-HAND TWILL</span>
+        <span>RED-LINE SELVEDGE</span>
+        <span>COPPER BURR RIVETS</span>
+      </div>
+    </div>
+
+    <div class="patch-stage denim-box">
+      <i class="rivet tl"></i><i class="rivet tr"></i><i class="rivet bl"></i><i class="rivet br"></i>
+      <div class="leather-patch">
+        <small>GUARANTEED SHUTTLE LOOM MILL</small>
+        <b>LOT 183 · RAW INDIGO</b>
+        <small>SANFORIZED · DOUBLE TOPSTITCH</small>
+        <div class="lot"><span>W 32</span><span>L 34</span><span>14.5 OZ</span></div>
+      </div>
+      <svg class="pocket-svg" viewBox="0 0 400 130" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stitched denim pocket arcuate">
+        <path d="M24 14 L376 14 L362 94 L200 120 L38 94 Z" fill="#16233B" stroke="#E5A93C" stroke-width="2" stroke-dasharray="6 4"/>
+        <path d="M32 22 L368 22 L356 88 L200 112 L44 88 Z" fill="none" stroke="rgba(229,169,60,0.55)" stroke-width="1.3" stroke-dasharray="5 4"/>
+        <path d="M40 58 Q120 34 200 72 Q280 34 360 58" fill="none" stroke="#E5A93C" stroke-width="2.2" stroke-dasharray="5 3"/>
+        <circle cx="38" cy="24" r="5" fill="#C87533" stroke="#5E2F0E" stroke-width="1.5"/>
+        <circle cx="362" cy="24" r="5" fill="#C87533" stroke="#5E2F0E" stroke-width="1.5"/>
+      </svg>
+    </div>
+  </section>
+
+  <section class="spec denim-box">
+    <div class="sec-title"><span>01 / Typography &amp; Mill Stamp</span><span>DOUBLE TOPSTITCH SPEC</span></div>
+    <div class="tline">
+      <div class="tok"><b>Display / Stencil</b><span>Condensed Heavy · UC</span></div>
+      <div class="work-disp">Indigo Shuttle Loom</div>
+    </div>
+    <div class="tline">
+      <div class="tok"><b>Lot / Spec Mono</b><span>Ochre thread · #E5A93C</span></div>
+      <div class="work-mono">LOT 183 · 14.5OZ · CHAINSTITCH HEM</div>
+    </div>
+    <div class="tline">
+      <div class="tok"><b>Body / Utility</b><span>14px · Natural Cream</span></div>
+      <p class="work-body">Diagonal twill textures sit quietly behind crisp #F5EFE4 copy, while dashed ochre stitching and copper rivets divide modules with unmistakable workwear durability.</p>
+    </div>
+    <div class="tline">
+      <div class="tok"><b>Pocket Tab</b><span>Red-line woven flag</span></div>
+      <div><span class="tab-badge">SELVEDGE · GUARANTEED</span></div>
+    </div>
+  </section>
+
+  <section class="palette">
+    <div class="swatch denim-box"><div class="chip" style="background:var(--bg)"></div><b>Raw Indigo</b><code>#192742</code><p>Unwashed shuttle-loom denim canvas.</p></div>
+    <div class="swatch denim-box"><div class="chip" style="background:var(--twill)"></div><b>Deep Twill</b><code>#111C31</code><p>Rich indigo warp for recessed panels.</p></div>
+    <div class="swatch denim-box"><div class="chip" style="background:var(--ochre)"></div><b>Ochre Thread</b><code>#E5A93C</code><p>Contrast double-needle topstitching.</p></div>
+    <div class="swatch denim-box"><div class="chip" style="background:var(--copper)"></div><b>Copper Rivet</b><code>#C87533</code><p>Hammered metal corner reinforcement.</p></div>
+  </section>
+
+  <section class="comp-grid">
+    <div class="card denim-box">
+      <i class="rivet tr"></i>
+      <div>
+        <h3>Workwear Actions</h3>
+        <div class="btn-group">
+          <a class="btn-ochre" href="#">Order Lot 183</a>
+          <a class="btn-copper" href="#">Rivet Spec</a>
+        </div>
+      </div>
+      <p class="card-note">High-contrast ochre thread and hammered copper buttons built for tactile utility.</p>
+    </div>
+
+    <div class="card denim-box">
+      <i class="rivet tr"></i>
+      <div>
+        <h3>Waist Size Selector</h3>
+        <div class="size-grid">
+          <div class="size-cell">W30</div>
+          <div class="size-cell active">W32</div>
+          <div class="size-cell">W34</div>
+          <div class="size-cell">W36</div>
+        </div>
+      </div>
+      <p class="card-note">Dashed stitch borders snap solid when a garment specification is selected.</p>
+    </div>
+
+    <div class="card denim-box">
+      <i class="rivet tr"></i>
+      <div>
+        <h3>Indigo Patina Spectrum</h3>
+        <div class="fade-bar"></div>
+        <div class="fade-labels"><span>RAW 0M</span><span>6 MOS</span><span>24 MOS</span><span>VINTAGE</span></div>
+      </div>
+      <p class="card-note">Tracks natural indigo fade progression from crisp dark twill to sun-worn cream.</p>
+    </div>
+  </section>
+
+  <section class="sig-plate denim-box">
+    <i class="rivet tl"></i><i class="rivet tr"></i><i class="rivet bl"></i><i class="rivet br"></i>
+    <h2>Double-stitched in indigo &amp; copper.</h2>
+    <p>raw indigo · deep twill · ochre thread · copper rivet</p>
+  </section>
+
+  <footer class="denim-box">
+    <span>Style 183 — Denim Stitch Indigo</span>
+    <span>Workwear display · mill mono</span>
+    <span>Diagonal twill · copper rivets</span>
+    <span>Self-contained · zero JS</span>
+  </footer>
+</div>
+</body>
+</html>

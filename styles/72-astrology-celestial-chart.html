@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Astrology Celestial Chart — Spec Sheet</title>
+<style>
+:root{
+  --firmament:#0B0F1D; --navy:#131A30; --gold:#D8B36A; --ivory:#F5EFE0;
+  --serif:"Palatino Linotype","Book Antiqua",Palatino,"Iowan Old Style",Georgia,serif;
+  --sans:"Avenir Next","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:"SF Mono",Menlo,Consolas,"Courier New",monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--firmament)}
+body{font-family:var(--serif);color:var(--ivory);background:
+  radial-gradient(circle at 82% 14%,rgba(216,179,106,.12),transparent 36%),
+  radial-gradient(circle at 18% 72%,rgba(19,26,48,.85),transparent 46%),var(--firmament);
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+nav{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1fr;align-items:center;padding:16px 26px;border-bottom:1px solid rgba(216,179,106,.28);font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase}
+nav b{font-family:var(--serif);font-size:17px;font-weight:400;letter-spacing:.14em;color:var(--gold)}
+nav a{color:rgba(245,239,224,.66);text-decoration:none}
+nav a:hover{color:var(--gold)}
+
+.hero{position:relative;display:grid;grid-template-columns:repeat(12,1fr);padding:28px 26px 34px;border-bottom:1px solid rgba(216,179,106,.28);min-height:470px;overflow:hidden}
+.hero .kicker{grid-column:1/7;font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.hero h1{grid-column:1/8;align-self:center;font-weight:400;font-size:clamp(46px,7.6vw,104px);line-height:.98;letter-spacing:-.02em;margin:22px 0;position:relative;z-index:2}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.hero .sub{grid-column:1/7;align-self:end;font-family:var(--sans);font-size:13px;line-height:1.8;color:rgba(245,239,224,.76);max-width:34em;position:relative;z-index:2}
+
+.astrolabe{position:absolute;right:34px;top:24px;width:320px;height:320px;border-radius:50%;border:1px solid rgba(216,179,106,.48);background:radial-gradient(circle,var(--navy) 0%,rgba(11,15,29,.4) 68%,transparent 72%)}
+.astrolabe::before{content:"";position:absolute;inset:24px;border-radius:50%;border:1px dashed rgba(216,179,106,.55)}
+.astrolabe::after{content:"";position:absolute;inset:64px;border-radius:50%;border:1px solid rgba(245,239,224,.28);transform:rotate(24deg) scaleX(.76)}
+.ecliptic{position:absolute;right:68px;top:92px;width:252px;height:184px;border-radius:50%;border:1px solid var(--gold);transform:rotate(-24deg);opacity:.85}
+.flare{position:absolute;width:16px;height:16px;background:var(--gold);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%)}
+.flare.a{right:186px;top:176px}.flare.b{right:92px;top:74px;transform:scale(.7)}.flare.c{right:268px;top:244px;transform:scale(.55)}
+.moons{position:absolute;right:48px;bottom:26px;display:flex;gap:14px;align-items:center;padding:9px 16px;border:1px solid rgba(216,179,106,.35);background:rgba(19,26,48,.85)}
+.mphase{width:18px;height:18px;border-radius:50%;border:1px solid var(--gold)}
+.mphase.cres{box-shadow:inset 7px 0 0 var(--gold)}
+.mphase.half{background:linear-gradient(90deg,var(--gold) 50%,transparent 50%)}
+.mphase.gibb{background:var(--gold);box-shadow:inset -5px 0 0 var(--navy)}
+.mphase.full{background:var(--ivory);border-color:var(--ivory)}
+
+.spec{display:grid;grid-template-columns:repeat(12,1fr);border-bottom:1px solid rgba(216,179,106,.28)}
+.spec .label{grid-column:1/3;padding:24px 20px;border-right:1px solid rgba(216,179,106,.28);font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);line-height:2}
+.spec .body{grid-column:3/13;padding:24px 28px}
+.tline{display:grid;grid-template-columns:185px 1fr;align-items:center;padding:14px 0;border-bottom:1px solid rgba(216,179,106,.14)}
+.tline:last-child{border-bottom:0}
+.tok{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--gold)}
+.m{font-family:var(--sans);font-size:11px;color:rgba(245,239,224,.56);margin-top:4px}
+.bodycopy{font-family:var(--sans);font-size:13px;line-height:1.85;color:rgba(245,239,224,.82);max-width:38em}
+.ephem{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--gold);padding:7px 14px;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ivory);background:var(--navy)}
+
+.palette{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid rgba(216,179,106,.28)}
+.swatch{min-height:180px;border-right:1px solid rgba(216,179,106,.28);display:flex;flex-direction:column}
+.swatch:last-child{border-right:0}
+.swatch .chip{flex:1;border-bottom:1px solid rgba(216,179,106,.28)}
+.swatch .meta{padding:12px 16px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:rgba(245,239,224,.68);line-height:1.6}
+.swatch .meta b{display:block;font-family:var(--serif);font-size:14px;font-weight:400;color:var(--ivory);margin-bottom:2px}
+
+.components{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid rgba(216,179,106,.28)}
+.card{border-right:1px solid rgba(216,179,106,.28);padding:22px;min-height:270px}
+.card:last-child{border-right:0}
+.card h3{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.16em;color:var(--gold);margin-bottom:16px}
+.platebox{border:1px solid var(--gold);padding:5px;background:var(--navy)}
+.platein{border:1px solid rgba(216,179,106,.45);padding:16px;text-align:center}
+.platein .dial{width:88px;height:88px;border-radius:50%;border:1px solid var(--gold);margin:0 auto 10px;position:relative}
+.platein .dial::after{content:"";position:absolute;inset:14px;border-radius:50%;border:1px dashed rgba(245,239,224,.45)}
+.platein b{display:block;font-weight:400;font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:var(--ivory)}
+.btn{display:inline-block;padding:10px 20px;border:1px solid var(--gold);background:var(--gold);color:var(--firmament);font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;text-decoration:none}
+.btn.alt{background:transparent;color:var(--ivory)}
+.rows{border:1px solid rgba(216,179,106,.35);background:var(--navy)}
+.rows div{display:flex;justify-content:space-between;padding:9px 12px;border-bottom:1px solid rgba(216,179,106,.18);font-family:var(--mono);font-size:10px;letter-spacing:.08em}
+.rows div:last-child{border-bottom:0}
+.rows b{color:var(--gold);font-weight:400}
+.meta{font-family:var(--sans);font-size:11px;line-height:1.65;color:rgba(245,239,224,.64);margin-top:12px}
+
+.sig{border-bottom:1px solid rgba(216,179,106,.28);padding:56px 24px;display:flex;justify-content:center;background:radial-gradient(circle,rgba(19,26,48,.9),var(--firmament))}
+.cartouche{border:1px solid var(--gold);padding:7px;max-width:660px;width:100%}
+.cartouche-in{border:1px solid rgba(216,179,106,.5);padding:34px 28px;text-align:center}
+.cartouche h2{font-weight:400;font-size:clamp(32px,4.8vw,58px);line-height:1.08;margin-top:10px}
+.cartouche h2 em{font-style:italic;color:var(--gold)}
+.cartouche p{margin-top:14px;font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+
+footer{display:grid;grid-template-columns:repeat(4,1fr);font-family:var(--mono);font-size:10px;color:rgba(245,239,224,.62)}
+footer span{padding:14px 20px;border-right:1px solid rgba(216,179,106,.28);border-top:1px solid rgba(216,179,106,.28);letter-spacing:.05em}
+footer span:last-child{border-right:0}
+</style>
+</head>
+<body>
+
+<nav><b>CELESTIA · XVII</b><a href="#">Ephemeris</a><a href="#">Houses</a><a href="#">Lunar</a><a href="#">Atlas</a></nav>
+
+<section class="hero">
+  <div class="astrolabe"></div><div class="ecliptic"></div>
+  <div class="flare a"></div><div class="flare b"></div><div class="flare c"></div>
+  <div class="kicker">Showcase · Style 72 — Astrology Celestial Chart</div>
+  <h1>Gilded orbits<br>of the <em>night</em><br>firmament.</h1>
+  <p class="sub">Engraved 17th-century planisphere geometry over deep midnight indigo. Double antique gold frames, dashed astrolabe rings, and quiet starlight ivory.</p>
+  <div class="moons" aria-hidden="true">
+    <span class="mphase"></span><span class="mphase cres"></span><span class="mphase half"></span><span class="mphase gibb"></span><span class="mphase full"></span>
+  </div>
+</section>
+
+<section class="spec">
+  <div class="label">Typography<br>Engraved serif<br>+ Ephemeris mono<br><br>Gilded hairlines</div>
+  <div class="body">
+    <div class="tline"><div><div class="tok">display / serif</div><div class="m">400 · Palatino italic</div></div><div style="font-size:48px;line-height:1">Planisphere <em>XVII</em></div></div>
+    <div class="tline"><div><div class="tok">coords / small-caps</div><div class="m">mono · .18em tracking</div></div><div style="font-family:var(--mono);font-size:15px;letter-spacing:.22em;color:var(--gold)">ASC 14°22′ LIBRA · MC 08°41′ CANCER</div></div>
+    <div class="tline"><div><div class="tok">body / 1.85</div><div class="m">400 · starlight ivory</div></div><div><p class="bodycopy">Maintain generous indigo firmament around engraved rules. Never crowd orbital hairlines with heavy shadows or neon glows.</p></div></div>
+    <div class="tline"><div><div class="tok">plate / badge</div><div class="m">1px gold · astrolabe navy</div></div><div><span class="ephem">☾ 29° PISCES · LUNATION 14.8D</span></div></div>
+  </div>
+</section>
+
+<section class="palette">
+  <div class="swatch"><div class="chip" style="background:var(--firmament)"></div><div class="meta"><b>Midnight Firmament</b>#0B0F1D · canvas</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--navy)"></div><div class="meta"><b>Astrolabe Navy</b>#131A30 · chart ring</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--gold)"></div><div class="meta"><b>Celestial Gold</b>#D8B36A · orbits</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--ivory)"></div><div class="meta"><b>Starlight Ivory</b>#F5EFE0 · type</div></div>
+</section>
+
+<section class="components">
+  <div class="card">
+    <h3>Astrolabe plate</h3>
+    <div class="platebox"><div class="platein"><div class="dial"></div><b>Plate IV · Ecliptic</b></div></div>
+    <p class="meta">1px double gold engraving border framing an inner Astrolabe Navy planisphere field.</p>
+  </div>
+  <div class="card">
+    <h3>Ephemeris controls</h3>
+    <p><a class="btn" href="#">Cast Natal Chart</a></p>
+    <p style="margin-top:12px"><a class="btn alt" href="#">Read Ephemeris</a></p>
+    <p class="meta">Sharp 0px engraved buttons; primary gold ink over Midnight Firmament.</p>
+  </div>
+  <div class="card">
+    <h3>Star coordinates</h3>
+    <div class="rows">
+      <div><span>α ORIONIS</span><b>05h 55m · +07°24′</b></div>
+      <div><span>α TAURI</span><b>04h 35m · +16°30′</b></div>
+      <div><span>α VIRGINIS</span><b>13h 25m · −11°09′</b></div>
+      <div><span>α SCORPII</span><b>16h 29m · −26°25′</b></div>
+    </div>
+    <p class="meta">Tabular coordinates aligned to degree-minute precision.</p>
+  </div>
+</section>
+
+<section class="sig">
+  <div class="cartouche"><div class="cartouche-in">
+    <div class="flare" style="position:static;margin:0 auto"></div>
+    <h2>As above, so <em>charted</em> below.</h2>
+    <p>Declination +23°26′ · Equinox Atlas · Plate 72</p>
+  </div></div>
+</section>
+
+<footer>
+  <span>Style 72 — Astrology Celestial Chart</span><span>Palatino · ephemeris mono</span><span>4 tokens · gilded indigo</span><span>Self-contained · no JS</span>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,777 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Claude Warm Parchment — Spec Sheet</title>
+<style>
+:root{
+  --bg:#FAF9F5;
+  --surface:#FFFFFF;
+  --surface-tint:#F3F1EA;
+  --accent:#D97757;
+  --accent-soft:#F7E8E1;
+  --accent-deep:#B85A3B;
+  --ink:#1F1E1D;
+  --muted:#6B6860;
+  --hairline:#E8E5DC;
+  --serif:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,"Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Inter","Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --r-sm:8px;
+  --r-md:14px;
+  --r-lg:20px;
+  --r-pill:999px;
+  --shadow-soft:0 1px 2px rgba(31,30,29,.04),0 8px 24px rgba(31,30,29,.035);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--bg);color:var(--ink)}
+body{
+  font-family:var(--sans);
+  background:
+    radial-gradient(ellipse 80% 45% at 50% 0%,rgba(217,119,87,.055),transparent 70%),
+    var(--bg);
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+  line-height:1.65;
+}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+
+/* Masthead Nav */
+header.nav{
+  border-bottom:1px solid var(--hairline);
+  background:rgba(250,249,245,.92);
+}
+.nav-inner{
+  max-width:1120px;
+  margin:0 auto;
+  padding:16px 28px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+.brand{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  font-family:var(--serif);
+  font-size:18px;
+  font-weight:400;
+  letter-spacing:-.01em;
+  color:var(--ink);
+}
+.brand-mark{
+  width:24px;
+  height:24px;
+  display:grid;
+  place-items:center;
+  color:var(--accent);
+}
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:26px;
+  font-size:13px;
+  color:var(--muted);
+}
+.nav-links a{
+  color:inherit;
+  text-decoration:none;
+  transition:color .18s ease;
+}
+.nav-links a:hover{color:var(--ink)}
+.nav-badge{
+  font-family:var(--mono);
+  font-size:11px;
+  color:var(--accent-deep);
+  background:var(--accent-soft);
+  padding:5px 11px;
+  border-radius:var(--r-pill);
+  letter-spacing:.02em;
+}
+
+/* Hero */
+.hero{
+  padding:56px 0 48px;
+  display:grid;
+  grid-template-columns:1.05fr 1fr;
+  gap:44px;
+  align-items:center;
+  border-bottom:1px solid var(--hairline);
+}
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-bottom:18px;
+}
+.eyebrow i{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--accent);
+  display:inline-block;
+}
+.hero h1{
+  font-family:var(--serif);
+  font-weight:400;
+  font-size:clamp(38px,5.2vw,60px);
+  line-height:1.08;
+  letter-spacing:-.025em;
+  color:var(--ink);
+  margin-bottom:20px;
+}
+.hero h1 em{
+  font-style:italic;
+  color:var(--accent);
+}
+.hero .sub{
+  font-size:16px;
+  line-height:1.72;
+  color:var(--muted);
+  max-width:34em;
+  margin-bottom:26px;
+}
+.prompt-pills{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.pill-chip{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  padding:8px 14px;
+  border-radius:var(--r-pill);
+  background:var(--surface);
+  border:1px solid var(--hairline);
+  font-size:12.5px;
+  color:var(--ink);
+  box-shadow:0 1px 2px rgba(31,30,29,.03);
+}
+.pill-chip span{color:var(--accent);font-weight:600}
+
+/* Hero Visual: Editorial AI Conversation & Essay Canvas */
+.dialogue-card{
+  background:var(--surface);
+  border:1px solid var(--hairline);
+  border-radius:var(--r-lg);
+  box-shadow:var(--shadow-soft);
+  overflow:hidden;
+}
+.dialogue-head{
+  padding:14px 20px;
+  border-bottom:1px solid var(--hairline);
+  background:var(--surface-tint);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  font-size:12px;
+  color:var(--muted);
+}
+.dialogue-head strong{
+  font-weight:500;
+  color:var(--ink);
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+}
+.dialogue-body{
+  padding:22px 22px 18px;
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+}
+.msg-user{
+  align-self:flex-end;
+  max-width:84%;
+  background:var(--surface-tint);
+  border:1px solid var(--hairline);
+  border-radius:16px 16px 4px 16px;
+  padding:11px 15px;
+  font-size:13.5px;
+  line-height:1.55;
+  color:var(--ink);
+}
+.msg-ai{
+  display:grid;
+  grid-template-columns:26px 1fr;
+  gap:12px;
+  align-items:start;
+}
+.ai-sigil{
+  width:26px;
+  height:26px;
+  border-radius:50%;
+  background:var(--accent-soft);
+  color:var(--accent);
+  display:grid;
+  place-items:center;
+  margin-top:2px;
+}
+.ai-prose{
+  font-family:var(--serif);
+  font-size:15px;
+  line-height:1.68;
+  color:var(--ink);
+}
+.ai-prose p + p{margin-top:10px}
+.artifact-chip{
+  margin-top:14px;
+  border:1px solid var(--hairline);
+  border-radius:12px;
+  padding:12px 14px;
+  background:var(--bg);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+.artifact-chip b{
+  display:block;
+  font-family:var(--sans);
+  font-size:13px;
+  font-weight:600;
+  color:var(--ink);
+}
+.artifact-chip small{
+  font-family:var(--mono);
+  font-size:11px;
+  color:var(--muted);
+}
+.artifact-tag{
+  font-family:var(--mono);
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:.06em;
+  padding:4px 9px;
+  border-radius:var(--r-pill);
+  background:var(--surface);
+  border:1px solid var(--hairline);
+  color:var(--accent-deep);
+}
+.dialogue-foot{
+  padding:12px 18px;
+  border-top:1px solid var(--hairline);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  font-size:12px;
+  color:var(--muted);
+  background:var(--surface);
+}
+.send-dot{
+  width:28px;
+  height:28px;
+  border-radius:8px;
+  background:var(--accent);
+  color:#FFF;
+  display:grid;
+  place-items:center;
+  font-size:13px;
+  font-weight:600;
+}
+
+/* Section Headers */
+.sec{
+  padding:48px 0;
+  border-bottom:1px solid var(--hairline);
+}
+.sec-head{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:20px;
+  margin-bottom:28px;
+}
+.sec-head h2{
+  font-family:var(--serif);
+  font-weight:400;
+  font-size:28px;
+  letter-spacing:-.02em;
+}
+.sec-head span{
+  font-family:var(--mono);
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  color:var(--muted);
+}
+
+/* Typography Specimen */
+.type-sheet{
+  background:var(--surface);
+  border:1px solid var(--hairline);
+  border-radius:var(--r-lg);
+  overflow:hidden;
+}
+.type-row{
+  display:grid;
+  grid-template-columns:220px 1fr;
+  gap:24px;
+  padding:22px 26px;
+  border-bottom:1px solid var(--hairline);
+  align-items:center;
+}
+.type-row:last-child{border-bottom:0}
+.type-meta b{
+  display:block;
+  font-family:var(--mono);
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:.06em;
+  color:var(--accent-deep);
+  font-weight:600;
+}
+.type-meta small{
+  display:block;
+  font-size:12px;
+  color:var(--muted);
+  margin-top:4px;
+}
+.sample-disp{
+  font-family:var(--serif);
+  font-size:40px;
+  line-height:1.12;
+  letter-spacing:-.02em;
+  color:var(--ink);
+}
+.sample-body{
+  font-family:var(--sans);
+  font-size:15.5px;
+  line-height:1.75;
+  color:var(--muted);
+  max-width:44em;
+}
+.sample-mono{
+  font-family:var(--mono);
+  font-size:13.5px;
+  color:var(--ink);
+  background:var(--bg);
+  border:1px solid var(--hairline);
+  padding:8px 14px;
+  border-radius:var(--r-sm);
+  display:inline-block;
+}
+
+/* Palette */
+.swatches{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:18px;
+}
+.swatch{
+  background:var(--surface);
+  border:1px solid var(--hairline);
+  border-radius:var(--r-md);
+  padding:12px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.swatch-chip{
+  height:112px;
+  border-radius:10px;
+  border:1px solid rgba(31,30,29,.08);
+}
+.swatch-info b{
+  display:block;
+  font-size:14px;
+  font-weight:600;
+  color:var(--ink);
+}
+.swatch-info code{
+  font-family:var(--mono);
+  font-size:11px;
+  color:var(--accent-deep);
+}
+.swatch-info p{
+  font-size:12px;
+  color:var(--muted);
+  margin-top:4px;
+  line-height:1.45;
+}
+
+/* Components */
+.comp-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+.comp-card{
+  background:var(--surface);
+  border:1px solid var(--hairline);
+  border-radius:var(--r-lg);
+  padding:24px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:18px;
+  box-shadow:var(--shadow-soft);
+}
+.comp-label{
+  font-family:var(--mono);
+  font-size:10.5px;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  color:var(--muted);
+  margin-bottom:14px;
+}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:10px 18px;
+  border-radius:10px;
+  font-size:13px;
+  font-weight:500;
+  text-decoration:none;
+  border:1px solid transparent;
+}
+.btn-primary{
+  background:var(--accent);
+  color:#FFF;
+}
+.btn-secondary{
+  background:var(--bg);
+  color:var(--ink);
+  border-color:var(--hairline);
+}
+.btn-ink{
+  background:var(--ink);
+  color:var(--bg);
+}
+.composer-mock{
+  background:var(--bg);
+  border:1px solid var(--hairline);
+  border-radius:14px;
+  padding:14px;
+}
+.composer-text{
+  font-size:13.5px;
+  color:var(--muted);
+  margin-bottom:14px;
+}
+.composer-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.model-pill{
+  font-family:var(--mono);
+  font-size:11px;
+  color:var(--ink);
+  background:var(--surface);
+  border:1px solid var(--hairline);
+  padding:4px 10px;
+  border-radius:var(--r-pill);
+}
+.essay-mini{
+  border-left:2px solid var(--accent);
+  padding-left:14px;
+}
+.essay-mini h4{
+  font-family:var(--serif);
+  font-weight:400;
+  font-size:18px;
+  line-height:1.3;
+  margin-bottom:6px;
+}
+.essay-mini p{
+  font-size:13px;
+  color:var(--muted);
+  line-height:1.6;
+}
+.comp-note{
+  font-size:12.5px;
+  color:var(--muted);
+  line-height:1.55;
+  padding-top:12px;
+  border-top:1px solid var(--hairline);
+}
+
+/* Signature Plate */
+.sig-wrap{padding:48px 0}
+.plate{
+  background:var(--surface);
+  border:1px solid var(--hairline);
+  border-radius:var(--r-lg);
+  padding:52px 36px;
+  text-align:center;
+  position:relative;
+  box-shadow:var(--shadow-soft);
+}
+.plate-sigil{
+  width:38px;
+  height:38px;
+  margin:0 auto 18px;
+  color:var(--accent);
+}
+.plate h2{
+  font-family:var(--serif);
+  font-weight:400;
+  font-size:clamp(28px,4vw,44px);
+  line-height:1.15;
+  letter-spacing:-.02em;
+  max-width:18em;
+  margin:0 auto;
+}
+.plate p{
+  margin-top:14px;
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+
+/* Footer */
+footer{
+  border-top:1px solid var(--hairline);
+  padding:22px 0 36px;
+}
+.foot-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:16px;
+  font-family:var(--mono);
+  font-size:11px;
+  color:var(--muted);
+}
+
+@media (max-width:900px){
+  .hero,.swatches,.comp-grid,.foot-grid,.type-row{grid-template-columns:1fr}
+  .nav-links{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="brand">
+      <span class="brand-mark">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1"/>
+        </svg>
+      </span>
+      Warm Parchment
+    </div>
+    <nav class="nav-links">
+      <a href="#">Dialogue</a>
+      <a href="#">Essays</a>
+      <a href="#">Typography</a>
+      <a href="#">Palette</a>
+    </nav>
+    <span class="nav-badge">STYLE 171</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <div class="eyebrow"><i></i>Style 171 · Literary AI Interface</div>
+      <h1>Thoughtful prose on <em>warm parchment</em>.</h1>
+      <p class="sub">A calm literary alabaster design system uniting bookish serif display headings, crisp charcoal ink, terracotta coral accents, and 1px warm hairlines built for long-form AI dialogue and editorial reading.</p>
+      <div class="prompt-pills">
+        <span class="pill-chip"><span>✦</span> Summarize thesis</span>
+        <span class="pill-chip"><span>✦</span> Draft counter-argument</span>
+        <span class="pill-chip"><span>✦</span> Refine cadence</span>
+      </div>
+    </div>
+
+    <div class="dialogue-card">
+      <div class="dialogue-head">
+        <strong>
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#D97757" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg>
+          Editorial Draft · Essay IV
+        </strong>
+        <span>Reading rhythm 1.72</span>
+      </div>
+      <div class="dialogue-body">
+        <div class="msg-user">How should a calm assistant surface complex reasoning without visual fatigue?</div>
+        <div class="msg-ai">
+          <div class="ai-sigil">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg>
+          </div>
+          <div>
+            <div class="ai-prose">
+              <p>Begin with paper warmth rather than sterile white. Warm alabaster (#FAF9F5) softens luminance while letting serif display headings carry human cadence.</p>
+              <p>Reserve terracotta coral strictly for moments of authorship, focus, and gentle forward motion.</p>
+            </div>
+            <div class="artifact-chip">
+              <div>
+                <b>On Calm Interfaces.md</b>
+                <small>Artifact · 420 words · Revised just now</small>
+              </div>
+              <span class="artifact-tag">Document</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="dialogue-foot">
+        <span>Reply to thread or attach manuscript…</span>
+        <span class="send-dot">↑</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head">
+      <h2>Typography Specimen</h2>
+      <span>Literary Serif + Clean System Sans</span>
+    </div>
+    <div class="type-sheet">
+      <div class="type-row">
+        <div class="type-meta">
+          <b>Display Serif</b>
+          <small>Georgia · 400 · -0.02em</small>
+        </div>
+        <div class="sample-disp">Quiet clarity for long-form thinking.</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta">
+          <b>Editorial Body</b>
+          <small>System Sans · 15.5px · 1.75 LH</small>
+        </div>
+        <p class="sample-body">Generous measure and warm neutral contrast keep extended reading sessions effortless. Subtle #E8E5DC hairlines separate thoughts without heavy boxes or harsh shadows.</p>
+      </div>
+      <div class="type-row">
+        <div class="type-meta">
+          <b>Technical Mono</b>
+          <small>SF Mono · 13.5px · Citation</small>
+        </div>
+        <div><span class="sample-mono">tokens: { bg: "#FAF9F5", accent: "#D97757", ink: "#1F1E1D" }</span></div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta">
+          <b>Prompt Chips</b>
+          <small>999px pill · 1px hairline</small>
+        </div>
+        <div class="prompt-pills">
+          <span class="pill-chip"><span>✦</span> Compare editions</span>
+          <span class="pill-chip"><span>✦</span> Extract key claims</span>
+          <span class="pill-chip"><span>✦</span> Check tone</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head">
+      <h2>Color Palette</h2>
+      <span>4 Core Parchment Tokens</span>
+    </div>
+    <div class="swatches">
+      <div class="swatch">
+        <div class="swatch-chip" style="background:var(--bg)"></div>
+        <div class="swatch-info">
+          <b>Warm Alabaster</b>
+          <code>#FAF9F5</code>
+          <p>Primary reading canvas with subtle paper warmth.</p>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-chip" style="background:var(--surface)"></div>
+        <div class="swatch-info">
+          <b>Paper Card</b>
+          <code>#FFFFFF</code>
+          <p>Elevated essay cards and dialogue containers.</p>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-chip" style="background:var(--accent)"></div>
+        <div class="swatch-info">
+          <b>Terracotta Coral</b>
+          <code>#D97757</code>
+          <p>Primary action, starburst emblem, and editorial rule.</p>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-chip" style="background:var(--ink)"></div>
+        <div class="swatch-info">
+          <b>Charcoal Ink</b>
+          <code>#1F1E1D</code>
+          <p>High-legibility literary ink paired with #6B6860 muted copy.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head">
+      <h2>Bespoke Components</h2>
+      <span>Calm Assistant &amp; Essay Primitives</span>
+    </div>
+    <div class="comp-grid">
+      <div class="comp-card">
+        <div>
+          <div class="comp-label">01 · Action Hierarchy</div>
+          <div class="btn-row">
+            <a href="#" class="btn btn-primary">Start Conversation</a>
+            <a href="#" class="btn btn-secondary">Read Notes</a>
+            <a href="#" class="btn btn-ink">Export Essay</a>
+          </div>
+        </div>
+        <p class="comp-note">Soft 10px radii with terracotta primary emphasis and quiet hairline secondary controls.</p>
+      </div>
+
+      <div class="comp-card">
+        <div>
+          <div class="comp-label">02 · Prompt Composer</div>
+          <div class="composer-mock">
+            <div class="composer-text">Help me tighten the opening paragraph without losing its warmth…</div>
+            <div class="composer-bar">
+              <span class="model-pill">Sonnet · Literary</span>
+              <span class="send-dot">↑</span>
+            </div>
+          </div>
+        </div>
+        <p class="comp-note">Nested parchment input surface with understated model badge and coral submit glyph.</p>
+      </div>
+
+      <div class="comp-card">
+        <div>
+          <div class="comp-label">03 · Editorial Excerpt</div>
+          <div class="essay-mini">
+            <h4>Notes on Measured Software</h4>
+            <p>Good reading tools step back. They hold space for an idea to unfold at the speed of thought.</p>
+          </div>
+        </div>
+        <p class="comp-note">2px terracotta left-rule anchors quotations and structured assistant takeaways.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sig-wrap">
+    <div class="plate">
+      <div class="plate-sigil">
+        <svg xmlns="http://www.w3.org/2000/svg" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1"/>
+        </svg>
+      </div>
+      <h2>Written with human warmth, structured with quiet precision.</h2>
+      <p>warm alabaster · paper card · terracotta coral · charcoal ink</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-grid">
+    <span>Style 171 — Claude Warm Parchment</span>
+    <span>Georgia Serif · System Sans</span>
+    <span>1px #E8E5DC Hairlines</span>
+    <span>Self-contained · No JS</span>
+  </div>
+</footer>
+
+</body>
+</html>

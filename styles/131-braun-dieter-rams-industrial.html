@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Braun Dieter Rams Industrial — Spec Sheet</title>
+<style>
+:root{
+  --casing:#EAE9E4; --dial:#F7F6F2; --carbon:#1C1C1B; --orange:#EC5816;
+  --seam:rgba(28,28,27,.14); --recess:rgba(28,28,27,.06); --hi:rgba(255,255,255,.78);
+  --disp:"Helvetica Neue",Helvetica,Arial,sans-serif; --sans:"Helvetica Neue",Helvetica,Arial,sans-serif; --mono:"SF Mono",Menlo,Consolas,"Courier New",monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--casing)}
+body{font-family:var(--sans);color:var(--carbon);background:var(--casing);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+nav{display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr 1fr;align-items:center;padding:14px 26px;border-bottom:1px solid var(--seam);background:var(--dial);font-size:12px}
+nav b{font-weight:700;font-size:15px;letter-spacing:-.02em;display:inline-flex;align-items:center;gap:8px}
+nav b i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--orange)}
+nav a{color:var(--carbon);text-decoration:none;opacity:.72;font-weight:500}
+nav a:hover{opacity:1;color:var(--orange)}
+.hero{display:grid;grid-template-columns:repeat(12,1fr);gap:18px;padding:30px 26px 34px;border-bottom:1px solid var(--seam);min-height:430px}
+.hero .kicker{grid-column:1/7;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;opacity:.72;align-self:start;display:inline-flex;align-items:center;gap:8px}
+.hero .kicker::before{content:"";width:18px;height:2px;background:var(--orange)}
+.hero h1{grid-column:1/7;align-self:center;font-weight:500;font-size:clamp(40px,5.8vw,76px);line-height:.96;letter-spacing:-.035em;margin:10px 0}
+.hero h1 em{font-style:normal;color:var(--orange)}
+.hero .sub{grid-column:1/7;align-self:end;font-size:14px;line-height:1.65;opacity:.78;max-width:34em}
+.braun-unit{grid-column:7/13;grid-row:1/4;align-self:center;background:var(--dial);border:1px solid var(--seam);border-radius:8px;padding:16px;box-shadow:inset 0 1px 0 var(--hi),0 14px 28px rgba(28,28,27,.08);display:grid;grid-template-columns:1.15fr .85fr;gap:14px}
+.grille-bay{background:var(--casing);border:1px solid var(--seam);border-radius:4px;padding:12px;box-shadow:inset 0 2px 5px var(--recess);display:flex;flex-direction:column;justify-content:space-between;min-height:230px}
+.grille{flex:1;background-image:radial-gradient(var(--carbon) 2.2px,transparent 2.4px);background-size:10px 10px;opacity:.88;margin-bottom:10px}
+.grille-foot{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;opacity:.72;border-top:1px solid var(--seam);padding-top:7px}
+.control-bay{display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.scale-box{background:var(--casing);border:1px solid var(--seam);border-radius:4px;padding:9px 11px;box-shadow:inset 0 1px 3px var(--recess)}
+.scale-head,.freq-nums{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9px;opacity:.72}
+.freq-track{position:relative;height:18px;margin:6px 0 4px;border-top:1px solid var(--carbon);border-bottom:1px solid var(--seam);background:repeating-linear-gradient(90deg,var(--carbon) 0 1px,transparent 1px 12px) 0 bottom/12px 7px repeat-x}
+.freq-needle{position:absolute;left:58%;top:-2px;bottom:-2px;width:2px;background:var(--orange)}
+.dial-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.rotary{width:80px;height:80px;border-radius:50%;background:var(--casing);border:1px solid var(--seam);box-shadow:inset 0 2px 5px var(--recess),0 1px 0 var(--hi);display:grid;place-items:center}
+.rotary-cap{width:58px;height:58px;border-radius:50%;background:var(--dial);border:1px solid rgba(28,28,27,.22);box-shadow:0 4px 10px rgba(28,28,27,.14),inset 0 1px 0 var(--hi);position:relative;transform:rotate(32deg)}
+.rotary-cap::after{content:"";position:absolute;top:6px;left:50%;transform:translateX(-50%);width:3px;height:13px;border-radius:2px;background:var(--carbon)}
+.pwr-col{display:flex;flex-direction:column;align-items:center;gap:7px}
+.pwr-btn{width:44px;height:44px;border-radius:50%;background:var(--orange);border:1px solid rgba(28,28,27,.25);box-shadow:inset 0 2px 2px rgba(255,255,255,.32),0 3px 6px rgba(28,28,27,.18);position:relative}
+.pwr-btn::after{content:"";position:absolute;inset:14px;border-radius:50%;border:2px solid var(--dial)}
+.pwr-lbl{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase}
+.rockers{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.rocker{background:var(--carbon);color:var(--dial);border-radius:3px;padding:6px 4px;text-align:center;font-family:var(--mono);font-size:9px}
+.rocker.off{background:var(--casing);color:var(--carbon);border:1px solid var(--seam)}
+.spec{display:grid;grid-template-columns:repeat(12,1fr);border-bottom:1px solid var(--seam);background:var(--dial)}
+.spec .label{grid-column:1/3;padding:22px;border-right:1px solid var(--seam);font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.1em;line-height:1.9;opacity:.75}
+.spec .body{grid-column:3/13;padding:18px 26px}
+.tline{display:grid;grid-template-columns:190px 1fr;align-items:center;padding:14px 0;border-bottom:1px solid var(--seam)}
+.tline:last-child{border-bottom:0}
+.tok{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--orange);font-weight:600}
+.m{font-size:11px;opacity:.68;margin-top:4px}
+.disp-sample{font-weight:500;letter-spacing:-.03em;line-height:1}
+.bodycopy{font-size:14px;line-height:1.65;opacity:.82;max-width:38em}
+.scale-badge{display:inline-flex;align-items:center;gap:9px;background:var(--casing);border:1px solid var(--seam);border-radius:4px;padding:7px 12px;font-family:var(--mono);font-size:11px;font-variant-numeric:tabular-nums}
+.scale-badge i{width:7px;height:7px;border-radius:50%;background:var(--orange)}
+.palette{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--seam)}
+.swatch{min-height:175px;border-right:1px solid var(--seam);display:flex;flex-direction:column;background:var(--dial)}
+.swatch:last-child,.card:last-child,footer span:last-child{border-right:0}
+.swatch .chip{flex:1;border-bottom:1px solid var(--seam)}
+.swatch .meta{padding:13px 15px;font-family:var(--mono);font-size:10px;line-height:1.6;opacity:.85}
+.swatch .meta b{display:block;font-family:var(--sans);font-size:13px;font-weight:600;margin-bottom:2px}
+.components{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--seam)}
+.card{border-right:1px solid var(--seam);padding:22px 26px;min-height:245px;background:var(--casing)}
+.card h3{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.1em;opacity:.7;margin-bottom:14px}
+.btn{display:inline-flex;align-items:center;padding:9px 17px;border-radius:999px;background:var(--orange);color:var(--dial);font-size:12px;font-weight:600;text-decoration:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 2px 5px rgba(28,28,27,.14)}
+.btn.carbon{background:var(--carbon);border-radius:4px}
+.meta{font-size:12px;line-height:1.6;opacity:.75;margin-top:13px}
+.toggle-bank,.spec-grid{background:var(--dial);border:1px solid var(--seam);border-radius:6px;padding:10px 13px}
+.t-row,.spec-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--seam);font-size:12px}
+.spec-row{font-family:var(--mono);font-size:11px;font-variant-numeric:tabular-nums}
+.t-row:last-child,.spec-row:last-child{border-bottom:0}
+.pill-sw{width:38px;height:19px;border-radius:999px;background:var(--casing);border:1px solid var(--seam);box-shadow:inset 0 1px 3px var(--recess);position:relative}
+.pill-sw::after{content:"";position:absolute;top:2px;left:2px;width:13px;height:13px;border-radius:50%;background:var(--carbon)}
+.pill-sw.on::after{left:21px;background:var(--orange)}
+.sig{border-bottom:1px solid var(--seam);padding:52px 26px;display:flex;justify-content:center;background:var(--dial)}
+.plate{max-width:700px;width:100%;background:var(--casing);border:1px solid var(--seam);border-radius:8px;padding:32px 40px;text-align:center;box-shadow:inset 0 1px 0 var(--hi)}
+.plate h2{font-weight:500;font-size:clamp(30px,4.5vw,52px);letter-spacing:-.03em;line-height:1.06}
+.plate h2 em{font-style:normal;color:var(--orange)}
+.plate p{margin-top:12px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;opacity:.68}
+footer{display:grid;grid-template-columns:repeat(4,1fr);font-family:var(--mono);font-size:10px;background:var(--casing)}
+footer span{padding:13px 22px;border-right:1px solid var(--seam);opacity:.78}
+@media(max-width:900px){
+  nav,.hero,.spec,.palette,.components,footer,.braun-unit{grid-template-columns:1fr}
+  .hero .kicker,.hero h1,.hero .sub,.braun-unit,.spec .label,.spec .body{grid-column:1/-1;grid-row:auto}
+  .spec .label,.swatch,.card,footer span{border-right:0;border-bottom:1px solid var(--seam)}
+}
+</style>
+</head>
+<body>
+
+<nav><b><i></i>BRAUN // ULM</b><a href="#">Principles</a><a href="#">Acoustics</a><a href="#">Controls</a><a href="#">Specifications</a></nav>
+
+<section class="hero">
+  <div class="kicker">Showcase · Style 131 — Braun Dieter Rams Industrial</div>
+  <h1>Less, but <em>better</em><br>precision.</h1>
+  <p class="sub">1960s Ulm industrial design pairing matte alabaster aluminum housing, radial-gradient perforated speaker grilles, and a single iconic Braun Orange actuator.</p>
+  <div class="braun-unit">
+    <div class="grille-bay">
+      <div class="grille" aria-hidden="true"></div>
+      <div class="grille-foot"><span>SK-55 · Acoustic Matrix</span><span>4.0 mm pitch</span></div>
+    </div>
+    <div class="control-bay">
+      <div class="scale-box">
+        <div class="scale-head"><span>UKW / FM</span><span>98.4 MHz</span></div>
+        <div class="freq-track"><div class="freq-needle"></div></div>
+        <div class="freq-nums"><span>88</span><span>94</span><span>100</span><span>108</span></div>
+      </div>
+      <div class="dial-row">
+        <div class="rotary"><div class="rotary-cap"></div></div>
+        <div class="pwr-col"><div class="pwr-btn"></div><span class="pwr-lbl">Netz · Power</span></div>
+      </div>
+      <div class="rockers">
+        <div class="rocker">UKW</div>
+        <div class="rocker off">MW</div>
+        <div class="rocker off">PHONO</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="spec">
+  <div class="label">Typography<br>Functional<br>Neo-Grotesque<br><br>4.0mm Grid<br>95% Neutral</div>
+  <div class="body">
+    <div class="tline"><div><div class="tok">display / 500</div><div class="m">−0.03em · sentence case</div></div><div class="disp-sample" style="font-size:48px">Model T3 Receiver</div></div>
+    <div class="tline"><div><div class="tok">heading / 600</div><div class="m">unadorned clarity</div></div><div class="disp-sample" style="font-size:28px;font-weight:600">Honest materials, zero ornament.</div></div>
+    <div class="tline"><div><div class="tok">body / 1.68</div><div class="m">400 · matte carbon</div></div><div><p class="bodycopy">Strict restraint reserves 95% of the viewport for alabaster aluminum and matte carbon, elevating the solitary Braun Orange control into an unmistakable focal cue.</p></div></div>
+    <div class="tline"><div><div class="tok">scale / tabular</div><div class="m">millimeter &amp; Hz readout</div></div><div><span class="scale-badge"><i></i>Tolerance ±0.05 mm · 40–18,000 Hz</span></div></div>
+  </div>
+</section>
+
+<section class="palette">
+  <div class="swatch"><div class="chip" style="background:var(--casing)"></div><div class="meta"><b>Alabaster Casing</b>#EAE9E4 · anodized housing</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--dial)"></div><div class="meta"><b>Dial White</b>#F7F6F2 · control surface</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--carbon)"></div><div class="meta"><b>Matte Carbon</b>#1C1C1B · lettering &amp; dials</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--orange)"></div><div class="meta"><b>Braun Orange</b>#EC5816 · power switch</div></div>
+</section>
+
+<section class="components">
+  <div class="card">
+    <h3>Hardware actuators</h3>
+    <p><a class="btn" href="#">Power On · Netz</a></p>
+    <p style="margin-top:10px"><a class="btn carbon" href="#">Select Input</a></p>
+    <p class="meta">One orange circular actuator for primary power; recessed rectangular carbon keys for mode selection.</p>
+  </div>
+  <div class="card">
+    <h3>Tactile pill toggles</h3>
+    <div class="toggle-bank">
+      <div class="t-row"><span>Stereo Multiplex</span><div class="pill-sw on"></div></div>
+      <div class="t-row"><span>Low-Cut Filter</span><div class="pill-sw"></div></div>
+      <div class="t-row"><span>Phono Preamp</span><div class="pill-sw"></div></div>
+    </div>
+    <p class="meta">Recessed pill slots with 1px inner bevel seams communicate mechanical travel at a glance.</p>
+  </div>
+  <div class="card">
+    <h3>10-Principles spec rail</h3>
+    <div class="spec-grid">
+      <div class="spec-row"><span>01 · Dimensions</span><b>310 × 140 mm</b></div>
+      <div class="spec-row"><span>02 · Grille Matrix</span><b>4.0 mm dot</b></div>
+      <div class="spec-row"><span>03 · Signal-to-Noise</span><b>82.0 dB</b></div>
+    </div>
+    <p class="meta">Aligned tabular metrics preserve millimeter-grade visual order.</p>
+  </div>
+</section>
+
+<section class="sig">
+  <div class="plate"><h2>Good design is as <em>little</em> design as possible.</h2><p>Style 131 · Ulm Industrial Discipline · Braun Orange</p></div>
+</section>
+
+<footer>
+  <span>Style 131 — Braun Dieter Rams Industrial</span><span>Neo-Grotesque · Tabular Mono</span><span>4 tokens · perforated grille</span><span>Self-contained · no JS</span>
+</footer>
+
+</body>
+</html>

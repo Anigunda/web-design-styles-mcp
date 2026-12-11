@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wealth Private Banking — Spec Sheet</title>
+<style>
+:root{
+  --green:#0B241E; --vault:#11322A; --brass:#C9A86A; --ivory:#F4EFE6;
+  --dim:rgba(244,239,230,.72); --hair:rgba(201,168,106,.34);
+  --disp:"Baskerville","Palatino Linotype",Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  --mono:"SF Mono",Menlo,Consolas,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--green)}
+body{font-family:var(--disp);color:var(--ivory);background:radial-gradient(circle at 80% 10%,rgba(201,168,106,.08),transparent 48%),var(--green);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+nav{display:grid;grid-template-columns:1.8fr repeat(4,1fr);align-items:center;padding:18px 34px;border-bottom:1px solid var(--hair)}
+nav b{font-variant:small-caps;font-size:18px;font-weight:400;letter-spacing:.16em;color:var(--brass)}
+nav a{font-family:var(--sans);font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;color:var(--dim);text-align:right}
+nav a:hover{color:var(--brass)}
+
+.hero{display:grid;grid-template-columns:repeat(12,1fr);gap:28px;padding:42px 34px 46px;border-bottom:1px solid var(--hair);min-height:475px;align-items:center}
+.hero .kicker{grid-column:1/8;align-self:start;font-family:var(--sans);font-size:10px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--brass)}
+.hero h1{grid-column:1/8;font-weight:400;font-size:clamp(42px,5.6vw,76px);line-height:1.03;letter-spacing:-.015em;margin:14px 0}
+.hero h1 em{font-style:italic;color:var(--brass)}
+.hero .sub{grid-column:1/7;align-self:end;font-size:16px;line-height:1.75;color:var(--dim);max-width:34em}
+
+.vault-crest{grid-column:8/13;grid-row:1/4;background:var(--vault);border:1px solid var(--brass);padding:28px;box-shadow:inset 0 0 0 4px var(--vault),inset 0 0 0 5px var(--hair);display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:space-between;min-height:365px}
+.crest-badge{width:116px;height:116px;border:1px solid var(--brass);border-radius:50%;display:grid;place-items:center;position:relative;margin-top:8px}
+.crest-badge::before{content:"";position:absolute;inset:7px;border:1px solid var(--hair);transform:rotate(45deg)}
+.crest-badge span{font-size:26px;letter-spacing:.12em;color:var(--brass)}
+.vault-fig{width:100%;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);padding:14px 0;margin:14px 0}
+.vault-fig small{display:block;font-family:var(--sans);font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--brass);margin-bottom:4px}
+.vault-fig strong{font-size:32px;font-weight:400;font-variant-numeric:tabular-nums;color:var(--ivory)}
+.vault-foot{font-family:var(--sans);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+
+.spec{display:grid;grid-template-columns:repeat(12,1fr);border-bottom:1px solid var(--hair)}
+.spec .label{grid-column:1/3;padding:24px 28px;background:var(--vault);border-right:1px solid var(--hair);font-family:var(--sans);font-size:10px;letter-spacing:.18em;text-transform:uppercase;line-height:2;color:var(--brass)}
+.spec .body{grid-column:3/13;padding:20px 34px}
+.tline{display:grid;grid-template-columns:210px 1fr;align-items:center;padding:16px 0;border-bottom:1px solid var(--hair)}
+.tline:last-child{border-bottom:0}
+.tok{font-family:var(--sans);font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--brass)}
+.m{font-family:var(--sans);font-size:11px;color:var(--dim);margin-top:4px}
+.disp-sample{font-weight:400;line-height:1.05;font-variant-numeric:tabular-nums}
+.bodycopy{font-size:15px;line-height:1.75;color:var(--dim);max-width:38em}
+.mandate-pill{display:inline-flex;align-items:center;gap:10px;padding:7px 16px;border:1px solid var(--brass);background:var(--vault);font-family:var(--sans);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ivory)}
+.mandate-pill i{width:6px;height:6px;background:var(--brass);transform:rotate(45deg)}
+
+.palette{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--hair)}
+.swatch{min-height:185px;border-right:1px solid var(--hair);display:flex;flex-direction:column}
+.swatch:last-child{border-right:0}
+.swatch .chip{flex:1;border-bottom:1px solid var(--hair)}
+.swatch .meta{padding:15px 18px;font-family:var(--mono);font-size:10px;line-height:1.6;color:var(--dim)}
+.swatch .meta b{display:block;font-family:var(--disp);font-size:16px;font-weight:400;color:var(--ivory);margin-bottom:2px}
+
+.components{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--hair)}
+.card{padding:26px 28px;border-right:1px solid var(--hair);min-height:265px;display:flex;flex-direction:column;justify-content:space-between}
+.card:last-child{border-right:0}
+.card h3{font-family:var(--sans);font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--brass);margin-bottom:16px}
+.btn{display:inline-block;padding:11px 22px;background:var(--brass);color:var(--green);font-family:var(--sans);font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;text-decoration:none}
+.btn.quiet{background:transparent;color:var(--ivory);border:1px solid var(--brass)}
+.note{font-family:var(--sans);font-size:12px;line-height:1.6;color:var(--dim);margin-top:14px}
+
+.alloc-table{background:var(--vault);border:1px solid var(--hair)}
+.alloc-row{display:flex;justify-content:space-between;align-items:baseline;padding:10px 14px;border-bottom:1px solid var(--hair);font-size:14px;font-variant-numeric:tabular-nums}
+.alloc-row:last-child{border-bottom:0}
+.alloc-row span{color:var(--dim)}
+.alloc-row strong{color:var(--brass);font-weight:400}
+
+.custody-card{background:var(--vault);border:1px solid var(--brass);padding:14px 16px;box-shadow:inset 0 0 0 4px var(--vault),inset 0 0 0 5px var(--hair)}
+.custody-top{display:flex;justify-content:space-between;font-family:var(--sans);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--brass);margin-bottom:8px}
+.custody-card p{font-size:15px;line-height:1.5;color:var(--ivory)}
+
+.sig{padding:56px 34px;border-bottom:1px solid var(--hair);display:flex;justify-content:center;background:var(--vault)}
+.plate{max-width:720px;width:100%;background:var(--green);border:1px solid var(--brass);box-shadow:inset 0 0 0 5px var(--green),inset 0 0 0 6px var(--hair);padding:38px 46px;text-align:center}
+.plate h2{font-weight:400;font-size:clamp(30px,4.4vw,52px);line-height:1.1}
+.plate h2 em{color:var(--brass);font-style:italic}
+.plate p{margin-top:14px;font-family:var(--sans);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--brass)}
+
+footer{display:grid;grid-template-columns:repeat(4,1fr);font-family:var(--sans);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+footer span{padding:14px 24px;border-right:1px solid var(--hair)}
+footer span:last-child{border-right:0}
+</style>
+</head>
+<body>
+
+<nav>
+  <b>Coutts &amp; Sterling</b>
+  <a href="#">Mandates</a>
+  <a href="#">Custody</a>
+  <a href="#">Advisory</a>
+  <a href="#">Geneva Desk</a>
+</nav>
+
+<section class="hero">
+  <div class="kicker">Showcase · Style 115 — Wealth Private Banking</div>
+  <h1>Stewardship in <em>velvet</em> green &amp; brass.</h1>
+  <p class="sub">Discreet private-client wealth portal bathed in deep British racing green, champagne-brass double hairline frames, and poised ivory serif numerals.</p>
+  <div class="vault-crest">
+    <div class="crest-badge"><span>C&amp;S</span></div>
+    <div class="vault-fig">
+      <small>Discretionary Assets Under Mandate</small>
+      <strong>£ 48,250,000</strong>
+    </div>
+    <div class="vault-foot">Zurich · London · Private Vault</div>
+  </div>
+</section>
+
+<section class="spec">
+  <div class="label">Typography<br>Baskerville<br>+ Tracked<br>Small-Caps<br><br>1px Brass<br>Double Frame</div>
+  <div class="body">
+    <div class="tline"><div><div class="tok">display / serif</div><div class="m">400 · unhurried poise</div></div><div class="disp-sample" style="font-size:44px">Family Office 1892</div></div>
+    <div class="tline"><div><div class="tok">numeral / tabular</div><div class="m">400 · champagne brass accent</div></div><div class="disp-sample" style="font-size:30px;color:var(--brass)">£ 12,480,900.00</div></div>
+    <div class="tline"><div><div class="tok">body / 1.75</div><div class="m">400 · warm ivory on racing green</div></div><div><p class="bodycopy">Zero neon, zero kinetic gimmicks. Institutional trust is signaled by deep velvet-green surfaces, 1px champagne-brass borders, and quiet typographic restraint.</p></div></div>
+    <div class="tline"><div><div class="tok">vault status / sans</div><div class="m">+0.18em · tracked uppercase</div></div><div><span class="mandate-pill"><i></i>Sovereign Custody Active</span></div></div>
+  </div>
+</section>
+
+<section class="palette">
+  <div class="swatch"><div class="chip" style="background:var(--green)"></div><div class="meta"><b>Racing Green</b>#0B241E · Deep heritage velvet-green canvas</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--vault)"></div><div class="meta"><b>Vault Panel</b>#11322A · Elevated portfolio card surface</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--brass)"></div><div class="meta"><b>Champagne Brass</b>#C9A86A · 1px bespoke borders, crests, and accents</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--ivory)"></div><div class="meta"><b>Warm Ivory</b>#F4EFE6 · High-contrast serif display and figure ink</div></div>
+</section>
+
+<section class="components">
+  <div class="card">
+    <h3>Private-client actions</h3>
+    <div>
+      <p><a class="btn" href="#">Request Advisor Brief</a></p>
+      <p style="margin-top:12px"><a class="btn quiet" href="#">Download Q4 Statement</a></p>
+    </div>
+    <p class="note">Understated champagne-brass rectangular buttons with generous tracking.</p>
+  </div>
+  <div class="card">
+    <h3>Asset allocation</h3>
+    <div class="alloc-table">
+      <div class="alloc-row"><span>Sovereign Fixed Income</span><strong>42.0%</strong></div>
+      <div class="alloc-row"><span>Global Equities</span><strong>36.5%</strong></div>
+      <div class="alloc-row"><span>Real Assets &amp; Bullion</span><strong>21.5%</strong></div>
+    </div>
+    <p class="note">Tabular serif asset figures separated by 1px brass hairlines.</p>
+  </div>
+  <div class="card">
+    <h3>Custody attestation</h3>
+    <div class="custody-card">
+      <div class="custody-top"><span>ZURICH VAULT #04</span><span>VERIFIED</span></div>
+      <p>Dual-signatory treasury protocol active for cross-border family trust disbursements.</p>
+    </div>
+    <p class="note">4px inset double-frame border reserved for signature client cards.</p>
+  </div>
+</section>
+
+<section class="sig">
+  <div class="plate">
+    <h2>Discretion is the rarest <em>yield.</em></h2>
+    <p>Style 115 · Wealth Private Banking · Racing Green &amp; Brass</p>
+  </div>
+</section>
+
+<footer>
+  <span>Style 115 — Wealth Private Banking</span><span>Baskerville · Small Caps</span><span>4 tokens · 1px brass frame</span><span>Self-contained · no JS</span>
+</footer>
+
+</body>
+</html>

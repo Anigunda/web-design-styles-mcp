@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bioluminescent Abyss — Spec Sheet</title>
+<style>
+:root{
+  --trench:#040A12; --pelagic:#091726; --luciferin:#2EF2D0; --ice:#D8F6F2;
+  --muted:#7CA6AE; --membrane:rgba(46,242,208,.22);
+  --disp:"Avenir Next","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --sans:"Avenir Next","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:"SF Mono",Menlo,Consolas,"Courier New",monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--trench)}
+body{font-family:var(--sans);color:var(--ice);background:
+  radial-gradient(circle at 78% 18%,rgba(46,242,208,.12),transparent 42%),
+  radial-gradient(circle at 18% 76%,rgba(46,242,208,.06),transparent 38%),var(--trench);
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+nav{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1fr;align-items:center;padding:16px 26px;border-bottom:1px solid var(--membrane);font-size:12px;letter-spacing:.08em}
+nav b{font-family:var(--mono);font-size:13px;letter-spacing:.14em;color:var(--luciferin)}
+nav a{color:var(--muted);text-decoration:none}
+nav a:hover{color:var(--ice)}
+
+.hero{position:relative;display:grid;grid-template-columns:repeat(12,1fr);gap:18px;padding:34px 26px 40px;border-bottom:1px solid var(--membrane);min-height:460px;overflow:hidden}
+.hero .kicker{grid-column:1/7;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--luciferin)}
+.hero h1{grid-column:1/7;align-self:center;font-family:var(--disp);font-weight:500;font-size:clamp(42px,6.4vw,86px);line-height:.98;letter-spacing:-.025em}
+.hero h1 em{font-style:normal;color:var(--luciferin);text-shadow:0 0 24px rgba(46,242,208,.45)}
+.hero .sub{grid-column:1/7;align-self:end;font-size:14px;line-height:1.75;color:var(--muted);max-width:34em}
+
+.medusa-bay{grid-column:7/13;grid-row:1/4;position:relative;display:flex;align-items:center;justify-content:center;min-height:320px}
+.jelly-ring{width:260px;height:260px;border-radius:50%;border:1px solid rgba(46,242,208,.32);position:relative;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle,rgba(46,242,208,.18) 0%,rgba(9,23,38,.4) 52%,transparent 72%);
+  box-shadow:0 0 42px rgba(46,242,208,.14),inset 0 0 32px rgba(46,242,208,.18)}
+.jelly-ring::before{content:"";position:absolute;inset:28px;border-radius:50%;border:1px solid rgba(46,242,208,.55)}
+.jelly-ring::after{content:"";position:absolute;inset:64px;border-radius:50%;border:1px dashed rgba(216,246,242,.45)}
+.core{width:54px;height:54px;border-radius:50%;background:radial-gradient(circle,var(--ice) 0%,var(--luciferin) 58%,transparent 100%);box-shadow:0 0 32px var(--luciferin)}
+.depth-tag{position:absolute;right:12px;bottom:10px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--luciferin)}
+
+.spec{display:grid;grid-template-columns:repeat(12,1fr);border-bottom:1px solid var(--membrane)}
+.spec .label{grid-column:1/3;padding:24px 26px;border-right:1px solid var(--membrane);display:flex;flex-direction:column;justify-content:space-between;font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--muted)}
+.ruler{margin-top:16px;border-left:1px solid var(--luciferin);padding-left:10px;display:flex;flex-direction:column;gap:14px;color:var(--luciferin)}
+.spec .body{grid-column:3/13;padding:22px 26px}
+.tline{display:grid;grid-template-columns:190px 1fr;align-items:center;padding:15px 0;border-bottom:1px solid rgba(46,242,208,.12)}
+.tline:last-child{border-bottom:0}
+.tok{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--luciferin)}
+.m{font-size:11px;color:var(--muted);margin-top:4px}
+.bodycopy{font-size:14px;line-height:1.75;color:var(--muted);max-width:38em}
+.bio-pill{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:var(--pelagic);border:1px solid var(--membrane);font-family:var(--mono);font-size:11px;color:var(--luciferin)}
+.bio-pill i{width:7px;height:7px;border-radius:50%;background:var(--luciferin);box-shadow:0 0 10px var(--luciferin)}
+
+.palette{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--membrane)}
+.swatch{min-height:180px;border-right:1px solid var(--membrane);display:flex;flex-direction:column}
+.swatch:last-child{border-right:0}
+.swatch .chip{flex:1;border-bottom:1px solid var(--membrane)}
+.swatch .meta{padding:13px 16px;font-family:var(--mono);font-size:10px;color:var(--muted);line-height:1.6;background:rgba(9,23,38,.55)}
+.swatch .meta b{display:block;font-family:var(--sans);font-size:13px;font-weight:500;color:var(--ice);margin-bottom:2px}
+
+.components{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--membrane)}
+.card{border-right:1px solid var(--membrane);padding:24px 26px;min-height:260px}
+.card:last-child{border-right:0}
+.card h3{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--luciferin);margin-bottom:16px}
+.btn{display:inline-block;padding:10px 20px;border-radius:999px;background:rgba(46,242,208,.14);border:1px solid var(--luciferin);color:var(--luciferin);font-size:12px;font-weight:500;letter-spacing:.04em;text-decoration:none;box-shadow:0 0 18px rgba(46,242,208,.2)}
+.btn.alt{background:var(--pelagic);border-color:var(--membrane);color:var(--ice);box-shadow:none}
+.meta{font-size:12px;line-height:1.65;color:var(--muted);margin-top:14px}
+.specimen{border:1px solid var(--membrane);border-radius:18px;background:var(--pelagic);padding:16px;box-shadow:inset 0 0 24px rgba(46,242,208,.08)}
+.specimen b{display:block;font-size:14px;font-weight:500;margin-bottom:6px}
+.specimen span{font-family:var(--mono);font-size:10px;color:var(--luciferin)}
+.depth-scale{border:1px solid var(--membrane);border-radius:18px;background:var(--pelagic);padding:14px 16px;font-family:var(--mono);font-size:11px}
+.depth-scale div{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(46,242,208,.12)}
+.depth-scale div:last-child{border-bottom:0}
+
+.sig{border-bottom:1px solid var(--membrane);padding:58px 26px;display:flex;justify-content:center}
+.plate{border:1px solid var(--membrane);border-radius:22px;background:radial-gradient(circle,rgba(46,242,208,.10),var(--pelagic));padding:36px 48px;text-align:center}
+.plate h2{font-family:var(--disp);font-weight:500;font-size:clamp(30px,4.6vw,54px);letter-spacing:-.02em;line-height:1.05}
+.plate p{margin-top:12px;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--luciferin)}
+
+footer{display:grid;grid-template-columns:repeat(4,1fr);font-family:var(--mono);font-size:10px;color:var(--muted);background:var(--pelagic)}
+footer span{padding:14px 26px;border-right:1px solid var(--membrane);letter-spacing:.04em}
+footer span:last-child{border-right:0}
+</style>
+</head>
+<body>
+
+<nav><b>HADAL // LAB</b><a href="#">Specimens</a><a href="#">Depths</a><a href="#">Sonar</a><a href="#">Journal</a></nav>
+
+<section class="hero">
+  <div class="kicker">Showcase · Style 60 — Bioluminescent Abyss</div>
+  <h1>Midnight zone<br><em>light</em> from<br>within.</h1>
+  <p class="sub">Bathypelagic trench depths illuminated by cold luciferin cyan plankton, glowing medusa membrane rings, and calm submersible glass.</p>
+  <div class="medusa-bay">
+    <div class="jelly-ring"><div class="core"></div></div>
+    <div class="depth-tag">DEPTH −4,200 M</div>
+  </div>
+</section>
+
+<section class="spec">
+  <div class="label">
+    <div>Typography<br>Geometric Sans<br>+ Depth Mono</div>
+    <div class="ruler"><span>−4,200m</span><span>−7,500m</span><span>−10,900m</span></div>
+  </div>
+  <div class="body">
+    <div class="tline"><div><div class="tok">display / 500</div><div class="m">open air · geometric</div></div><div style="font-size:48px;font-weight:500;letter-spacing:-.02em">Pelagic 04</div></div>
+    <div class="tline"><div><div class="tok">headline / glow</div><div class="m">soft inner aura</div></div><div style="font-size:26px;color:var(--luciferin)">Self-lit luciferin telemetry.</div></div>
+    <div class="tline"><div><div class="tok">body / 1.75</div><div class="m">seafoam ice · calm</div></div><div><p class="bodycopy">Avoid harsh neon boxes. Let translucent 1px cyan membrane borders and gentle radial glows separate pelagic glass surfaces from trench black.</p></div></div>
+    <div class="tline"><div><div class="tok">beacon / pill</div><div class="m">999px · pelagic surface</div></div><div><span class="bio-pill"><i></i>ROV DIVE · −8,410 M</span></div></div>
+  </div>
+</section>
+
+<section class="palette">
+  <div class="swatch"><div class="chip" style="background:var(--trench)"></div><div class="meta"><b>Mariana Trench</b>#040A12 · abyssal water</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--pelagic)"></div><div class="meta"><b>Deep Pelagic</b>#091726 · glass panel</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--luciferin)"></div><div class="meta"><b>Luciferin Cyan</b>#2EF2D0 · bio-pulse accent</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--ice)"></div><div class="meta"><b>Seafoam Ice</b>#D8F6F2 · legible ink</div></div>
+</section>
+
+<section class="components">
+  <div class="card">
+    <h3>Membrane controls</h3>
+    <p><a class="btn" href="#">Ping Hydrophone</a></p>
+    <p style="margin-top:12px"><a class="btn alt" href="#">Archive Sample</a></p>
+    <p class="meta">Soft translucent pills glow gently against deep pelagic navy.</p>
+  </div>
+  <div class="card">
+    <h3>Specimen card (18px)</h3>
+    <div class="specimen">
+      <b>Atolla Wyvillei</b>
+      <span>ZONE: BATHYPELAGIC · 480 NM</span>
+    </div>
+    <p class="meta">18px radius cards hold biological telemetry inside subtle inner aura.</p>
+  </div>
+  <div class="card">
+    <h3>Bathymetric gauge</h3>
+    <div class="depth-scale">
+      <div><span>MESOPELAGIC</span><span style="color:var(--luciferin)">−1,000 M</span></div>
+      <div><span>ABYSSOPELAGIC</span><span style="color:var(--luciferin)">−4,200 M</span></div>
+      <div><span>CHALLENGER</span><span style="color:var(--luciferin)">−10,900 M</span></div>
+    </div>
+    <p class="meta">Tabular depth meters pair cleanly with calm geometric sans.</p>
+  </div>
+</section>
+
+<section class="sig">
+  <div class="plate"><h2>Light born in total darkness.</h2><p>Mariana Trench · −10,900m · Luciferin Cyan</p></div>
+</section>
+
+<footer>
+  <span>Style 60 — Bioluminescent Abyss</span><span>Geometric Sans · Depth Mono</span><span>4 tokens · pelagic glass</span><span>Self-contained · no JS</span>
+</footer>
+
+</body>
+</html>

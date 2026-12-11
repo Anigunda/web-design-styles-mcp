@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Neon Acrylic Edge-Lit — Spec Sheet</title>
+<style>
+:root{
+  --bench:#090A0F; --magenta:#FF2E9F; --cyan:#00E5FF; --etched:#F2F8FF;
+  --disp:"Futura","Avenir Next","Inter","Helvetica Neue",Arial,sans-serif;
+  --sans:"Avenir Next","Inter","Helvetica Neue",Arial,sans-serif;
+  --mono:"SF Mono",Menlo,Consolas,"Courier New",monospace;
+  --pmma-cyan:0 0 18px rgba(0,229,255,.28),0 20px 38px rgba(0,0,0,.72),inset 0 0 0 1.5px rgba(0,229,255,.85),inset 0 1px 10px rgba(0,229,255,.22);
+  --pmma-mag:0 0 18px rgba(255,46,159,.28),0 20px 38px rgba(0,0,0,.72),inset 0 0 0 1.5px rgba(255,46,159,.85),inset 0 1px 10px rgba(255,46,159,.22);
+  --standoff:radial-gradient(circle at 35% 30%,rgba(242,248,255,.95),rgba(130,148,170,.85) 55%,rgba(24,28,38,.96) 100%);
+  --acrylic-glass:linear-gradient(135deg,rgba(242,248,255,.09) 0%,rgba(242,248,255,.02) 44%,rgba(0,229,255,.05) 68%,rgba(255,46,159,.05) 100%);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--bench)}
+body{
+  font-family:var(--sans);color:var(--etched);
+  background:
+    radial-gradient(circle at 80% 18%,rgba(255,46,159,.14),transparent 42%),
+    radial-gradient(circle at 18% 72%,rgba(0,229,255,.12),transparent 44%),
+    var(--bench);
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;padding-bottom:24px;
+}
+
+nav{
+  display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr 1fr;align-items:center;
+  margin:14px 26px 0;padding:14px 24px;border-radius:12px;
+  background:var(--acrylic-glass);box-shadow:var(--pmma-cyan);backdrop-filter:blur(8px);
+  font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+}
+nav b{font-family:var(--disp);font-size:15px;letter-spacing:.12em;color:var(--etched);text-shadow:0 0 10px rgba(0,229,255,.65)}
+nav a{color:rgba(242,248,255,.70);text-decoration:none;text-align:right;transition:color .16s ease}
+nav a:hover{color:var(--magenta)}
+
+.hero{padding:28px 26px 22px;display:grid;grid-template-columns:repeat(12,1fr);gap:26px;align-items:center}
+.hero-left{grid-column:1/7}
+.hero .kicker{
+  display:inline-flex;align-items:center;gap:10px;padding:7px 16px;border-radius:10px;
+  background:var(--acrylic-glass);box-shadow:var(--pmma-mag);
+  font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--magenta);font-weight:700;
+}
+.hero .kicker i{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+.hero h1{
+  font-family:var(--disp);font-weight:700;font-size:clamp(42px,6vw,84px);
+  line-height:.96;letter-spacing:-.02em;margin:20px 0 16px;color:var(--etched);
+  text-shadow:0 0 22px rgba(242,248,255,.18);
+}
+.hero h1 span{color:var(--cyan);text-shadow:0 0 20px rgba(0,229,255,.6)}
+.hero .sub{font-size:15px;line-height:1.72;color:rgba(242,248,255,.74);max-width:34em}
+
+.acrylic-stage{
+  grid-column:7/13;min-height:336px;border-radius:16px;padding:24px;position:relative;
+  background:
+    radial-gradient(circle at 30% 30%,rgba(0,229,255,.15),transparent 52%),
+    radial-gradient(circle at 75% 75%,rgba(255,46,159,.15),transparent 52%),
+    rgba(12,14,20,.92);
+  box-shadow:inset 0 0 0 1px rgba(242,248,255,.12),0 22px 42px rgba(0,0,0,.78);
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+}
+.plate-back{
+  position:absolute;width:274px;height:192px;border-radius:12px;transform:translate(-18px,-18px);
+  background:linear-gradient(135deg,rgba(255,46,159,.08),rgba(242,248,255,.02));
+  box-shadow:var(--pmma-mag);
+}
+.plate-front{
+  position:relative;width:286px;height:200px;border-radius:12px;padding:20px;transform:translate(14px,14px);
+  background:var(--acrylic-glass);box-shadow:var(--pmma-cyan);backdrop-filter:blur(6px);
+  display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;
+}
+.plate-front::before{
+  content:"";position:absolute;inset:-20% 20%;transform:rotate(28deg);
+  background:linear-gradient(90deg,transparent,rgba(242,248,255,.12),transparent);
+  pointer-events:none;
+}
+.standoff{
+  position:absolute;width:11px;height:11px;border-radius:50%;
+  background:var(--standoff);box-shadow:0 0 0 2px rgba(0,229,255,.35),0 2px 5px rgba(0,0,0,.8);
+}
+.st1{top:10px;left:10px}.st2{top:10px;right:10px}.st3{bottom:10px;left:10px}.st4{bottom:10px;right:10px}
+.etch-top,.etch-bot{
+  position:relative;z-index:1;display:flex;justify-content:space-between;padding:0 12px;
+  font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:rgba(242,248,255,.85);
+}
+.etch-center{
+  position:relative;z-index:1;margin:auto 12px;padding:12px;border-radius:8px;text-align:center;
+  border:1px solid rgba(242,248,255,.35);
+  box-shadow:0 0 12px rgba(0,229,255,.22),inset 0 0 8px rgba(255,46,159,.18);
+}
+.etch-center b{display:block;font-family:var(--disp);font-size:22px;letter-spacing:.1em;color:var(--etched);text-shadow:0 0 12px var(--cyan)}
+.etch-center span{font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--magenta)}
+
+.spec{
+  margin:14px 26px;border-radius:14px;background:var(--acrylic-glass);box-shadow:var(--pmma-cyan);
+  display:grid;grid-template-columns:repeat(12,1fr);overflow:hidden;position:relative;
+}
+.spec .label{
+  grid-column:1/3;padding:24px;font-family:var(--mono);font-size:10px;
+  text-transform:uppercase;letter-spacing:.12em;color:var(--cyan);font-weight:700;line-height:2.1;
+  background:rgba(0,229,255,.05);border-right:1px solid rgba(0,229,255,.35);
+}
+.spec .body{grid-column:3/13;padding:22px 26px}
+.tline{
+  display:grid;grid-template-columns:200px 1fr;align-items:center;padding:15px 0;
+  border-bottom:1px solid rgba(242,248,255,.10);
+}
+.tline:last-child{border-bottom:0}
+.tok{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--magenta);font-weight:700}
+.m{font-size:11px;color:rgba(242,248,255,.58);margin-top:4px;font-family:var(--mono)}
+.etch-disp{font-family:var(--disp);font-weight:700;letter-spacing:-.02em;line-height:1}
+.bodycopy{font-size:14px;line-height:1.72;color:rgba(242,248,255,.78);max-width:37em}
+.kerf-pill{
+  display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:8px;
+  background:rgba(255,46,159,.08);box-shadow:var(--pmma-mag);
+  font-family:var(--mono);font-size:11px;font-weight:700;color:var(--etched);
+}
+
+.palette{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding:18px 26px}
+.swatch{
+  border-radius:14px;background:var(--acrylic-glass);box-shadow:var(--pmma-cyan);
+  padding:12px;display:flex;flex-direction:column;min-height:186px;position:relative;
+}
+.swatch:nth-child(2){box-shadow:var(--pmma-mag)}
+.swatch .chip{
+  flex:1;border-radius:9px;border:1px solid rgba(242,248,255,.22);
+  box-shadow:inset 0 0 18px rgba(0,0,0,.35);
+}
+.swatch .meta{padding:12px 4px 2px;font-family:var(--mono);font-size:10px;color:rgba(242,248,255,.70);line-height:1.5}
+.swatch .meta b{display:block;font-family:var(--disp);font-size:13px;color:var(--etched);margin-bottom:2px}
+
+.components{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:8px 26px 24px}
+.card{
+  border-radius:14px;background:var(--acrylic-glass);box-shadow:var(--pmma-cyan);
+  padding:22px;min-height:252px;position:relative;
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.card:nth-child(2){box-shadow:var(--pmma-mag)}
+.card h3{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--cyan);margin-bottom:14px;padding-left:14px}
+.card:nth-child(2) h3{color:var(--magenta)}
+.btn-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:10px;
+  background:rgba(0,229,255,.12);color:var(--etched);font-family:var(--disp);font-weight:700;font-size:12px;letter-spacing:.06em;text-decoration:none;
+  box-shadow:var(--pmma-cyan);transition:transform .16s ease,background .16s ease;
+}
+.btn:hover{transform:translateY(-2px);background:rgba(0,229,255,.22)}
+.btn.mag{background:rgba(255,46,159,.12);box-shadow:var(--pmma-mag)}
+.btn.mag:hover{background:rgba(255,46,159,.22)}
+.meta-note{font-size:12px;line-height:1.65;color:rgba(242,248,255,.72);margin-top:14px}
+
+.led-panel{
+  border-radius:10px;padding:14px;background:rgba(9,10,15,.72);
+  border:1px solid rgba(255,46,159,.45);box-shadow:inset 0 0 12px rgba(255,46,159,.15);
+}
+.led-row{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;font-weight:700;margin-bottom:8px}
+.led-bar{height:10px;border-radius:999px;background:rgba(242,248,255,.08);margin-bottom:10px;overflow:hidden}
+.led-fill-c{height:100%;width:82%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+.led-fill-m{height:100%;width:64%;background:var(--magenta);box-shadow:0 0 12px var(--magenta)}
+
+.layer-stack{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pmma-tab{
+  padding:14px 8px;border-radius:10px;text-align:center;position:relative;
+  background:var(--acrylic-glass);font-family:var(--mono);font-size:10px;font-weight:700;
+  box-shadow:var(--pmma-cyan);
+}
+.pmma-tab.mid{box-shadow:var(--pmma-mag);color:var(--magenta)}
+.pmma-tab b{display:block;font-size:13px;color:var(--etched);margin-bottom:2px}
+
+.sig{padding:14px 26px 22px}
+.plate{
+  border-radius:16px;padding:38px 30px;text-align:center;position:relative;
+  background:var(--acrylic-glass);box-shadow:var(--pmma-cyan),0 0 28px rgba(255,46,159,.16);
+}
+.plate h2{font-family:var(--disp);font-weight:700;font-size:clamp(30px,4.8vw,56px);letter-spacing:-.02em;line-height:1.02;color:var(--etched);text-shadow:0 0 16px rgba(0,229,255,.35)}
+.plate p{margin-top:12px;font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--magenta);font-weight:700}
+
+footer{
+  display:grid;grid-template-columns:repeat(4,1fr);margin:0 26px;border-radius:12px;
+  background:var(--acrylic-glass);box-shadow:var(--pmma-cyan);
+  font-family:var(--mono);font-size:10px;color:rgba(242,248,255,.72);
+}
+footer span{padding:14px 18px;border-right:1px solid rgba(0,229,255,.24)}
+footer span:last-child{border-right:0}
+
+@media(max-width:960px){
+  .hero,.spec,.palette,.components,footer,nav{grid-template-columns:1fr}
+  .hero-left,.acrylic-stage,.spec .label,.spec .body{grid-column:1/-1}
+  nav a{text-align:left}
+  .tline{grid-template-columns:1fr;gap:8px}
+}
+</style>
+</head>
+<body>
+
+<nav><b>PMMA // 169</b><a href="#">Plates</a><a href="#">Edge LEDs</a><a href="#">Standoffs</a><a href="#">Bench</a></nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="kicker"><i></i>Showcase · Style 169 — Neon Acrylic Edge-Lit</div>
+    <h1>Laser-cut <span>acrylic</span> &amp; glowing LED rims.</h1>
+    <p class="sub">Dark workshop display of thick 8mm clear acrylic plates edge-lit by electric magenta and laser-cyan LED strips, anchored by circular standoffs and bright laser-etched lines.</p>
+  </div>
+  <div class="acrylic-stage">
+    <div class="plate-back"></div>
+    <div class="plate-front">
+      <div class="standoff st1"></div><div class="standoff st2"></div>
+      <div class="standoff st3"></div><div class="standoff st4"></div>
+      <div class="etch-top"><span>8MM PMMA</span><span>0.15MM KERF</span></div>
+      <div class="etch-center"><b>EDGE-LIT 169</b><span>LASER ETCHED VECTOR</span></div>
+      <div class="etch-bot"><span>CH-1 CYAN</span><span>CH-2 MAGENTA</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="spec">
+  <div class="label">Typography<br>Techno Sans<br>+ Kerf Mono<br><br>8mm Acrylic<br>Edge Bloom</div>
+  <div class="body">
+    <div class="tline"><div><div class="tok">display / laser etch</div><div class="m">700 · -.02em · cyan bloom</div></div><div class="etch-disp" style="font-size:46px;text-shadow:0 0 14px rgba(0,229,255,.45)">Clear PMMA</div></div>
+    <div class="tline"><div><div class="tok">accent / edge strip</div><div class="m">700 · electric magenta</div></div><div class="etch-disp" style="font-size:30px;color:var(--magenta);text-shadow:0 0 14px rgba(255,46,159,.45)">Laser-Cut Perimeter</div></div>
+    <div class="tline"><div><div class="tok">body / etched white</div><div class="m">400 · line 1.72 · crisp</div></div><div><p class="bodycopy">Translucent dark acrylic panels catch 1.5px glowing magenta and cyan perimeter borders while metallic corner standoffs pin layered plates above matte workbench black.</p></div></div>
+    <div class="tline"><div><div class="tok">spec / kerf</div><div class="m">mono · 1.5px LED rim</div></div><div><span class="kerf-pill">8MM PMMA · 0.15MM KERF</span></div></div>
+  </div>
+</section>
+
+<section class="palette">
+  <div class="swatch"><div class="chip" style="background:var(--bench)"></div><div class="meta"><b>Workbench Black</b>#090A0F · matte dark studio tabletop</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--magenta)"></div><div class="meta"><b>Edge Magenta</b>#FF2E9F · laser-cut glowing pink edge</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--cyan)"></div><div class="meta"><b>Edge Cyan</b>#00E5FF · electric cyan rim &amp; CTA</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--etched)"></div><div class="meta"><b>Etched White</b>#F2F8FF · laser-engraved plate ink</div></div>
+</section>
+
+<section class="components">
+  <div class="card">
+    <div class="standoff st1"></div>
+    <h3>Edge-lit triggers</h3>
+    <div class="btn-row">
+      <a class="btn" href="#">Fire Cyan LED</a>
+      <a class="btn mag" href="#">Pulse Magenta</a>
+    </div>
+    <p class="meta-note">Clear acrylic triggers project crisp 1.5px edge illumination and subtle internal glass streaks.</p>
+  </div>
+  <div class="card">
+    <div class="standoff st1"></div>
+    <h3>Dual LED strip drive</h3>
+    <div class="led-panel">
+      <div class="led-row"><span>CYAN RAIL</span><span>82%</span></div>
+      <div class="led-bar"><div class="led-fill-c"></div></div>
+      <div class="led-row"><span>MAGENTA RAIL</span><span>64%</span></div>
+      <div class="led-bar" style="margin-bottom:0"><div class="led-fill-m"></div></div>
+    </div>
+    <p class="meta-note">Independent edge-strip luminance channels calibrate perimeter bloom across stacked plates.</p>
+  </div>
+  <div class="card">
+    <div class="standoff st1"></div>
+    <h3>Standoff plate stack</h3>
+    <div class="layer-stack">
+      <div class="pmma-tab"><b>Z1</b>CYAN</div>
+      <div class="pmma-tab mid"><b>Z2</b>MAG</div>
+      <div class="pmma-tab"><b>Z3</b>ETCH</div>
+    </div>
+    <p class="meta-note">Modular PMMA plate layers mount cleanly with 10px–14px laser-cut radii and glowing kerf rims.</p>
+  </div>
+</section>
+
+<section class="sig">
+  <div class="plate"><h2>Etched light along laser-cut rims.</h2><p>workbench black · edge magenta · edge cyan · etched white</p></div>
+</section>
+
+<footer>
+  <span>Style 169 — Neon Acrylic Edge-Lit</span><span>Techno sans · kerf mono</span><span>4 tokens · 8mm PMMA</span><span>Self-contained · no JS</span>
+</footer>
+
+</body>
+</html>

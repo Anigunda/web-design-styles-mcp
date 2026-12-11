@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aerospace Mission Control — Spec Sheet</title>
+<style>
+:root{
+  --slate:#0B0F14; --panel:#121923; --cyan:#38BDF8; --orange:#FF5A1F;
+  --text:#E8EEF6; --muted:#7F8FA4; --go:#22C55E; --line:rgba(232,238,246,.14);
+  --disp:"DIN Alternate","Arial Narrow","Helvetica Neue",Arial,sans-serif;
+  --sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:"SF Mono",Menlo,Consolas,"Courier New",monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--slate)}
+body{font-family:var(--sans);color:var(--text);background:var(--slate);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+nav{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1fr;align-items:center;padding:12px 22px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.1em;background:var(--panel)}
+nav b{font-family:var(--disp);font-size:16px;letter-spacing:.08em;color:var(--text);display:inline-flex;align-items:center;gap:8px}
+nav b::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--go);box-shadow:0 0 8px var(--go)}
+nav a{color:var(--muted);text-decoration:none}
+nav a:hover{color:var(--cyan)}
+
+.hero{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;padding:28px 22px 34px;border-bottom:1px solid var(--line);min-height:440px}
+.hero .kicker{grid-column:1/7;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan)}
+.hero h1{grid-column:1/7;align-self:center;font-family:var(--disp);font-weight:700;text-transform:uppercase;font-size:clamp(44px,6.8vw,92px);line-height:.92;letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:var(--orange)}
+.hero .sub{grid-column:1/7;align-self:end;font-size:13px;line-height:1.7;color:var(--muted);max-width:35em}
+
+.console{grid-column:7/13;grid-row:1/4;background:var(--panel);border:1px solid var(--line);border-radius:2px;display:flex;flex-direction:column;justify-content:space-between}
+.t-strip{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:12px;font-variant-numeric:tabular-nums}
+.t-strip b{color:var(--orange);font-size:15px;letter-spacing:.08em}
+.orbit-bay{position:relative;flex:1;min-height:210px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:
+  linear-gradient(rgba(56,189,248,.05) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(56,189,248,.05) 1px,transparent 1px);
+  background-size:28px 28px}
+.arc{width:290px;height:130px;border:1px dashed var(--cyan);border-radius:50%;transform:rotate(-10deg);position:relative}
+.arc::after{content:"";position:absolute;right:24px;top:14px;width:10px;height:10px;border-radius:50%;background:var(--orange);box-shadow:0 0 12px var(--orange)}
+.earth{position:absolute;bottom:-72px;width:220px;height:110px;border-radius:50%;border:1px solid rgba(56,189,248,.55);background:radial-gradient(circle at 50% 0,rgba(56,189,248,.22),var(--slate) 72%)}
+.interlocks{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);font-family:var(--mono);font-size:10px}
+.interlocks div{padding:9px 12px;border-right:1px solid var(--line);display:flex;align-items:center;gap:7px}
+.interlocks div:last-child{border-right:0}
+.dot{width:7px;height:7px;border-radius:50%;display:inline-block}
+
+.spec{display:grid;grid-template-columns:repeat(12,1fr);border-bottom:1px solid var(--line)}
+.spec .label{grid-column:1/3;padding:22px;border-right:1px solid var(--line);font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);line-height:2;background:var(--panel)}
+.spec .body{grid-column:3/13;padding:20px 24px}
+.tline{display:grid;grid-template-columns:190px 1fr;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.tline:last-child{border-bottom:0}
+.tok{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--cyan)}
+.m{font-size:11px;color:var(--muted);margin-top:4px}
+.bodycopy{font-size:13px;line-height:1.7;color:var(--muted);max-width:38em}
+.status-pill{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid var(--line);border-radius:2px;background:var(--panel);font-family:var(--mono);font-size:11px;letter-spacing:.08em}
+
+.palette{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+.swatch{min-height:178px;border-right:1px solid var(--line);display:flex;flex-direction:column}
+.swatch:last-child{border-right:0}
+.swatch .chip{flex:1;border-bottom:1px solid var(--line)}
+.swatch .meta{padding:12px 15px;font-family:var(--mono);font-size:10px;color:var(--muted);line-height:1.6;background:var(--panel)}
+.swatch .meta b{display:block;font-family:var(--sans);font-size:13px;color:var(--text);margin-bottom:2px}
+
+.components{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
+.card{border-right:1px solid var(--line);padding:22px;min-height:255px}
+.card:last-child{border-right:0}
+.card h3{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin-bottom:16px}
+.btn{display:inline-block;padding:10px 18px;border-radius:2px;background:var(--orange);color:#FFF;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;text-decoration:none}
+.btn.alt{background:transparent;color:var(--cyan);border:1px solid var(--cyan)}
+.meta{font-size:11px;line-height:1.65;color:var(--muted);margin-top:14px}
+.stage-list{border:1px solid var(--line);background:var(--panel);border-radius:2px}
+.stage-row{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:11px}
+.stage-row:last-child{border-bottom:0}
+.telem-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
+.telem-cell{background:var(--panel);padding:11px;font-family:var(--mono);font-variant-numeric:tabular-nums}
+.telem-cell small{display:block;font-size:9px;color:var(--muted);margin-bottom:4px}
+.telem-cell b{font-size:16px;color:var(--cyan)}
+
+.sig{border-bottom:1px solid var(--line);padding:54px 22px;display:flex;justify-content:center}
+.plate{border:1px solid var(--line);border-radius:2px;background:var(--panel);padding:32px 46px;text-align:center}
+.plate h2{font-family:var(--disp);font-weight:700;font-size:clamp(32px,4.8vw,56px);text-transform:uppercase;letter-spacing:.03em;line-height:.98}
+.plate p{margin-top:12px;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan)}
+
+footer{display:grid;grid-template-columns:repeat(4,1fr);font-family:var(--mono);font-size:10px;color:var(--muted);background:var(--panel)}
+footer span{padding:14px 22px;border-right:1px solid var(--line);text-transform:uppercase;letter-spacing:.06em}
+footer span:last-child{border-right:0}
+</style>
+</head>
+<body>
+
+<nav><b>APEX // FLIGHT-09</b><a href="#">Trajectory</a><a href="#">Propulsion</a><a href="#">Guidance</a><a href="#">Comms</a></nav>
+
+<section class="hero">
+  <div class="kicker">Showcase · Style 58 — Aerospace Mission Control</div>
+  <h1>Flight<br>telemetry,<br><em>nominal.</em></h1>
+  <p class="sub">Matte space slate chassis, compartmentalized 1px instrument bays, orbital trajectory arcs, and unambiguous GO/NO-GO interlocks.</p>
+  <div class="console">
+    <div class="t-strip"><span>MISSION CLOCK</span><b>T−00:04:12.8</b><span style="color:var(--cyan)">ORBIT LEO-412</span></div>
+    <div class="orbit-bay"><div class="arc"></div><div class="earth"></div></div>
+    <div class="interlocks">
+      <div><i class="dot" style="background:var(--go)"></i>BOOSTER: GO</div>
+      <div><i class="dot" style="background:var(--cyan)"></i>GUIDANCE: NOMINAL</div>
+      <div><i class="dot" style="background:var(--orange)"></i>IGNITION: ARMED</div>
+    </div>
+  </div>
+</section>
+
+<section class="spec">
+  <div class="label">Typography<br>DIN Condensed<br>+ Tabular Mono<br><br>2px crisp corners<br>Zero flourish</div>
+  <div class="body">
+    <div class="tline"><div><div class="tok">display / DIN</div><div class="m">uppercase · condensed</div></div><div style="font-family:var(--disp);font-size:50px;font-weight:700;text-transform:uppercase">STAGE SEPARATION</div></div>
+    <div class="tline"><div><div class="tok">clock / tabular</div><div class="m">monospace · mission sync</div></div><div style="font-family:var(--mono);font-size:24px;color:var(--cyan);font-variant-numeric:tabular-nums">MET +00:08:42 · MACH 22.8</div></div>
+    <div class="tline"><div><div class="tok">body / 1.7</div><div class="m">high-signal · space slate</div></div><div><p class="bodycopy">Every border encodes a structural instrument boundary. Semantic status dots distinguish GO, HOLD, and NOMINAL without decorative noise.</p></div></div>
+    <div class="tline"><div><div class="tok">interlock / pill</div><div class="m">2px radius · 1px frame</div></div><div><span class="status-pill"><i class="dot" style="background:var(--go)"></i>STAGE 1 · ALL SYSTEMS GO</span></div></div>
+  </div>
+</section>
+
+<section class="palette">
+  <div class="swatch"><div class="chip" style="background:var(--slate)"></div><div class="meta"><b>Space Slate</b>#0B0F14 · chassis ground</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--panel)"></div><div class="meta"><b>Telemetry Panel</b>#121923 · instrument bay</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--cyan)"></div><div class="meta"><b>Nominal Cyan</b>#38BDF8 · orbital path</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--orange)"></div><div class="meta"><b>Ignition Orange</b>#FF5A1F · launch trigger</div></div>
+</section>
+
+<section class="components">
+  <div class="card">
+    <h3>Launch triggers</h3>
+    <p><a class="btn" href="#">Arm Ignition</a></p>
+    <p style="margin-top:10px"><a class="btn alt" href="#">Poll Telemetry</a></p>
+    <p class="meta">2px instrument buttons reserve ignition orange strictly for critical launch states.</p>
+  </div>
+  <div class="card">
+    <h3>Stage interlocks</h3>
+    <div class="stage-list">
+      <div class="stage-row"><span>MECO CONFIRMED</span><span style="color:var(--go)">● GO</span></div>
+      <div class="stage-row"><span>FAIRING JETTISON</span><span style="color:var(--cyan)">● NOMINAL</span></div>
+      <div class="stage-row"><span>STAGE 2 BURN</span><span style="color:var(--orange)">● HOLD</span></div>
+    </div>
+    <p class="meta">Explicit status indicators prevent state ambiguity under load.</p>
+  </div>
+  <div class="card">
+    <h3>Orbital readout matrix</h3>
+    <div class="telem-grid">
+      <div class="telem-cell"><small>APOAPSIS</small><b>412.4 KM</b></div>
+      <div class="telem-cell"><small>PERIAPSIS</small><b>408.1 KM</b></div>
+      <div class="telem-cell"><small>INCLINATION</small><b>51.64°</b></div>
+      <div class="telem-cell"><small>DELTA-V</small><b style="color:var(--orange)">7.66 KM/S</b></div>
+    </div>
+    <p class="meta">1px compartmentalized cells eliminate floating card clutter.</p>
+  </div>
+</section>
+
+<section class="sig">
+  <div class="plate"><h2>All stations go for orbit</h2><p>T-Minus 00:00:00 · Space Slate · Nominal Cyan</p></div>
+</section>
+
+<footer>
+  <span>Style 58 — Aerospace Mission Control</span><span>DIN Condensed · Mono</span><span>4 tokens · 1px console</span><span>Self-contained · no JS</span>
+</footer>
+
+</body>
+</html>

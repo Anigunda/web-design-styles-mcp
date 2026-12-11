@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teletext Ceefax Broadcast — Spec Sheet</title>
+<style>
+:root{
+  --black:#000000; --yellow:#FFFF00; --cyan:#00FFFF; --red:#FF0000;
+  --mono:"SF Mono",Menlo,Consolas,"Courier New",monospace;
+  --sans:"SF Mono",Consolas,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--black)}
+body{font-family:var(--mono);color:#FFFFFF;background:var(--black);text-transform:uppercase;font-size:13px;line-height:1.45;overflow-x:hidden}
+
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:8px 18px;border-bottom:4px solid var(--cyan);font-size:13px;letter-spacing:.08em}
+.topbar b{color:var(--yellow)}
+.topbar span:last-child{color:var(--yellow)}
+
+nav{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1fr;border-bottom:4px solid var(--red);font-size:12px}
+nav b{padding:10px 18px;background:var(--red);color:#FFFFFF;letter-spacing:.1em}
+nav a{padding:10px 16px;color:var(--cyan);text-decoration:none;border-left:2px solid var(--black)}
+nav a:hover{background:var(--yellow);color:var(--black)}
+
+.hero{display:grid;grid-template-columns:repeat(12,1fr);gap:18px;padding:24px 18px;border-bottom:4px solid var(--yellow)}
+.mosaic{grid-column:1/13;display:grid;grid-template-columns:repeat(12,1fr);gap:4px;margin-bottom:8px}
+.mosaic i{height:22px;display:block;background:var(--red)}
+.mosaic i:nth-child(3n+2){background:var(--yellow)}
+.mosaic i:nth-child(3n){background:var(--cyan)}
+.mosaic i.gap{background:var(--black)}
+.hero .kicker{grid-column:1/13;color:var(--cyan);font-size:12px;letter-spacing:.12em}
+.hero h1{grid-column:1/9;font-size:clamp(34px,6.2vw,74px);line-height:.96;color:var(--yellow);letter-spacing:.02em}
+.hero .sub{grid-column:9/13;align-self:end;color:#FFFFFF;border-left:4px solid var(--red);padding-left:14px;font-size:12px;line-height:1.65}
+
+.spec{display:grid;grid-template-columns:repeat(12,1fr);border-bottom:4px solid var(--cyan)}
+.spec .label{grid-column:1/3;padding:18px;border-right:4px solid var(--cyan);color:var(--yellow);font-size:12px}
+.spec .body{grid-column:3/13;padding:18px 22px}
+.tline{display:grid;grid-template-columns:190px 1fr;align-items:center;padding:10px 0;border-bottom:2px solid var(--red)}
+.tline:last-child{border-bottom:0}
+.tok{color:var(--cyan);font-size:11px}
+.m{color:var(--yellow);font-size:11px;margin-top:3px}
+.tag{display:inline-block;background:var(--red);color:#FFFFFF;padding:4px 10px;font-weight:700}
+
+.palette{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:4px solid var(--yellow)}
+.swatch{min-height:165px;border-right:4px solid var(--yellow);display:flex;flex-direction:column}
+.swatch:last-child{border-right:0}
+.swatch .chip{flex:1;border-bottom:4px solid var(--yellow)}
+.swatch .meta{padding:10px 14px;font-size:11px;color:var(--cyan)}
+.swatch .meta b{display:block;font-size:13px;color:var(--yellow);margin-bottom:2px}
+
+.components{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:4px solid var(--red)}
+.card{border-right:4px solid var(--red);padding:18px;min-height:240px}
+.card:last-child{border-right:0}
+.card h3{background:var(--cyan);color:var(--black);padding:3px 8px;display:inline-block;font-size:11px;margin-bottom:14px}
+.mblock{display:grid;grid-template-columns:repeat(6,1fr);gap:3px;margin-bottom:12px}
+.mblock b{height:16px;background:var(--yellow);display:block}
+.mblock b.r{background:var(--red)}.mblock b.c{background:var(--cyan)}.mblock b.k{background:var(--black)}
+.idx{font-size:12px;line-height:1.8}
+.idx div{display:flex;justify-content:space-between;color:var(--cyan)}
+.idx b{color:var(--yellow)}
+.fastext{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:6px}
+.fastext span{padding:7px 4px;text-align:center;font-weight:700;font-size:11px;color:var(--black)}
+.meta{font-size:11px;color:#FFFFFF;margin-top:12px}
+
+.sig{border-bottom:4px solid var(--cyan);padding:38px 18px;text-align:center}
+.sig-banner{background:var(--red);color:#FFFFFF;padding:18px;max-width:740px;margin:0 auto}
+.sig-banner h2{font-size:clamp(28px,5vw,54px);color:var(--yellow);line-height:1}
+.sig-banner p{margin-top:8px;color:#FFFFFF;font-size:12px;letter-spacing:.14em}
+
+.fastrow{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:4px solid var(--black)}
+.fastrow span{padding:8px 14px;font-weight:700;font-size:12px;text-align:center;color:var(--black)}
+
+footer{display:grid;grid-template-columns:repeat(4,1fr);font-size:11px;color:var(--cyan)}
+footer span{padding:12px 16px;border-right:2px solid var(--cyan);border-top:2px solid var(--cyan)}
+footer span:last-child{border-right:0}
+</style>
+</head>
+<body>
+
+<div class="topbar"><span><b>P100</b> CEEFAX 100</span><span>SUN 29 NOV <b>17:00/00</b></span></div>
+<nav><b>CEEFAX // 100</b><a href="#">P101 News</a><a href="#">P300 Sport</a><a href="#">P400 Weather</a><a href="#">P500 Index</a></nav>
+
+<section class="hero">
+  <div class="mosaic" aria-hidden="true">
+    <i></i><i></i><i class="gap"></i><i></i><i></i><i></i><i class="gap"></i><i></i><i></i><i></i><i class="gap"></i><i></i>
+    <i></i><i class="gap"></i><i></i><i></i><i class="gap"></i><i></i><i></i><i></i><i class="gap"></i><i></i><i></i><i></i>
+  </div>
+  <div class="kicker">Showcase · Style 74 — Teletext Ceefax Broadcast</div>
+  <h1>Page 100<br>Mosaic 40×24<br>Broadcast.</h1>
+  <p class="sub">Level-1 1980s BBC Ceefax broadcast terminal: pitch raster black, saturated 3-bit RGB primaries, zero anti-aliased greys, and 0px character-cell blocks.</p>
+</section>
+
+<section class="spec">
+  <div class="label">Typography<br>40×24 Grid<br>0px Cells<br><br>3-Bit RGB</div>
+  <div class="body">
+    <div class="tline"><div><div class="tok">double-height</div><div class="m">yellow · 0px solid</div></div><div style="font-size:34px;color:var(--yellow);font-weight:700">HEADLINES 101</div></div>
+    <div class="tline"><div><div class="tok">subhead / cyan</div><div class="m">uppercase · tabular</div></div><div style="font-size:18px;color:var(--cyan)">40-COLUMN BROADCAST STREAM</div></div>
+    <div class="tline"><div><div class="tok">body / raster</div><div class="m">no greys · high contrast</div></div><div><p>Every separator is a solid primary block. Keep copy concise to mimic 40-character television scan rows.</p></div></div>
+    <div class="tline"><div><div class="tok">flag / breaking</div><div class="m">signal red block</div></div><div><span class="tag">BREAKING · P150</span></div></div>
+  </div>
+</section>
+
+<section class="palette">
+  <div class="swatch"><div class="chip" style="background:var(--black)"></div><div class="meta"><b>Raster Black</b>#000000 · screen</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--yellow)"></div><div class="meta"><b>Teletext Yellow</b>#FFFF00 · headline</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--cyan)"></div><div class="meta"><b>Broadcast Cyan</b>#00FFFF · index</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--red)"></div><div class="meta"><b>Signal Red</b>#FF0000 · banner</div></div>
+</section>
+
+<section class="components">
+  <div class="card">
+    <h3>2×3 Mosaic Banner</h3>
+    <div class="mblock"><b class="r"></b><b class="r"></b><b></b><b></b><b class="c"></b><b class="c"></b><b class="r"></b><b class="k"></b><b></b><b class="k"></b><b class="c"></b><b class="k"></b></div>
+    <p class="meta">Blocky Level-1 mosaic rectangles with zero anti-aliasing or radius.</p>
+  </div>
+  <div class="card">
+    <h3>Index Directory</h3>
+    <div class="idx">
+      <div><span>MAIN NEWS</span><b>101</b></div>
+      <div><span>FINANCE</span><b>200</b></div>
+      <div><span>FOOTBALL</span><b>302</b></div>
+      <div><span>WEATHER</span><b>400</b></div>
+    </div>
+    <p class="meta">Cyan page titles paired with yellow three-digit page numbers.</p>
+  </div>
+  <div class="card">
+    <h3>FASTEXT Keys</h3>
+    <div class="fastext">
+      <span style="background:var(--red);color:#FFF">RED</span>
+      <span style="background:#00FF00">GRN</span>
+      <span style="background:var(--yellow)">YLW</span>
+      <span style="background:var(--cyan)">CYN</span>
+    </div>
+    <p class="meta">Signature 4-button color-coded television remote jump bar.</p>
+  </div>
+</section>
+
+<section class="sig">
+  <div class="sig-banner">
+    <h2>BBC CEEFAX · PAGE 100</h2>
+    <p>TRANSFERRING TELETEXT DATA · CARRIER LOCKED</p>
+  </div>
+</section>
+
+<div class="fastrow">
+  <span style="background:var(--red);color:#FFF">MAIN NEWS</span>
+  <span style="background:#00FF00">SPORT</span>
+  <span style="background:var(--yellow)">INDEX</span>
+  <span style="background:var(--cyan)">WEATHER</span>
+</div>
+
+<footer>
+  <span>Style 74 — Teletext Ceefax Broadcast</span><span>Level-1 40×24 · 0px</span><span>4 tokens · 3-bit RGB</span><span>Self-contained · no JS</span>
+</footer>
+
+</body>
+</html>

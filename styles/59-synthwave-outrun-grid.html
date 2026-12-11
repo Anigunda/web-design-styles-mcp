@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Synthwave Outrun Grid — Spec Sheet</title>
+<style>
+:root{
+  --plum:#0E071B; --pink:#FF2E93; --gold:#FFAA33; --cyan:#3BF4FB;
+  --text:#FAF2FF; --muted:#B29CD4; --line:rgba(255,46,147,.38);
+  --disp:"Arial Black","Impact","Helvetica Neue",Arial,sans-serif;
+  --sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:"SF Mono",Menlo,Consolas,"Courier New",monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--plum)}
+body{font-family:var(--sans);color:var(--text);background:
+  radial-gradient(circle at 75% 18%,rgba(255,46,147,.22),transparent 40%),
+  radial-gradient(circle at 18% 72%,rgba(59,244,251,.12),transparent 36%),var(--plum);
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+nav{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1fr;align-items:center;padding:14px 22px;border-bottom:2px solid var(--pink);font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.14em}
+nav b{font-family:var(--disp);font-size:17px;letter-spacing:.06em;transform:skewX(-8deg);color:var(--cyan);text-shadow:0 0 10px rgba(59,244,251,.65)}
+nav a{color:var(--muted);text-decoration:none}
+nav a:hover{color:var(--gold)}
+
+.hero{position:relative;display:grid;grid-template-columns:repeat(12,1fr);gap:16px;padding:28px 22px 34px;border-bottom:2px solid var(--pink);min-height:450px;overflow:hidden}
+.hero .kicker{grid-column:1/7;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan)}
+.hero h1{grid-column:1/7;align-self:center;font-family:var(--disp);font-weight:900;text-transform:uppercase;font-size:clamp(46px,7.2vw,96px);line-height:.88;letter-spacing:-.02em;transform:skewX(-8deg);text-shadow:0 0 18px rgba(255,46,147,.45)}
+.hero h1 em{font-style:normal;color:var(--gold);text-shadow:0 0 16px rgba(255,170,51,.55)}
+.hero .sub{grid-column:1/7;align-self:end;font-size:13px;line-height:1.7;color:var(--muted);max-width:35em}
+
+.outrun-stage{grid-column:7/13;grid-row:1/4;position:relative;border:2px solid var(--cyan);background:linear-gradient(180deg,#1A0836 0%,#280B3F 54%,var(--plum) 54%);overflow:hidden;min-height:320px;box-shadow:0 0 22px rgba(59,244,251,.2)}
+.vhs-stamp{position:absolute;left:12px;top:10px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--cyan);z-index:2}
+.sun{position:relative;width:154px;height:154px;margin:24px auto 0;border-radius:50%;background:linear-gradient(180deg,#FFE259 0%,var(--gold) 44%,var(--pink) 95%);box-shadow:0 0 36px rgba(255,46,147,.6)}
+.sun::after{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-linear-gradient(180deg,transparent 0 14px,#1F093A 14px 20px);mask-image:linear-gradient(180deg,transparent 42%,#000 44%);-webkit-mask-image:linear-gradient(180deg,transparent 42%,#000 44%)}
+.grid-floor{position:absolute;left:-30%;right:-30%;bottom:-24px;height:175px;border-top:2px solid var(--cyan);
+  background:
+    linear-gradient(var(--pink) 2px,transparent 2px),
+    linear-gradient(90deg,var(--pink) 2px,transparent 2px);
+  background-size:36px 26px;
+  transform:perspective(210px) rotateX(62deg);box-shadow:0 -8px 26px rgba(59,244,251,.35)}
+
+.spec{display:grid;grid-template-columns:repeat(12,1fr);border-bottom:2px solid var(--pink)}
+.spec .label{grid-column:1/3;padding:22px;border-right:2px solid var(--pink);font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--cyan);line-height:2}
+.spec .body{grid-column:3/13;padding:20px 24px}
+.tline{display:grid;grid-template-columns:190px 1fr;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.tline:last-child{border-bottom:0}
+.tok{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--gold)}
+.m{font-size:11px;color:var(--muted);margin-top:4px}
+.skew{font-family:var(--disp);font-weight:900;text-transform:uppercase;transform:skewX(-8deg);display:inline-block}
+.bodycopy{font-size:13px;line-height:1.7;color:var(--muted);max-width:38em}
+.vhs-tag{display:inline-block;border:2px solid var(--cyan);padding:6px 14px;font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--cyan);box-shadow:0 0 12px rgba(59,244,251,.25)}
+
+.palette{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:2px solid var(--pink)}
+.swatch{min-height:178px;border-right:2px solid var(--pink);display:flex;flex-direction:column}
+.swatch:last-child{border-right:0}
+.swatch .chip{flex:1;border-bottom:2px solid var(--pink)}
+.swatch .meta{padding:12px 15px;font-family:var(--mono);font-size:10px;color:var(--muted);line-height:1.6}
+.swatch .meta b{display:block;font-family:var(--sans);font-size:13px;color:var(--text);margin-bottom:2px}
+
+.components{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:2px solid var(--pink)}
+.card{border-right:2px solid var(--pink);padding:22px;min-height:255px}
+.card:last-child{border-right:0}
+.card h3{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:var(--cyan);margin-bottom:16px}
+.btn{display:inline-block;padding:10px 22px;border:2px solid var(--pink);background:var(--pink);color:#FFF;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;box-shadow:0 0 16px rgba(255,46,147,.5)}
+.btn.alt{background:transparent;color:var(--cyan);border-color:var(--cyan);box-shadow:0 0 14px rgba(59,244,251,.35)}
+.meta{font-size:11px;line-height:1.65;color:var(--muted);margin-top:14px}
+.cassette{border:2px solid var(--gold);padding:14px;background:rgba(255,170,51,.06)}
+.cassette b{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--gold);margin-bottom:10px}
+.eq{display:flex;gap:6px;height:42px;align-items:flex-end}
+.eq i{flex:1;background:linear-gradient(180deg,var(--cyan),var(--pink));display:block}
+.telem{border:2px solid var(--cyan);padding:12px 14px;font-family:var(--mono);font-size:11px}
+.telem div{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(59,244,251,.2)}
+.telem div:last-child{border-bottom:0}
+.telem b{color:var(--gold)}
+
+.sig{border-bottom:2px solid var(--pink);padding:54px 22px;display:flex;justify-content:center}
+.plate{border:2px solid var(--cyan);padding:32px 46px;text-align:center;background:rgba(14,7,27,.9);box-shadow:0 0 26px rgba(255,46,147,.32)}
+.plate h2{font-family:var(--disp);font-size:clamp(30px,4.8vw,56px);text-transform:uppercase;transform:skewX(-8deg);line-height:.95;color:var(--gold);text-shadow:0 0 16px rgba(255,46,147,.6)}
+.plate p{margin-top:14px;font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan)}
+
+footer{display:grid;grid-template-columns:repeat(4,1fr);font-family:var(--mono);font-size:10px;color:var(--muted)}
+footer span{padding:14px 22px;border-right:2px solid var(--pink);text-transform:uppercase;letter-spacing:.06em}
+footer span:last-child{border-right:0}
+</style>
+</head>
+<body>
+
+<nav><b>TURBO//1986</b><a href="#">Tracks</a><a href="#">Arcade</a><a href="#">Cassettes</a><a href="#">Tour</a></nav>
+
+<section class="hero">
+  <div class="kicker">Showcase · Style 59 — Synthwave Outrun Grid</div>
+  <h1>Horizon sun<br>at <em>88 MPH.</em></h1>
+  <p class="sub">Ultraviolet plum skies, sliced Venetian-blind sunset discs, hot pink 3D laser grids, and slanted chrome display headers.</p>
+  <div class="outrun-stage">
+    <div class="vhs-stamp">SP // 00:42:18</div>
+    <div class="sun"></div>
+    <div class="grid-floor"></div>
+  </div>
+</section>
+
+<section class="spec">
+  <div class="label">Typography<br>Slanted −8deg<br>+ VHS Mono<br><br>2px neon outline<br>Laser perspective</div>
+  <div class="body">
+    <div class="tline"><div><div class="tok">display / skew</div><div class="m">900 · −8deg · uppercase</div></div><div class="skew" style="font-size:48px;color:var(--gold)">NIGHTDRIVE</div></div>
+    <div class="tline"><div><div class="tok">subhead / chrome</div><div class="m">wide track · cyan glow</div></div><div style="font-family:var(--mono);font-size:20px;letter-spacing:.18em;color:var(--cyan)">SIDE A · STEREO HI-FI</div></div>
+    <div class="tline"><div><div class="tok">body / 1.7</div><div class="m">clean sans · dark plum</div></div><div><p class="bodycopy">Hard glowing 2px outlines frame every module. Keep body text crisp and high-contrast while letting the sunset gradient live strictly inside graphic emblems.</p></div></div>
+    <div class="tline"><div><div class="tok">stamp / vhs</div><div class="m">2px cyan · timecode</div></div><div><span class="vhs-tag">SP // 00:42:18 · CH-03</span></div></div>
+  </div>
+</section>
+
+<section class="palette">
+  <div class="swatch"><div class="chip" style="background:var(--plum)"></div><div class="meta"><b>Midnight Plum</b>#0E071B · synth night sky</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--pink)"></div><div class="meta"><b>Laser Pink</b>#FF2E93 · perspective grid</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--gold)"></div><div class="meta"><b>Horizon Gold</b>#FFAA33 · sunset disc</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--cyan)"></div><div class="meta"><b>Electric Cyan</b>#3BF4FB · wireframe trim</div></div>
+</section>
+
+<section class="components">
+  <div class="card">
+    <h3>Neon triggers</h3>
+    <p><a class="btn" href="#">Play Tape</a></p>
+    <p style="margin-top:12px"><a class="btn alt" href="#">Tracklist</a></p>
+    <p class="meta">2px hard neon borders with matching glow halos—never soft pastel fills.</p>
+  </div>
+  <div class="card">
+    <h3>Audio spectrum</h3>
+    <div class="cassette">
+      <b>TAPE DECK // 86</b>
+      <div class="eq">
+        <i style="height:45%"></i><i style="height:82%"></i><i style="height:64%"></i>
+        <i style="height:95%"></i><i style="height:70%"></i><i style="height:50%"></i>
+      </div>
+    </div>
+    <p class="meta">Vertical cyan-to-pink equalizer bars sit inside crisp 2px gold frames.</p>
+  </div>
+  <div class="card">
+    <h3>VHS telemetry</h3>
+    <div class="telem">
+      <div><span>VELOCITY</span><b>88 MPH</b></div>
+      <div><span>FORMAT</span><b>VHS SP</b></div>
+      <div><span>TIMECODE</span><b>00:42:18</b></div>
+    </div>
+    <p class="meta">Monospace timecode stamps anchor hero and footer zones.</p>
+  </div>
+</section>
+
+<section class="sig">
+  <div class="plate"><h2>Drive into the neon horizon</h2><p>SP // 00:42:18 · Laser Pink · Horizon Gold</p></div>
+</section>
+
+<footer>
+  <span>Style 59 — Synthwave Outrun Grid</span><span>Slanted −8deg · Mono</span><span>4 tokens · 3D laser grid</span><span>Self-contained · no JS</span>
+</footer>
+
+</body>
+</html>

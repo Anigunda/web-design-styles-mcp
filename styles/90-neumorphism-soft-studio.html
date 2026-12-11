@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Neumorphism Soft Studio — Spec Sheet</title>
+<style>
+:root{
+  --clay:#E4E8EE; --rim:#FFFFFF; --shade:#C5CCD6; --cobalt:#3B66F5; --ink:#364152; --muted:#6D788A;
+  --sans:"Avenir Next","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --disp:var(--sans);
+  --mono:"SF Mono",Menlo,Consolas,"Courier New",monospace;
+  --out:-8px -8px 16px var(--rim),8px 8px 16px var(--shade);
+  --in:inset 5px 5px 10px var(--shade),inset -5px -5px 10px var(--rim);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--clay)}
+body{font-family:var(--sans);color:var(--ink);background:var(--clay);-webkit-font-smoothing:antialiased;overflow-x:hidden;padding-bottom:18px}
+
+nav{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1fr;align-items:center;padding:18px 28px;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+nav b{font-size:15px;letter-spacing:.14em;color:var(--ink)}
+nav a{color:var(--muted);text-decoration:none}
+nav a:hover{color:var(--cobalt)}
+
+.hero{padding:22px 28px 30px;display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:center}
+.hero-left{grid-column:1/7}
+.hero .kicker{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;background:var(--clay);box-shadow:var(--out);font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.hero .kicker i{width:7px;height:7px;border-radius:50%;background:var(--cobalt)}
+.hero h1{font-weight:600;font-size:clamp(42px,6.4vw,86px);line-height:.98;letter-spacing:-.03em;margin:22px 0}
+.hero .sub{font-size:14px;line-height:1.8;color:var(--muted);max-width:34em}
+.neu-console{grid-column:7/13;border-radius:28px;background:var(--clay);box-shadow:var(--out);padding:28px;display:flex;align-items:center;justify-content:space-around;gap:20px}
+.dial-outer{width:170px;height:170px;border-radius:50%;background:var(--clay);box-shadow:var(--out);display:flex;align-items:center;justify-content:center}
+.dial-trough{width:128px;height:128px;border-radius:50%;background:var(--clay);box-shadow:var(--in);display:flex;align-items:center;justify-content:center;position:relative}
+.dial-knob{width:84px;height:84px;border-radius:50%;background:var(--clay);box-shadow:var(--out);position:relative;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:14px;font-weight:600}
+.dial-knob::after{content:"";position:absolute;top:10px;right:18px;width:8px;height:8px;border-radius:50%;background:var(--cobalt)}
+.meters{display:flex;flex-direction:column;gap:14px;width:130px}
+.trough-bar{height:18px;border-radius:999px;background:var(--clay);box-shadow:var(--in);padding:4px}
+.trough-fill{height:100%;width:68%;border-radius:999px;background:var(--cobalt)}
+
+.spec{margin:10px 28px;border-radius:24px;background:var(--clay);box-shadow:var(--out);display:grid;grid-template-columns:repeat(12,1fr)}
+.spec .label{grid-column:1/3;padding:24px;font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);line-height:2.1}
+.spec .body{grid-column:3/13;padding:24px}
+.tline{display:grid;grid-template-columns:190px 1fr;align-items:center;padding:14px 0}
+.tok{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--cobalt)}
+.m{font-size:11px;color:var(--muted);margin-top:4px}
+.clean-disp{font-weight:600;letter-spacing:-.03em;line-height:1}
+.bodycopy{font-size:14px;line-height:1.8;color:var(--muted);max-width:36em}
+.pressed-chip{display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:999px;background:var(--clay);box-shadow:var(--in);font-family:var(--mono);font-size:11px;color:var(--ink)}
+.pressed-chip i{width:7px;height:7px;border-radius:50%;background:var(--cobalt)}
+
+.palette{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:24px 28px}
+.swatch{border-radius:22px;background:var(--clay);box-shadow:var(--out);padding:14px;display:flex;flex-direction:column;min-height:176px}
+.swatch .chip{flex:1;border-radius:14px;box-shadow:var(--in)}
+.swatch .meta{padding:12px 4px 2px;font-family:var(--mono);font-size:10px;color:var(--muted)}
+.swatch .meta b{display:block;font-family:var(--sans);font-size:13px;color:var(--ink);margin-bottom:2px}
+
+.components{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:8px 28px 26px}
+.card{border-radius:24px;background:var(--clay);box-shadow:var(--out);padding:24px;min-height:245px}
+.card h3{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin-bottom:18px}
+.btn{display:inline-block;padding:12px 22px;border-radius:14px;background:var(--clay);box-shadow:var(--out);color:var(--ink);font-size:12px;font-weight:600;text-decoration:none}
+.btn.pressed{box-shadow:var(--in);color:var(--cobalt);margin-left:10px}
+.meta{font-size:12px;line-height:1.7;color:var(--muted);margin-top:14px}
+.slider-track{height:14px;border-radius:999px;background:var(--clay);box-shadow:var(--in);position:relative;margin:22px 0}
+.slider-thumb{position:absolute;left:58%;top:-7px;width:28px;height:28px;border-radius:50%;background:var(--clay);box-shadow:var(--out);display:flex;align-items:center;justify-content:center}
+.slider-thumb::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--cobalt)}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.key{height:44px;border-radius:12px;background:var(--clay);box-shadow:var(--out);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:12px;font-weight:600}
+.key.on{box-shadow:var(--in);color:var(--cobalt)}
+
+.sig{padding:16px 28px 26px}
+.plate{border-radius:28px;background:var(--clay);box-shadow:var(--out);padding:36px 32px;text-align:center}
+.plate h2{font-weight:600;font-size:clamp(32px,4.8vw,58px);letter-spacing:-.03em;line-height:1.02}
+.plate p{margin-top:12px;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--cobalt)}
+
+footer{display:grid;grid-template-columns:repeat(4,1fr);margin:0 28px;border-radius:18px;background:var(--clay);box-shadow:var(--out);font-family:var(--mono);font-size:10px;color:var(--muted)}
+footer span{padding:14px 18px}
+</style>
+</head>
+<body>
+
+<nav><b>MONO // 90</b><a href="#">Dials</a><a href="#">Relief</a><a href="#">Controls</a><a href="#">Studio</a></nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="kicker"><i></i>Showcase · Style 90 — Neumorphism Soft Studio</div>
+    <h1>Extruded &amp; debossed from one clay.</h1>
+    <p class="sub">Zero borders, strict background parity. Controls emerge from or press into a continuous #E4E8EE monolith using opposing white rim light and soft ambient shade.</p>
+  </div>
+  <div class="neu-console">
+    <div class="dial-outer"><div class="dial-trough"><div class="dial-knob">21.5°</div></div></div>
+    <div class="meters">
+      <div class="trough-bar"><div class="trough-fill"></div></div>
+      <div class="trough-bar"><div class="trough-fill" style="width:42%"></div></div>
+      <div class="pressed-chip" style="justify-content:center"><i></i>ACTIVE</div>
+    </div>
+  </div>
+</section>
+
+<section class="spec">
+  <div class="label">Typography<br>Clean Grotesk<br>+ Micro Mono<br><br>Zero Borders<br>Dual Relief</div>
+  <div class="body">
+    <div class="tline"><div><div class="tok">display / studio</div><div class="m">600 · -.03em · clean</div></div><div class="clean-disp" style="font-size:48px">Tactile Relief</div></div>
+    <div class="tline"><div><div class="tok">readout / cobalt</div><div class="m">mono · single signal</div></div><div style="font-family:var(--mono);font-size:24px;color:var(--cobalt)">68% · NOMINAL</div></div>
+    <div class="tline"><div><div class="tok">body / parity</div><div class="m">400 · line 1.8</div></div><div><p class="bodycopy">Cards share the exact #E4E8EE hue as the canvas. Separation comes solely from top-left #FFFFFF rim light and bottom-right #C5CCD6 occlusion.</p></div></div>
+    <div class="tline"><div><div class="tok">state / debossed</div><div class="m">inset shadow · cobalt dot</div></div><div><span class="pressed-chip"><i></i>Thermostat · Synced</span></div></div>
+  </div>
+</section>
+
+<section class="palette">
+  <div class="swatch"><div class="chip" style="background:var(--clay)"></div><div class="meta"><b>Monolith Clay</b>#E4E8EE · unified canvas</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--rim)"></div><div class="meta"><b>Specular White</b>#FFFFFF · top-left rim</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--shade)"></div><div class="meta"><b>Soft Shade</b>#C5CCD6 · ambient shadow</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--cobalt)"></div><div class="meta"><b>Signal Cobalt</b>#3B66F5 · active indicator</div></div>
+</section>
+
+<section class="components">
+  <div class="card">
+    <h3>Extruded vs debossed</h3>
+    <p><a class="btn" href="#">Extruded</a><a class="btn pressed" href="#">Pressed</a></p>
+    <p class="meta">Outer shadows lift buttons out of the surface; inset shadows press active states in.</p>
+  </div>
+  <div class="card">
+    <h3>Debossed slider</h3>
+    <div class="slider-track"><div class="slider-thumb"></div></div>
+    <p class="meta">Recessed pill groove guiding a raised circular thumb with a cobalt center indicator.</p>
+  </div>
+  <div class="card">
+    <h3>Keypad relief</h3>
+    <div class="pad"><div class="key">1</div><div class="key on">2</div><div class="key">3</div></div>
+    <p class="meta">Monochromatic keypad demonstrating resting versus depressed physical key states.</p>
+  </div>
+</section>
+
+<section class="sig">
+  <div class="plate"><h2>Carved from one surface.</h2><p>monolith clay · specular white · signal cobalt</p></div>
+</section>
+
+<footer>
+  <span>Style 90 — Neumorphism Soft Studio</span><span>Clean grotesk · micro mono</span><span>4 tokens · inset &amp; outset</span><span>Self-contained · no JS</span>
+</footer>
+
+</body>
+</html>

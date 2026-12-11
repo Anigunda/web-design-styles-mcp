@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>African Mudcloth Bogolan — Spec Sheet</title>
+<style>
+:root{
+  --ochre:#E8D5B5; --clay:#B55D35; --charcoal:#1E1915; --cotton:#FAF3E6;
+  --disp:Futura,"Century Gothic","Helvetica Neue",Arial,sans-serif;
+  --sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box;border-radius:0}
+html{background:var(--ochre)}
+body{font-family:var(--sans);color:var(--charcoal);background:repeating-linear-gradient(90deg,transparent 0 118px,rgba(30,25,21,.08) 118px 121px),var(--ochre);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+.chevron-band{height:18px;border-bottom:3px solid var(--charcoal);background:linear-gradient(135deg,var(--charcoal) 25%,transparent 25%) -12px 0/24px 18px,linear-gradient(225deg,var(--charcoal) 25%,transparent 25%) -12px 0/24px 18px,linear-gradient(315deg,var(--clay) 25%,transparent 25%) 0 0/24px 18px,linear-gradient(45deg,var(--clay) 25%,var(--cotton) 25%) 0 0/24px 18px}
+nav{display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr 1fr;align-items:center;padding:15px 26px;background:var(--cotton);border-bottom:3px solid var(--charcoal)}
+nav b{font-family:var(--disp);font-size:18px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+nav b span{color:var(--clay)}
+nav a{color:var(--charcoal);text-decoration:none;font-family:var(--mono);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.14em}
+nav a:hover{color:var(--clay)}
+
+.hero{display:grid;grid-template-columns:repeat(12,1fr);gap:20px;padding:34px 26px 38px;border-bottom:3px solid var(--charcoal);min-height:470px}
+.hero .kicker{grid-column:1/8;align-self:start;width:max-content;padding:6px 12px;background:var(--charcoal);color:var(--cotton);font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.hero h1{grid-column:1/8;align-self:center;font-family:var(--disp);font-weight:800;font-size:clamp(46px,7vw,94px);line-height:.9;letter-spacing:-.02em;text-transform:uppercase;margin:14px 0}
+.hero h1 span{display:block;color:var(--clay)}
+.hero .sub{grid-column:1/7;align-self:end;font-size:14px;line-height:1.7;background:var(--cotton);border:3px solid var(--charcoal);box-shadow:4px 4px 0 var(--charcoal);padding:14px 16px}
+
+.bogolan-panel{grid-column:8/13;grid-row:1/4;border:3px solid var(--charcoal);box-shadow:6px 6px 0 var(--charcoal);background:var(--cotton);display:grid;grid-template-rows:auto 1fr auto}
+.cloth-head{display:flex;justify-content:space-between;padding:10px 14px;background:var(--charcoal);color:var(--cotton);font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+.cloth-strips{display:grid;grid-template-columns:1fr 1.35fr 1fr;min-height:290px}
+.strip-side{background:repeating-linear-gradient(135deg,var(--charcoal) 0 8px,var(--ochre) 8px 18px);border-right:3px solid var(--charcoal);display:grid;grid-template-rows:repeat(4,1fr)}
+.strip-side.right{border-right:0;border-left:3px solid var(--charcoal);background:repeating-linear-gradient(-135deg,var(--charcoal) 0 8px,var(--ochre) 8px 18px)}
+.strip-cell{border-bottom:3px solid var(--charcoal);display:grid;place-items:center;background:rgba(232,213,181,.82)}
+.strip-cell:last-child{border-bottom:0}
+.strip-cell i{width:18px;height:18px;border:3px solid var(--charcoal);background:var(--clay);transform:rotate(45deg)}
+.strip-center{background:var(--clay);padding:16px;display:flex;flex-direction:column;justify-content:space-between;align-items:center}
+.zigzag-bar{width:100%;height:20px;border:3px solid var(--charcoal);background:repeating-linear-gradient(60deg,var(--charcoal) 0 10px,var(--cotton) 10px 20px)}
+.diamond-emblem{width:112px;height:112px;background:var(--cotton);border:3px solid var(--charcoal);transform:rotate(45deg);display:grid;place-items:center;box-shadow:4px 4px 0 var(--charcoal)}
+.diamond-emblem span{width:56px;height:56px;background:var(--charcoal);display:grid;place-items:center}
+.diamond-emblem b{width:20px;height:20px;background:var(--ochre)}
+.cloth-foot{display:flex;justify-content:space-between;padding:10px 14px;border-top:3px solid var(--charcoal);background:var(--ochre);font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+
+.spec{display:grid;grid-template-columns:repeat(12,1fr);border-bottom:3px solid var(--charcoal)}
+.spec .label{grid-column:1/3;padding:24px;border-right:3px solid var(--charcoal);background:var(--clay);color:var(--cotton);font-family:var(--mono);font-size:10px;font-weight:700;line-height:2;text-transform:uppercase;letter-spacing:.12em}
+.spec .body{grid-column:3/13;padding:18px 26px;background:var(--cotton)}
+.tline{display:grid;grid-template-columns:195px 1fr;align-items:center;padding:15px 0;border-bottom:2px solid var(--charcoal)}
+.tline:last-child{border-bottom:0}
+.tok{font-family:var(--mono);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--clay)}
+.m{font-size:11px;margin-top:4px;opacity:.85}
+.disp-sample{font-family:var(--disp);font-weight:800;text-transform:uppercase;line-height:.95}
+.bodycopy{font-size:14px;line-height:1.68;max-width:39em}
+.loom-stamp{display:inline-flex;align-items:center;gap:10px;padding:7px 14px;background:var(--ochre);border:3px solid var(--charcoal);box-shadow:3px 3px 0 var(--charcoal);font-family:var(--mono);font-size:11px;font-weight:700;text-transform:uppercase}
+.loom-stamp i{width:10px;height:10px;background:var(--clay);border:2px solid var(--charcoal)}
+
+.palette{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:3px solid var(--charcoal)}
+.swatch{min-height:184px;border-right:3px solid var(--charcoal);display:flex;flex-direction:column;background:var(--cotton)}
+.swatch:last-child{border-right:0}
+.swatch .chip{flex:1;border-bottom:3px solid var(--charcoal)}
+.swatch .meta{padding:14px 16px;font-family:var(--mono);font-size:10px;line-height:1.6}
+.swatch .meta b{display:block;font-family:var(--disp);font-size:14px;text-transform:uppercase;margin-bottom:2px}
+
+.components{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:3px solid var(--charcoal)}
+.card{border-right:3px solid var(--charcoal);padding:24px;min-height:265px;background:var(--ochre)}
+.card:last-child{border-right:0}
+.card h3{font-family:var(--mono);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--clay);margin-bottom:16px}
+.btn{display:inline-block;padding:11px 20px;background:var(--charcoal);color:var(--cotton);border:3px solid var(--charcoal);box-shadow:4px 4px 0 var(--clay);font-family:var(--disp);font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;text-decoration:none}
+.btn.clay{background:var(--clay);color:var(--cotton);box-shadow:4px 4px 0 var(--charcoal)}
+.meta{font-size:12px;line-height:1.65;margin-top:14px}
+
+.motif-grid{display:grid;grid-template-columns:repeat(3,1fr);border:3px solid var(--charcoal);background:var(--cotton);box-shadow:4px 4px 0 var(--charcoal)}
+.motif-cell{padding:14px 10px;border-right:3px solid var(--charcoal);text-align:center}
+.motif-cell:last-child{border-right:0}
+.glyph{width:42px;height:42px;margin:0 auto 10px;border:2px solid var(--charcoal)}
+.g-chev{background:repeating-linear-gradient(135deg,var(--charcoal) 0 5px,var(--ochre) 5px 10px)}
+.g-dia{background:linear-gradient(45deg,transparent 35%,var(--clay) 35%,var(--clay) 65%,transparent 65%),linear-gradient(-45deg,transparent 35%,var(--charcoal) 35%,var(--charcoal) 65%,transparent 65%)}
+.g-cross{background:linear-gradient(var(--charcoal),var(--charcoal)) center/4px 100% no-repeat,linear-gradient(var(--charcoal),var(--charcoal)) center/100% 4px no-repeat,var(--ochre)}
+.motif-cell span{font-family:var(--mono);font-size:10px;font-weight:700;text-transform:uppercase}
+
+.loom-ledger{border:3px solid var(--charcoal);background:var(--cotton);box-shadow:4px 4px 0 var(--charcoal)}
+.loom-row{display:flex;justify-content:space-between;padding:9px 12px;border-bottom:2px solid var(--charcoal);font-family:var(--mono);font-size:11px}
+.loom-row:last-child{border-bottom:0}
+.loom-row b{color:var(--clay)}
+
+.sig{padding:54px 26px;border-bottom:3px solid var(--charcoal);background:var(--charcoal);color:var(--cotton);display:flex;justify-content:center}
+.plate{max-width:740px;width:100%;border:3px solid var(--ochre);box-shadow:8px 8px 0 var(--clay);padding:36px 42px;text-align:center;background:var(--charcoal)}
+.plate h2{font-family:var(--disp);font-weight:800;font-size:clamp(34px,5vw,60px);text-transform:uppercase;line-height:.96}
+.plate h2 span{color:var(--ochre)}
+.plate p{margin-top:14px;font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--clay)}
+
+footer{display:grid;grid-template-columns:repeat(4,1fr);font-family:var(--mono);font-size:11px;font-weight:700;background:var(--cotton)}
+footer span{padding:14px 20px;border-right:3px solid var(--charcoal)}
+footer span:last-child{border-right:0}
+</style>
+</head>
+<body>
+
+<div class="chevron-band"></div>
+<nav><b>SEGOU<span>//LOOM</span></b><a href="#">Textiles</a><a href="#">Motifs</a><a href="#">Provenance</a><a href="#">Archive</a></nav>
+
+<section class="hero">
+  <div class="kicker">Showcase · Style 122 — African Mudcloth Bogolan</div>
+  <h1>Woven earth,<span>dyed geometry.</span></h1>
+  <p class="sub">West African Bogolanfini mud-dyed textile aesthetic combining raw woven ochre-sand cloth with bold hand-painted charcoal chevrons and rhythmic strip panels.</p>
+  <div class="bogolan-panel"><div class="cloth-head"><span>STRIP WEAVE · 11CM</span><span>MALI BOGOLAN</span></div><div class="cloth-strips"><div class="strip-side"><div class="strip-cell"><i></i></div><div class="strip-cell"><i></i></div><div class="strip-cell"><i></i></div><div class="strip-cell"><i></i></div></div><div class="strip-center"><div class="zigzag-bar"></div><div class="diamond-emblem"><span><b></b></span></div><div class="zigzag-bar"></div></div><div class="strip-side right"><div class="strip-cell"><i></i></div><div class="strip-cell"><i></i></div><div class="strip-cell"><i></i></div><div class="strip-cell"><i></i></div></div></div><div class="cloth-foot"><span>NGALAMA LEAF BATH</span><span>RIVER MUD PIGMENT</span></div></div>
+</section>
+
+<section class="spec">
+  <div class="label">Typography<br>Futura 800<br>+ Wide Mono<br><br>0px Radius<br>3px Seams</div>
+  <div class="body">
+    <div class="tline"><div><div class="tok">display / geometric</div><div class="m">Futura 800 · uppercase</div></div><div class="disp-sample" style="font-size:48px">Bogolanfini</div></div>
+    <div class="tline"><div><div class="tok">strip label / clay</div><div class="m">800 · wide-tracked</div></div><div class="disp-sample" style="font-size:28px;color:var(--clay)">Ségou Woven Loom Strip</div></div>
+    <div class="tline"><div><div class="tok">body / 14px</div><div class="m">1.7 · flat earth pigments</div></div><div><p class="bodycopy">Zero rounded corners and zero blur. Rhythmic vertical cloth seams and repeating chevron bands carry pure hand-painted textile authority.</p></div></div>
+    <div class="tline"><div><div class="tok">provenance / stamp</div><div class="m">3px charcoal · 4px offset</div></div><div><span class="loom-stamp"><i></i>LOT 122 · FERMENTED MUD</span></div></div>
+  </div>
+</section>
+
+<section class="palette">
+  <div class="swatch"><div class="chip" style="background:var(--ochre)"></div><div class="meta"><b>Raw Ochre Sand</b>#E8D5B5 · Woven strip-cloth background canvas</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--clay)"></div><div class="meta"><b>Earth Clay</b>#B55D35 · Terracotta accent panels and woven seams</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--charcoal)"></div><div class="meta"><b>Bogolan Charcoal</b>#1E1915 · Bold mud-dyed geometric motifs and ink</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--cotton)"></div><div class="meta"><b>Bone Cotton</b>#FAF3E6 · High-contrast highlight blocks and badges</div></div>
+</section>
+
+<section class="components">
+  <div class="card"><h3>Atelier actions</h3><p><a class="btn" href="#">Inspect Cloth</a></p><p style="margin-top:12px"><a class="btn clay" href="#">Order Sample</a></p><p class="meta">Sharp rectilinear buttons with 4px solid charcoal and earth-clay offset shadows.</p></div>
+  <div class="card"><h3>Bogolan motif lexicon</h3><div class="motif-grid"><div class="motif-cell"><div class="glyph g-chev"></div><span>Path</span></div><div class="motif-cell"><div class="glyph g-dia"></div><span>Calabash</span></div><div class="motif-cell"><div class="glyph g-cross"></div><span>Drum</span></div></div><p class="meta">Geometric textile glyphs rendered purely with linear gradients and crisp seams.</p></div>
+  <div class="card"><h3>Provenance ledger</h3><div class="loom-ledger"><div class="loom-row"><span>Strip Width</span><b>11.0 CM</b></div><div class="loom-row"><span>Mordant Bath</span><b>NGALAMA</b></div><div class="loom-row"><span>Dye Fixative</span><b>RIVER SILT</b></div><div class="loom-row"><span>Origin</span><b>SÉGOU, ML</b></div></div></div>
+</section>
+
+<section class="sig">
+  <div class="plate"><h2>Hand-spun cotton.<br><span>Mud-painted history.</span></h2><p>Style 122 · Bogolanfini · Ochre, Clay &amp; Charcoal</p></div>
+</section>
+
+<footer>
+  <span>Style 122 — African Mudcloth Bogolan</span><span>Futura 800 · Mono Tags</span><span>4 tokens · 3px seams</span><span>Self-contained · no JS</span>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Radar Sonar Tactical — Spec Sheet</title>
+<style>
+:root{
+  --scope:#060D09; --sonar:#39FF88; --dim:#1B5E38; --amber:#F59E0B;
+  --disp:"SF Mono",Menlo,Consolas,"Courier New",monospace;
+  --sans:"SF Mono",Menlo,Consolas,"Courier New",monospace;
+  --mono:"SF Mono",Menlo,Consolas,"Courier New",monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--scope)}
+body{font-family:var(--mono);color:var(--sonar);background:var(--scope);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+nav{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1fr;align-items:center;padding:13px 22px;border-bottom:1px solid var(--dim);font-size:11px;text-transform:uppercase;letter-spacing:.12em}
+nav b{color:var(--sonar);font-size:13px;letter-spacing:.14em}
+nav a{color:var(--dim);text-decoration:none}
+nav a:hover{color:var(--sonar)}
+
+.hero{position:relative;display:grid;grid-template-columns:repeat(12,1fr);gap:18px;padding:28px 22px 34px;border-bottom:1px solid var(--dim);min-height:445px}
+.hero .kicker{grid-column:1/7;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+.hero h1{grid-column:1/7;align-self:center;font-size:clamp(38px,5.8vw,80px);line-height:.94;letter-spacing:-.02em;text-transform:uppercase}
+.hero h1 em{font-style:normal;color:var(--amber)}
+.hero .sub{grid-column:1/7;align-self:end;font-size:13px;line-height:1.7;color:#8EDCB0;max-width:35em}
+
+.scope-bay{grid-column:7/13;grid-row:1/4;display:flex;align-items:center;justify-content:center;position:relative;min-height:310px}
+.ppi{width:290px;height:290px;border-radius:50%;border:1px solid var(--sonar);position:relative;
+  background:
+    conic-gradient(from 32deg,rgba(57,255,136,.36) 0deg,rgba(57,255,136,.08) 38deg,transparent 74deg),
+    radial-gradient(circle,rgba(57,255,136,.07),var(--scope) 74%);
+  box-shadow:inset 0 0 26px rgba(57,255,136,.12)}
+.ppi::before{content:"";position:absolute;inset:48px;border-radius:50%;border:1px solid var(--dim)}
+.ppi::after{content:"";position:absolute;inset:98px;border-radius:50%;border:1px dashed var(--dim)}
+.axis-h{position:absolute;left:0;right:0;top:50%;height:1px;background:var(--dim)}
+.axis-v{position:absolute;top:0;bottom:0;left:50%;width:1px;background:var(--dim)}
+.deg{position:absolute;font-size:9px;color:var(--sonar);letter-spacing:.08em}
+.blip{position:absolute;width:9px;height:9px;border-radius:50%}
+.blip.g{left:64%;top:28%;background:var(--sonar);box-shadow:0 0 12px var(--sonar)}
+.blip.a{left:34%;top:62%;background:var(--amber);box-shadow:0 0 12px var(--amber)}
+
+.spec{display:grid;grid-template-columns:repeat(12,1fr);border-bottom:1px solid var(--dim)}
+.spec .label{grid-column:1/3;padding:22px;border-right:1px solid var(--dim);font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:#5EC287;line-height:2}
+.spec .body{grid-column:3/13;padding:20px 24px}
+.tline{display:grid;grid-template-columns:190px 1fr;align-items:center;padding:14px 0;border-bottom:1px solid rgba(27,94,56,.5)}
+.tline:last-child{border-bottom:0}
+.tok{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--amber)}
+.m{font-size:11px;color:#5EC287;margin-top:4px}
+.bodycopy{font-size:13px;line-height:1.7;color:#8EDCB0;max-width:38em}
+.lock{display:inline-block;padding:6px 14px;border:1px solid var(--sonar);font-size:11px;letter-spacing:.14em;position:relative}
+
+.palette{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--dim)}
+.swatch{min-height:178px;border-right:1px solid var(--dim);display:flex;flex-direction:column}
+.swatch:last-child{border-right:0}
+.swatch .chip{flex:1;border-bottom:1px solid var(--dim)}
+.swatch .meta{padding:12px 15px;font-size:10px;color:#5EC287;line-height:1.6}
+.swatch .meta b{display:block;font-size:12px;color:var(--sonar);margin-bottom:2px}
+
+.components{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--dim)}
+.card{border-right:1px solid var(--dim);padding:22px;min-height:255px}
+.card:last-child{border-right:0}
+.card h3{font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:#5EC287;margin-bottom:16px}
+.btn{display:inline-block;padding:10px 18px;border-radius:1px;background:var(--sonar);color:var(--scope);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;text-decoration:none}
+.btn.alt{background:transparent;color:var(--amber);border:1px solid var(--amber)}
+.meta{font-size:11px;line-height:1.65;color:#5EC287;margin-top:14px}
+.coord-tbl{border:1px solid var(--dim);font-size:11px;font-variant-numeric:tabular-nums}
+.coord-row{display:grid;grid-template-columns:68px 54px 1fr;padding:8px 10px;border-bottom:1px solid rgba(27,94,56,.45)}
+.coord-row:last-child{border-bottom:0}
+.reticle{position:relative;padding:20px;text-align:center;border:1px solid var(--dim);font-size:12px;letter-spacing:.12em}
+.reticle::before,.reticle::after{content:"";position:absolute;width:12px;height:12px;border:2px solid var(--sonar)}
+.reticle::before{left:-1px;top:-1px;border-right:0;border-bottom:0}
+.reticle::after{right:-1px;bottom:-1px;border-left:0;border-top:0}
+
+.sig{border-bottom:1px solid var(--dim);padding:54px 22px;display:flex;justify-content:center}
+.plate{border:1px solid var(--sonar);padding:30px 44px;text-align:center;position:relative;background:rgba(27,94,56,.12)}
+.plate h2{font-size:clamp(28px,4.5vw,52px);letter-spacing:.04em;text-transform:uppercase}
+.plate p{margin-top:12px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--amber)}
+
+footer{display:grid;grid-template-columns:repeat(4,1fr);font-size:10px;color:#5EC287}
+footer span{padding:14px 22px;border-right:1px solid var(--dim);text-transform:uppercase;letter-spacing:.06em}
+footer span:last-child{border-right:0}
+</style>
+</head>
+<body>
+
+<nav><b>PPI-SCOPE//360</b><a href="#">000:NORTH</a><a href="#">090:EAST</a><a href="#">180:SOUTH</a><a href="#">270:WEST</a></nav>
+
+<section class="hero">
+  <div class="kicker">Showcase · Style 61 — Radar Sonar Tactical</div>
+  <h1>Sweeping<br>phosphor<br><em>azimuth</em> rings.</h1>
+  <p class="sub">Maritime &amp; air-traffic PPI radar scope: olive-black void, concentric bearing rings, conic green sweep sectors, and amber priority blips.</p>
+  <div class="scope-bay">
+    <div class="ppi">
+      <div class="axis-h"></div><div class="axis-v"></div>
+      <span class="deg" style="left:50%;top:6px;transform:translateX(-50%)">000°</span>
+      <span class="deg" style="right:6px;top:50%;transform:translateY(-50%)">090°</span>
+      <span class="deg" style="left:50%;bottom:6px;transform:translateX(-50%)">180°</span>
+      <span class="deg" style="left:6px;top:50%;transform:translateY(-50%)">270°</span>
+      <span class="blip g"></span><span class="blip a"></span>
+    </div>
+  </div>
+</section>
+
+<section class="spec">
+  <div class="label">Typography<br>100% Tactical Mono<br>Tabular Coords<br><br>0px–2px HUD<br>Conic sweep</div>
+  <div class="body">
+    <div class="tline"><div><div class="tok">display / mono</div><div class="m">uppercase · crisp HUD</div></div><div style="font-size:44px;font-weight:700">AZIMUTH 042°</div></div>
+    <div class="tline"><div><div class="tok">alert / bogey</div><div class="m">amber transponder</div></div><div style="font-size:20px;color:var(--amber)">PRIORITY CONTACT · RNG 07.2 NM</div></div>
+    <div class="tline"><div><div class="tok">body / 1.7</div><div class="m">phosphor green</div></div><div><p class="bodycopy">Strictly scope and HUD geometry—no soft rounded SaaS cards. Use 0px–2px instrument frames, crosshair axes, and L-bracket corner target locks.</p></div></div>
+    <div class="tline"><div><div class="tok">lock / bracket</div><div class="m">1px sonar border</div></div><div><span class="lock">[ LOCK · BRG 042° · 18.4 NM ]</span></div></div>
+  </div>
+</section>
+
+<section class="palette">
+  <div class="swatch"><div class="chip" style="background:var(--scope)"></div><div class="meta"><b>Scope Black</b>#060D09 · unlit CRT</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--sonar)"></div><div class="meta"><b>Sonar Green</b>#39FF88 · sweep &amp; rings</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--dim)"></div><div class="meta"><b>Bearing Dim</b>#1B5E38 · reticle grid</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--amber)"></div><div class="meta"><b>Alert Amber</b>#F59E0B · priority bogey</div></div>
+</section>
+
+<section class="components">
+  <div class="card">
+    <h3>Scope triggers</h3>
+    <p><a class="btn" href="#">Emit Pulse</a></p>
+    <p style="margin-top:12px"><a class="btn alt" href="#">Flag Bogey</a></p>
+    <p class="meta">0px–2px tactical triggers keep high-contrast green and amber separation.</p>
+  </div>
+  <div class="card">
+    <h3>Contact coordinates</h3>
+    <div class="coord-tbl">
+      <div class="coord-row"><span>TGT-01</span><span>042°</span><span>18.4 NM · OK</span></div>
+      <div class="coord-row" style="color:var(--amber)"><span>TGT-02</span><span>218°</span><span>07.2 NM · ALT</span></div>
+      <div class="coord-row"><span>TGT-03</span><span>305°</span><span>24.9 NM · OK</span></div>
+    </div>
+    <p class="meta">Tabular coordinate rows align bearing and range across live sweeps.</p>
+  </div>
+  <div class="card">
+    <h3>L-bracket lock</h3>
+    <div class="reticle">BRG 042° // RNG 18.4 NM<br><span style="color:var(--amber);font-size:10px">TRANSPONDER LOCKED</span></div>
+    <p class="meta">Corner L-brackets frame priority targets inside 1px reticle bounds.</p>
+  </div>
+</section>
+
+<section class="sig">
+  <div class="plate"><h2>Sector clear // sweep active</h2><p>000° · 090° · 180° · 270° · Sonar Green</p></div>
+</section>
+
+<footer>
+  <span>Style 61 — Radar Sonar Tactical</span><span>100% Tactical Mono</span><span>4 tokens · conic scope</span><span>Self-contained · no JS</span>
+</footer>
+
+</body>
+</html>

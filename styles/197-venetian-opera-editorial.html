@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Venetian Opera Editorial — Spec Sheet</title>
+<style>
+:root{
+  --bg:#FBF6EC;
+  --surface:#F3EAD8;
+  --crimson:#8C1D2C;
+  --gold:#B8924A;
+  --ink:#1E1614;
+  --muted:#63534A;
+  --serif:Baskerville,"Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --sans:-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --mono:"SF Mono",Menlo,Consolas,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--bg);color:var(--ink)}
+body{
+  font-family:var(--serif);
+  background:var(--bg);
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+  line-height:1.65;
+  padding:22px;
+}
+
+/* Ornate Double-Hairline Playbill Frame */
+.proscenium{
+  max-width:1120px;
+  margin:0 auto;
+  border:1px solid var(--gold);
+  outline:3px double var(--crimson);
+  outline-offset:6px;
+  background:var(--bg);
+}
+
+/* Centered Theatrical Masthead */
+header{
+  text-align:center;
+  padding:24px 32px 18px;
+  border-bottom:3px double var(--gold);
+  background:linear-gradient(180deg,var(--surface) 0%,var(--bg) 100%);
+}
+.house-line{
+  font-family:var(--sans);
+  font-size:10px;
+  letter-spacing:.26em;
+  text-transform:uppercase;
+  color:var(--crimson);
+  margin-bottom:8px;
+}
+.masthead-title{
+  font-size:clamp(26px,3.6vw,38px);
+  font-weight:400;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.masthead-nav{
+  margin-top:14px;
+  display:flex;
+  justify-content:center;
+  gap:28px;
+  font-family:var(--sans);
+  font-size:11px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+}
+.masthead-nav a{color:var(--muted);text-decoration:none}
+.masthead-nav a:hover{color:var(--crimson)}
+
+/* Hero Split: Editorial Manifesto + Playbill Programme */
+.hero{
+  display:grid;
+  grid-template-columns:1.1fr 1fr;
+  border-bottom:1px solid var(--gold);
+}
+.hero-left{
+  padding:44px 40px;
+  border-right:1px solid var(--gold);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+.kicker{
+  font-family:var(--sans);
+  font-size:10.5px;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--gold);
+}
+.hero h1{
+  font-size:clamp(38px,5.2vw,66px);
+  font-weight:400;
+  line-height:1.03;
+  letter-spacing:-.01em;
+  margin:18px 0 20px;
+}
+.hero h1 em{
+  font-style:italic;
+  color:var(--crimson);
+}
+.hero .sub{
+  font-size:16.5px;
+  line-height:1.75;
+  color:var(--muted);
+  max-width:40ch;
+}
+.dropcap-sample{
+  margin-top:24px;
+  padding-top:18px;
+  border-top:1px solid rgba(184,146,74,.45);
+  font-size:14.5px;
+  line-height:1.75;
+  color:var(--ink);
+}
+.dropcap{
+  float:left;
+  font-size:52px;
+  line-height:.82;
+  padding:4px 10px 0 0;
+  color:var(--crimson);
+  font-weight:400;
+}
+
+/* Venetian Playbill Programme Plate */
+.playbill-stage{
+  padding:34px;
+  background:var(--surface);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.playbill{
+  width:100%;
+  background:var(--bg);
+  border:1px solid var(--gold);
+  outline:1px solid var(--gold);
+  outline-offset:4px;
+  padding:26px 26px 22px;
+  text-align:center;
+  position:relative;
+}
+.pb-crest{margin-bottom:10px}
+.pb-season{
+  font-family:var(--sans);
+  font-size:9.5px;
+  letter-spacing:.24em;
+  text-transform:uppercase;
+  color:var(--gold);
+}
+.pb-title{
+  font-size:28px;
+  font-style:italic;
+  font-weight:400;
+  color:var(--crimson);
+  margin:6px 0 4px;
+}
+.pb-composer{
+  font-size:13px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-bottom:16px;
+}
+.pb-acts{
+  text-align:left;
+  border-top:1px solid var(--gold);
+  border-bottom:1px solid var(--gold);
+  padding:12px 0;
+  margin-bottom:14px;
+}
+.act-row{
+  display:grid;
+  grid-template-columns:64px 1fr auto;
+  gap:10px;
+  padding:6px 0;
+  font-size:13.5px;
+  align-items:baseline;
+}
+.act-row b{font-family:var(--sans);font-size:10px;letter-spacing:.14em;color:var(--crimson)}
+.act-row span:last-child{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.wax-seal{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:46px;
+  height:46px;
+  border-radius:50%;
+  background:var(--crimson);
+  color:var(--bg);
+  border:2px double var(--gold);
+  font-family:var(--serif);
+  font-style:italic;
+  font-size:14px;
+}
+
+/* Section Divider */
+.sec-ornament{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:14px 36px;
+  background:var(--surface);
+  border-bottom:1px solid var(--gold);
+  font-family:var(--sans);
+  font-size:10.5px;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--crimson);
+}
+.sec-ornament span{color:var(--muted)}
+
+/* Typography Specimen */
+.type-list{border-bottom:1px solid var(--gold)}
+.t-row{
+  display:grid;
+  grid-template-columns:220px 1fr;
+  border-bottom:1px solid rgba(184,146,74,.35);
+}
+.t-row:last-child{border-bottom:0}
+.t-meta{
+  padding:22px 32px;
+  border-right:1px solid rgba(184,146,74,.35);
+  font-family:var(--sans);
+  font-size:10.5px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+.t-meta b{display:block;color:var(--crimson);margin-bottom:4px}
+.t-show{padding:22px 32px;display:flex;align-items:center}
+.t-disp{font-size:42px;font-style:italic;font-weight:400;line-height:1.08}
+.t-caps{font-size:20px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink)}
+.t-body{font-size:15.5px;line-height:1.78;color:var(--muted);max-width:54ch}
+.t-badge{
+  border:1px solid var(--gold);
+  padding:6px 16px;
+  font-family:var(--sans);
+  font-size:10.5px;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--crimson);
+  background:var(--surface);
+}
+
+/* Palette */
+.palette{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  border-bottom:1px solid var(--gold);
+}
+.swatch{border-right:1px solid var(--gold)}
+.swatch:last-child{border-right:0}
+.chip{height:112px;border-bottom:1px solid var(--gold)}
+.sw-info{padding:16px 20px}
+.sw-info b{display:block;font-size:15px;font-style:italic;margin-bottom:2px}
+.sw-info code{font-family:var(--mono);font-size:11px;color:var(--crimson)}
+.sw-info p{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.45}
+
+/* Components */
+.components{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  border-bottom:1px solid var(--gold);
+}
+.comp{
+  padding:26px;
+  border-right:1px solid var(--gold);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:16px;
+}
+.comp:last-child{border-right:0}
+.comp h3{
+  font-family:var(--sans);
+  font-size:10px;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:12px;
+}
+
+/* Box Seat Ticket */
+.box-card{
+  background:var(--surface);
+  border:1px solid var(--gold);
+  padding:16px;
+  text-align:center;
+}
+.box-card strong{display:block;font-size:24px;font-style:italic;color:var(--crimson)}
+.box-card span{font-family:var(--sans);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+
+/* Programme Notes */
+.prog-row{
+  display:flex;
+  justify-content:space-between;
+  padding:8px 0;
+  border-bottom:1px solid rgba(184,146,74,.35);
+  font-size:14px;
+}
+.prog-row:last-child{border-bottom:0}
+.prog-row i{color:var(--crimson)}
+
+/* Patron Buttons */
+.btn-col{display:flex;flex-direction:column;gap:10px}
+.btn{
+  display:block;
+  text-align:center;
+  padding:11px 18px;
+  text-decoration:none;
+  font-family:var(--sans);
+  font-size:10.5px;
+  font-weight:600;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  background:var(--crimson);
+  color:var(--bg);
+  border:1px solid var(--crimson);
+}
+.btn.gold{background:transparent;color:var(--ink);border-color:var(--gold)}
+.comp-note{font-size:13px;color:var(--muted);border-top:1px solid rgba(184,146,74,.35);padding-top:10px}
+
+/* Signature Plate */
+.sig-plate{
+  padding:52px 36px;
+  text-align:center;
+  background:var(--crimson);
+  color:var(--bg);
+  border-bottom:3px double var(--gold);
+}
+.sig-plate h2{
+  font-size:clamp(28px,4vw,44px);
+  font-style:italic;
+  font-weight:400;
+  line-height:1.15;
+}
+.sig-plate p{
+  margin-top:14px;
+  font-family:var(--sans);
+  font-size:10px;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--gold);
+}
+
+footer{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  background:var(--surface);
+  font-family:var(--sans);
+  font-size:10px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+footer span{padding:14px 20px;border-right:1px solid var(--gold)}
+footer span:last-child{border-right:0}
+
+@media (max-width:900px){
+  .hero,.palette,.components,.t-row,footer{grid-template-columns:1fr}
+  .hero-left,.t-meta,.swatch,.comp,footer span{border-right:0;border-bottom:1px solid var(--gold)}
+}
+</style>
+</head>
+<body>
+<div class="proscenium">
+  <header>
+    <div class="house-line">✦ Stagione Lirica · Venezia · Style 197 ✦</div>
+    <div class="masthead-title">Teatro &amp; Libretto</div>
+    <nav class="masthead-nav">
+      <a href="#">Programme</a>
+      <a href="#">Repertoire</a>
+      <a href="#">Box Seats</a>
+      <a href="#">Patronage</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-left">
+      <div>
+        <div class="kicker">Style 197 · Venetian Opera Editorial</div>
+        <h1>Theatrical <em>grandeur</em> in crimson &amp; antique gold.</h1>
+        <p class="sub">Antique cream stock (#FBF6EC) and warm parchment (#F3EAD8) framed by ornate double-hairline antique-gold rules (#B8924A), Venetian crimson italics (#8C1D2C), classical drop caps, and formal playbill typography.</p>
+      </div>
+      <p class="dropcap-sample"><span class="dropcap">V</span>elvet curtains part to reveal a typographic system shaped by eighteenth-century Venetian librettos—where double hairlines, centered small caps, and unhurried Baskerville italics carry effortless ceremony.</p>
+    </div>
+
+    <div class="playbill-stage">
+      <div class="playbill" role="region" aria-label="Venetian opera playbill programme">
+        <div class="pb-crest">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 36" width="76" height="34" aria-hidden="true">
+            <path d="M10 30 Q40 4 70 30" fill="none" stroke="#B8924A" stroke-width="1.4"/>
+            <path d="M22 30 Q40 12 58 30" fill="none" stroke="#8C1D2C" stroke-width="1.2"/>
+            <circle cx="40" cy="14" r="3" fill="#B8924A"/>
+            <line x1="6" y1="30" x2="74" y2="30" stroke="#B8924A" stroke-width="1"/>
+          </svg>
+        </div>
+        <div class="pb-season">GRAN TEATRO · EVENING PLAYBILL</div>
+        <h2 class="pb-title">La Traviata in Tre Atti</h2>
+        <div class="pb-composer">Orchestra della Laguna · 20:00</div>
+        <div class="pb-acts">
+          <div class="act-row"><b>ACT I</b><span>Salon in Paris — Overture</span><span>20:00</span></div>
+          <div class="act-row"><b>ACT II</b><span>Villa near the Lagoon</span><span>21:05</span></div>
+          <div class="act-row"><b>ACT III</b><span>Winter Dawn Finale</span><span>22:15</span></div>
+        </div>
+        <div class="wax-seal">197</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="sec-ornament"><b>01 · Typography Specimen</b><span>Baskerville Italic · Small Caps · Drop Cap</span></div>
+  <section class="type-list">
+    <div class="t-row">
+      <div class="t-meta"><b>Dramatic Italic</b>Baskerville · 42px</div>
+      <div class="t-show"><div class="t-disp">Overture in Velvet &amp; Gold</div></div>
+    </div>
+    <div class="t-row">
+      <div class="t-meta"><b>Libretto Header</b>Tracked Caps · 20px</div>
+      <div class="t-show"><div class="t-caps">STAGIONE D’AUTUNNO · SALA GRANDE</div></div>
+    </div>
+    <div class="t-row">
+      <div class="t-meta"><b>Programme Prose</b>15.5px / 1.78 lh</div>
+      <div class="t-show"><p class="t-body">Classical serif proportions with generous margins and bistre-brown ink evoke printed concert programmes rather than cold software screens.</p></div>
+    </div>
+    <div class="t-row">
+      <div class="t-meta"><b>Box Plaque</b>Gold Hairline Border</div>
+      <div class="t-show"><span class="t-badge">PALCO REALE · TIER II · BOX 08</span></div>
+    </div>
+  </section>
+
+  <div class="sec-ornament"><b>02 · Venetian Palette</b><span>Cream · Parchment · Crimson · Antique Gold</span></div>
+  <section class="palette">
+    <div class="swatch"><div class="chip" style="background:var(--bg)"></div><div class="sw-info"><b>Antique Cream</b><code>#FBF6EC</code><p>Warm libretto paper canvas with soft ivory reflectance.</p></div></div>
+    <div class="swatch"><div class="chip" style="background:var(--surface)"></div><div class="sw-info"><b>Parchment</b><code>#F3EAD8</code><p>Recessed playbill mats, headers, and seated box plaques.</p></div></div>
+    <div class="swatch"><div class="chip" style="background:var(--crimson)"></div><div class="sw-info"><b>Venetian Crimson</b><code>#8C1D2C</code><p>Velvet accent for italic titles, wax seals, and primary actions.</p></div></div>
+    <div class="swatch"><div class="chip" style="background:var(--gold)"></div><div class="sw-info"><b>Antique Gold</b><code>#B8924A</code><p>Double-hairline proscenium frames, dividers, and ornaments.</p></div></div>
+  </section>
+
+  <div class="sec-ornament"><b>03 · Playbill Components</b><span>Box Tickets · Repertoire · Patron Actions</span></div>
+  <section class="components">
+    <div class="comp">
+      <div>
+        <h3>Box Seat Reservation</h3>
+        <div class="box-card">
+          <span>GRAND TIER · LOGE</span>
+          <strong>Palco No. 12</strong>
+          <span>DOORS 19:30 · BLACK TIE</span>
+        </div>
+      </div>
+      <p class="comp-note">Centered serif symmetry and gold hairline rules frame VIP seating passes.</p>
+    </div>
+
+    <div class="comp">
+      <div>
+        <h3>Autumn Repertoire</h3>
+        <div class="prog-row"><span><i>I.</i> L’Orfeo</span><span>14 Oct</span></div>
+        <div class="prog-row"><span><i>II.</i> Il Barbiere</span><span>22 Oct</span></div>
+        <div class="prog-row"><span><i>III.</i> Tosca</span><span>04 Nov</span></div>
+      </div>
+      <p class="comp-note">Roman numeral italic accents punctuate delicate gold-ruled season listings.</p>
+    </div>
+
+    <div class="comp">
+      <div>
+        <h3>Patron Actions</h3>
+        <div class="btn-col">
+          <a class="btn" href="#">Reserve Grand Box</a>
+          <a class="btn gold" href="#">Download Libretto PDF</a>
+        </div>
+      </div>
+      <p class="comp-note">Crimson velvet primary action paired with an understated antique-gold outline button.</p>
+    </div>
+  </section>
+
+  <section class="sig-plate">
+    <h2>“Where every rule is gilded and every silence is staged.”</h2>
+    <p>Antique Cream #FBF6EC · Parchment #F3EAD8 · Crimson #8C1D2C · Gold #B8924A</p>
+  </section>
+
+  <footer>
+    <span>Style 197 — Venetian Opera Editorial</span>
+    <span>Baskerville Italic · Small Caps</span>
+    <span>Double Hairlines · Drop Cap</span>
+    <span>Self-contained · No JS</span>
+  </footer>
+</div>
+</body>
+</html>

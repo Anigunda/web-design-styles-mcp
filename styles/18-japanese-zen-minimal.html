@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Japanese Zen Minimal — Spec Sheet</title>
+<style>
+:root{
+  --washi:#F4F1E8; --sumi:#1C1B18; --vermilion:#B33A2B; --moss:#7A8068;
+  --sand:#E7E1D3; --mist:#D8D2C3;
+  --serif:"Hiragino Mincho ProN","Yu Mincho","Iowan Old Style",Georgia,"Times New Roman",serif;
+  --sans:"Hiragino Kaku Gothic ProN","Avenir Next",Avenir,Helvetica,Arial,sans-serif;
+  --mono:"SF Mono",Menlo,Consolas,"Courier New",monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--washi)}
+body{font-family:var(--serif);color:var(--sumi);background:var(--washi);-webkit-font-smoothing:antialiased;
+  background-image:linear-gradient(90deg,rgba(28,27,24,.025) 1px,transparent 1px);background-size:80px 100%}
+
+nav{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;align-items:center;padding:20px 34px;border-bottom:1px solid rgba(28,27,24,.18);font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+nav b{font-family:var(--serif);font-size:18px;letter-spacing:.22em;font-weight:500}
+nav a{color:var(--moss);text-decoration:none}
+nav a:hover{color:var(--vermilion)}
+
+.hero{display:grid;grid-template-columns:repeat(12,1fr);padding:34px;border-bottom:1px solid rgba(28,27,24,.18);min-height:440px;position:relative}
+.hero .kicker{grid-column:1/6;font-family:var(--sans);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--moss)}
+.hero .seal{position:absolute;right:34px;top:34px;width:66px;height:66px;background:var(--vermilion);color:var(--washi);display:grid;place-items:center;font-family:var(--serif);font-size:26px;line-height:1;letter-spacing:.08em;writing-mode:vertical-rl;padding:8px}
+.hero h1{grid-column:1/8;align-self:center;font-weight:400;font-size:clamp(54px,8.5vw,122px);line-height:1.06;letter-spacing:.02em;margin:26px 0}
+.hero h1 em{font-style:normal;color:var(--vermilion)}
+.hero .sub{grid-column:9/13;align-self:end;font-size:14px;line-height:2;color:#4A4842;padding-bottom:12px}
+.hero .vertical{position:absolute;right:110px;top:150px;writing-mode:vertical-rl;font-family:var(--sans);font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:var(--mist)}
+.hero .enso{position:absolute;left:58%;top:120px;width:150px;height:150px;border:10px solid rgba(28,27,24,.12);border-radius:50%;border-right-color:transparent;transform:rotate(-24deg)}
+
+.spec{display:grid;grid-template-columns:repeat(12,1fr);border-bottom:1px solid rgba(28,27,24,.18)}
+.spec .label{grid-column:1/4;padding:34px;border-right:1px solid rgba(28,27,24,.18);font-family:var(--sans);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--moss);line-height:2}
+.spec .body{grid-column:4/13;padding:34px}
+.tline{display:grid;grid-template-columns:180px 1fr;align-items:baseline;padding:18px 0;border-bottom:1px solid rgba(28,27,24,.14)}
+.tline:last-child{border-bottom:0}
+.tok{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--moss);text-transform:uppercase}
+.m{font-family:var(--sans);font-size:10px;color:#8B877C;margin-top:6px;letter-spacing:.04em}
+.disp{font-weight:400;line-height:1.05;letter-spacing:.01em}
+.bodycopy{font-family:var(--sans);font-size:13px;line-height:2;color:#4A4842;max-width:34em}
+.sealmark{display:inline-grid;place-items:center;width:34px;height:34px;background:var(--vermilion);color:var(--washi);font-family:var(--serif);font-size:15px;margin-right:10px;vertical-align:middle}
+
+.palette{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid rgba(28,27,24,.18)}
+.swatch{min-height:180px;border-right:1px solid rgba(28,27,24,.18);display:flex;flex-direction:column}
+.swatch:last-child{border-right:0}
+.swatch .chip{flex:1;border-bottom:1px solid rgba(28,27,24,.18)}
+.swatch .meta{padding:14px 16px;font-family:var(--sans);font-size:10px;letter-spacing:.12em;color:var(--moss)}
+.swatch .meta b{display:block;font-family:var(--serif);font-size:15px;letter-spacing:.04em;color:var(--sumi);margin-bottom:5px}
+
+.components{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid rgba(28,27,24,.18)}
+.card{border-right:1px solid rgba(28,27,24,.18);padding:34px;min-height:260px}
+.card:last-child{border-right:0}
+.card h3{font-family:var(--sans);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--moss);margin-bottom:20px;font-weight:500}
+.btn{display:inline-block;padding:11px 24px;border:1px solid var(--sumi);color:var(--sumi);text-decoration:none;font-family:var(--sans);font-size:10px;letter-spacing:.18em;text-transform:uppercase;background:transparent}
+.btn.solid{background:var(--sumi);color:var(--washi);border-color:var(--sumi)}
+.line{height:1px;background:rgba(28,27,24,.24);margin:12px 0}
+.card p{font-family:var(--sans);font-size:11px;line-height:1.9;color:#5A574F}
+.bottle{border:1px solid rgba(28,27,24,.28);padding:16px;background:rgba(255,255,255,.22);max-width:210px}
+.bottle .cap{height:14px;width:44px;background:var(--sumi);margin:0 auto 8px}
+.bottle .body{height:92px;border:1px solid var(--sumi);background:var(--sand);position:relative}
+.bottle .body::after{content:"茶";position:absolute;inset:0;display:grid;place-items:center;font-family:var(--serif);font-size:26px;color:var(--sumi)}
+.bottle .lab{font-family:var(--sans);font-size:9px;letter-spacing:.16em;text-align:center;margin-top:8px;color:var(--moss)}
+
+.sig{border-bottom:1px solid rgba(28,27,24,.18);padding:72px 34px;display:flex;justify-content:center}
+.plate{max-width:620px;text-align:center;position:relative}
+.plate .enso2{width:72px;height:72px;border:7px solid rgba(28,27,24,.16);border-right-color:transparent;border-radius:50%;transform:rotate(-30deg);margin:0 auto 18px}
+.plate h2{font-weight:400;font-size:clamp(34px,5vw,62px);line-height:1.2;letter-spacing:.02em}
+.plate p{margin-top:16px;font-family:var(--sans);font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--moss)}
+
+footer{display:grid;grid-template-columns:repeat(4,1fr);font-family:var(--sans);font-size:10px;color:var(--moss);letter-spacing:.06em}
+footer span{padding:18px 34px;border-right:1px solid rgba(28,27,24,.18);border-top:1px solid rgba(28,27,24,.18)}
+footer span:last-child{border-right:0}
+</style>
+</head>
+<body>
+
+<nav><b>間</b><a href="#">Tea</a><a href="#">Objects</a><a href="#">Journal</a><a href="#">Visit</a></nav>
+
+<section class="hero">
+  <div class="kicker">Showcase · Style 18 — Japanese Zen Minimal</div>
+  <div class="seal">静</div>
+  <h1>Less,<br>but <em>alive.</em></h1>
+  <p class="sub">Washi paper, sumi ink, and a single vermilion seal. Space is the material; every line earns its place.</p>
+  <div class="vertical">Ma · negative space · quiet form</div>
+  <div class="enso"></div>
+</section>
+
+<section class="spec">
+  <div class="label">Typography<br>Mincho + Gothic<br><br>Weight 400<br>Tracking wide<br>Leading 2.0</div>
+  <div class="body">
+    <div class="tline"><div><div class="tok">display / mincho</div><div class="m">400 · 1.06 · wide</div></div><div class="disp" style="font-size:64px">静けさ</div></div>
+    <div class="tline"><div><div class="tok">headline / serif</div><div class="m">400 · sentence case</div></div><div class="disp" style="font-size:34px">The shape of silence</div></div>
+    <div class="tline"><div><div class="tok">body / gothic</div><div class="m">300–400 · line 2</div></div><div><p class="bodycopy">Body text is quiet and small. Let the empty column do the work. One vermilion mark per page is enough to make the whole composition breathe.</p></div></div>
+    <div class="tline"><div><div class="tok">seal / hanko</div><div class="m">vermilion · single use</div></div><div><span class="sealmark">印</span><span style="font-family:var(--sans);font-size:11px;letter-spacing:.16em;color:var(--moss)">ONE ACCENT ONLY</span></div></div>
+  </div>
+</section>
+
+<section class="palette">
+  <div class="swatch"><div class="chip" style="background:var(--washi)"></div><div class="meta"><b>Washi</b>#F4F1E8 · paper</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--sumi)"></div><div class="meta"><b>Sumi</b>#1C1B18 · ink</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--vermilion)"></div><div class="meta"><b>Vermilion</b>#B33A2B · seal</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--moss)"></div><div class="meta"><b>Moss</b>#7A8068 · quiet</div></div>
+</section>
+
+<section class="components">
+  <div class="card">
+    <h3>Quiet controls</h3>
+    <p><a class="btn solid" href="#">Reserve</a></p>
+    <p style="margin-top:12px"><a class="btn" href="#">Read more</a></p>
+    <div class="line"></div>
+    <p>Rectangles only. No radius, no shadow, no hover bounce — a simple inversion.</p>
+  </div>
+  <div class="card">
+    <h3>Bottle label</h3>
+    <div class="bottle"><div class="cap"></div><div class="body"></div><div class="lab">HŌJICHA · 80G</div></div>
+  </div>
+  <div class="card">
+    <h3>Hairline system</h3>
+    <div class="line"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;font-family:var(--sans);font-size:10px;color:var(--moss);letter-spacing:.08em">
+      <span>01 · PAPER</span><span style="text-align:right">2.4 MM</span>
+      <span>02 · INK</span><span style="text-align:right">1.0 MM</span>
+      <span>03 · SEAL</span><span style="text-align:right">VERMILION</span>
+    </div>
+    <div class="line" style="margin-top:14px"></div>
+    <p>Rules are 1px and never decorative. They divide, they do not frame.</p>
+  </div>
+</section>
+
+<section class="sig">
+  <div class="plate"><div class="enso2"></div><h2>Everything essential.<br>Nothing more.</h2><p>Washi · sumi · vermilion</p></div>
+</section>
+
+<footer>
+  <span>Style 18 — Japanese Zen Minimal</span><span>Mincho · Gothic</span><span>4 tokens · negative space</span><span>Self-contained · no JS</span>
+</footer>
+
+</body>
+</html>

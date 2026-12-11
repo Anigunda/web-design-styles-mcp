@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Frosted Matcha Vellum — Spec Sheet</title>
+<style>
+:root{
+  --bg:#F3F5EC;
+  --vellum:rgba(255,255,255,.72);
+  --vellum-deep:rgba(255,255,255,.52);
+  --matcha:#5A7D43;
+  --bamboo:#9CB380;
+  --ink:#1C2419;
+  --ink-soft:rgba(28,36,25,.66);
+  --disp:"Hiragino Mincho ProN","Yu Mincho","Palatino Linotype",Georgia,serif;
+  --sans:-apple-system,"Hiragino Sans","Helvetica Neue",Arial,sans-serif;
+  --mono:"SF Mono",Menlo,Consolas,monospace;
+  --sheet-shadow:0 18px 40px rgba(28,36,25,.07),0 2px 6px rgba(28,36,25,.04);
+  --sheet-border:1px solid rgba(90,125,67,.18);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--bg)}
+body{
+  font-family:var(--sans);
+  color:var(--ink);
+  background:
+    radial-gradient(circle at 14% 12%,rgba(156,179,128,.22),transparent 42%),
+    radial-gradient(circle at 86% 24%,rgba(90,125,67,.14),transparent 44%),
+    radial-gradient(circle at 50% 90%,rgba(156,179,128,.16),transparent 46%),
+    var(--bg);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  padding:24px 28px 48px;
+}
+
+.page{max-width:1180px;margin:0 auto}
+
+/* Frosted Translucent Washi Sheet */
+.vellum{
+  background:var(--vellum);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border:var(--sheet-border);
+  box-shadow:var(--sheet-shadow),inset 0 1px 0 rgba(255,255,255,.92);
+  border-radius:16px;
+}
+
+/* Header */
+nav{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:16px 26px;
+  margin-bottom:28px;
+}
+.brand{display:flex;align-items:center;gap:12px}
+.hanko{
+  width:28px;
+  height:28px;
+  border-radius:6px;
+  border:1.5px solid var(--matcha);
+  color:var(--matcha);
+  font-family:var(--disp);
+  font-size:13px;
+  display:grid;
+  place-items:center;
+  font-weight:700;
+}
+.brand b{font-family:var(--disp);font-size:18px;font-weight:400;letter-spacing:.08em}
+nav .links{display:flex;gap:26px}
+nav .links a{
+  font-size:12px;
+  letter-spacing:.08em;
+  color:var(--ink-soft);
+  text-decoration:none;
+}
+nav .links a:hover{color:var(--matcha)}
+
+/* Hero with Overlapping Frosted Vellum Layers & Vertical Stamp */
+.hero{
+  display:grid;
+  grid-template-columns:52px 1.05fr .95fr;
+  gap:24px;
+  align-items:center;
+  margin-bottom:36px;
+}
+.v-stamp{
+  writing-mode:vertical-rl;
+  text-orientation:mixed;
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.26em;
+  text-transform:uppercase;
+  color:var(--matcha);
+  padding:18px 10px;
+  border-right:1px solid rgba(90,125,67,.25);
+  justify-self:center;
+}
+.kicker{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--matcha);
+  padding:6px 14px;
+  border-radius:999px;
+  background:rgba(156,179,128,.22);
+}
+.hero h1{
+  font-family:var(--disp);
+  font-weight:400;
+  font-size:clamp(42px,5.6vw,74px);
+  line-height:1.06;
+  letter-spacing:-.015em;
+  margin:20px 0 18px;
+  color:var(--ink);
+}
+.hero h1 span{color:var(--matcha)}
+.hero .sub{
+  font-size:15px;
+  line-height:1.84;
+  color:var(--ink-soft);
+  max-width:34em;
+}
+
+/* Layered Overlapping Vellum Visual Stage */
+.vellum-stack{
+  position:relative;
+  min-height:340px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.botanical-back{
+  position:absolute;
+  inset:0 18px 24px 0;
+  border-radius:18px;
+  background:linear-gradient(155deg,#E6ECD9,#DAE3C8);
+  border:1px solid rgba(90,125,67,.2);
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.front-sheet{
+  position:relative;
+  z-index:2;
+  margin:42px 0 0 42px;
+  width:84%;
+  padding:26px 24px;
+  border-radius:16px;
+}
+.front-sheet .sheet-top{
+  display:flex;
+  justify-content:space-between;
+  font-family:var(--mono);
+  font-size:9px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--matcha);
+  margin-bottom:14px;
+}
+.front-sheet b{
+  display:block;
+  font-family:var(--disp);
+  font-size:26px;
+  font-weight:400;
+  color:var(--ink);
+  margin-bottom:8px;
+}
+.front-sheet p{font-size:13px;line-height:1.7;color:var(--ink-soft)}
+.sheet-pills{display:flex;gap:8px;margin-top:16px}
+.sheet-pills span{
+  padding:5px 12px;
+  border-radius:999px;
+  background:rgba(90,125,67,.12);
+  color:var(--matcha);
+  font-family:var(--mono);
+  font-size:9px;
+  letter-spacing:.12em;
+}
+
+/* Typography Specimen */
+.spec{
+  display:grid;
+  grid-template-columns:72px 1fr;
+  margin-bottom:28px;
+  overflow:hidden;
+}
+.spec-rail{
+  writing-mode:vertical-rl;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.24em;
+  text-transform:uppercase;
+  color:var(--matcha);
+  background:rgba(156,179,128,.16);
+  border-right:var(--sheet-border);
+}
+.spec-body{padding:14px 32px}
+.tline{
+  display:grid;
+  grid-template-columns:180px 1fr;
+  gap:18px;
+  align-items:center;
+  padding:16px 0;
+  border-bottom:1px solid rgba(28,36,25,.08);
+}
+.tline:last-child{border-bottom:0}
+.tmeta b{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--matcha)}
+.tmeta small{font-family:var(--mono);font-size:10px;color:var(--ink-soft)}
+.m-disp{font-family:var(--disp);font-size:42px;line-height:1.06;color:var(--ink)}
+.m-mono{font-family:var(--mono);font-size:17px;color:var(--matcha);letter-spacing:.08em}
+.m-body{font-size:14px;line-height:1.82;color:var(--ink-soft);max-width:42em}
+.tea-seal{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:7px 16px;
+  border-radius:999px;
+  border:1px solid var(--matcha);
+  background:rgba(90,125,67,.08);
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--matcha);
+}
+
+/* Palette */
+.palette{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:18px;
+  margin-bottom:28px;
+}
+.swatch{padding:16px}
+.swatch .chip{
+  height:104px;
+  border-radius:10px;
+  border:1px solid rgba(28,36,25,.08);
+  margin-bottom:12px;
+}
+.swatch b{display:block;font-family:var(--disp);font-size:17px;font-weight:400}
+.swatch code{display:block;font-family:var(--mono);font-size:10px;color:var(--matcha);margin:4px 0 6px}
+.swatch p{font-size:12px;line-height:1.55;color:var(--ink-soft)}
+
+/* Components */
+.components{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+  margin-bottom:28px;
+}
+.card{
+  padding:26px 24px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  min-height:242px;
+}
+.card h3{
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--matcha);
+  margin-bottom:16px;
+}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px}
+.btn-matcha{
+  padding:11px 22px;
+  border-radius:999px;
+  background:var(--matcha);
+  color:#F6F8F2;
+  font-size:12px;
+  font-weight:600;
+  text-decoration:none;
+  box-shadow:0 8px 18px rgba(90,125,67,.22);
+}
+.btn-washi{
+  padding:11px 22px;
+  border-radius:999px;
+  background:var(--vellum);
+  color:var(--ink);
+  border:1px solid rgba(90,125,67,.28);
+  font-size:12px;
+  font-weight:500;
+  text-decoration:none;
+}
+
+.steep-steps{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:10px 0}
+.steep-node{
+  flex:1;
+  padding:12px 8px;
+  border-radius:10px;
+  text-align:center;
+  background:rgba(243,245,236,.85);
+  border:1px solid rgba(90,125,67,.18);
+  font-family:var(--mono);
+  font-size:10px;
+  color:var(--ink-soft);
+}
+.steep-node.on{background:var(--matcha);color:#F7F9F4;border-color:transparent}
+
+.opacity-demo{position:relative;height:78px;display:flex;align-items:center}
+.bamboo-circle{width:62px;height:62px;border-radius:50%;background:linear-gradient(135deg,var(--matcha),var(--bamboo))}
+.frost-overlay{
+  position:absolute;
+  left:30px;
+  right:0;
+  height:56px;
+  border-radius:12px;
+  padding:0 16px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  font-family:var(--mono);
+  font-size:10px;
+  color:var(--ink);
+}
+.card-note{font-size:12px;line-height:1.68;color:var(--ink-soft);margin-top:14px}
+
+.sig-plate{
+  padding:44px 32px;
+  text-align:center;
+  margin-bottom:20px;
+}
+.sig-plate h2{font-family:var(--disp);font-weight:400;font-size:clamp(30px,4.5vw,52px);color:var(--ink)}
+.sig-plate p{margin-top:12px;font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--matcha)}
+
+footer{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  padding:16px 24px;
+  font-family:var(--mono);
+  font-size:10px;
+  color:var(--ink-soft);
+}
+
+@media(max-width:960px){
+  .hero,.spec,.palette,.components,footer{grid-template-columns:1fr}
+  .v-stamp,.spec-rail{writing-mode:horizontal-tb;border-right:0;border-bottom:var(--sheet-border);padding:10px}
+  .tline{grid-template-columns:1fr;gap:8px}
+  nav .links{display:none}
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <nav class="vellum">
+    <div class="brand"><span class="hanko">茶</span><b>Matcha Vellum</b></div>
+    <div class="links">
+      <a href="#">Washi Layers</a>
+      <a href="#">Botanical</a>
+      <a href="#">Ceremony</a>
+      <a href="#">Index 186</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="v-stamp">STYLE 186 · UJI WASHI</div>
+    <div>
+      <div class="kicker">Style 186 — Frosted Matcha Vellum</div>
+      <h1>Translucent <span>washi</span> &amp; ceremonial tea.</h1>
+      <p class="sub">Botanical Japanese stillness composed from overlapping translucent vellum sheets, ceremonial matcha pigment, soft bamboo mist, and quiet sumi-ink serif typography.</p>
+    </div>
+
+    <div class="vellum-stack">
+      <div class="botanical-back">
+        <svg viewBox="0 0 380 320" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bamboo stalks behind frosted vellum">
+          <circle cx="265" cy="92" r="68" fill="rgba(90,125,67,0.22)"/>
+          <path d="M96 310 L108 18" stroke="#5A7D43" stroke-width="10" stroke-linecap="round" opacity="0.55"/>
+          <path d="M148 310 L138 38" stroke="#9CB380" stroke-width="7" stroke-linecap="round" opacity="0.65"/>
+          <ellipse cx="136" cy="112" rx="28" ry="8" transform="rotate(-24 136 112)" fill="#5A7D43" opacity="0.6"/>
+          <ellipse cx="78" cy="144" rx="24" ry="7" transform="rotate(28 78 144)" fill="#5A7D43" opacity="0.5"/>
+          <ellipse cx="176" cy="86" rx="26" ry="7" transform="rotate(-14 176 86)" fill="#9CB380" opacity="0.7"/>
+        </svg>
+      </div>
+      <div class="front-sheet vellum">
+        <div class="sheet-top"><span>SHEET 02 · 72% TRANSLUCENCY</span><span>BLUR 14PX</span></div>
+        <b>First Harvest Uji</b>
+        <p>Frosted cellulose vellum softens botanical silhouettes beneath while keeping sumi ink crisp and effortless to scan.</p>
+        <div class="sheet-pills">
+          <span>78°C WATER</span>
+          <span>CEREMONIAL</span>
+          <span>STONE-MILLED</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="spec vellum">
+    <div class="spec-rail">TYPOGRAPHY · 186</div>
+    <div class="spec-body">
+      <div class="tline">
+        <div class="tmeta"><b>Display / Mincho</b><small>Serif · 42px · Sumi</small></div>
+        <div class="m-disp">Quiet Washi Light</div>
+      </div>
+      <div class="tline">
+        <div class="tmeta"><b>Index / Harvest</b><small>Mono · #5A7D43</small></div>
+        <div class="m-mono">RGBA(255,255,255,0.72) · BLUR 14PX</div>
+      </div>
+      <div class="tline">
+        <div class="tmeta"><b>Body / Calm</b><small>14px · 1.82 leading</small></div>
+        <p class="m-body">Generous breathing room and translucent overlapping sheets mimic handmade Japanese mulberry paper resting lightly over botanical ink washes.</p>
+      </div>
+      <div class="tline">
+        <div class="tmeta"><b>Stamp / Botanical</b><small>Hairline pill</small></div>
+        <div><span class="tea-seal">UJI KYOTO · SPRING PICK</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="palette">
+    <div class="swatch vellum"><div class="chip" style="background:var(--bg)"></div><b>Washi Vellum</b><code>#F3F5EC</code><p>Pale translucent paper canvas.</p></div>
+    <div class="swatch vellum"><div class="chip" style="background:var(--matcha)"></div><b>Ceremonial Matcha</b><code>#5A7D43</code><p>Stone-ground green tea accent.</p></div>
+    <div class="swatch vellum"><div class="chip" style="background:var(--bamboo)"></div><b>Bamboo Mist</b><code>#9CB380</code><p>Soft botanical secondary tone.</p></div>
+    <div class="swatch vellum"><div class="chip" style="background:var(--ink)"></div><b>Sumi Ink</b><code>#1C2419</code><p>Deep charcoal-green typography.</p></div>
+  </section>
+
+  <section class="components">
+    <div class="card vellum">
+      <div>
+        <h3>Ceremony Actions</h3>
+        <div class="btn-row">
+          <a class="btn-matcha" href="#">Begin Tasting</a>
+          <a class="btn-washi" href="#">View Notes</a>
+        </div>
+      </div>
+      <p class="card-note">Rounded ceremonial matcha pills balanced against translucent frosted washi secondary controls.</p>
+    </div>
+
+    <div class="card vellum">
+      <div>
+        <h3>Infusion Cadence</h3>
+        <div class="steep-steps">
+          <div class="steep-node">SIFT</div>
+          <div class="steep-node on">WHISK</div>
+          <div class="steep-node">SERVE</div>
+        </div>
+      </div>
+      <p class="card-note">Three serene preparation stages grounded in gentle matcha green elevation.</p>
+    </div>
+
+    <div class="card vellum">
+      <div>
+        <h3>Vellum Frost Depth</h3>
+        <div class="opacity-demo">
+          <div class="bamboo-circle"></div>
+          <div class="frost-overlay vellum"><span>WASHI LAYER</span><strong>72% WHITE</strong></div>
+        </div>
+      </div>
+      <p class="card-note">Translucent overlay diffuses organic color underneath with a crisp 1px paper edge.</p>
+    </div>
+  </section>
+
+  <section class="sig-plate vellum">
+    <h2>Paper light filtered through bamboo shade.</h2>
+    <p>washi vellum · ceremonial matcha · bamboo mist · sumi ink</p>
+  </section>
+
+  <footer class="vellum">
+    <span>Style 186 — Frosted Matcha Vellum</span>
+    <span>Mincho serif · harvest mono</span>
+    <span>Overlapping vellum · vertical stamp</span>
+    <span>Self-contained · zero JS</span>
+  </footer>
+</div>
+</body>
+</html>

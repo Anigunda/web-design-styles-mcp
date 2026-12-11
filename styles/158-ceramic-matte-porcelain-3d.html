@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ceramic Matte Porcelain 3D — Spec Sheet</title>
+<style>
+:root{
+  --bisque:#EDE8E0;
+  --porcelain:#FAF8F4;
+  --terracotta:#C86446;
+  --charcoal:#2D2926;
+  --disp:"Palatino","Georgia","Iowan Old Style","Times New Roman",serif;
+  --sans:"Avenir Next","Helvetica Neue",Arial,sans-serif;
+  --mono:"SF Mono",Menlo,Consolas,"Courier New",monospace;
+  --ceramic-plaque:10px 14px 28px rgba(45,41,38,.09),-5px -5px 14px rgba(255,255,255,.72),inset 0 2px 3px rgba(255,255,255,.96),inset 0 -3px 6px rgba(45,41,38,.06);
+  --ceramic-bowl:inset 8px 10px 18px rgba(45,41,38,.15),inset -7px -7px 15px rgba(255,255,255,.88),0 2px 4px rgba(255,255,255,.75);
+  --terracotta-glaze:0 12px 24px rgba(200,100,70,.28),inset 0 2px 3px rgba(255,236,225,.55),inset 0 -4px 8px rgba(120,42,22,.28);
+  --slip-muted:rgba(45,41,38,.64);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--bisque)}
+body{
+  font-family:var(--sans);
+  color:var(--charcoal);
+  background:
+    radial-gradient(circle at 20% 10%,rgba(250,248,244,.7),transparent 42%),
+    radial-gradient(circle at 82% 80%,rgba(200,100,70,.08),transparent 44%),
+    var(--bisque);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  padding-bottom:32px;
+}
+
+.plaque{
+  background:var(--porcelain);
+  border-radius:24px;
+  box-shadow:var(--ceramic-plaque);
+}
+
+nav{
+  display:grid;
+  grid-template-columns:1.8fr 1fr 1fr 1fr 1fr;
+  align-items:center;
+  padding:20px 30px;
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+}
+nav b{
+  font-family:var(--disp);
+  font-size:17px;
+  letter-spacing:.08em;
+  color:var(--charcoal);
+}
+nav a{
+  color:var(--slip-muted);
+  text-decoration:none;
+  transition:color .2s ease;
+}
+nav a:hover{color:var(--terracotta)}
+
+.hero{
+  padding:20px 30px 30px;
+  display:grid;
+  grid-template-columns:repeat(12,1fr);
+  gap:28px;
+  align-items:center;
+}
+.hero-left{grid-column:1/7}
+.kicker{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  padding:8px 16px;
+  border-radius:999px;
+  background:var(--porcelain);
+  box-shadow:var(--ceramic-plaque);
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--terracotta);
+}
+.kicker i{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:var(--terracotta);
+}
+.hero h1{
+  font-family:var(--disp);
+  font-weight:600;
+  font-size:clamp(40px,6vw,80px);
+  line-height:1.02;
+  letter-spacing:-.02em;
+  margin:20px 0 16px;
+}
+.hero h1 em{
+  font-style:italic;
+  color:var(--terracotta);
+}
+.hero .sub{
+  font-size:14px;
+  line-height:1.82;
+  color:var(--slip-muted);
+  max-width:35em;
+}
+
+.kiln-tray{
+  grid-column:7/13;
+  border-radius:28px;
+  background:var(--porcelain);
+  box-shadow:var(--ceramic-plaque);
+  padding:32px;
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:26px;
+  align-items:center;
+}
+.raised-tile{
+  border-radius:22px;
+  background:linear-gradient(160deg,rgba(255,255,255,.9),rgba(237,232,224,.45)),var(--porcelain);
+  box-shadow:var(--ceramic-plaque);
+  padding:22px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.raised-tile span{
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.12em;
+  color:var(--terracotta);
+}
+.raised-tile strong{
+  font-family:var(--disp);
+  font-size:24px;
+  font-weight:600;
+  line-height:1.15;
+}
+.raised-tile small{
+  font-size:12px;
+  color:var(--slip-muted);
+  line-height:1.6;
+}
+.bowl-vessel{
+  width:188px;
+  height:188px;
+  border-radius:50%;
+  background:var(--porcelain);
+  box-shadow:var(--ceramic-plaque);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.bowl-basin{
+  width:144px;
+  height:144px;
+  border-radius:50%;
+  background:var(--bisque);
+  box-shadow:var(--ceramic-bowl);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.bowl-glaze{
+  width:72px;
+  height:72px;
+  border-radius:50%;
+  background:radial-gradient(circle at 32% 30%,rgba(255,220,204,.55),var(--terracotta) 68%);
+  box-shadow:var(--terracotta-glaze);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:var(--mono);
+  font-size:10px;
+  font-weight:600;
+  color:var(--porcelain);
+}
+
+.spec{
+  margin:14px 30px;
+  display:grid;
+  grid-template-columns:repeat(12,1fr);
+  overflow:hidden;
+}
+.spec .label{
+  grid-column:1/3;
+  padding:28px 24px;
+  font-family:var(--mono);
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:.12em;
+  color:var(--slip-muted);
+  line-height:2.1;
+  border-right:1px solid rgba(45,41,38,.08);
+}
+.spec .body{
+  grid-column:3/13;
+  padding:20px 28px;
+}
+.tline{
+  display:grid;
+  grid-template-columns:200px 1fr;
+  align-items:center;
+  gap:18px;
+  padding:16px 0;
+  border-bottom:1px solid rgba(45,41,38,.08);
+}
+.tline:last-child{border-bottom:0}
+.tok{
+  font-family:var(--mono);
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:.1em;
+  color:var(--terracotta);
+}
+.m{
+  font-size:11px;
+  color:var(--slip-muted);
+  margin-top:4px;
+}
+.serif-disp{
+  font-family:var(--disp);
+  font-weight:600;
+  letter-spacing:-.015em;
+  line-height:1.06;
+}
+.bodycopy{
+  font-size:14px;
+  line-height:1.82;
+  color:var(--slip-muted);
+  max-width:38em;
+}
+.kiln-stamp{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:9px 18px;
+  border-radius:999px;
+  background:var(--bisque);
+  box-shadow:var(--ceramic-bowl);
+  font-family:var(--mono);
+  font-size:11px;
+  color:var(--charcoal);
+}
+.kiln-stamp i{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:var(--terracotta);
+}
+
+.palette{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:20px;
+  padding:24px 30px;
+}
+.swatch{
+  border-radius:24px;
+  padding:14px;
+  display:flex;
+  flex-direction:column;
+  min-height:186px;
+}
+.swatch .chip{
+  flex:1;
+  border-radius:16px;
+  box-shadow:inset 0 2px 4px rgba(255,255,255,.55),inset 0 -3px 6px rgba(45,41,38,.12);
+}
+.swatch .meta{
+  padding:13px 6px 4px;
+  font-family:var(--mono);
+  font-size:10px;
+  line-height:1.5;
+  color:var(--slip-muted);
+}
+.swatch .meta b{
+  display:block;
+  font-family:var(--disp);
+  font-size:14px;
+  color:var(--charcoal);
+  margin-bottom:2px;
+}
+
+.components{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+  padding:8px 30px 26px;
+}
+.card{
+  border-radius:26px;
+  padding:26px;
+  min-height:252px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+.card h3{
+  font-family:var(--mono);
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:.14em;
+  color:var(--terracotta);
+  margin-bottom:16px;
+}
+.btn-row{display:flex;flex-wrap:wrap;gap:12px}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:12px 22px;
+  border-radius:999px;
+  background:var(--terracotta);
+  color:var(--porcelain);
+  box-shadow:var(--terracotta-glaze);
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:.04em;
+  text-decoration:none;
+}
+.btn.bisque{
+  background:var(--porcelain);
+  color:var(--charcoal);
+  box-shadow:var(--ceramic-plaque);
+}
+
+.groove-slider{
+  position:relative;
+  height:16px;
+  border-radius:999px;
+  background:var(--bisque);
+  box-shadow:var(--ceramic-bowl);
+  margin:20px 0;
+}
+.groove-thumb{
+  position:absolute;
+  left:60%;
+  top:-9px;
+  width:34px;
+  height:34px;
+  border-radius:50%;
+  background:var(--porcelain);
+  box-shadow:var(--ceramic-plaque);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.groove-thumb::after{
+  content:"";
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:var(--terracotta);
+}
+
+.stoneware-dish{
+  border-radius:20px;
+  background:var(--bisque);
+  box-shadow:var(--ceramic-bowl);
+  padding:16px 18px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-family:var(--mono);
+  font-size:11px;
+}
+.stoneware-dish b{color:var(--terracotta)}
+
+.meta{
+  font-size:12px;
+  line-height:1.72;
+  color:var(--slip-muted);
+  margin-top:14px;
+}
+
+.sig{padding:14px 30px 26px}
+.plate{
+  border-radius:28px;
+  padding:42px 32px;
+  text-align:center;
+}
+.plate h2{
+  font-family:var(--disp);
+  font-weight:600;
+  font-size:clamp(30px,4.6vw,54px);
+  letter-spacing:-.02em;
+  line-height:1.05;
+}
+.plate p{
+  margin-top:12px;
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--terracotta);
+}
+
+footer{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  margin:0 30px;
+  border-radius:22px;
+  font-family:var(--mono);
+  font-size:10px;
+  color:var(--slip-muted);
+}
+footer span{padding:15px 18px}
+
+@media (max-width:960px){
+  .hero,.spec,.palette,.components,footer{grid-template-columns:1fr}
+  .hero-left,.kiln-tray,.spec .label,.spec .body{grid-column:1/-1}
+  .kiln-tray{grid-template-columns:1fr;justify-items:center}
+  .tline{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <b>BISQUE // 158</b>
+  <a href="#">Plaques</a>
+  <a href="#">Glaze</a>
+  <a href="#">Vessels</a>
+  <a href="#">Kiln</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="kicker"><i></i>Style 158 — Ceramic Matte Porcelain 3D</div>
+    <h1>Sculpted <em>bisque</em> plaques &amp; glazed bowls.</h1>
+    <p class="sub">Architectural stoneware in warm Bisque Clay and Porcelain Glaze, shaped with creamy top-rim catchlights, recessed bowl hollows, and fired Kiln Terracotta accents.</p>
+  </div>
+  <div class="kiln-tray">
+    <div class="raised-tile">
+      <span>CONE 10 · REDUCTION</span>
+      <strong>Matte Porcelain Specimen #158</strong>
+      <small>Chamfered 24px cast clay plaque paired with warm satin glaze.</small>
+    </div>
+    <div class="bowl-vessel">
+      <div class="bowl-basin">
+        <div class="bowl-glaze">1280°C</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="spec plaque">
+  <div class="label">Typography<br>Transitional Serif<br>+ Kiln Mono<br><br>20px–28px<br>Satin Relief</div>
+  <div class="body">
+    <div class="tline">
+      <div><div class="tok">display / serif</div><div class="m">600 · sculptural editorial</div></div>
+      <div class="serif-disp" style="font-size:42px">Unglazed Stoneware</div>
+    </div>
+    <div class="tline">
+      <div><div class="tok">firing / mono</div><div class="m">mono · kiln telemetry</div></div>
+      <div style="font-family:var(--mono);font-size:21px;color:var(--terracotta)">1280°C · CONE 10 · BISQUE MATTE</div>
+    </div>
+    <div class="tline">
+      <div><div class="tok">lighting / museum</div><div class="m">warm shadow · creamy rim</div></div>
+      <div><p class="bodycopy">Soft warm outer shadows pair with delicate creamy top-rim catchlights across 20px–28px chamfered plaques. Zero neon hues or harsh dark borders.</p></div>
+    </div>
+    <div class="tline">
+      <div><div class="tok">recess / bowl</div><div class="m">inset clay · glazed well</div></div>
+      <div><span class="kiln-stamp"><i></i>Slip Cast · Cured 48h</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="palette">
+  <div class="swatch plaque"><div class="chip" style="background:var(--bisque)"></div><div class="meta"><b>Bisque Clay</b>#EDE8E0 · Warm unglazed matte stoneware canvas</div></div>
+  <div class="swatch plaque"><div class="chip" style="background:var(--porcelain)"></div><div class="meta"><b>Porcelain Glaze</b>#FAF8F4 · Smooth satin-lit raised ceramic plaque</div></div>
+  <div class="swatch plaque"><div class="chip" style="background:var(--terracotta)"></div><div class="meta"><b>Kiln Terracotta</b>#C86446 · Warm fired clay glaze accent and CTA</div></div>
+  <div class="swatch plaque"><div class="chip" style="background:var(--charcoal)"></div><div class="meta"><b>Charcoal Slip</b>#2D2926 · Crisp ceramic-kiln typography and markers</div></div>
+</section>
+
+<section class="components">
+  <div class="card plaque">
+    <div>
+      <h3>Glazed &amp; bisque actions</h3>
+      <div class="btn-row">
+        <a class="btn" href="#">Fire Specimen</a>
+        <a class="btn bisque" href="#">Cast Plaque</a>
+      </div>
+    </div>
+    <p class="meta">Satin Kiln Terracotta capsule paired with raised Porcelain Glaze stoneware pill.</p>
+  </div>
+  <div class="card plaque">
+    <div>
+      <h3>Recessed groove slider</h3>
+      <div class="groove-slider"><div class="groove-thumb"></div></div>
+    </div>
+    <p class="meta">Carved Bisque Clay channel guiding a raised porcelain pebble with terracotta glaze bead.</p>
+  </div>
+  <div class="card plaque">
+    <div>
+      <h3>Kiln batch basin</h3>
+      <div class="stoneware-dish">
+        <span>CLAY BODY · GROG 4%</span>
+        <b>1280°C</b>
+      </div>
+    </div>
+    <p class="meta">Recessed circular and oblong dishes pressed cleanly into warm matte stoneware.</p>
+  </div>
+</section>
+
+<section class="sig">
+  <div class="plate plaque">
+    <h2>Quiet permanence fired in warm clay.</h2>
+    <p>bisque clay · porcelain glaze · kiln terracotta · charcoal slip</p>
+  </div>
+</section>
+
+<footer class="plaque">
+  <span>Style 158 — Ceramic Matte Porcelain 3D</span>
+  <span>Transitional serif · kiln mono</span>
+  <span>4 tokens · raised &amp; recessed clay</span>
+  <span>Self-contained · no JS</span>
+</footer>
+
+</body>
+</html>

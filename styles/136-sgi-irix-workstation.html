@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SGI IRIX Workstation — Spec Sheet</title>
+<style>
+:root{
+  --motif:#BFC5CE; --indigo:#3B4A8B; --slate:#E2E6EC; --teal:#25898E;
+  --hi:#F2F4F8; --lo:#565F6D;
+  --raised:inset 2px 2px 0 var(--hi),inset -2px -2px 0 var(--lo);
+  --sunken:inset 2px 2px 0 var(--lo),inset -2px -2px 0 var(--hi);
+  --disp:"Helvetica Neue",Helvetica,"Lucida Sans",Arial,sans-serif;
+  --sans:"Helvetica Neue",Helvetica,"Lucida Sans",Arial,sans-serif;
+  --mono:"SF Mono",Menlo,Consolas,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box;border-radius:0}
+html{background:var(--motif)}
+body{font-family:var(--sans);color:#141820;background:var(--motif);overflow-x:hidden}
+
+nav{display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr 1fr;align-items:center;padding:12px 24px;background:var(--motif);border-bottom:2px solid var(--lo);box-shadow:var(--raised);font-size:12px;font-weight:700}
+nav b{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--indigo)}
+nav b::before{content:"";width:12px;height:12px;background:var(--teal);box-shadow:var(--raised)}
+nav a{color:#141820;text-decoration:none;padding:4px 8px}
+nav a:hover{background:var(--indigo);color:#FFF}
+
+.hero{display:grid;grid-template-columns:repeat(12,1fr);gap:18px;padding:30px 24px 36px;border-bottom:2px solid var(--lo);box-shadow:inset 0 -2px 0 var(--hi);min-height:460px}
+.hero .kicker{grid-column:1/7;font-family:var(--mono);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;background:var(--indigo);color:#FFF;padding:5px 10px;box-shadow:var(--raised);width:max-content;height:max-content}
+.hero h1{grid-column:1/7;align-self:center;font-family:var(--disp);font-weight:700;font-size:clamp(36px,5.3vw,68px);line-height:.96;letter-spacing:-.03em;margin:10px 0}
+.hero h1 em{font-style:normal;color:var(--indigo)}
+.hero .sub{grid-column:1/7;align-self:end;font-size:13px;line-height:1.65;color:#252B36;max-width:34em}
+
+.irix-win{grid-column:7/13;grid-row:1/4;align-self:center;background:var(--motif);border:1px solid #2A303B;padding:4px;box-shadow:var(--raised),8px 8px 0 rgba(20,24,32,.18)}
+.titlebar{display:grid;grid-template-columns:22px 1fr 22px 22px;gap:3px;align-items:center;background:var(--indigo);color:#FFF;padding:4px 6px;font-size:11px;font-weight:700;margin-bottom:3px}
+.win-ctl{height:16px;background:var(--motif);box-shadow:var(--raised);display:grid;place-items:center;color:#141820;font-size:9px;font-weight:700}
+.menubar{display:flex;gap:14px;padding:4px 10px;font-size:11px;font-weight:600;background:var(--motif);box-shadow:var(--raised);margin-bottom:4px}
+.viewport-wrap{display:grid;grid-template-columns:1fr 18px;gap:3px}
+.viewport{background:var(--slate);box-shadow:var(--sunken);min-height:228px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;position:relative}
+.vp-hud{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;color:var(--indigo);font-weight:700}
+.cube-stage{display:grid;place-items:center;height:142px;perspective:420px}
+.wire-cube{position:relative;width:76px;height:76px;transform-style:preserve-3d;transform:rotateX(-22deg) rotateY(34deg)}
+.face{position:absolute;inset:0;border:2px solid var(--teal);background:rgba(37,137,142,.1)}
+.face.f1{transform:translateZ(38px);border-color:var(--indigo)}
+.face.f2{transform:translateZ(-38px)}
+.face.f3{transform:rotateY(90deg) translateZ(38px)}
+.face.f4{transform:rotateY(-90deg) translateZ(38px)}
+.face.f5{transform:rotateX(90deg) translateZ(38px)}
+.face.f6{transform:rotateX(-90deg) translateZ(38px)}
+.vp-axes{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9px;color:#3E4756}
+
+.sbar{background:var(--motif);box-shadow:var(--sunken);display:flex;flex-direction:column;justify-content:space-between;padding:2px}
+.sbar-arr{height:16px;background:var(--motif);box-shadow:var(--raised);display:grid;place-items:center;font-size:8px}
+.sbar-thumb{height:72px;background:var(--teal);box-shadow:var(--raised)}
+
+.spec{display:grid;grid-template-columns:repeat(12,1fr);border-bottom:2px solid var(--lo);background:var(--slate)}
+.spec .label{grid-column:1/3;padding:22px;border-right:2px solid var(--lo);background:var(--motif);box-shadow:var(--raised);font-family:var(--mono);font-size:10px;font-weight:700;text-transform:uppercase;line-height:1.9}
+.spec .body{grid-column:3/13;padding:18px 24px}
+.tline{display:grid;grid-template-columns:195px 1fr;align-items:center;padding:14px 0;border-bottom:2px solid var(--motif)}
+.tline:last-child{border-bottom:0}
+.tok{font-family:var(--mono);font-size:10px;font-weight:700;text-transform:uppercase;color:var(--indigo)}
+.m{font-size:11px;color:#475060;margin-top:4px}
+.disp-sample{font-family:var(--disp);font-weight:700;letter-spacing:-.025em;line-height:1}
+.bodycopy{font-size:13px;line-height:1.65;color:#252B36;max-width:38em}
+.motif-tag{display:inline-flex;align-items:center;gap:8px;background:var(--motif);padding:6px 12px;box-shadow:var(--raised);font-family:var(--mono);font-size:11px;font-weight:700}
+
+.palette{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:2px solid var(--lo)}
+.swatch{min-height:176px;border-right:2px solid var(--lo);display:flex;flex-direction:column;background:var(--slate)}
+.swatch:last-child{border-right:0}
+.swatch .chip{flex:1;border-bottom:2px solid var(--lo)}
+.swatch .meta{padding:13px 15px;font-family:var(--mono);font-size:10px;color:#3E4756;line-height:1.6}
+.swatch .meta b{display:block;font-family:var(--sans);font-size:13px;color:#141820;margin-bottom:2px}
+
+.components{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:2px solid var(--lo)}
+.card{border-right:2px solid var(--lo);padding:22px 24px;min-height:250px;background:var(--motif);box-shadow:inset 1px 1px 0 var(--hi)}
+.card:last-child{border-right:0}
+.card h3{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--indigo);margin-bottom:15px}
+.btn{display:inline-block;padding:8px 18px;background:var(--motif);color:#141820;font-size:12px;font-weight:700;text-decoration:none;box-shadow:var(--raised)}
+.btn.indigo{background:var(--indigo);color:#FFF}
+.btn.sunken{box-shadow:var(--sunken);background:var(--slate)}
+.meta{font-size:12px;line-height:1.6;color:#2E3542;margin-top:13px}
+
+.gauge-panel{background:var(--slate);padding:12px;box-shadow:var(--sunken)}
+.slider-m{display:grid;grid-template-columns:18px 1fr 18px;gap:4px;align-items:center;margin-bottom:10px}
+.slider-track{height:14px;background:var(--motif);box-shadow:var(--sunken);position:relative}
+.slider-fill{height:100%;width:66%;background:var(--teal);box-shadow:var(--raised)}
+.gl-table{background:var(--slate);box-shadow:var(--sunken);padding:4px 10px}
+.gl-row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--motif);font-family:var(--mono);font-size:11px}
+.gl-row:last-child{border-bottom:0}
+.gl-row b{color:var(--indigo)}
+
+.sig{border-bottom:2px solid var(--lo);padding:52px 24px;display:flex;justify-content:center;background:var(--indigo);color:#FFF}
+.plate{max-width:700px;width:100%;background:var(--motif);color:#141820;padding:30px 38px;text-align:center;box-shadow:var(--raised),10px 10px 0 rgba(0,0,0,.28)}
+.plate h2{font-family:var(--disp);font-weight:700;font-size:clamp(28px,4.4vw,48px);letter-spacing:-.025em;line-height:1.06}
+.plate h2 em{font-style:normal;color:var(--indigo)}
+.plate p{margin-top:12px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);font-weight:700}
+
+footer{display:grid;grid-template-columns:repeat(4,1fr);font-family:var(--mono);font-size:10px;background:var(--slate)}
+footer span{padding:13px 20px;border-right:2px solid var(--lo)}
+footer span:last-child{border-right:0}
+@media(max-width:900px){nav,.hero,.spec,.palette,.components,footer{grid-template-columns:1fr}.hero>*,.spec>*{grid-column:1/-1;grid-row:auto}.spec .label,.swatch,.card,footer span{border-right:0;border-bottom:2px solid var(--lo)}}
+</style>
+</head>
+<body>
+
+<nav><b>IRIX 6.5 // INDIGO MAGIC</b><a href="#">Motif WM</a><a href="#">OpenGL</a><a href="#">Viewports</a><a href="#">Manpages</a></nav>
+
+<section class="hero">
+  <div class="kicker">Showcase · Style 136 — SGI IRIX Workstation</div>
+  <h1>Chiseled <em>Motif</em><br>3D bevels &amp;<br>Indigo.</h1>
+  <p class="sub">Mid-1990s Silicon Graphics Indigo Magic desktop aesthetic pairing cool slate-grey 2px Motif bevels with deep SGI Indigo headers and teal viewports.</p>
+  <div class="irix-win">
+    <div class="titlebar">
+      <div class="win-ctl">─</div>
+      <span>glview — Indigo2 IMPACT 10000</span>
+      <div class="win-ctl">□</div>
+      <div class="win-ctl">■</div>
+    </div>
+    <div class="menubar"><span>File</span><span>Viewport</span><span>Shaders</span><span>Lighting</span></div>
+    <div class="viewport-wrap">
+      <div class="viewport">
+        <div class="vp-hud"><span>PERSP 45°</span><span>60.0 FPS · Z-BUF</span></div>
+        <div class="cube-stage">
+          <div class="wire-cube" aria-hidden="true">
+            <div class="face f1"></div><div class="face f2"></div>
+            <div class="face f3"></div><div class="face f4"></div>
+            <div class="face f5"></div><div class="face f6"></div>
+          </div>
+        </div>
+        <div class="vp-axes"><span>X: +12.40</span><span>Y: -04.10</span><span>Z: +08.00</span></div>
+      </div>
+      <div class="sbar">
+        <div class="sbar-arr">▲</div>
+        <div class="sbar-thumb"></div>
+        <div class="sbar-arr">▼</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="spec">
+  <div class="label">Typography<br>Workstation Sans<br>+ OpenGL Mono<br><br>2px Motif Bevel<br>0px Corners</div>
+  <div class="body">
+    <div class="tline"><div><div class="tok">display / 700</div><div class="m">0px radius · chiseled</div></div><div class="disp-sample" style="font-size:44px">Silicon Graphics</div></div>
+    <div class="tline"><div><div class="tok">titlebar / indigo</div><div class="m">active window focus</div></div><div class="disp-sample" style="font-size:24px;color:var(--indigo)">Indigo Magic Desktop · 1995</div></div>
+    <div class="tline"><div><div class="tok">body / 13px</div><div class="m">cool grey &amp; slate inset</div></div><div><p class="bodycopy">Raised 2px light-top-left / dark-bottom-right bevels elevate buttons and window rails, while inverted sunken bevels recess OpenGL viewports and scroll tracks.</p></div></div>
+    <div class="tline"><div><div class="tok">handle / motif</div><div class="m">square resize token</div></div><div><span class="motif-tag">GL_RENDERER · IMPACT-R10K</span></div></div>
+  </div>
+</section>
+
+<section class="palette">
+  <div class="swatch"><div class="chip" style="background:var(--motif)"></div><div class="meta"><b>Motif Cool Grey</b>#BFC5CE · beveled control surface</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--indigo)"></div><div class="meta"><b>IRIX Indigo</b>#3B4A8B · active title bars</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--slate)"></div><div class="meta"><b>Viewport Slate</b>#E2E6EC · inset canvas field</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--teal)"></div><div class="meta"><b>SGI Teal</b>#25898E · sliders &amp; gauges</div></div>
+</section>
+
+<section class="components">
+  <div class="card">
+    <h3>Motif 3D buttons</h3>
+    <p><a class="btn indigo" href="#">Render Frame</a></p>
+    <p style="margin-top:10px"><a class="btn" href="#">Inspect Mesh</a> <a class="btn sunken" href="#" style="margin-left:6px">Pressed</a></p>
+    <p class="meta">2px inverted light/dark inset shadows give zero-radius Unix controls immediate physical depth.</p>
+  </div>
+  <div class="card">
+    <h3>Teal Motif slider</h3>
+    <div class="gauge-panel">
+      <div class="slider-m"><div class="sbar-arr">◀</div><div class="slider-track"><div class="slider-fill"></div></div><div class="sbar-arr">▶</div></div>
+      <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px"><span>FOV 30°</span><b>66.0%</b><span>110°</span></div>
+    </div>
+    <p class="meta">Sunken track channels paired with raised SGI Teal thumb blocks.</p>
+  </div>
+  <div class="card">
+    <h3>OpenGL pipeline</h3>
+    <div class="gl-table">
+      <div class="gl-row"><span>Z-BUFFER</span><b>24-BIT</b></div>
+      <div class="gl-row"><span>TRIANGLES</span><b>1.4M/s</b></div>
+      <div class="gl-row"><span>COLOR</span><b>RGBA8888</b></div>
+    </div>
+    <p class="meta">Recessed coordinate and framebuffer specs inside Viewport Slate.</p>
+  </div>
+</section>
+
+<section class="sig">
+  <div class="plate"><h2>Real-time <em>3D workstations</em> built in chiseled slate.</h2><p>Style 136 · IRIX Motif · Indigo &amp; SGI Teal</p></div>
+</section>
+
+<footer>
+  <span>Style 136 — SGI IRIX Workstation</span><span>Workstation Sans · Mono</span><span>4 tokens · 2px Motif bevel</span><span>Self-contained · no JS</span>
+</footer>
+
+</body>
+</html>

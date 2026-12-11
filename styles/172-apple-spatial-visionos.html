@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Apple Spatial VisionOS — Spec Sheet</title>
+<style>
+:root{
+  --bg:#0A0D16;
+  --surface:rgba(255,255,255,.12);
+  --surface-hi:rgba(255,255,255,.19);
+  --surface-lo:rgba(255,255,255,.07);
+  --ink:#F5F7FA;
+  --muted:rgba(245,247,250,.68);
+  --accent:#5AC8FA;
+  --accent-violet:#BF94FF;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --rim:inset 1.5px 1.5px 0 rgba(255,255,255,.42),inset -1px -1px 0 rgba(255,255,255,.09),inset 0 18px 36px rgba(255,255,255,.06);
+  --depth:0 28px 64px rgba(0,0,0,.55),0 8px 22px rgba(0,0,0,.35);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--bg);color:var(--ink)}
+body{
+  font-family:var(--sans);
+  color:var(--ink);
+  min-height:100vh;
+  background:
+    radial-gradient(circle at 16% 18%,rgba(66,118,225,.32),transparent 42%),
+    radial-gradient(circle at 82% 24%,rgba(148,88,218,.28),transparent 44%),
+    radial-gradient(circle at 52% 84%,rgba(34,154,196,.24),transparent 46%),
+    radial-gradient(circle at 30% 60%,rgba(28,44,88,.45),transparent 52%),
+    var(--bg);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  padding:22px 24px 44px;
+}
+
+/* Spatial Glass Material */
+.v-pane{
+  background:var(--surface);
+  backdrop-filter:blur(28px) saturate(180%);
+  -webkit-backdrop-filter:blur(28px) saturate(180%);
+  border:1px solid rgba(255,255,255,.22);
+  box-shadow:var(--depth),var(--rim);
+}
+.v-pill{
+  background:var(--surface-hi);
+  backdrop-filter:blur(24px) saturate(190%);
+  -webkit-backdrop-filter:blur(24px) saturate(190%);
+  border:1px solid rgba(255,255,255,.28);
+  box-shadow:0 12px 30px rgba(0,0,0,.38),inset 1px 1px 0 rgba(255,255,255,.5);
+}
+
+.shell{max-width:1180px;margin:0 auto}
+
+/* Top Floating Ornament Nav */
+nav.ornament{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:10px 18px 10px 22px;
+  border-radius:999px;
+  margin-bottom:28px;
+}
+.nav-id{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:14px;
+  font-weight:600;
+  letter-spacing:-.015em;
+}
+.nav-id i{
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#FFF,var(--accent));
+  box-shadow:0 0 12px rgba(90,200,250,.85);
+}
+.nav-tabs{
+  display:flex;
+  gap:6px;
+}
+.nav-tabs a{
+  color:var(--muted);
+  text-decoration:none;
+  font-size:13px;
+  font-weight:500;
+  padding:7px 14px;
+  border-radius:999px;
+}
+.nav-tabs a.active{
+  color:var(--ink);
+  background:rgba(255,255,255,.18);
+  box-shadow:inset 1px 1px 0 rgba(255,255,255,.45);
+}
+.nav-meta{
+  font-family:var(--mono);
+  font-size:11px;
+  color:var(--muted);
+  padding:6px 12px;
+  border-radius:999px;
+  background:rgba(255,255,255,.08);
+}
+
+/* Hero Spatial Stage */
+.hero{
+  display:grid;
+  grid-template-columns:1fr 1.18fr;
+  gap:32px;
+  align-items:center;
+  margin-bottom:32px;
+}
+.hero-copy{padding:12px 6px}
+.spatial-tag{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:7px 15px;
+  border-radius:999px;
+  font-size:11.5px;
+  font-weight:500;
+  letter-spacing:.03em;
+  color:var(--ink);
+  margin-bottom:20px;
+}
+.hero h1{
+  font-size:clamp(40px,5.6vw,68px);
+  font-weight:600;
+  line-height:1.02;
+  letter-spacing:-.035em;
+  margin-bottom:18px;
+}
+.hero h1 span{
+  background:linear-gradient(125deg,#FFFFFF 15%,var(--accent) 62%,var(--accent-violet) 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.hero .sub{
+  font-size:15.5px;
+  line-height:1.68;
+  color:var(--muted);
+  max-width:34em;
+  margin-bottom:24px;
+}
+.hero-metrics{
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.metric-pill{
+  padding:9px 15px;
+  border-radius:999px;
+  font-family:var(--mono);
+  font-size:11px;
+  color:var(--ink);
+  background:rgba(255,255,255,.09);
+  border:1px solid rgba(255,255,255,.18);
+}
+
+/* Spatial Diorama: Left Vertical Pill Dock + Floating Window */
+.spatial-stage{
+  display:grid;
+  grid-template-columns:64px 1fr;
+  gap:18px;
+  align-items:center;
+}
+.left-dock{
+  border-radius:999px;
+  padding:12px 10px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:12px;
+}
+.orb-btn{
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:rgba(255,255,255,.11);
+  border:1px solid rgba(255,255,255,.24);
+  box-shadow:inset 1px 1px 0 rgba(255,255,255,.45);
+  color:var(--ink);
+}
+.orb-btn.active{
+  background:rgba(90,200,250,.32);
+  border-color:rgba(255,255,255,.55);
+  box-shadow:0 0 20px rgba(90,200,250,.45),inset 1px 1px 0 rgba(255,255,255,.75);
+}
+
+.spatial-window-wrap{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:14px;
+}
+.spatial-window{
+  width:100%;
+  border-radius:32px;
+  padding:22px;
+  position:relative;
+  overflow:hidden;
+}
+.spatial-window::before{
+  content:"";
+  position:absolute;
+  top:0;left:24px;right:24px;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.68),transparent);
+}
+.win-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:16px;
+}
+.win-title{
+  font-size:15px;
+  font-weight:600;
+  letter-spacing:-.01em;
+}
+.win-sub{
+  font-size:11.5px;
+  color:var(--muted);
+}
+.win-orbs{display:flex;gap:8px}
+.mini-orb{
+  width:30px;
+  height:30px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.25);
+  font-size:12px;
+}
+.horizon-canvas{
+  border-radius:22px;
+  height:184px;
+  position:relative;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.18);
+  background:
+    radial-gradient(circle at 72% 30%,rgba(90,200,250,.55),transparent 42%),
+    radial-gradient(circle at 26% 78%,rgba(191,148,255,.42),transparent 48%),
+    linear-gradient(160deg,#121D3A 0%,#0B1020 55%,#14233C 100%);
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  padding:16px 18px;
+}
+.horizon-svg{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+}
+.horizon-badge{
+  position:relative;
+  z-index:2;
+  padding:8px 14px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:500;
+}
+.window-handle{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.handle-close{
+  width:14px;
+  height:14px;
+  border-radius:50%;
+  background:rgba(255,255,255,.28);
+  border:1px solid rgba(255,255,255,.45);
+}
+.handle-bar{
+  width:118px;
+  height:7px;
+  border-radius:999px;
+  background:rgba(255,255,255,.42);
+  box-shadow:0 2px 10px rgba(0,0,0,.35);
+}
+
+/* Typography Pane */
+.pane-sec{
+  border-radius:32px;
+  padding:28px 32px;
+  margin-bottom:24px;
+}
+.pane-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  margin-bottom:20px;
+  padding-bottom:14px;
+  border-bottom:1px solid rgba(255,255,255,.14);
+}
+.pane-head h2{
+  font-size:20px;
+  font-weight:600;
+  letter-spacing:-.02em;
+}
+.pane-head span{
+  font-family:var(--mono);
+  font-size:11px;
+  color:var(--muted);
+  text-transform:uppercase;
+  letter-spacing:.08em;
+}
+.type-list{display:flex;flex-direction:column}
+.type-item{
+  display:grid;
+  grid-template-columns:210px 1fr;
+  gap:20px;
+  padding:16px 0;
+  border-bottom:1px solid rgba(255,255,255,.1);
+  align-items:center;
+}
+.type-item:last-child{border-bottom:0;padding-bottom:0}
+.t-tok{
+  font-family:var(--mono);
+  font-size:11px;
+  color:var(--accent);
+  text-transform:uppercase;
+  letter-spacing:.08em;
+}
+.t-sub{font-size:12px;color:var(--muted);margin-top:3px}
+.t-disp{font-size:40px;font-weight:600;letter-spacing:-.03em;line-height:1.06}
+.t-body{font-size:15px;line-height:1.68;color:var(--muted);max-width:44em}
+.t-mono{
+  font-family:var(--mono);
+  font-size:13px;
+  color:var(--ink);
+  padding:8px 14px;
+  border-radius:12px;
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.16);
+  display:inline-block;
+}
+
+/* Palette */
+.palette-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:16px;
+  margin-bottom:24px;
+}
+.swatch{
+  border-radius:26px;
+  padding:14px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.swatch-chip{
+  height:104px;
+  border-radius:18px;
+  border:1px solid rgba(255,255,255,.26);
+  box-shadow:inset 1px 1px 0 rgba(255,255,255,.45);
+}
+.swatch b{display:block;font-size:14px;font-weight:600}
+.swatch code{font-family:var(--mono);font-size:11px;color:var(--accent)}
+.swatch p{font-size:12px;color:var(--muted);margin-top:3px;line-height:1.45}
+
+/* Components */
+.comp-row{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+  margin-bottom:24px;
+}
+.c-card{
+  border-radius:28px;
+  padding:24px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:18px;
+}
+.c-card h3{
+  font-family:var(--mono);
+  font-size:10.5px;
+  text-transform:uppercase;
+  letter-spacing:.1em;
+  color:var(--muted);
+  margin-bottom:16px;
+}
+.btn-cluster{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.g-btn{
+  padding:11px 20px;
+  border-radius:999px;
+  font-size:13px;
+  font-weight:500;
+  text-decoration:none;
+  color:var(--ink);
+  background:rgba(255,255,255,.18);
+  border:1px solid rgba(255,255,255,.32);
+  box-shadow:inset 1px 1px 0 rgba(255,255,255,.55);
+}
+.g-btn.accent{
+  background:rgba(90,200,250,.34);
+  border-color:rgba(170,230,255,.65);
+  box-shadow:0 8px 24px rgba(90,200,250,.28),inset 1px 1px 0 rgba(255,255,255,.7);
+}
+.orb-row{display:flex;gap:12px;align-items:center}
+.slider-track{
+  height:14px;
+  border-radius:999px;
+  background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.18);
+  overflow:hidden;
+  margin-bottom:12px;
+}
+.slider-fill{
+  width:72%;
+  height:100%;
+  border-radius:999px;
+  background:linear-gradient(90deg,rgba(255,255,255,.75),var(--accent));
+  box-shadow:0 0 16px rgba(90,200,250,.55);
+}
+.gaze-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:12px 14px;
+  border-radius:18px;
+  background:rgba(255,255,255,.1);
+  border:1px solid rgba(255,255,255,.22);
+}
+.c-note{font-size:12.5px;color:var(--muted);line-height:1.55}
+
+/* Signature Plate */
+.plate{
+  border-radius:34px;
+  padding:46px 32px;
+  text-align:center;
+  margin-bottom:22px;
+}
+.plate h2{
+  font-size:clamp(28px,4.4vw,48px);
+  font-weight:600;
+  letter-spacing:-.03em;
+  line-height:1.08;
+}
+.plate p{
+  margin-top:12px;
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--accent);
+}
+
+/* Footer */
+footer{
+  border-radius:999px;
+  padding:14px 24px;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+  font-family:var(--mono);
+  font-size:10.5px;
+  color:var(--muted);
+}
+
+@media (max-width:940px){
+  .hero,.palette-grid,.comp-row,footer,.type-item{grid-template-columns:1fr}
+  .nav-tabs{display:none}
+  footer{border-radius:24px}
+}
+</style>
+</head>
+<body>
+
+<div class="shell">
+  <nav class="ornament v-pane">
+    <div class="nav-id"><i></i>VisionOS · Spatial 172</div>
+    <div class="nav-tabs">
+      <a class="active" href="#">Workspace</a>
+      <a href="#">Environments</a>
+      <a href="#">Optics</a>
+      <a href="#">Controls</a>
+    </div>
+    <span class="nav-meta">BLUR 28PX · DEPTH</span>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="spatial-tag v-pill">Style 172 · Spatial Computing Glass</div>
+      <h1>Floating <span>ambient glass</span> in infinite depth.</h1>
+      <p class="sub">Ultra-translucent spatial panes suspended over deep nebula gradients, framed by specular top-left white rim highlights, floating vertical pill docks, and airy SF Pro typography.</p>
+      <div class="hero-metrics">
+        <span class="metric-pill">rgba(255,255,255,0.12)</span>
+        <span class="metric-pill">backdrop-filter: blur(28px)</span>
+        <span class="metric-pill">Specular Rim 1.5px</span>
+      </div>
+    </div>
+
+    <div class="spatial-stage">
+      <aside class="left-dock v-pane" aria-label="Spatial Dock">
+        <div class="orb-btn active">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/></svg>
+        </div>
+        <div class="orb-btn">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg>
+        </div>
+        <div class="orb-btn">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/></svg>
+        </div>
+        <div class="orb-btn">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/></svg>
+        </div>
+      </aside>
+
+      <div class="spatial-window-wrap">
+        <div class="spatial-window v-pane">
+          <div class="win-bar">
+            <div>
+              <div class="win-title">Mount Hood · Evening Panorama</div>
+              <div class="win-sub">Immersion 72% · Spatial Audio On</div>
+            </div>
+            <div class="win-orbs">
+              <span class="mini-orb">✦</span>
+              <span class="mini-orb">◎</span>
+            </div>
+          </div>
+          <div class="horizon-canvas">
+            <svg class="horizon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 184" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="ridge" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#5AC8FA" stop-opacity="0.45"/>
+                  <stop offset="100%" stop-color="#0A0D16" stop-opacity="0.92"/>
+                </linearGradient>
+              </defs>
+              <circle cx="315" cy="52" r="24" fill="#F5F7FA" fill-opacity="0.18"/>
+              <path d="M0 142 Q90 88 175 118 T330 82 L420 120 L420 184 L0 184 Z" fill="url(#ridge)"/>
+              <path d="M0 158 Q130 122 245 144 T420 132 L420 184 L0 184 Z" fill="#0A0D16" fill-opacity="0.62"/>
+            </svg>
+            <span class="horizon-badge v-pill">Depth Layer Z+2</span>
+            <span class="horizon-badge v-pill">90 Hz · Gaze Ready</span>
+          </div>
+        </div>
+        <div class="window-handle">
+          <span class="handle-close"></span>
+          <span class="handle-bar"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pane-sec v-pane">
+    <div class="pane-head">
+      <h2>Typography Specimen</h2>
+      <span>Airy SF Pro · Luminous Contrast</span>
+    </div>
+    <div class="type-list">
+      <div class="type-item">
+        <div><div class="t-tok">Display / Spatial</div><div class="t-sub">600 · -0.03em optical</div></div>
+        <div class="t-disp">Weightless Depth</div>
+      </div>
+      <div class="type-item">
+        <div><div class="t-tok">Body / Translucent</div><div class="t-sub">15px · 68% white opacity</div></div>
+        <p class="t-body">Typography floats directly on frosted glass without dark opaque backing cards. Subtle specular rims define edges while ambient nebula light shifts behind every pane.</p>
+      </div>
+      <div class="type-item">
+        <div><div class="t-tok">Mono / Telemetry</div><div class="t-sub">SF Mono · 13px</div></div>
+        <div><span class="t-mono">backdrop-filter: blur(28px) saturate(180%);</span></div>
+      </div>
+      <div class="type-item">
+        <div><div class="t-tok">Ornament / Badge</div><div class="t-sub">999px · specular highlight</div></div>
+        <div><span class="spatial-tag v-pill" style="margin:0">Spatial Persona · Active</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="palette-grid">
+    <div class="swatch v-pane">
+      <div class="swatch-chip" style="background:#0A0D16"></div>
+      <div><b>Spatial Void</b><code>#0A0D16</code><p>Deep ambient backdrop carrying soft nebula glows.</p></div>
+    </div>
+    <div class="swatch v-pane">
+      <div class="swatch-chip" style="background:rgba(255,255,255,.16)"></div>
+      <div><b>Vision Glass</b><code>rgba(255,255,255,0.12)</code><p>Frosted floating window material with 28px blur.</p></div>
+    </div>
+    <div class="swatch v-pane">
+      <div class="swatch-chip" style="background:var(--accent)"></div>
+      <div><b>Spatial Cyan</b><code>#5AC8FA</code><p>Gaze focus glow, active dock orb, and slider fill.</p></div>
+    </div>
+    <div class="swatch v-pane">
+      <div class="swatch-chip" style="background:var(--ink)"></div>
+      <div><b>Glass White</b><code>#F5F7FA</code><p>Crisp luminous ink and top-left specular rim highlight.</p></div>
+    </div>
+  </section>
+
+  <section class="comp-row">
+    <div class="c-card v-pane">
+      <div>
+        <h3>Specular Pill Controls</h3>
+        <div class="btn-cluster">
+          <a href="#" class="g-btn accent">Enter Space</a>
+          <a href="#" class="g-btn">Recenter</a>
+        </div>
+      </div>
+      <p class="c-note">999px frosted capsules illuminated by upper-left specular edge highlights.</p>
+    </div>
+
+    <div class="c-card v-pane">
+      <div>
+        <h3>Circular Glass Orbs</h3>
+        <div class="orb-row">
+          <span class="orb-btn active">✦</span>
+          <span class="orb-btn">◎</span>
+          <span class="orb-btn">▲</span>
+          <span class="orb-btn">◉</span>
+        </div>
+      </div>
+      <p class="c-note">42px circular glass targets tuned for gaze-and-pinch spatial interaction.</p>
+    </div>
+
+    <div class="c-card v-pane">
+      <div>
+        <h3>Immersion Dial</h3>
+        <div class="slider-track"><div class="slider-fill"></div></div>
+        <div class="gaze-row">
+          <span style="font-size:13px;font-weight:500">Environment Dimming</span>
+          <span style="font-family:var(--mono);font-size:11px;color:var(--accent)">72%</span>
+        </div>
+      </div>
+      <p class="c-note">Glowing liquid-light track recessed inside translucent glass chrome.</p>
+    </div>
+  </section>
+
+  <section class="plate v-pane">
+    <h2>Interfaces unbound from the bezel.</h2>
+    <p>spatial void · vision glass · specular rim · spatial cyan</p>
+  </section>
+
+  <footer class="v-pane">
+    <span>Style 172 — Apple Spatial VisionOS</span>
+    <span>SF Pro · Optical Mono</span>
+    <span>28px Backdrop · Pill Dock</span>
+    <span>Self-contained · No JS</span>
+  </footer>
+</div>
+
+</body>
+</html>

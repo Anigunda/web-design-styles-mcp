@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Iridescent Pearl Glass — Spec Sheet</title>
+<style>
+:root{
+  --pearl:#F8F7FC; --lilac:#C8B6FF; --mint:#A8F0DF; --plum:#231F33;
+  --muted:#5E5875; --glass:rgba(255,255,255,.68); --spec:rgba(255,255,255,.92); --edge:rgba(200,182,255,.45);
+  --disp:"SF Pro Display","Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --mono:"SF Mono",Menlo,Consolas,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--pearl)}
+body{font-family:var(--sans);color:var(--plum);background:radial-gradient(circle at 18% 12%,rgba(200,182,255,.48),transparent 42%),radial-gradient(circle at 84% 16%,rgba(168,240,223,.52),transparent 40%),radial-gradient(circle at 54% 72%,rgba(200,182,255,.28),transparent 48%),var(--pearl);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+nav{display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr 1fr;align-items:center;padding:15px 28px;border-bottom:1px solid var(--spec);background:rgba(255,255,255,.62);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);font-size:13px}
+nav b{font-family:var(--disp);font-size:15px;font-weight:600;letter-spacing:-.02em;display:inline-flex;align-items:center;gap:9px}
+nav b::before{content:"";width:13px;height:13px;border-radius:50%;background:conic-gradient(var(--lilac),var(--mint),#FFD6E0,var(--lilac));border:1.5px solid #FFF;box-shadow:0 2px 10px rgba(200,182,255,.6)}
+nav a{color:var(--muted);text-decoration:none;font-weight:500}
+nav a:hover{color:var(--plum)}
+
+.hero{display:grid;grid-template-columns:repeat(12,1fr);gap:22px;padding:40px 28px 44px;border-bottom:1px solid var(--edge);min-height:470px}
+.hero .kicker{grid-column:1/7;align-self:start;display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:var(--glass);border:1px solid var(--spec);backdrop-filter:blur(14px);font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--plum);box-shadow:0 6px 20px rgba(35,31,51,.06);width:max-content}
+.hero .kicker i{width:7px;height:7px;border-radius:50%;background:linear-gradient(135deg,var(--lilac),var(--mint))}
+.hero h1{grid-column:1/7;align-self:center;font-family:var(--disp);font-weight:600;font-size:clamp(42px,5.8vw,76px);line-height:.98;letter-spacing:-.035em;margin:14px 0}
+.hero h1 span{background:linear-gradient(110deg,#6E56CF,#1CA98C);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{grid-column:1/7;align-self:end;font-size:15px;line-height:1.7;color:var(--muted);max-width:35em}
+
+.prism-stage{grid-column:7/13;grid-row:1/4;align-self:center;position:relative;padding:12px 0}
+.prism-orb-a{position:absolute;top:-10px;right:18px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 35% 35%,var(--mint),var(--lilac));opacity:.75}
+.prism-orb-b{position:absolute;bottom:-8px;left:14px;width:128px;height:128px;border-radius:50%;background:radial-gradient(circle at 40% 40%,var(--lilac),#FFE0EC);opacity:.8}
+.glass-card{position:relative;background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--spec);border-radius:22px;padding:22px;box-shadow:0 20px 44px rgba(35,31,51,.09),inset 0 1px 0 #FFF}
+.glass-top{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--muted)}
+.glass-top b{background:rgba(168,240,223,.55);color:var(--plum);padding:4px 10px;border-radius:999px}
+.prism-ring{margin:18px auto;width:146px;height:146px;border-radius:50%;padding:14px;background:conic-gradient(from 40deg,var(--lilac),var(--mint),#FFDCE8,var(--pearl),var(--lilac));box-shadow:0 12px 28px rgba(200,182,255,.35);display:flex;align-items:center;justify-content:center}
+.prism-core{width:100%;height:100%;border-radius:50%;background:rgba(255,255,255,.78);border:1px solid #FFF;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--mono);font-size:10px}
+.prism-core strong{font-family:var(--disp);font-size:22px;color:var(--plum)}
+.mini-glass{margin-top:12px;display:flex;justify-content:space-between;align-items:center;padding:11px 14px;border-radius:14px;background:rgba(255,255,255,.56);border:1px solid var(--spec);font-family:var(--mono);font-size:10px}
+
+.spec{display:grid;grid-template-columns:repeat(12,1fr);border-bottom:1px solid var(--edge)}
+.spec .label{grid-column:1/3;padding:24px;border-right:1px solid var(--edge);background:rgba(255,255,255,.45);font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);line-height:2}
+.spec .body{grid-column:3/13;padding:22px 28px;background:rgba(255,255,255,.32)}
+.tline{display:grid;grid-template-columns:205px 1fr;align-items:center;padding:15px 0;border-bottom:1px solid rgba(35,31,51,.08)}
+.tline:last-child{border-bottom:0}
+.tok{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:#6E56CF;font-weight:600}
+.m{font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:4px}
+.disp-sample{font-family:var(--disp);font-weight:600;letter-spacing:-.025em;line-height:1.05}
+.bodycopy{font-size:14px;line-height:1.7;color:var(--muted);max-width:39em}
+.pearl-pill{display:inline-flex;align-items:center;gap:8px;padding:7px 15px;border-radius:999px;background:var(--glass);border:1px solid var(--spec);font-family:var(--mono);font-size:11px;box-shadow:0 8px 20px rgba(35,31,51,.06)}
+.pearl-pill i{width:7px;height:7px;border-radius:50%;background:var(--mint)}
+
+.palette{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--edge)}
+.swatch{min-height:184px;border-right:1px solid var(--edge);display:flex;flex-direction:column;background:rgba(255,255,255,.52)}
+.swatch:last-child{border-right:0}
+.swatch .chip{flex:1;border-bottom:1px solid var(--edge)}
+.swatch .meta{padding:14px 16px;font-family:var(--mono);font-size:10px;color:var(--muted);line-height:1.6}
+.swatch .meta b{display:block;font-family:var(--disp);font-size:13px;font-weight:600;color:var(--plum);margin-bottom:2px}
+
+.components{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--edge)}
+.card{border-right:1px solid var(--edge);padding:24px 26px;min-height:265px;background:rgba(255,255,255,.38)}
+.card:last-child{border-right:0}
+.card h3{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);margin-bottom:16px}
+.btn-wrap{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:600;text-decoration:none;border:1px solid var(--spec)}
+.btn.prism{background:linear-gradient(120deg,var(--lilac),var(--mint));color:var(--plum);box-shadow:0 10px 22px rgba(200,182,255,.35)}
+.btn.frost{background:var(--glass);color:var(--plum);backdrop-filter:blur(12px)}
+.note{font-size:13px;line-height:1.6;color:var(--muted);margin-top:15px}
+
+.layer-stack{display:grid;gap:9px}
+.lbox{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-radius:14px;background:var(--glass);border:1px solid var(--spec);font-size:12px;box-shadow:0 6px 18px rgba(35,31,51,.05)}
+.lbox span{font-family:var(--mono);font-size:10px;color:#6E56CF}
+
+.optics{border-radius:18px;padding:15px;background:var(--glass);border:1px solid var(--spec);box-shadow:0 10px 24px rgba(35,31,51,.06)}
+.optics-num{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.optics-num strong{font-family:var(--disp);font-size:26px;color:var(--plum)}
+.optics-num span{font-family:var(--mono);font-size:10px;color:#14866D}
+.spectrum-bar{height:10px;border-radius:999px;background:linear-gradient(90deg,var(--lilac),var(--mint),#FFD9E8,var(--lilac));border:1px solid #FFF}
+
+.sig{padding:56px 28px;border-bottom:1px solid var(--edge);display:flex;justify-content:center}
+.plate{max-width:740px;width:100%;padding:36px 42px;text-align:center;background:var(--glass);backdrop-filter:blur(20px);border:1px solid var(--spec);border-radius:24px;box-shadow:0 24px 54px rgba(35,31,51,.08),inset 0 1px 0 #FFF}
+.plate h2{font-family:var(--disp);font-weight:600;font-size:clamp(30px,4.6vw,54px);letter-spacing:-.03em;line-height:1.05}
+.plate p{margin-top:12px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+footer{display:grid;grid-template-columns:repeat(4,1fr);font-family:var(--mono);font-size:10px;color:var(--muted);background:rgba(255,255,255,.55)}
+footer span{padding:14px 20px;border-right:1px solid var(--edge)}
+footer span:last-child{border-right:0}
+
+@media(max-width:900px){
+  nav,.hero,.spec,.palette,.components,footer{grid-template-columns:1fr}
+  .hero .kicker,.hero h1,.hero .sub,.prism-stage,.spec .label,.spec .body{grid-column:1/-1;grid-row:auto}
+  .swatch,.card,.spec .label,footer span{border-right:0;border-bottom:1px solid var(--edge)}
+}
+</style>
+</head>
+<body>
+
+<nav><b>pearl.prism</b><a href="#">Surfaces</a><a href="#">Refraction</a><a href="#">Tokens</a><a href="#">Spatial UI</a></nav>
+
+<section class="hero">
+  <div class="kicker"><i></i>Style 149 — Iridescent Pearl Glass</div>
+  <h1>Frosted <span>opalescent</span> depth.</h1>
+  <p class="sub">Luminous light-mode glassmorphism on pearl white with frosted translucent cards, crisp white specular borders, and lilac-mint prism refraction.</p>
+  <div class="prism-stage">
+    <div class="prism-orb-a"></div><div class="prism-orb-b"></div>
+    <div class="glass-card">
+      <div class="glass-top"><span>OPTICAL GLASS LAYER</span><b>68% WHITE</b></div>
+      <div class="prism-ring"><div class="prism-core"><strong>1.48</strong><span>INDEX</span></div></div>
+      <div class="mini-glass"><span>BLUR: 20px · SPECULAR: 1px #FFF</span><span>AAA 11.4:1</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="spec">
+  <div class="label">Typography<br>Neo-Grotesque<br>+ Airy Mono<br><br>20px Blur<br>1px Specular</div>
+  <div class="body">
+    <div class="tline"><div><div class="tok">display / 600</div><div class="m">−0.035em · plum ink</div></div><div class="disp-sample" style="font-size:46px">Pearl Refraction</div></div>
+    <div class="tline"><div><div class="tok">token / mono</div><div class="m">airy · frosted label</div></div><div class="disp-sample" style="font-size:24px;font-family:var(--mono);color:#6E56CF">BACKDROP-FILTER: BLUR(20PX)</div></div>
+    <div class="tline"><div><div class="tok">body / 1.70</div><div class="m">400 · graphite plum</div></div><div><p class="bodycopy">Translucent 68% white panes float over pastel lilac and aqua-mint orbs. High-contrast graphite plum preserves effortless legibility across every frosted surface.</p></div></div>
+    <div class="tline"><div><div class="tok">pill / glass</div><div class="m">999px · specular rim</div></div><div><span class="pearl-pill"><i></i>OPALESCENT LAYER · ACTIVE</span></div></div>
+  </div>
+</section>
+
+<section class="palette">
+  <div class="swatch"><div class="chip" style="background:var(--pearl)"></div><div class="meta"><b>Pearl White</b>#F8F7FC · Soft luminous opalescent canvas</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--lilac)"></div><div class="meta"><b>Prism Lilac</b>#C8B6FF · Iridescent ambient orb and border shimmer</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--mint)"></div><div class="meta"><b>Aqua Mint</b>#A8F0DF · Secondary prismatic glow and status badges</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--plum)"></div><div class="meta"><b>Graphite Plum</b>#231F33 · Crisp high-contrast readable typography</div></div>
+</section>
+
+<section class="components">
+  <div class="card">
+    <h3>Frosted pill controls</h3>
+    <div class="btn-wrap"><a class="btn prism" href="#">Launch Spatial UI</a><a class="btn frost" href="#">Inspect Tokens</a></div>
+    <p class="note">Smooth 999px pills with white top specular edges and tinted lilac-mint dispersion.</p>
+  </div>
+  <div class="card">
+    <h3>Spatial layer stack</h3>
+    <div class="layer-stack">
+      <div class="lbox"><b>03 · Specular Rim</b><span>1px #FFF</span></div>
+      <div class="lbox"><b>02 · Frosted Card</b><span>68% Pearl</span></div>
+      <div class="lbox"><b>01 · Prism Aura</b><span>Lilac + Mint</span></div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Optical contrast &amp; dispersion</h3>
+    <div class="optics">
+      <div class="optics-num"><strong>11.4 : 1</strong><span>WCAG AAA PLUM</span></div>
+      <div class="spectrum-bar"></div>
+      <p class="note" style="margin-top:10px">Graphite plum ink maintains crisp contrast over iridescent glass panes.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sig"><div class="plate"><h2>Light bent through <span>stillness.</span></h2><p>Style 149 · Iridescent Pearl Glass · Opalescent Spatial UI</p></div></section>
+
+<footer><span>Style 149 — Iridescent Pearl Glass</span><span>Neo-Grotesque · Airy Mono</span><span>4 tokens · frosted blur</span><span>Self-contained · no JS</span></footer>
+
+</body>
+</html>

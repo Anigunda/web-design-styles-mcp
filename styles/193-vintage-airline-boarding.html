@@ -1,0 +1,639 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vintage Airline Boarding — Spec Sheet</title>
+<style>
+:root{
+  --bg:#F7F3E8;
+  --surface:#FFFFFF;
+  --cerulean:#0066B2;
+  --orange:#E84A27;
+  --ink:#141820;
+  --muted:#5A6270;
+  --rule:#D7D0BF;
+  --sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:"SF Mono",Menlo,Consolas,"Courier New",monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--bg);color:var(--ink)}
+body{
+  font-family:var(--sans);
+  background:var(--bg);
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+  line-height:1.5;
+}
+
+/* Pan-Am inspired top livery bar */
+.livery-bar{
+  background:var(--cerulean);
+  color:#FFFFFF;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:12px 32px;
+  border-bottom:4px solid var(--orange);
+}
+.airline-mark{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-weight:800;
+  font-size:16px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+}
+.nav-links{
+  display:flex;
+  gap:24px;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+}
+.nav-links a{color:#FFFFFF;text-decoration:none;opacity:.92}
+.nav-links a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
+
+.container{
+  max-width:1160px;
+  margin:0 auto;
+  padding:34px 28px 48px;
+}
+
+/* Hero Section */
+.hero{
+  display:grid;
+  grid-template-columns:1fr 1.35fr;
+  gap:32px;
+  align-items:center;
+  margin-bottom:40px;
+}
+.kicker{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:var(--ink);
+  color:var(--bg);
+  padding:5px 12px;
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+}
+.kicker b{color:var(--orange)}
+.hero h1{
+  font-size:clamp(36px,4.8vw,60px);
+  font-weight:800;
+  line-height:1.0;
+  letter-spacing:-.03em;
+  text-transform:uppercase;
+  margin:18px 0 14px;
+}
+.hero h1 span{color:var(--cerulean)}
+.hero .sub{
+  font-size:15px;
+  line-height:1.68;
+  color:var(--muted);
+  max-width:44ch;
+}
+
+/* Perforated Tear-Off Boarding Pass */
+.boarding-pass{
+  display:grid;
+  grid-template-columns:1fr 190px;
+  background:var(--surface);
+  border:2px solid var(--ink);
+  border-radius:14px;
+  box-shadow:0 12px 28px rgba(20,24,32,.1);
+  position:relative;
+  overflow:hidden;
+}
+.bp-main{
+  border-right:2px dashed var(--rule);
+  position:relative;
+}
+/* Semicircular perforation notches */
+.bp-main::before,.bp-main::after{
+  content:"";
+  position:absolute;
+  right:-12px;
+  width:22px;
+  height:22px;
+  border-radius:50%;
+  background:var(--bg);
+  border:2px solid var(--ink);
+  z-index:2;
+}
+.bp-main::before{top:-13px}
+.bp-main::after{bottom:-13px}
+
+.bp-header{
+  background:var(--cerulean);
+  color:#FFFFFF;
+  padding:12px 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+}
+.bp-header.stub-hd{background:var(--orange);justify-content:center}
+
+.bp-body{padding:18px 20px}
+.route-row{
+  display:grid;
+  grid-template-columns:1fr auto 1fr;
+  align-items:center;
+  gap:12px;
+  padding-bottom:14px;
+  border-bottom:1px solid var(--rule);
+}
+.iata{
+  font-size:44px;
+  font-weight:800;
+  letter-spacing:-.03em;
+  line-height:1;
+  color:var(--ink);
+}
+.city{
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-top:4px;
+}
+.route-right{text-align:right}
+.flight-arrow{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:4px;
+  color:var(--cerulean);
+  font-family:var(--mono);
+  font-size:10px;
+  font-weight:700;
+}
+
+.manifest-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+  margin-top:14px;
+}
+.mf-cell label{
+  display:block;
+  font-size:9px;
+  font-weight:700;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+.mf-cell strong{
+  font-family:var(--mono);
+  font-size:16px;
+  color:var(--ink);
+}
+.mf-cell strong.hot{color:var(--orange)}
+
+/* CSS Barcode */
+.barcode-wrap{
+  margin-top:16px;
+  padding-top:12px;
+  border-top:1px solid var(--rule);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:14px;
+}
+.barcode{
+  flex:1;
+  height:34px;
+  background:repeating-linear-gradient(
+    90deg,
+    var(--ink) 0 2px, transparent 2px 4px,
+    var(--ink) 4px 7px, transparent 7px 9px,
+    var(--ink) 9px 10px, transparent 10px 13px,
+    var(--ink) 13px 17px, transparent 17px 19px,
+    var(--ink) 19px 21px, transparent 21px 25px
+  );
+}
+.seq-code{
+  font-family:var(--mono);
+  font-size:10px;
+  color:var(--muted);
+  text-align:right;
+}
+
+.bp-stub{
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+.stub-body{
+  padding:16px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.stub-route{
+  font-size:20px;
+  font-weight:800;
+  letter-spacing:-.02em;
+  color:var(--cerulean);
+}
+.stub-kv{
+  border-top:1px solid var(--rule);
+  padding-top:8px;
+  display:flex;
+  justify-content:space-between;
+  font-family:var(--mono);
+  font-size:11px;
+}
+.stub-kv span{color:var(--muted)}
+.stub-kv b{color:var(--ink)}
+
+/* Section Label */
+.sec-title{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-top:3px solid var(--ink);
+  border-bottom:1px solid var(--ink);
+  padding:10px 0;
+  margin:34px 0 20px;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+}
+.sec-title span{font-family:var(--mono);color:var(--cerulean)}
+
+/* Typography Specimen */
+.type-card{
+  background:var(--surface);
+  border:1.5px solid var(--ink);
+  border-radius:10px;
+  overflow:hidden;
+}
+.type-row{
+  display:grid;
+  grid-template-columns:210px 1fr;
+  border-bottom:1px solid var(--rule);
+}
+.type-row:last-child{border-bottom:0}
+.t-meta{
+  padding:18px 20px;
+  background:rgba(247,243,232,.6);
+  border-right:1px solid var(--rule);
+  font-family:var(--mono);
+  font-size:11px;
+  color:var(--muted);
+}
+.t-meta b{display:block;font-family:var(--sans);color:var(--ink);text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px}
+.t-show{padding:18px 24px;display:flex;align-items:center}
+.t-iata{font-size:44px;font-weight:800;letter-spacing:-.02em;line-height:1}
+.t-head{font-size:22px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--cerulean)}
+.t-body{font-size:14.5px;color:var(--muted);max-width:56ch;line-height:1.65}
+.t-stamp{
+  display:inline-block;
+  border:2px solid var(--orange);
+  color:var(--orange);
+  padding:4px 12px;
+  font-family:var(--mono);
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  transform:rotate(-2deg);
+}
+
+/* Palette */
+.palette{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:18px;
+}
+.swatch{
+  background:var(--surface);
+  border:1.5px solid var(--ink);
+  border-radius:10px;
+  overflow:hidden;
+}
+.chip{height:108px;border-bottom:1.5px solid var(--ink)}
+.sw-body{padding:14px 16px}
+.sw-body b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px}
+.sw-body code{font-family:var(--mono);font-size:11px;color:var(--cerulean)}
+.sw-body p{font-size:12px;color:var(--muted);margin-top:6px}
+
+/* Bespoke Components */
+.components{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+.comp{
+  background:var(--surface);
+  border:1.5px solid var(--ink);
+  border-radius:10px;
+  padding:20px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:16px;
+}
+.comp h3{
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-bottom:12px;
+}
+
+/* Gate Manifest Table */
+.gate-table{border-top:2px solid var(--ink)}
+.gate-row{
+  display:grid;
+  grid-template-columns:58px 1fr 48px 72px;
+  gap:8px;
+  padding:8px 0;
+  border-bottom:1px solid var(--rule);
+  font-family:var(--mono);
+  font-size:11.5px;
+  align-items:center;
+}
+.gate-row:last-child{border-bottom:0}
+.pill-go{
+  background:var(--cerulean);
+  color:#FFFFFF;
+  text-align:center;
+  padding:2px 6px;
+  font-size:9.5px;
+  font-weight:700;
+}
+.pill-hot{background:var(--orange)}
+
+/* Baggage Claim Tag */
+.bag-tag{
+  border:2px solid var(--ink);
+  border-radius:8px;
+  background:var(--bg);
+  padding:14px 16px;
+  position:relative;
+}
+.eyelet{
+  width:14px;
+  height:14px;
+  border-radius:50%;
+  background:var(--surface);
+  border:2px solid var(--ink);
+  margin:0 auto 10px;
+}
+.bag-code{
+  text-align:center;
+  font-size:28px;
+  font-weight:800;
+  letter-spacing:.08em;
+  color:var(--ink);
+}
+.bag-sub{
+  text-align:center;
+  font-family:var(--mono);
+  font-size:10px;
+  color:var(--orange);
+  letter-spacing:.12em;
+  margin-top:4px;
+}
+
+/* Actions */
+.btn-stack{display:flex;flex-direction:column;gap:10px}
+.btn{
+  display:block;
+  text-align:center;
+  padding:11px 16px;
+  border-radius:6px;
+  font-size:11.5px;
+  font-weight:800;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  text-decoration:none;
+  background:var(--cerulean);
+  color:#FFFFFF;
+  border:1.5px solid var(--ink);
+}
+.btn.hot{background:var(--orange)}
+.btn.outline{background:var(--surface);color:var(--ink)}
+.comp-note{font-size:12px;color:var(--muted);border-top:1px solid var(--rule);padding-top:10px}
+
+/* Signature Plate */
+.sig-plate{
+  margin-top:34px;
+  background:var(--cerulean);
+  color:#FFFFFF;
+  border:2px solid var(--ink);
+  border-radius:14px;
+  padding:40px 36px;
+  text-align:center;
+  position:relative;
+}
+.sig-plate h2{
+  font-size:clamp(26px,4vw,42px);
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:-.01em;
+  line-height:1.1;
+}
+.sig-plate p{
+  margin-top:12px;
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--bg);
+}
+
+footer{
+  margin-top:28px;
+  border-top:2px solid var(--ink);
+  padding-top:16px;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+  font-family:var(--mono);
+  font-size:10.5px;
+  color:var(--muted);
+  text-transform:uppercase;
+}
+
+@media (max-width:920px){
+  .hero,.boarding-pass,.palette,.components,.type-row,footer{grid-template-columns:1fr}
+  .bp-main{border-right:0;border-bottom:2px dashed var(--rule)}
+  .bp-main::before,.bp-main::after{display:none}
+  .t-meta{border-right:0;border-bottom:1px solid var(--rule)}
+}
+</style>
+</head>
+<body>
+<header class="livery-bar">
+  <div class="airline-mark">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 28" width="24" height="24" aria-hidden="true">
+      <circle cx="14" cy="14" r="12" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+      <ellipse cx="14" cy="14" rx="6" ry="12" fill="none" stroke="#FFFFFF" stroke-width="1.5"/>
+      <line x1="2" y1="14" x2="26" y2="14" stroke="#FFFFFF" stroke-width="1.5"/>
+      <line x1="4" y1="8.5" x2="24" y2="8.5" stroke="#FFFFFF" stroke-width="1.2"/>
+      <line x1="4" y1="19.5" x2="24" y2="19.5" stroke="#FFFFFF" stroke-width="1.2"/>
+    </svg>
+    <span>CLIPPER AIRWAYS · 193</span>
+  </div>
+  <nav class="nav-links">
+    <a href="#">Departures</a>
+    <a href="#">Manifest</a>
+    <a href="#">Baggage</a>
+    <a href="#">Lounge</a>
+  </nav>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <div>
+      <span class="kicker"><b>GATE B14</b> · STYLE 193 · VINTAGE AIRLINE BOARDING</span>
+      <h1>Jet-age <span>ticket</span> clarity with perforated craft.</h1>
+      <p class="sub">Warm uncoated cardstock (#F7F3E8), Pan-Am cerulean livery bands (#0066B2), and international orange boarding stamps (#E84A27) structured around tear-off stubs, IATA airport codes, and crisp gate manifests.</p>
+    </div>
+
+    <div class="boarding-pass" role="region" aria-label="Sample vintage boarding pass">
+      <div class="bp-main">
+        <div class="bp-header">
+          <span>BOARDING PASS · FIRST CLIPPER</span>
+          <span>FLIGHT PA 002</span>
+        </div>
+        <div class="bp-body">
+          <div class="route-row">
+            <div>
+              <div class="iata">HND</div>
+              <div class="city">Tokyo Haneda</div>
+            </div>
+            <div class="flight-arrow">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 20" width="44" height="18" aria-hidden="true">
+                <line x1="2" y1="10" x2="36" y2="10" stroke="#0066B2" stroke-width="2" stroke-dasharray="3 2"/>
+                <polygon points="34,4 46,10 34,16 37,10" fill="#E84A27"/>
+              </svg>
+              <span>09H 35M</span>
+            </div>
+            <div class="route-right">
+              <div class="iata">SFO</div>
+              <div class="city">San Francisco</div>
+            </div>
+          </div>
+          <div class="manifest-grid">
+            <div class="mf-cell"><label>Gate</label><strong class="hot">B14</strong></div>
+            <div class="mf-cell"><label>Seat</label><strong>04A</strong></div>
+            <div class="mf-cell"><label>Board</label><strong>16:40</strong></div>
+            <div class="mf-cell"><label>Zone</label><strong>01</strong></div>
+          </div>
+          <div class="barcode-wrap">
+            <div class="barcode" aria-hidden="true"></div>
+            <div class="seq-code">SEQ 014<br>ETKT 016-8492</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bp-stub">
+        <div class="bp-header stub-hd">PASSENGER STUB</div>
+        <div class="stub-body">
+          <div class="stub-route">HND → SFO</div>
+          <div class="stub-kv"><span>FLIGHT</span><b>PA 002</b></div>
+          <div class="stub-kv"><span>SEAT</span><b>04A</b></div>
+          <div class="stub-kv"><span>GATE</span><b>B14</b></div>
+          <div class="stub-kv"><span>DATE</span><b>14 OCT</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="sec-title"><span>01 / TYPOGRAPHY SPECIMEN</span><span>IATA GROTESK + TABULAR MANIFEST MONO</span></div>
+  <section class="type-card">
+    <div class="type-row">
+      <div class="t-meta"><b>IATA Code Display</b>Helvetica 800 · 44px</div>
+      <div class="t-show"><div class="t-iata">HND → SFO · LHR</div></div>
+    </div>
+    <div class="type-row">
+      <div class="t-meta"><b>Livery Header</b>Tracked Caps · 22px</div>
+      <div class="t-show"><div class="t-head">TRANS-PACIFIC CLIPPER SERVICE</div></div>
+    </div>
+    <div class="type-row">
+      <div class="t-meta"><b>Itinerary Body</b>14.5px / 1.65 lh</div>
+      <div class="t-show"><p class="t-body">Clean grotesk typography paired with monospace gate, seat, and departure timestamps ensures passengers read critical travel state in under two seconds.</p></div>
+    </div>
+    <div class="type-row">
+      <div class="t-meta"><b>Customs Stamp</b>Orange Ink · -2deg</div>
+      <div class="t-show"><span class="t-stamp">PRIORITY BOARDING · CLEARED</span></div>
+    </div>
+  </section>
+
+  <div class="sec-title"><span>02 / AVIATION PALETTE</span><span>4 TICKET-STOCK &amp; LIVERY TOKENS</span></div>
+  <section class="palette">
+    <div class="swatch"><div class="chip" style="background:var(--bg)"></div><div class="sw-body"><b>Warm Cardstock</b><code>#F7F3E8</code><p>Uncoated manila ticket ground for calm daylight legibility.</p></div></div>
+    <div class="swatch"><div class="chip" style="background:var(--cerulean)"></div><div class="sw-body"><b>Pan-Am Cerulean</b><code>#0066B2</code><p>Airline livery bands, primary actions, and route headers.</p></div></div>
+    <div class="swatch"><div class="chip" style="background:var(--orange)"></div><div class="sw-body"><b>Intl Orange</b><code>#E84A27</code><p>Gate alerts, tear-off stub accents, and boarding stamps.</p></div></div>
+    <div class="swatch"><div class="chip" style="background:var(--ink)"></div><div class="sw-body"><b>Manifest Ink</b><code>#141820</code><p>IATA codes, barcode strips, and crisp 1.5px ticket rules.</p></div></div>
+  </section>
+
+  <div class="sec-title"><span>03 / TICKETING COMPONENTS</span><span>MANIFEST · BAGGAGE TAG · CHECK-IN</span></div>
+  <section class="components">
+    <div class="comp">
+      <div>
+        <h3>Departure Gate Manifest</h3>
+        <div class="gate-table">
+          <div class="gate-row"><b>PA 002</b><span>San Francisco</span><span>B14</span><span class="pill-go pill-hot">BOARDING</span></div>
+          <div class="gate-row"><b>JL 043</b><span>London LHR</span><span>A08</span><span class="pill-go">ON TIME</span></div>
+          <div class="gate-row"><b>NH 110</b><span>New York JFK</span><span>C22</span><span class="pill-go">GATE OPEN</span></div>
+        </div>
+      </div>
+      <p class="comp-note">Tabular monospace columns lock flight numbers, gates, and live boarding badges.</p>
+    </div>
+
+    <div class="comp">
+      <div>
+        <h3>Priority Baggage Tag</h3>
+        <div class="bag-tag">
+          <div class="eyelet"></div>
+          <div class="bag-code">SFO · 04A</div>
+          <div class="bag-sub">HEAVY · PRIORITY CABIN TRANSFER</div>
+        </div>
+      </div>
+      <p class="comp-note">Punched eyelet silhouette and centered destination code mirror physical luggage tags.</p>
+    </div>
+
+    <div class="comp">
+      <div>
+        <h3>Passenger Actions</h3>
+        <div class="btn-stack">
+          <a class="btn" href="#">Check In &amp; Print Pass</a>
+          <a class="btn hot" href="#">Priority Gate Alert</a>
+          <a class="btn outline" href="#">Download Itinerary</a>
+        </div>
+      </div>
+      <p class="comp-note">High-contrast cerulean and international orange CTAs framed with 1.5px manifest ink.</p>
+    </div>
+  </section>
+
+  <section class="sig-plate">
+    <h2>Clear skies, crisp typography, and zero-friction wayfinding.</h2>
+    <p>Cardstock #F7F3E8 · Cerulean #0066B2 · Intl Orange #E84A27 · Manifest Ink #141820</p>
+  </section>
+
+  <footer>
+    <span>Style 193 — Vintage Airline Boarding</span>
+    <span>Helvetica Grotesk · SF Mono</span>
+    <span>Perforated Stubs · CSS Barcode</span>
+    <span>Self-contained · No JS</span>
+  </footer>
+</main>
+</body>
+</html>

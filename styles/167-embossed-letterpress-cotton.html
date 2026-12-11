@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Embossed Letterpress Cotton — Spec Sheet</title>
+<style>
+:root{
+  --cotton:#F3EFE6; --deboss:#CFC8B8; --copper:#B86B43; --ink:#2B2622;
+  --disp:Baskerville,"Palatino Linotype",Georgia,serif;
+  --sans:"Avenir Next","Helvetica Neue",Arial,sans-serif;
+  --mono:"SF Mono",Menlo,Consolas,"Courier New",monospace;
+  --sheet-shadow:0 16px 34px rgba(43,38,34,.09),0 2px 6px rgba(43,38,34,.06),inset 0 1px 0 rgba(255,255,255,.85),inset 0 -2px 4px rgba(207,200,184,.55);
+  --deboss-groove:inset 0 2px 3px rgba(43,38,34,.22),inset 0 -1px 0 rgba(255,255,255,.92);
+  --deboss-type:0 1px 0 rgba(255,255,255,.92),0 -1px 1px rgba(43,38,34,.28);
+  --copper-foil:linear-gradient(135deg,rgba(232,172,134,.96) 0%,var(--copper) 48%,rgba(136,70,38,.98) 100%);
+  --fiber-grain:radial-gradient(rgba(43,38,34,.045) 1px,transparent 1px);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--cotton)}
+body{
+  font-family:var(--sans);color:var(--ink);
+  background:var(--fiber-grain),var(--cotton);
+  background-size:14px 14px,auto;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;padding-bottom:24px;
+}
+
+nav{
+  display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr 1fr;align-items:center;
+  margin:14px 26px 0;padding:15px 24px;border-radius:10px;
+  background:var(--fiber-grain),var(--cotton);background-size:12px 12px,auto;
+  box-shadow:var(--sheet-shadow);border:1px solid rgba(207,200,184,.72);
+  font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+}
+nav b{font-family:var(--disp);font-size:18px;letter-spacing:.06em;color:var(--ink);text-shadow:var(--deboss-type)}
+nav a{color:rgba(43,38,34,.68);text-decoration:none;text-align:right;transition:color .16s ease}
+nav a:hover{color:var(--copper)}
+
+.hero{padding:28px 26px 22px;display:grid;grid-template-columns:repeat(12,1fr);gap:26px;align-items:center}
+.hero-left{grid-column:1/7}
+.hero .kicker{
+  display:inline-flex;align-items:center;gap:10px;padding:7px 15px;border-radius:6px;
+  background:var(--cotton);box-shadow:var(--deboss-groove);
+  font-family:var(--mono);font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--copper);font-weight:700;
+}
+.hero .kicker i{width:8px;height:8px;border-radius:50%;background:var(--copper-foil)}
+.hero h1{
+  font-family:var(--disp);font-weight:700;font-size:clamp(42px,6vw,84px);
+  line-height:.96;letter-spacing:-.02em;margin:20px 0 16px;color:var(--ink);
+  text-shadow:var(--deboss-type);
+}
+.hero h1 span{color:var(--copper)}
+.hero .sub{font-size:15px;line-height:1.74;color:rgba(43,38,34,.76);max-width:34em}
+
+.press-stage{
+  grid-column:7/13;padding:24px;border-radius:14px;position:relative;
+  background:var(--fiber-grain),var(--cotton);background-size:10px 10px,auto;
+  box-shadow:var(--sheet-shadow);border:1px solid rgba(207,200,184,.8);
+}
+.press-sheet{
+  border-radius:8px;padding:28px 24px;position:relative;min-height:288px;
+  background:var(--cotton);
+  box-shadow:var(--deboss-groove);
+  display:flex;align-items:center;justify-content:space-between;gap:18px;
+}
+.press-sheet::before{
+  content:"";position:absolute;inset:12px;border-radius:5px;
+  border-top:1px solid rgba(43,38,34,.18);border-left:1px solid rgba(43,38,34,.14);
+  border-bottom:1px solid rgba(255,255,255,.88);border-right:1px solid rgba(255,255,255,.78);
+  pointer-events:none;
+}
+.blind-block{position:relative;z-index:1}
+.blind-label{font-family:var(--mono);font-size:9px;letter-spacing:.2em;color:var(--copper);font-weight:700;margin-bottom:8px}
+.blind-num{
+  font-family:var(--disp);font-size:74px;font-weight:700;line-height:.9;letter-spacing:-.04em;
+  color:rgba(207,200,184,.72);
+  text-shadow:0 1.5px 0 rgba(255,255,255,.95),0 -1.5px 1px rgba(43,38,34,.32);
+}
+.blind-sub{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:rgba(43,38,34,.66);margin-top:10px}
+.copper-seal{
+  width:124px;height:124px;border-radius:50%;flex-shrink:0;position:relative;z-index:1;
+  background:var(--copper-foil);
+  box-shadow:0 8px 18px rgba(43,38,34,.22),inset 0 2px 3px rgba(255,234,216,.65),inset 0 -3px 5px rgba(84,38,16,.65);
+  display:flex;align-items:center;justify-content:center;
+}
+.copper-seal-ring{
+  width:96px;height:96px;border-radius:50%;
+  border:1.5px dashed rgba(243,239,230,.58);
+  box-shadow:inset 0 2px 4px rgba(84,38,16,.55),0 1px 0 rgba(255,232,212,.5);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  color:var(--cotton);
+}
+.copper-seal-ring b{font-family:var(--disp);font-size:20px;letter-spacing:.04em}
+.copper-seal-ring small{font-family:var(--mono);font-size:8px;letter-spacing:.16em;margin-top:2px}
+
+.spec{
+  margin:14px 26px;border-radius:12px;
+  background:var(--fiber-grain),var(--cotton);background-size:12px 12px,auto;
+  box-shadow:var(--sheet-shadow);border:1px solid rgba(207,200,184,.75);
+  display:grid;grid-template-columns:repeat(12,1fr);overflow:hidden;
+}
+.spec .label{
+  grid-column:1/3;padding:24px;font-family:var(--mono);font-size:10px;
+  text-transform:uppercase;letter-spacing:.12em;color:var(--copper);font-weight:700;line-height:2.1;
+  background:rgba(207,200,184,.28);border-right:1px solid rgba(43,38,34,.12);
+}
+.spec .body{grid-column:3/13;padding:22px 26px}
+.tline{
+  display:grid;grid-template-columns:200px 1fr;align-items:center;padding:15px 0;
+  border-bottom:1px solid rgba(43,38,34,.10);
+}
+.tline:last-child{border-bottom:0}
+.tok{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--copper);font-weight:700}
+.m{font-size:11px;color:rgba(43,38,34,.62);margin-top:4px;font-family:var(--mono)}
+.press-disp{font-family:var(--disp);font-weight:700;letter-spacing:-.02em;line-height:1;text-shadow:var(--deboss-type)}
+.bodycopy{font-size:14px;line-height:1.75;color:rgba(43,38,34,.78);max-width:37em}
+.deboss-pill{
+  display:inline-flex;align-items:center;gap:10px;padding:9px 18px;border-radius:8px;
+  background:var(--cotton);box-shadow:var(--deboss-groove);
+  font-family:var(--mono);font-size:11px;font-weight:700;color:var(--ink);
+}
+
+.palette{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding:18px 26px}
+.swatch{
+  border-radius:12px;background:var(--cotton);box-shadow:var(--sheet-shadow);
+  border:1px solid rgba(207,200,184,.72);padding:12px;display:flex;flex-direction:column;min-height:186px;
+}
+.swatch .chip{
+  flex:1;border-radius:7px;box-shadow:var(--deboss-groove);
+}
+.swatch .meta{padding:12px 4px 2px;font-family:var(--mono);font-size:10px;color:rgba(43,38,34,.72);line-height:1.5}
+.swatch .meta b{display:block;font-family:var(--disp);font-size:14px;color:var(--ink);margin-bottom:2px}
+
+.components{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:8px 26px 24px}
+.card{
+  border-radius:12px;background:var(--fiber-grain),var(--cotton);background-size:12px 12px,auto;
+  box-shadow:var(--sheet-shadow);border:1px solid rgba(207,200,184,.75);
+  padding:22px;min-height:252px;display:flex;flex-direction:column;justify-content:space-between;
+}
+.card h3{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--copper);margin-bottom:14px}
+.btn-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:7px;
+  background:var(--copper-foil);color:var(--cotton);font-family:var(--disp);font-weight:700;font-size:13px;letter-spacing:.03em;text-decoration:none;
+  box-shadow:0 6px 14px rgba(43,38,34,.18),inset 0 1px 0 rgba(255,232,212,.65),inset 0 -2px 3px rgba(84,38,16,.5);
+  transition:transform .15s ease;
+}
+.btn:hover{transform:translateY(-1px)}
+.btn.blind{
+  background:var(--cotton);color:var(--ink);text-shadow:var(--deboss-type);
+  box-shadow:var(--deboss-groove);border:1px solid rgba(207,200,184,.8);
+}
+.meta-note{font-size:12px;line-height:1.68;color:rgba(43,38,34,.74);margin-top:14px}
+
+.bite-gauge{
+  border-radius:8px;padding:14px;background:var(--cotton);box-shadow:var(--deboss-groove);
+}
+.bite-top{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;font-weight:700;margin-bottom:10px}
+.bite-track{height:12px;border-radius:6px;background:var(--deboss);padding:2px;box-shadow:inset 0 1px 2px rgba(43,38,34,.24)}
+.bite-fill{height:100%;width:72%;border-radius:4px;background:var(--copper-foil)}
+
+.colophon-stamp{
+  display:flex;align-items:center;gap:14px;padding:12px;border-radius:8px;
+  background:var(--cotton);box-shadow:var(--deboss-groove);
+}
+.mini-seal{
+  width:52px;height:52px;border-radius:50%;flex-shrink:0;
+  background:var(--copper-foil);box-shadow:0 4px 10px rgba(43,38,34,.2),inset 0 1px 2px rgba(255,232,212,.65);
+  display:flex;align-items:center;justify-content:center;font-family:var(--disp);font-size:13px;font-weight:700;color:var(--cotton);
+}
+.colophon-text{font-family:var(--mono);font-size:10px;line-height:1.6;color:rgba(43,38,34,.78)}
+
+.sig{padding:14px 26px 22px}
+.plate{
+  border-radius:14px;padding:38px 30px;text-align:center;
+  background:var(--fiber-grain),var(--cotton);background-size:10px 10px,auto;
+  box-shadow:var(--sheet-shadow);border:1px solid rgba(207,200,184,.8);
+}
+.plate h2{font-family:var(--disp);font-weight:700;font-size:clamp(30px,4.8vw,56px);letter-spacing:-.02em;line-height:1.02;text-shadow:var(--deboss-type)}
+.plate p{margin-top:12px;font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--copper);font-weight:700}
+
+footer{
+  display:grid;grid-template-columns:repeat(4,1fr);margin:0 26px;border-radius:10px;
+  background:var(--cotton);box-shadow:var(--sheet-shadow);border:1px solid rgba(207,200,184,.75);
+  font-family:var(--mono);font-size:10px;color:rgba(43,38,34,.74);
+}
+footer span{padding:14px 18px;border-right:1px solid rgba(43,38,34,.10)}
+footer span:last-child{border-right:0}
+
+@media(max-width:960px){
+  .hero,.spec,.palette,.components,footer,nav{grid-template-columns:1fr}
+  .hero-left,.press-stage,.spec .label,.spec .body{grid-column:1/-1}
+  nav a{text-align:left}
+  .tline{grid-template-columns:1fr;gap:8px}
+}
+</style>
+</head>
+<body>
+
+<nav><b>CRANE // 167</b><a href="#">600gsm</a><a href="#">Deboss</a><a href="#">Copper Foil</a><a href="#">Colophon</a></nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="kicker"><i></i>Showcase · Style 167 — Embossed Letterpress Cotton</div>
+    <h1>600gsm <span>cotton</span> rag &amp; blind-debossed type.</h1>
+    <p class="sub">Ultra-tactile Crane cotton paper stock rendered with deep blind-debossed typography, opposing top-shadow and lower-rim catchlights, and burnished copper foil seals.</p>
+  </div>
+  <div class="press-stage">
+    <div class="press-sheet">
+      <div class="blind-block">
+        <div class="blind-label">HEIDELBERG PLATEN · 600GSM</div>
+        <div class="blind-num">167</div>
+        <div class="blind-sub">0.45MM IMPRESSION · 100% COTTON</div>
+      </div>
+      <div class="copper-seal">
+        <div class="copper-seal-ring"><b>№ 167</b><small>COPPER DIE</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="spec">
+  <div class="label">Typography<br>Baskerville 700<br>+ Platen Mono<br><br>Blind Deboss<br>600gsm Stock</div>
+  <div class="body">
+    <div class="tline"><div><div class="tok">display / debossed</div><div class="m">700 · -.02em · dual rim</div></div><div class="press-disp" style="font-size:48px">Pressed Cotton</div></div>
+    <div class="tline"><div><div class="tok">accent / copper foil</div><div class="m">700 · burnished die stamp</div></div><div class="press-disp" style="font-size:32px;color:var(--copper)">Burnished Metal Seal</div></div>
+    <div class="tline"><div><div class="tok">body / espresso ink</div><div class="m">400 · line 1.75 · matte rag</div></div><div><p class="bodycopy">Zero glossy blur—tactile depth lives purely in 1px–2px opposing top impression shadows and lower paper catchlights across thick cotton fibers.</p></div></div>
+    <div class="tline"><div><div class="tok">groove / recessed</div><div class="m">inset shadow · deckle margin</div></div><div><span class="deboss-pill">BITE 0.45MM · CRANE 600GSM</span></div></div>
+  </div>
+</section>
+
+<section class="palette">
+  <div class="swatch"><div class="chip" style="background:var(--cotton)"></div><div class="meta"><b>Cotton Rag</b>#F3EFE6 · thick 600gsm unbleached stock</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--deboss)"></div><div class="meta"><b>Deboss Shade</b>#CFC8B8 · recessed impression shadow</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--copper)"></div><div class="meta"><b>Burnished Copper</b>#B86B43 · foil-stamped seal &amp; accents</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--ink)"></div><div class="meta"><b>Letterpress Ink</b>#2B2622 · deep espresso body ink</div></div>
+</section>
+
+<section class="components">
+  <div class="card">
+    <h3>Foil &amp; blind triggers</h3>
+    <div class="btn-row">
+      <a class="btn" href="#">Stamp Copper</a>
+      <a class="btn blind" href="#">Blind Press</a>
+    </div>
+    <p class="meta-note">Burnished copper hot-foil triggers contrast cleanly against recessed blind-debossed cotton plaques.</p>
+  </div>
+  <div class="card">
+    <h3>Platen impression gauge</h3>
+    <div class="bite-gauge">
+      <div class="bite-top"><span>IMPRESSION BITE</span><span>0.45MM · 600GSM</span></div>
+      <div class="bite-track"><div class="bite-fill"></div></div>
+    </div>
+    <p class="meta-note">Recessed cotton grooves measure ink bite depth and fiber compression on heavy deckle stock.</p>
+  </div>
+  <div class="card">
+    <h3>Printer's copper seal</h3>
+    <div class="colophon-stamp">
+      <div class="mini-seal">LP</div>
+      <div class="colophon-text"><b>CRANE &amp; CO. MILL</b><br>DIE № 167 · HAND FED<br>UNCOATED RAG</div>
+    </div>
+    <p class="meta-note">Circular copper-stamped medallion marks edition colophons with concentric die rings.</p>
+  </div>
+</section>
+
+<section class="sig">
+  <div class="plate"><h2>Ink bitten deep into cotton fiber.</h2><p>cotton rag · deboss shade · burnished copper · letterpress ink</p></div>
+</section>
+
+<footer>
+  <span>Style 167 — Embossed Letterpress Cotton</span><span>Baskerville 700 · platen mono</span><span>4 tokens · blind deboss</span><span>Self-contained · no JS</span>
+</footer>
+
+</body>
+</html>

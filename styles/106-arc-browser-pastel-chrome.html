@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arc Browser Pastel Chrome — Spec Sheet</title>
+<style>
+:root{
+  --bezel:#E3E0F8; --cream:#FFFDF9; --plum:#2A2438; --iris:#6C5CE7;
+  --muted:#675E7D; --butter:#FFF1C2; --mint:#D8F5E5; --line:rgba(42,36,56,0.12);
+  --soft:0 16px 38px rgba(42,36,56,0.1),0 4px 12px rgba(108,92,231,0.08);
+  --disp:"Plus Jakarta Sans",Avenir,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --sans:"Plus Jakarta Sans",Avenir,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --mono:"SF Mono",Menlo,Consolas,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--bezel);color:var(--plum)}
+body{font-family:var(--sans);color:var(--plum);background:var(--bezel);padding:12px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.shell{background:var(--cream);border-radius:20px;border:1.5px solid rgba(42,36,56,0.14);box-shadow:var(--soft);overflow:hidden}
+nav{display:grid;grid-template-columns:1.8fr repeat(4,1fr);align-items:center;padding:14px 26px;background:rgba(227,224,248,0.42);border-bottom:1.5px solid var(--line);font-size:13px}
+nav b{font-family:var(--disp);font-weight:800;font-size:16px;letter-spacing:-0.025em;display:inline-flex;align-items:center;gap:10px}
+nav b::before{content:"";width:18px;height:18px;border-radius:6px;background:linear-gradient(135deg,var(--iris),#A29BFE);border:1.5px solid var(--plum)}
+nav a{color:var(--muted);text-decoration:none;font-weight:600;padding:4px 9px;border-radius:10px;width:max-content}
+nav a:hover{background:var(--bezel);color:var(--plum)}
+.hero{display:grid;grid-template-columns:repeat(12,1fr);gap:20px;padding:38px 26px 44px;border-bottom:1.5px solid var(--line);min-height:445px;background:radial-gradient(circle at 82% 24%,rgba(108,92,231,0.1),transparent 48%),var(--cream)}
+.hero .kicker{grid-column:1/6;align-self:start;display:inline-flex;align-items:center;gap:8px;padding:6px 13px;border-radius:999px;background:var(--bezel);border:1.5px solid var(--plum);font-family:var(--mono);font-size:11px;font-weight:700;width:max-content}
+.hero .kicker i{width:8px;height:8px;border-radius:50%;background:var(--iris)}
+.hero h1{grid-column:1/6;align-self:center;font-family:var(--disp);font-weight:800;font-size:clamp(40px,5.4vw,68px);line-height:0.98;letter-spacing:-0.03em;margin:14px 0}
+.hero h1 em{font-style:normal;color:var(--iris)}
+.hero .sub{grid-column:1/6;align-self:end;font-size:15px;line-height:1.66;color:var(--muted);max-width:34em}
+.af{grid-column:6/13;grid-row:1/4;align-self:center;background:var(--bezel);border:1.5px solid var(--plum);border-radius:22px;padding:12px;box-shadow:var(--soft);display:grid;grid-template-columns:158px 1fr;gap:11px;min-height:330px}
+.as{display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.dots{display:flex;gap:6px;padding:2px 4px}
+.dots i{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--plum);background:var(--cream)}
+.dots i:first-child{background:#FF8B94}.dots i:nth-child(2){background:var(--butter)}.dots i:nth-child(3){background:var(--mint)}
+.up{padding:6px 9px;border-radius:10px;background:rgba(255,253,249,0.75);border:1px solid var(--line);font-family:var(--mono);font-size:10px;color:var(--muted)}
+.pg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.pt{height:38px;border-radius:11px;background:var(--cream);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:11px;font-weight:700}
+.pt.on{background:var(--iris);color:#FFF;border-color:var(--plum)}
+.tp{padding:6px 9px;border-radius:10px;font-size:11px;font-weight:600;background:rgba(255,253,249,0.68)}
+.tp.c{background:var(--cream);border:1.5px solid var(--plum)}
+.sd{display:flex;gap:6px;align-items:center;padding:4px 2px;font-family:var(--mono);font-size:10px;color:var(--muted)}
+.sd span{width:8px;height:8px;border-radius:50%;background:var(--muted);opacity:0.4}.sd span.on{background:var(--iris);opacity:1}
+.ac{background:var(--cream);border-radius:16px;border:1.5px solid rgba(42,36,56,0.14);padding:17px;display:flex;flex-direction:column;justify-content:space-between}
+.br{display:flex;gap:7px;flex-wrap:wrap}
+.bc{padding:5px 10px;border-radius:999px;border:1.5px solid var(--plum);font-size:11px;font-weight:700}
+.bl{background:var(--bezel)}.bb{background:var(--butter)}.bm{background:var(--mint)}
+.ap{padding:14px;border-radius:14px;background:linear-gradient(135deg,rgba(227,224,248,0.48),rgba(255,241,194,0.35));border:1px solid var(--line)}
+.ap strong{display:block;font-size:15px;margin-bottom:4px}.ap span{font-size:12px;color:var(--muted)}
+.spec{display:grid;grid-template-columns:repeat(12,1fr);border-bottom:1.5px solid var(--line)}
+.spec .label{grid-column:1/3;padding:24px 26px;border-right:1.5px solid var(--line);background:rgba(227,224,248,0.35);font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);line-height:1.95}
+.spec .body{grid-column:3/13;padding:18px 26px}
+.tline{display:grid;grid-template-columns:195px 1fr;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}
+.tline:last-child{border-bottom:0}
+.tok{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:var(--iris);font-weight:700}
+.m{font-size:11px;color:var(--muted);margin-top:4px}
+.ds{font-family:var(--disp);font-weight:800;letter-spacing:-0.025em;line-height:1.05}
+.bp{font-size:14px;line-height:1.66;color:var(--muted);max-width:40em}
+.us{display:inline-flex;align-items:center;padding:6px 13px;border-radius:12px;background:var(--bezel);border:1.5px solid var(--plum);font-family:var(--mono);font-size:11px}
+.palette{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1.5px solid var(--line)}
+.swatch{min-height:176px;border-right:1.5px solid var(--line);display:flex;flex-direction:column}
+.swatch:last-child{border-right:0}
+.swatch .chip{flex:1;border-bottom:1.5px solid var(--line)}
+.swatch .meta{padding:14px 18px;font-family:var(--mono);font-size:10px;color:var(--muted);line-height:1.6}
+.swatch .meta b{display:block;font-family:var(--sans);font-size:13px;font-weight:700;color:var(--plum);margin-bottom:2px}
+.components{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:24px 26px;border-bottom:1.5px solid var(--line);background:rgba(227,224,248,0.28)}
+.card{background:var(--cream);border:1.5px solid var(--plum);border-radius:18px;padding:20px;min-height:245px;box-shadow:0 8px 20px rgba(42,36,56,0.06);display:flex;flex-direction:column;justify-content:space-between}
+.card h3{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:0.09em;color:var(--iris);margin-bottom:13px}
+.btn{display:inline-flex;align-items:center;padding:10px 18px;border-radius:14px;background:var(--iris);color:#FFF;border:1.5px solid var(--plum);font-size:13px;font-weight:700;text-decoration:none;box-shadow:0 4px 0 var(--plum)}
+.btn.s{background:var(--bezel);color:var(--plum);box-shadow:none}
+.meta{font-size:12px;line-height:1.6;color:var(--muted);margin-top:12px}
+.sc{background:var(--bezel);border-radius:14px;padding:10px;border:1px solid var(--line);display:flex;flex-direction:column;gap:7px}
+.sr{display:flex;justify-content:space-between;align-items:center;padding:7px 10px;border-radius:10px;background:var(--cream);font-size:12px;font-weight:600}
+.sr.on{border:1.5px solid var(--plum)}
+.sb{font-family:var(--mono);font-size:10px;padding:2px 8px;border-radius:999px;background:var(--bezel);color:var(--iris)}
+.bsp{border-radius:14px;border:1px solid var(--line);padding:12px;background:var(--cream)}
+.st{margin-top:11px;height:8px;border-radius:999px;background:var(--bezel);border:1px solid var(--plum)}
+.sf{width:66%;height:100%;border-radius:999px;background:var(--iris)}
+.sl{display:flex;justify-content:space-between;margin-top:7px;font-family:var(--mono);font-size:10px;color:var(--muted)}
+.sig{padding:52px 26px;border-bottom:1.5px solid var(--line);display:flex;justify-content:center;background:linear-gradient(135deg,rgba(227,224,248,0.5),rgba(255,253,249,0.9))}
+.plate{background:var(--cream);border:1.5px solid var(--plum);border-radius:20px;padding:34px 46px;text-align:center;box-shadow:0 10px 0 var(--bezel),0 20px 40px rgba(42,36,56,0.08);max-width:680px;width:100%}
+.plate h2{font-family:var(--disp);font-weight:800;font-size:clamp(30px,4.5vw,50px);letter-spacing:-0.03em;line-height:1.05}
+.plate h2 em{font-style:normal;color:var(--iris)}
+.plate p{margin-top:12px;font-family:var(--mono);font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted)}
+footer{display:grid;grid-template-columns:repeat(4,1fr);font-family:var(--mono);font-size:11px;color:var(--muted);background:rgba(227,224,248,0.38)}
+footer span{padding:14px 20px;border-right:1.5px solid var(--line)}
+footer span:last-child{border-right:0}
+@media (max-width:900px){.hero,.spec,.palette,.components,footer,nav,.af{grid-template-columns:1fr}.hero>*,.spec>*{grid-column:1/-1;grid-row:auto}.swatch,footer span{border-right:0;border-bottom:1.5px solid var(--line)}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <nav><b>ARC/SPACE</b><a href="#">Spaces</a><a href="#">Boosts</a><a href="#">Easels</a><a href="#">Release</a></nav>
+  <section class="hero">
+    <div class="kicker"><i></i>Style 106 · Arc Browser Pastel Chrome</div>
+    <h1>Soft periwinkle <em>frame</em> around calm space.</h1>
+    <p class="sub">Soft lavender-periwinkle outer bezel hugging a rounded cream-white workspace viewport, pinned favorite icon tiles, and playful pastel boost chips inside crisp plum outlines.</p>
+    <div class="af">
+      <div class="as">
+        <div style="display:flex;flex-direction:column;gap:7px">
+          <div class="dots"><i></i><i></i><i></i></div>
+          <div class="up">arc://spaces/design</div>
+          <div class="pg"><div class="pt on">GH</div><div class="pt">FG</div><div class="pt">LN</div><div class="pt">NT</div></div>
+          <div class="tp c">✦ Pastel Chrome Spec</div><div class="tp">Color Boosts v2</div>
+        </div>
+        <div class="sd"><span class="on"></span><span></span><span></span> Work Space</div>
+      </div>
+      <div class="ac">
+        <div class="br"><span class="bc bl">Lavender Tint</span><span class="bc bb">Butter Note</span><span class="bc bm">Mint Boost</span></div>
+        <div class="ap"><strong>18px Nested Viewport Canvas</strong><span>Outer #E3E0F8 bezel frames an airy #FFFDF9 reading pane with smooth curves.</span></div>
+      </div>
+    </div>
+  </section>
+  <section class="spec">
+    <div class="label">Typography<br>Geometric Sans<br>600–800<br>−0.025em Track<br><br>Nested 18px<br>Pastel Bezel</div>
+    <div class="body">
+      <div class="tline"><div><div class="tok">display / 800</div><div class="m">−0.025em · Deep Plum</div></div><div class="ds" style="font-size:44px">Calm Internet</div></div>
+      <div class="tline"><div><div class="tok">heading / 700</div><div class="m">friendly · rounded 18px</div></div><div class="ds" style="font-size:26px;font-weight:700">A browser that adapts to your space.</div></div>
+      <div class="tline"><div><div class="tok">body / 1.66</div><div class="m">400 · tinted plum shadow</div></div><div><p class="bp">Nested frame architecture pairs a thick #E3E0F8 pastel perimeter with 12px–20px curves and crisp 1.5px #2A2438 plum outlines.</p></div></div>
+      <div class="tline"><div><div class="tok">url / mono</div><div class="m">12px radius · 1.5px plum</div></div><div><span class="us">arc://studio/boosts</span></div></div>
+    </div>
+  </section>
+  <section class="palette">
+    <div class="swatch"><div class="chip" style="background:var(--bezel)"></div><div class="meta"><b>Periwinkle Bezel</b>#E3E0F8 · Outer floating browser frame and sidebar</div></div>
+    <div class="swatch"><div class="chip" style="background:var(--cream)"></div><div class="meta"><b>Viewport Cream</b>#FFFDF9 · Inner rounded content canvas</div></div>
+    <div class="swatch"><div class="chip" style="background:var(--plum)"></div><div class="meta"><b>Deep Plum</b>#2A2438 · Warm high-contrast typography and rules</div></div>
+    <div class="swatch"><div class="chip" style="background:var(--iris)"></div><div class="meta"><b>Electric Iris</b>#6C5CE7 · Active space boost, pill badges, and primary CTA</div></div>
+  </section>
+  <section class="components">
+    <div class="card"><div><h3>Tactile Actions</h3><p><a class="btn" href="#">Create Boost ✦</a></p><p style="margin-top:11px"><a class="btn s" href="#">Switch Space</a></p></div><p class="meta">14px rounded pills framed with 1.5px Deep Plum borders and tactile offset.</p></div>
+    <div class="card"><div><h3>Space Switcher Rail</h3><div class="sc"><div class="sr on"><span>✦ Studio Craft</span><span class="sb">6 tabs</span></div><div class="sr"><span>☁ Personal Notes</span><span class="sb">3 tabs</span></div><div class="sr"><span>◈ Research</span><span class="sb">9 tabs</span></div></div></div><p class="meta">Rounded space cards nest inside Periwinkle Bezel with plum outline focus.</p></div>
+    <div class="card"><div><h3>Pastel Boost Controls</h3><div class="bsp"><div class="br"><span class="bc bl">Periwinkle</span><span class="bc bb">Butter</span><span class="bc bm">Mint</span></div><div class="st"><div class="sf"></div></div><div class="sl"><span>Type Scale</span><span>110%</span></div></div></div><p class="meta">1.5px plum outlines unify pastel boost chips and contrast sliders.</p></div>
+  </section>
+  <section class="sig"><div class="plate"><h2>Browsing reimagined inside a <em>kinder</em> frame.</h2><p>Periwinkle Bezel · Viewport Cream · Deep Plum · Electric Iris</p></div></section>
+  <footer><span>Style 106 — Arc Browser Pastel Chrome</span><span>Geometric Sans · Mono URL</span><span>4 tokens · nested 18px frame</span><span>Self-contained · no JS</span></footer>
+</div>
+</body>
+</html>

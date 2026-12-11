@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nordic Weather Instrument — Spec Sheet</title>
+<style>
+:root{
+  --bg:#F4F7FA;
+  --surface:#E6EEF5;
+  --card:#FFFFFF;
+  --navy:#142840;
+  --coral:#E65C4F;
+  --ice:#6FA3CC;
+  --muted:#5B718A;
+  --line:#D2DFE9;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif;
+  --mono:"SF Mono",Menlo,Consolas,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--bg);color:var(--navy)}
+body{
+  font-family:var(--sans);
+  background:var(--bg);
+  color:var(--navy);
+  -webkit-font-smoothing:antialiased;
+  font-variant-numeric:tabular-nums;
+  line-height:1.55;
+}
+
+/* Scandinavian Meteorological Nav */
+nav{
+  max-width:1180px;
+  margin:0 auto;
+  padding:18px 28px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid var(--line);
+}
+.station-id{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight:600;
+  font-size:14px;
+  letter-spacing:.02em;
+}
+.station-dot{
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  background:var(--coral);
+}
+.nav-links{
+  display:flex;
+  gap:24px;
+  font-size:12px;
+  font-weight:500;
+  color:var(--muted);
+}
+.nav-links a{color:var(--muted);text-decoration:none}
+.nav-links a:hover{color:var(--navy)}
+
+.wrap{
+  max-width:1180px;
+  margin:0 auto;
+  padding:34px 28px 50px;
+}
+
+/* Hero Instrument Panel */
+.hero{
+  display:grid;
+  grid-template-columns:1.05fr 1.1fr;
+  gap:28px;
+  align-items:stretch;
+  margin-bottom:36px;
+}
+.hero-left{
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  padding:10px 0;
+}
+.kicker{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-family:var(--mono);
+  font-size:11px;
+  color:var(--navy);
+  background:var(--surface);
+  padding:6px 12px;
+  border-radius:999px;
+  width:max-content;
+}
+.kicker b{color:var(--coral)}
+.hero h1{
+  font-size:clamp(36px,4.8vw,58px);
+  font-weight:600;
+  line-height:1.05;
+  letter-spacing:-.03em;
+  margin:20px 0 14px;
+}
+.hero .sub{
+  font-size:15.5px;
+  line-height:1.68;
+  color:var(--muted);
+  max-width:44ch;
+}
+.station-strip{
+  margin-top:24px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+}
+.stat-pill{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:14px 16px;
+}
+.stat-pill span{
+  display:block;
+  font-size:10px;
+  font-weight:600;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+.stat-pill strong{
+  font-size:22px;
+  font-weight:600;
+  color:var(--navy);
+}
+.stat-pill strong.hot{color:var(--coral)}
+
+/* Wind-Rose & Barometer Dial Card */
+.dial-card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:24px;
+  display:grid;
+  grid-template-columns:230px 1fr;
+  gap:20px;
+  align-items:center;
+  box-shadow:0 12px 30px rgba(20,40,64,.05);
+}
+.dial-readout{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.dr-label{
+  font-family:var(--mono);
+  font-size:10.5px;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+.dr-val{
+  font-size:36px;
+  font-weight:600;
+  letter-spacing:-.03em;
+  line-height:1;
+}
+.dr-val small{font-size:15px;color:var(--muted);font-weight:500;margin-left:4px}
+.dr-meta{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  padding-top:12px;
+  border-top:1px solid var(--line);
+}
+.dr-meta div span{display:block;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.dr-meta div b{font-family:var(--mono);font-size:13px;color:var(--navy)}
+
+/* Section Header */
+.sec-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  margin:34px 0 16px;
+  padding-bottom:8px;
+  border-bottom:1px solid var(--line);
+}
+.sec-head h2{
+  font-size:11.5px;
+  font-weight:600;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--navy);
+}
+.sec-head span{font-family:var(--mono);font-size:11px;color:var(--muted)}
+
+/* Typography Specimen */
+.type-card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:14px;
+  overflow:hidden;
+}
+.t-row{
+  display:grid;
+  grid-template-columns:210px 1fr;
+  border-bottom:1px solid var(--line);
+}
+.t-row:last-child{border-bottom:0}
+.t-key{
+  padding:18px 22px;
+  background:var(--surface);
+  border-right:1px solid var(--line);
+  font-family:var(--mono);
+  font-size:11px;
+  color:var(--muted);
+}
+.t-key b{display:block;font-family:var(--sans);color:var(--navy);font-size:12px;margin-bottom:2px}
+.t-val{padding:18px 24px;display:flex;align-items:center}
+.t-num{font-size:40px;font-weight:600;letter-spacing:-.03em}
+.t-sub{font-size:18px;font-weight:500;color:var(--navy)}
+.t-body{font-size:14.5px;color:var(--muted);max-width:56ch;line-height:1.65}
+.unit-pill{
+  font-family:var(--mono);
+  font-size:11.5px;
+  background:var(--surface);
+  color:var(--navy);
+  padding:6px 12px;
+  border-radius:999px;
+  border:1px solid var(--line);
+}
+
+/* Palette */
+.palette{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:16px;
+}
+.swatch{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:14px;
+  overflow:hidden;
+}
+.chip{height:96px;border-bottom:1px solid var(--line)}
+.sw-info{padding:14px 16px}
+.sw-info b{display:block;font-size:13px;font-weight:600;margin-bottom:2px}
+.sw-info code{font-family:var(--mono);font-size:11px;color:var(--ice)}
+.sw-info p{font-size:12px;color:var(--muted);margin-top:6px}
+
+/* Components */
+.components{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+}
+.comp{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:20px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:16px;
+}
+.comp h3{
+  font-size:10.5px;
+  font-weight:600;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-bottom:12px;
+}
+
+/* Barometric Trend Bars */
+.bar-chart{
+  display:grid;
+  grid-template-columns:repeat(6,1fr);
+  gap:8px;
+  align-items:end;
+  height:100px;
+  padding:10px 8px 4px;
+  background:var(--bg);
+  border-radius:10px;
+}
+.bcol{display:flex;flex-direction:column;align-items:center;gap:5px;height:100%;justify-content:flex-end}
+.bfill{width:100%;border-radius:4px;background:var(--ice)}
+.bfill.peak{background:var(--coral)}
+.bcol span{font-family:var(--mono);font-size:9.5px;color:var(--muted)}
+
+/* Coastal Stations */
+.st-row{
+  display:grid;
+  grid-template-columns:1fr auto auto;
+  gap:12px;
+  padding:9px 0;
+  border-bottom:1px solid var(--line);
+  font-size:13px;
+}
+.st-row:last-child{border-bottom:0}
+.st-row code{font-family:var(--mono);color:var(--muted);font-size:11.5px}
+.st-row b{font-family:var(--mono);color:var(--navy)}
+
+/* Actions */
+.btn-col{display:flex;flex-direction:column;gap:9px}
+.btn{
+  display:block;
+  text-align:center;
+  padding:10px 16px;
+  border-radius:10px;
+  text-decoration:none;
+  font-size:12px;
+  font-weight:600;
+  background:var(--navy);
+  color:#FFFFFF;
+}
+.btn.coral{background:var(--coral)}
+.btn.mist{background:var(--surface);color:var(--navy)}
+.comp-note{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+
+/* Signature Plate */
+.sig-plate{
+  margin-top:34px;
+  background:var(--navy);
+  color:#FFFFFF;
+  border-radius:18px;
+  padding:42px 36px;
+  text-align:center;
+}
+.sig-plate h2{
+  font-size:clamp(26px,3.8vw,40px);
+  font-weight:600;
+  letter-spacing:-.025em;
+  line-height:1.14;
+}
+.sig-plate p{
+  margin-top:12px;
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--ice);
+}
+
+footer{
+  margin-top:26px;
+  border-top:1px solid var(--line);
+  padding-top:14px;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+  font-family:var(--mono);
+  font-size:10.5px;
+  color:var(--muted);
+}
+
+@media (max-width:920px){
+  .hero,.dial-card,.palette,.components,.t-row,footer{grid-template-columns:1fr}
+  .t-key{border-right:0;border-bottom:1px solid var(--line)}
+}
+</style>
+</head>
+<body>
+<nav>
+  <div class="station-id"><span class="station-dot"></span><span>MET-NORDIC 198 · 60.39°N 5.32°E</span></div>
+  <div class="nav-links">
+    <a href="#">Barometer</a>
+    <a href="#">Wind Rose</a>
+    <a href="#">Stations</a>
+    <a href="#">Archive</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="hero-left">
+      <div>
+        <span class="kicker"><b>LIVE</b> · Style 198 · Nordic Weather Instrument</span>
+        <h1>Scandinavian clarity for atmospheric data.</h1>
+        <p class="sub">Glacier white surfaces (#F4F7FA), mist-tinted panels (#E6EEF5), and fjord navy ink (#142840) calibrated with ice-blue pressure arcs (#6FA3CC) and a single barometer-coral needle (#E65C4F).</p>
+      </div>
+      <div class="station-strip">
+        <div class="stat-pill"><span>Temp</span><strong>-2.4°C</strong></div>
+        <div class="stat-pill"><span>Pressure</span><strong class="hot">1014 hPa</strong></div>
+        <div class="stat-pill"><span>Visibility</span><strong>24 km</strong></div>
+      </div>
+    </div>
+
+    <div class="dial-card" role="region" aria-label="Nordic compass wind-rose and barometric dial">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220" role="img" aria-label="Wind rose compass and barometric pressure dial">
+        <circle cx="110" cy="110" r="96" fill="#F4F7FA" stroke="#D2DFE9" stroke-width="1.5"/>
+        <circle cx="110" cy="110" r="76" fill="none" stroke="#E6EEF5" stroke-width="10"/>
+        <!-- Ice Blue Pressure Arc -->
+        <path d="M56 164 A76 76 0 1 1 174 70" fill="none" stroke="#6FA3CC" stroke-width="6" stroke-linecap="round"/>
+        <!-- Cardinal Ticks -->
+        <g stroke="#142840" stroke-width="1.5">
+          <line x1="110" y1="16" x2="110" y2="28"/>
+          <line x1="110" y1="192" x2="110" y2="204"/>
+          <line x1="16" y1="110" x2="28" y2="110"/>
+          <line x1="192" y1="110" x2="204" y2="110"/>
+        </g>
+        <!-- Diagonal Minor Ticks -->
+        <g stroke="#6FA3CC" stroke-width="1.2">
+          <line x1="44" y1="44" x2="52" y2="52"/>
+          <line x1="176" y1="44" x2="168" y2="52"/>
+          <line x1="44" y1="176" x2="52" y2="168"/>
+          <line x1="176" y1="176" x2="168" y2="168"/>
+        </g>
+        <text x="110" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#142840">N</text>
+        <text x="110" y="186" text-anchor="middle" font-size="10" fill="#5B718A">S</text>
+        <text x="184" y="114" text-anchor="middle" font-size="10" fill="#5B718A">E</text>
+        <text x="36" y="114" text-anchor="middle" font-size="10" fill="#5B718A">W</text>
+        <!-- Coral Barometer / Wind Needle pointing NW -->
+        <polygon points="110,110 66,64 118,102" fill="#E65C4F"/>
+        <polygon points="110,110 132,132 104,116" fill="#142840"/>
+        <circle cx="110" cy="110" r="6" fill="#142840"/>
+        <circle cx="110" cy="110" r="2.5" fill="#FFFFFF"/>
+      </svg>
+
+      <div class="dial-readout">
+        <div class="dr-label">BERGEN FJORD · BAROMETER</div>
+        <div class="dr-val">1014.2<small>hPa</small></div>
+        <div class="dr-meta">
+          <div><span>Wind</span><b>NW 14 kt</b></div>
+          <div><span>Tendency</span><b style="color:var(--coral)">+1.8 Rising</b></div>
+          <div><span>Dew Point</span><b>-6.1°C</b></div>
+          <div><span>Humidity</span><b>74% RH</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="sec-head"><h2>01 · Typography Specimen</h2><span>Tabular Numeric Sans + Coordinate Mono</span></div>
+  <section class="type-card">
+    <div class="t-row">
+      <div class="t-key"><b>Numeric Telemetry</b>Tabular Sans · 40px</div>
+      <div class="t-val"><div class="t-num">-2.4°C · 1014.2 hPa</div></div>
+    </div>
+    <div class="t-row">
+      <div class="t-key"><b>Station Heading</b>Medium 500 · 18px</div>
+      <div class="t-val"><div class="t-sub">North Atlantic Maritime Observation Network</div></div>
+    </div>
+    <div class="t-row">
+      <div class="t-key"><b>Forecast Copy</b>14.5px / 1.65 lh</div>
+      <div class="t-val"><p class="t-body">Airy glacier-white spacing and strict tabular numerals ensure barometric readings, wind vectors, and temperatures align vertically without jitter.</p></div>
+    </div>
+    <div class="t-row">
+      <div class="t-key"><b>Unit Pill</b>Monospace · 11.5px</div>
+      <div class="t-val"><span class="unit-pill">QNH 1014 hPa · WIND 315° · 14 KT</span></div>
+    </div>
+  </section>
+
+  <div class="sec-head"><h2>02 · Atmospheric Palette</h2><span>Glacier · Fjord Navy · Barometer Coral · Ice Blue</span></div>
+  <section class="palette">
+    <div class="swatch"><div class="chip" style="background:var(--bg)"></div><div class="sw-info"><b>Glacier White</b><code>#F4F7FA</code><p>Cool daylight canvas inspired by high-latitude winter light.</p></div></div>
+    <div class="swatch"><div class="chip" style="background:var(--navy)"></div><div class="sw-info"><b>Fjord Navy</b><code>#142840</code><p>Primary instrument typography, compass ticks, and dark plates.</p></div></div>
+    <div class="swatch"><div class="chip" style="background:var(--coral)"></div><div class="sw-info"><b>Barometer Coral</b><code>#E65C4F</code><p>Single high-visibility needle accent and storm advisory cues.</p></div></div>
+    <div class="swatch"><div class="chip" style="background:var(--ice)"></div><div class="sw-info"><b>Ice Blue</b><code>#6FA3CC</code><p>Pressure arcs, trend bars, and secondary meteorological data.</p></div></div>
+  </section>
+
+  <div class="sec-head"><h2>03 · Meteorological Components</h2><span>Pressure Trend · Station Ledger · Controls</span></div>
+  <section class="components">
+    <div class="comp">
+      <div>
+        <h3>6-Hour Pressure Trend</h3>
+        <div class="bar-chart">
+          <div class="bcol"><div class="bfill" style="height:48%"></div><span>06h</span></div>
+          <div class="bcol"><div class="bfill" style="height:56%"></div><span>08h</span></div>
+          <div class="bcol"><div class="bfill" style="height:62%"></div><span>10h</span></div>
+          <div class="bcol"><div class="bfill" style="height:72%"></div><span>12h</span></div>
+          <div class="bcol"><div class="bfill" style="height:80%"></div><span>14h</span></div>
+          <div class="bcol"><div class="bfill peak" style="height:92%"></div><span>16h</span></div>
+        </div>
+      </div>
+      <p class="comp-note">Ice-blue historical bars culminate in a single coral bar marking current pressure.</p>
+    </div>
+
+    <div class="comp">
+      <div>
+        <h3>Nordic Station Ledger</h3>
+        <div class="st-row"><span>Bergen Fjord</span><code>1014 hPa</code><b>-2.4°C</b></div>
+        <div class="st-row"><span>Reykjavik Port</span><code>1008 hPa</code><b>+1.1°C</b></div>
+        <div class="st-row"><span>Tromsø Arctic</span><code>1019 hPa</code><b>-6.8°C</b></div>
+      </div>
+      <p class="comp-note">Tabular monospace columns keep temperatures and hectopascals strictly aligned.</p>
+    </div>
+
+    <div class="comp">
+      <div>
+        <h3>Instrument Controls</h3>
+        <div class="btn-col">
+          <a class="btn" href="#">Export Synoptic Log</a>
+          <a class="btn coral" href="#">Gale Advisory Feed</a>
+          <a class="btn mist" href="#">Switch Metric / Knots</a>
+        </div>
+      </div>
+      <p class="comp-note">Soft 10px radii with fjord-navy primary and coral alert hierarchy.</p>
+    </div>
+  </section>
+
+  <section class="sig-plate">
+    <h2>Calm Nordic instrumentation where every degree reads cleanly.</h2>
+    <p>Glacier #F4F7FA · Fjord Navy #142840 · Barometer Coral #E65C4F · Ice Blue #6FA3CC</p>
+  </section>
+
+  <footer>
+    <span>Style 198 — Nordic Weather Instrument</span>
+    <span>Tabular Sans · SF Mono</span>
+    <span>SVG Wind-Rose · Barometer</span>
+    <span>Self-contained · No JS</span>
+  </footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leather Ledger — Spec Sheet</title>
+<style>
+:root{
+  --parchment:#F3E8D2; --leather:#9C6A3E; --ink:#3B2A1A; --brass:#C99B3F;
+  --serif:"Playfair Display","Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:"SF Mono",Menlo,Consolas,"Courier New",monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--parchment)}
+body{font-family:var(--sans);color:var(--ink);background:var(--parchment);-webkit-font-smoothing:antialiased;overflow-x:hidden;padding:0 6%}
+
+nav{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1fr;align-items:center;padding:18px 0;border-bottom:3px solid var(--ink);font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.16em}
+nav b{font-family:var(--serif);font-size:22px;letter-spacing:.04em;text-shadow:1px 1px 0 rgba(255,250,240,.85)}
+nav a{color:var(--ink);text-decoration:none;text-align:right}
+nav a:hover{color:var(--leather)}
+
+.hero{position:relative;display:grid;grid-template-columns:repeat(12,1fr);padding:34px 0 42px;border-bottom:3px solid var(--ink);min-height:460px;overflow:hidden}
+.hero .kicker{grid-column:1/8;font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.16em;color:var(--leather)}
+.hero h1{grid-column:1/8;margin:20px 0;font-family:var(--serif);font-weight:700;font-size:clamp(48px,7.8vw,108px);line-height:.96;letter-spacing:-.02em;text-shadow:1px 1px 0 rgba(255,250,240,.8)}
+.hero h1 em{font-style:italic;color:var(--leather)}
+.hero .sub{grid-column:1/7;font-size:14px;line-height:1.7;max-width:34em}
+.hero .folio{position:absolute;right:6px;top:28px;width:320px;height:360px;background:var(--leather);color:var(--parchment);border:2px solid var(--ink);border-radius:8px;padding:12px;box-shadow:2px 2px 0 var(--ink)}
+.hero .folio .seam{height:100%;border:2px dashed var(--brass);border-radius:6px;padding:24px 20px;position:relative}
+.hero .folio .c{position:absolute;width:18px;height:18px;border:3px solid var(--brass)}
+.hero .folio .c.tl{top:-2px;left:-2px;border-right:0;border-bottom:0}.hero .folio .c.tr{top:-2px;right:-2px;border-left:0;border-bottom:0}
+.hero .folio .c.bl{bottom:-2px;left:-2px;border-right:0;border-top:0}.hero .folio .c.br{bottom:-2px;right:-2px;border-left:0;border-top:0}
+.hero .folio .chap{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--brass)}
+.hero .folio .ftitle{margin-top:18px;font-family:var(--serif);font-size:32px;line-height:1.1}
+.hero .seal{position:absolute;right:24px;bottom:24px;width:82px;height:82px;border-radius:50%;background:var(--brass);color:var(--ink);border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;text-align:center;font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.1em;box-shadow:2px 2px 0 var(--ink)}
+.hero .seal::before{content:"";position:absolute;inset:5px;border:1px dashed var(--ink);border-radius:50%}
+
+.spec{display:grid;grid-template-columns:repeat(12,1fr);border-bottom:3px solid var(--ink)}
+.spec .label{grid-column:1/3;padding:24px 18px 24px 0;border-right:2px solid var(--ink);font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.14em;line-height:2.1;color:var(--leather)}
+.spec .body{grid-column:3/13;padding:22px 0 22px 26px}
+.tline{display:grid;grid-template-columns:190px 1fr;align-items:center;padding:15px 0;border-bottom:1px solid rgba(59,42,26,.25)}
+.tline:last-child{border-bottom:0}
+.tok{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--leather)}
+.m{font-family:var(--mono);font-size:10px;opacity:.7;margin-top:4px}
+.disp{font-family:var(--serif);font-weight:700;line-height:1;text-shadow:1px 1px 0 rgba(255,250,240,.85)}
+.bodycopy{font-size:14px;line-height:1.75;max-width:36em}
+.wax-badge{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--ink);border-radius:6px;padding:6px 14px;font-family:var(--mono);font-size:10px;font-variant:small-caps;letter-spacing:.12em;background:var(--parchment);box-shadow:2px 2px 0 var(--ink)}
+.wax-badge i{width:10px;height:10px;border-radius:50%;background:var(--brass);border:1px solid var(--ink)}
+
+.palette{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:3px solid var(--ink)}
+.swatch{min-height:185px;border-right:2px solid var(--ink);display:flex;flex-direction:column}
+.swatch:last-child{border-right:0}
+.swatch .chip{flex:1;border-bottom:2px solid var(--ink)}
+.swatch .meta{padding:12px 14px;font-family:var(--mono);font-size:10px;line-height:1.6}
+.swatch .meta b{display:block;font-family:var(--serif);font-size:15px;margin-bottom:2px}
+
+.components{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:3px solid var(--ink)}
+.card{border-right:2px solid var(--ink);padding:24px 20px;min-height:285px}
+.card:last-child{border-right:0}
+.card h3{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:var(--leather);margin-bottom:16px}
+.btn{display:inline-block;background:var(--leather);color:var(--parchment);border:2px solid var(--ink);border-radius:7px;padding:11px 22px;font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.14em;text-decoration:none;box-shadow:2px 2px 0 var(--ink);outline:1px dashed var(--brass);outline-offset:-5px}
+.btn.alt{background:var(--brass);color:var(--ink);margin-top:12px}
+.meta{font-size:12px;line-height:1.65;margin-top:14px}
+.ledger-box{border:2px solid var(--ink);border-radius:8px;padding:14px;background:var(--parchment);box-shadow:2px 2px 0 var(--ink)}
+.ledger-box .lrow{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed rgba(59,42,26,.4);font-family:var(--mono);font-size:10px}
+.ledger-box .lrow:last-child{border-bottom:0;font-weight:700;color:var(--leather)}
+.crest{width:104px;height:104px;border-radius:50%;background:var(--leather);color:var(--brass);border:2px solid var(--ink);margin:0 auto;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:26px;font-weight:700;box-shadow:2px 2px 0 var(--ink);position:relative}
+.crest::after{content:"";position:absolute;inset:7px;border:1px dashed var(--brass);border-radius:50%}
+
+.sig{border-bottom:3px solid var(--ink);padding:52px 20px;display:flex;justify-content:center}
+.plate{background:var(--leather);color:var(--parchment);border:2px solid var(--ink);border-radius:8px;padding:8px;box-shadow:2px 2px 0 var(--ink);max-width:640px;width:100%}
+.plate-in{border:2px dashed var(--brass);border-radius:6px;padding:34px 40px;text-align:center}
+.plate h2{font-family:var(--serif);font-size:clamp(34px,5.2vw,62px);line-height:1.05}
+.plate p{margin-top:12px;font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--brass)}
+
+footer{display:grid;grid-template-columns:repeat(4,1fr);font-family:var(--mono);font-size:10px}
+footer span{padding:14px 12px;border-right:2px solid var(--ink);text-transform:uppercase;letter-spacing:.05em}
+footer span:last-child{border-right:0}
+</style>
+</head>
+<body>
+
+<nav><b>FOLIO·XIV</b><a href="#">Ledgers</a><a href="#">Entries</a><a href="#">Seals</a><a href="#">Vault</a></nav>
+
+<section class="hero">
+  <div class="kicker">Showcase · Style 31 — Leather Ledger</div>
+  <h1>Bound, <em>stitched,</em><br>counted.</h1>
+  <p class="sub">A worn leather-bound accounts ledger — stitched seams, brass corner brackets, embossed parchment headers, and wax-seal status stamps.</p>
+  <div class="folio">
+    <div class="seam">
+      <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
+      <div class="chap">LIBER · IV · FOLIO 31</div>
+      <div class="ftitle">General<br>Accounts</div>
+      <div class="seal">WAX<br>SEALED</div>
+    </div>
+  </div>
+</section>
+
+<section class="spec">
+  <div class="label">Typography<br>Display serif<br>+ Small-caps mono<br><br>Embossed rules<br>Roman chapters</div>
+  <div class="body">
+    <div class="tline"><div><div class="tok">display / embossed</div><div class="m">700 · 1px light offset</div></div><div class="disp" style="font-size:52px">Liber XIV</div></div>
+    <div class="tline"><div><div class="tok">headline / chapter</div><div class="m">700 · italic leather</div></div><div class="disp" style="font-size:30px;color:var(--leather)"><em>Cap. III — Treasury</em></div></div>
+    <div class="tline"><div><div class="tok">body / parchment</div><div class="m">400 · measured line</div></div><div><p class="bodycopy">Prenumbered folio margins (6%) frame stitched leather panels. Avoid soft glass or gradients — depth comes from embossing and brass trim.</p></div></div>
+    <div class="tline"><div><div class="tok">seal / status</div><div class="m">6px leather · brass dot</div></div><div><span class="wax-badge"><i></i>Audited · Fol. 19</span></div></div>
+  </div>
+</section>
+
+<section class="palette">
+  <div class="swatch"><div class="chip" style="background:var(--parchment)"></div><div class="meta"><b>Parchment</b>#F3E8D2 · ground</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--leather)"></div><div class="meta"><b>Chestnut Leather</b>#9C6A3E · secondary</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--ink)"></div><div class="meta"><b>Espresso</b>#3B2A1A · ink</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--brass)"></div><div class="meta"><b>Brass</b>#C99B3F · accent</div></div>
+</section>
+
+<section class="components">
+  <div class="card">
+    <h3>Stitched controls</h3>
+    <p><a class="btn" href="#">Record entry</a></p>
+    <p><a class="btn alt" href="#">Stamp seal</a></p>
+    <p class="meta">6–8px leather radius with dashed brass inner stitch and 2px shadow.</p>
+  </div>
+  <div class="card">
+    <h3>Folio ledger card</h3>
+    <div class="ledger-box">
+      <div class="lrow"><span>I. PRINCIPAL</span><span>£ 4,200</span></div>
+      <div class="lrow"><span>II. RESERVE</span><span>£ 1,180</span></div>
+      <div class="lrow"><span>III. BALANCE</span><span>£ 5,380</span></div>
+    </div>
+    <p class="meta">Dashed parchment rules and Roman-numeral item indexing.</p>
+  </div>
+  <div class="card">
+    <h3>Wax seal emblem</h3>
+    <div class="crest">XIV</div>
+    <p class="meta" style="text-align:center">Circular seal badge with dashed brass ring.</p>
+  </div>
+</section>
+
+<section class="sig">
+  <div class="plate"><div class="plate-in"><h2>Every sum<br>inscribed in ink.</h2><p>Parchment · chestnut · brass</p></div></div>
+</section>
+
+<footer>
+  <span>Style 31 — Leather Ledger</span><span>Playfair · small-caps mono</span><span>4 tokens · stitched folio</span><span>Self-contained · no JS</span>
+</footer>
+
+</body>
+</html>

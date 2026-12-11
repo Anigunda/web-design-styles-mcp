@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tarot Occult Woodblock — Spec Sheet</title>
+<style>
+:root{
+  --velvet:#0E0D11; --gilt:#D6B25E; --crimson:#9B2938; --parchment:#F1E8D5;
+  --plum:#17141D; --ash:#9A8E7A;
+  --serif:"Palatino Linotype","Book Antiqua",Palatino,"Iowan Old Style",Georgia,serif;
+  --sans:"Gill Sans","Avenir Next",Helvetica,Arial,sans-serif;
+  --mono:"SF Mono",Menlo,Consolas,"Courier New",monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--velvet)}
+body{font-family:var(--serif);color:var(--parchment);background:
+  radial-gradient(circle at 75% 18%,rgba(214,178,94,.08),transparent 36%),
+  radial-gradient(circle at 20% 80%,rgba(155,41,56,.10),transparent 34%),var(--velvet);
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+nav{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1fr;align-items:center;padding:16px 24px;border-bottom:1px solid rgba(214,178,94,.32);font-family:var(--sans);font-size:10px;letter-spacing:.22em;text-transform:uppercase}
+nav b{font-family:var(--serif);font-size:17px;letter-spacing:.24em;color:var(--gilt);font-weight:400}
+nav a{color:var(--ash);text-decoration:none}
+nav a:hover{color:var(--gilt)}
+
+.hero{position:relative;display:grid;grid-template-columns:repeat(12,1fr);padding:28px 24px 36px;border-bottom:1px solid rgba(214,178,94,.32);min-height:480px;overflow:hidden}
+.hero .kicker{grid-column:1/8;font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--gilt)}
+.hero h1{grid-column:1/8;align-self:center;font-weight:400;text-transform:uppercase;letter-spacing:.08em;line-height:1.02;font-size:clamp(42px,6.8vw,96px);margin:26px 0}
+.hero h1 span{display:block;color:var(--gilt);font-size:.58em;letter-spacing:.26em;margin-bottom:10px}
+.hero .sub{grid-column:1/7;align-self:end;font-size:14px;line-height:1.85;color:#CFC4AE;max-width:38em}
+.tarot-plate{position:absolute;right:4%;top:28px;width:270px;height:410px;border:2px solid var(--gilt);background:var(--plum);padding:10px;box-shadow:inset 0 0 0 1px rgba(214,178,94,.35)}
+.tarot-inner{width:100%;height:100%;border:1px solid var(--gilt);position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:14px 12px}
+.tarot-inner::before,.tarot-inner::after{content:"✦";position:absolute;color:var(--gilt);font-size:12px}
+.tarot-inner::before{top:8px;left:10px}.tarot-inner::after{bottom:8px;right:10px}
+.tarot-num{font-size:13px;letter-spacing:.32em;color:var(--gilt);border-bottom:1px solid rgba(214,178,94,.35);padding-bottom:6px;width:62%;text-align:center}
+.sunburst{width:164px;height:164px;border-radius:50%;position:relative;border:1px solid var(--gilt);display:flex;align-items:center;justify-content:center;background:repeating-conic-gradient(from 0deg,rgba(214,178,94,.28) 0 4deg,transparent 4deg 15deg)}
+.sunburst::before{content:"";width:94px;height:94px;border-radius:50%;background:var(--velvet);border:1px solid var(--gilt)}
+.crescent{position:absolute;width:60px;height:60px;border-radius:50%;box-shadow:-12px 2px 0 0 var(--gilt);transform:rotate(-18deg)}
+.eclipse-dot{position:absolute;width:16px;height:16px;border-radius:50%;background:var(--crimson);border:1px solid var(--gilt);right:54px}
+.tarot-title{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--parchment);border-top:1px solid rgba(214,178,94,.35);padding-top:8px;width:82%;text-align:center}
+
+.spec{display:grid;grid-template-columns:repeat(12,1fr);border-bottom:1px solid rgba(214,178,94,.32)}
+.spec .label{grid-column:1/3;padding:24px;border-right:1px solid rgba(214,178,94,.32);font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.18em;color:var(--gilt);line-height:2.1}
+.spec .body{grid-column:3/13;padding:24px}
+.tline{display:grid;grid-template-columns:200px 1fr;align-items:center;padding:15px 0;border-bottom:1px solid rgba(214,178,94,.16)}
+.tline:last-child{border-bottom:0}
+.tok{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:var(--gilt)}
+.m{font-family:var(--sans);font-size:11px;color:var(--ash);margin-top:4px}
+.romans{font-family:var(--serif);text-transform:uppercase;letter-spacing:.24em;font-weight:400;color:var(--parchment)}
+.bodycopy{font-size:14px;line-height:1.85;color:#CFC4AE;max-width:38em}
+.seal{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--gilt);padding:8px 18px;font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--parchment);background:rgba(155,41,56,.28)}
+.seal i{width:8px;height:8px;transform:rotate(45deg);background:var(--gilt);display:inline-block}
+
+.palette{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid rgba(214,178,94,.32)}
+.swatch{min-height:184px;border-right:1px solid rgba(214,178,94,.32);display:flex;flex-direction:column}
+.swatch:last-child{border-right:0}
+.swatch .chip{flex:1;border-bottom:1px solid rgba(214,178,94,.32)}
+.swatch .meta{padding:13px 16px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--ash)}
+.swatch .meta b{display:block;font-family:var(--serif);font-size:15px;font-weight:400;letter-spacing:.08em;color:var(--parchment);margin-bottom:3px}
+
+.components{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid rgba(214,178,94,.32)}
+.card{border-right:1px solid rgba(214,178,94,.32);padding:24px;min-height:280px}
+.card:last-child{border-right:0}
+.card h3{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.2em;color:var(--gilt);margin-bottom:16px;font-weight:400}
+.arcana-card{border:1px solid var(--gilt);padding:5px;background:var(--plum)}
+.arcana-frame{border:1px solid rgba(214,178,94,.45);padding:16px 14px;text-align:center}
+.arcana-frame .rn{font-size:11px;letter-spacing:.34em;color:var(--gilt);margin-bottom:8px}
+.arcana-frame .nm{font-size:20px;letter-spacing:.18em;text-transform:uppercase;color:var(--parchment)}
+.arcana-frame .subtag{margin-top:8px;font-family:var(--mono);font-size:9px;letter-spacing:.18em;color:var(--ash);text-transform:uppercase}
+.btn{display:inline-block;padding:11px 22px;border:1px solid var(--gilt);background:var(--crimson);color:var(--parchment);text-decoration:none;font-family:var(--sans);font-size:10px;letter-spacing:.22em;text-transform:uppercase}
+.btn.alt{background:transparent;color:var(--gilt);margin-top:10px}
+.meta{font-size:12px;line-height:1.7;color:var(--ash);margin-top:12px}
+.lunation{display:flex;justify-content:space-between;align-items:center;padding:18px 12px;border:1px solid rgba(214,178,94,.35);background:var(--plum)}
+.moon{width:28px;height:28px;border-radius:50%;border:1px solid var(--gilt);position:relative;overflow:hidden}
+.moon.wax::after,.moon.wan::after{content:"";position:absolute;top:0;width:50%;height:100%;background:var(--gilt)}
+.moon.wax::after{right:0}.moon.wan::after{left:0}.moon.full{background:var(--gilt)}.moon.ec{background:var(--crimson)}
+
+.sig{border-bottom:1px solid rgba(214,178,94,.32);padding:54px 24px;display:flex;justify-content:center;background:var(--plum)}
+.plate{border:2px solid var(--gilt);padding:7px;max-width:640px;width:100%;background:var(--velvet)}
+.plate-in{border:1px solid rgba(214,178,94,.45);padding:32px 36px;text-align:center}
+.plate-in .num{font-family:var(--mono);font-size:10px;letter-spacing:.35em;color:var(--gilt)}
+.plate-in h2{margin-top:12px;font-weight:400;font-size:clamp(30px,4.5vw,56px);text-transform:uppercase;letter-spacing:.14em;line-height:1.1;color:var(--parchment)}
+.plate-in p{margin-top:14px;font-family:var(--mono);font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--ash)}
+
+footer{display:grid;grid-template-columns:repeat(4,1fr);font-family:var(--mono);font-size:10px;color:var(--ash)}
+footer span{padding:14px 20px;border-right:1px solid rgba(214,178,94,.32);border-top:1px solid rgba(214,178,94,.32);letter-spacing:.08em}
+footer span:last-child{border-right:0}
+</style>
+</head>
+<body>
+
+<nav><b>ARCANA · XVII</b><a href="#">Major</a><a href="#">Plates</a><a href="#">Spreads</a><a href="#">Colophon</a></nav>
+
+<section class="hero">
+  <div class="kicker">Showcase · Style 81 — Tarot Occult Woodblock</div>
+  <h1><span>Plate XXI · The World</span>The Major Arcana in gilded ink.</h1>
+  <p class="sub">Esoteric woodblock tarot plate set over velvet obsidian. Double brass cartouche borders, solar sunbursts, crescent eclipses, and wide-tracked Roman capitals.</p>
+  <div class="tarot-plate">
+    <div class="tarot-inner">
+      <div class="tarot-num">XVII · THE STAR</div>
+      <div class="sunburst"><div class="crescent"></div><div class="eclipse-dot"></div></div>
+      <div class="tarot-title">Gilded Woodblock</div>
+    </div>
+  </div>
+</section>
+
+<section class="spec">
+  <div class="label">Typography<br>Ceremonial Serif<br>+ Epigraph Mono<br><br>Wide tracking<br>Matte gilt</div>
+  <div class="body">
+    <div class="tline"><div><div class="tok">display / roman</div><div class="m">400 · uppercase · .24em</div></div><div class="romans" style="font-size:38px">THE STAR // XVII</div></div>
+    <div class="tline"><div><div class="tok">plate / numeral</div><div class="m">400 · letterspaced</div></div><div class="romans" style="font-size:24px;color:var(--gilt)">XXI · THE UNIVERSE</div></div>
+    <div class="tline"><div><div class="tok">body / commentary</div><div class="m">400 · line 1.85</div></div><div><p class="bodycopy">Matte woodblock discipline forbids glossy gradients. Depth comes strictly from double-inset 1px gilt rules, symmetrical proportions, and warm bone parchment ink.</p></div></div>
+    <div class="tline"><div><div class="tok">seal / stamp</div><div class="m">1px gilt · crimson fill</div></div><div><span class="seal"><i></i>Arcana Plate · Folio IV</span></div></div>
+  </div>
+</section>
+
+<section class="palette">
+  <div class="swatch"><div class="chip" style="background:var(--velvet)"></div><div class="meta"><b>Velvet Obsidian</b>#0E0D11 · reading cloth</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--gilt)"></div><div class="meta"><b>Aged Gilt</b>#D6B25E · engraved brass</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--crimson)"></div><div class="meta"><b>Venetian Crimson</b>#9B2938 · wax seal</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--parchment)"></div><div class="meta"><b>Bone Parchment</b>#F1E8D5 · serif ink</div></div>
+</section>
+
+<section class="components">
+  <div class="card">
+    <h3>Cartouche specimen</h3>
+    <div class="arcana-card">
+      <div class="arcana-frame">
+        <div class="rn">XVIII · THE MOON</div>
+        <div class="nm">Nocturne</div>
+        <div class="subtag">double inset · 2px frame</div>
+      </div>
+    </div>
+    <p class="meta">Outer 1px gilt border enclosing a 1px inner cartouche hairline with centered Roman numeral.</p>
+  </div>
+  <div class="card">
+    <h3>Ceremonial actions</h3>
+    <p><a class="btn" href="#">Draw Three Cards</a></p>
+    <p><a class="btn alt" href="#">Inspect Woodcut</a></p>
+    <p class="meta">Zero rounded pills. Sharp engraved rectangles in Venetian crimson and aged brass.</p>
+  </div>
+  <div class="card">
+    <h3>Lunar cycle rail</h3>
+    <div class="lunation">
+      <div class="moon"></div><div class="moon wax"></div><div class="moon full"></div><div class="moon wan"></div><div class="moon ec"></div>
+    </div>
+    <p class="meta">Pure CSS eclipse &amp; phase medallions representing nocturnal woodblock iconography.</p>
+  </div>
+</section>
+
+<section class="sig">
+  <div class="plate"><div class="plate-in"><div class="num">MMXXVI · FOLIO LXXXI</div><h2>As above, so below.</h2><p>obsidian · aged gilt · venetian crimson</p></div></div>
+</section>
+
+<footer>
+  <span>Style 81 — Tarot Occult Woodblock</span><span>Ceremonial serif · tracked mono</span><span>4 tokens · gilt cartouche</span><span>Self-contained · no JS</span>
+</footer>
+
+</body>
+</html>

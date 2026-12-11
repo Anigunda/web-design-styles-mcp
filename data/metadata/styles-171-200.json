@@ -1,0 +1,1762 @@
+[
+  {
+    "slug": "claude-warm-parchment",
+    "number": "171",
+    "name": "Claude Warm Parchment",
+    "theme": "light",
+    "palette": [
+      {
+        "name": "Warm Alabaster",
+        "hex": "#FAF9F5",
+        "role": "Primary literary reading canvas"
+      },
+      {
+        "name": "Paper Card",
+        "hex": "#FFFFFF",
+        "role": "Elevated essay cards and AI dialogue containers"
+      },
+      {
+        "name": "Terracotta Coral",
+        "hex": "#D97757",
+        "role": "Primary actions, starburst sigil, and editorial rules"
+      },
+      {
+        "name": "Charcoal Ink",
+        "hex": "#1F1E1D",
+        "role": "Primary literary headings and high-contrast body ink"
+      }
+    ],
+    "typography": "Literary Serif display (Georgia, Iowan Old Style, Palatino, serif) paired with clean system sans-serif body prose and subtle monospace metadata.",
+    "layoutRules": [
+      "Centered editorial reading container (1120px max-width) with generous vertical rhythm.",
+      "Subtle 1px #E8E5DC hairlines divide sections, dialogue turns, and artifact chips without heavy chrome.",
+      "Soft 14px–20px rounded paper cards paired with 999px pill prompt chips and terracotta starburst accents.",
+      "Warm ambient paper contrast tuned for fatigue-free long-form reading and AI conversation."
+    ],
+    "bestFor": [
+      "AI assistants",
+      "editorial platforms",
+      "writing tools",
+      "knowledge bases",
+      "research workspaces",
+      "essays"
+    ],
+    "keywords": [
+      "claude",
+      "warm",
+      "parchment",
+      "alabaster",
+      "literary",
+      "serif",
+      "terracotta",
+      "coral",
+      "editorial",
+      "calm",
+      "ai",
+      "reading"
+    ],
+    "tagline": "Thoughtful prose on warm parchment",
+    "motif": "Literary parchment dialogue"
+  },
+  {
+    "slug": "apple-spatial-visionos",
+    "number": "172",
+    "name": "Apple Spatial VisionOS",
+    "theme": "dark",
+    "palette": [
+      {
+        "name": "Spatial Void",
+        "hex": "#0A0D16",
+        "role": "Deep ambient backdrop carrying soft nebula glows"
+      },
+      {
+        "name": "Vision Glass",
+        "hex": "#252A36",
+        "role": "Ultra-translucent frosted window panes (rgba 255,255,255,0.12)"
+      },
+      {
+        "name": "Spatial Cyan",
+        "hex": "#5AC8FA",
+        "role": "Gaze focus glow, active dock orb, and slider illumination"
+      },
+      {
+        "name": "Glass White",
+        "hex": "#F5F7FA",
+        "role": "Airy luminous typography and specular top-left rim highlights"
+      }
+    ],
+    "typography": "Airy SF Pro Display / Text (-apple-system) with tight optical display tracking (-0.035em) and translucent secondary text over frosted glass.",
+    "layoutRules": [
+      "Ultra-translucent floating glass panes using backdrop-filter: blur(28px) saturate(180%) over deep nebula gradients.",
+      "Specular top-left 1.5px white inset rim highlights define floating window geometry in 3D space.",
+      "Floating vertical left pill dock with 42px circular glass icon orbs and bottom window-drag handle bar.",
+      "Generous 28px–34px rounded spatial corners and 999px capsule ornament toolbars."
+    ],
+    "bestFor": [
+      "spatial computing apps",
+      "XR interfaces",
+      "media players",
+      "ambient dashboards",
+      "creative tools",
+      "product launches"
+    ],
+    "keywords": [
+      "apple",
+      "spatial",
+      "visionos",
+      "glass",
+      "translucent",
+      "blur",
+      "specular",
+      "dock",
+      "orbs",
+      "nebula",
+      "xr",
+      "floating"
+    ],
+    "tagline": "Floating ambient glass in depth",
+    "motif": "Specular spatial glass panes"
+  },
+  {
+    "slug": "supabase-emerald-dark",
+    "number": "173",
+    "name": "Supabase Emerald Dark",
+    "theme": "dark",
+    "palette": [
+      {
+        "name": "Matte Slate-Black",
+        "hex": "#121212",
+        "role": "Primary low-glare developer studio canvas"
+      },
+      {
+        "name": "Elevated Studio",
+        "hex": "#1C1C1C",
+        "role": "Schema tables, inspector cards, and toolbar surfaces"
+      },
+      {
+        "name": "Electric Emerald",
+        "hex": "#3ECF8E",
+        "role": "Primary CTAs, RLS badges, and glowing live status dots"
+      },
+      {
+        "name": "Crisp White",
+        "hex": "#EDEDED",
+        "role": "High-contrast headings and active table data"
+      }
+    ],
+    "typography": "Crisp geometric sans-serif (Inter, system sans) paired with technical monospace (SF Mono, JetBrains Mono) for SQL queries, schema types, and telemetry.",
+    "layoutRules": [
+      "Sharp 6px border-radius across buttons, tables, badges, and studio panels.",
+      "1px #2A2A2A structural borders separate high-density database schema rows and SQL editors.",
+      "Glowing electric emerald status dots and tinted RLS policy badges signal security and health.",
+      "Subtle top radial emerald wash lifts hero focus without sacrificing dark-mode legibility."
+    ],
+    "bestFor": [
+      "developer tools",
+      "database studios",
+      "BaaS platforms",
+      "API consoles",
+      "DevOps dashboards",
+      "SaaS backends"
+    ],
+    "keywords": [
+      "supabase",
+      "emerald",
+      "dark",
+      "developer",
+      "postgres",
+      "sql",
+      "database",
+      "studio",
+      "rls",
+      "devtools",
+      "monospace",
+      "slate"
+    ],
+    "tagline": "Postgres precision in emerald dark",
+    "motif": "SQL studio & emerald status"
+  },
+  {
+    "slug": "framer-canvas-kinetic",
+    "number": "174",
+    "name": "Framer Canvas Kinetic",
+    "theme": "dark",
+    "palette": [
+      {
+        "name": "Pitch Black",
+        "hex": "#050505",
+        "role": "Infinite dotted design-canvas backdrop"
+      },
+      {
+        "name": "Canvas Surface",
+        "hex": "#111114",
+        "role": "Floating toolbars, layers, and property inspectors"
+      },
+      {
+        "name": "Electric Cobalt",
+        "hex": "#0099FF",
+        "role": "Selection bounding boxes, corner handles, and primary CTAs"
+      },
+      {
+        "name": "Component Violet",
+        "hex": "#8855FF",
+        "role": "Smart component instances, variants, and motion accents"
+      }
+    ],
+    "typography": "Bold geometric display sans (700 weight, -0.045em tight tracking) paired with crisp monospace coordinate pills (X: 120 Y: 48).",
+    "layoutRules": [
+      "Pitch-black canvas overlaid with a 24px CSS radial-gradient dot grid.",
+      "Electric cobalt 1.5px selection bounding boxes with 8px crisp white corner resize handles and dimension tags.",
+      "Component violet (#8855FF) highlights reusable variants, spring physics nodes, and smart frames.",
+      "Floating frosted toolbar header and right-hand transform/physics inspector strip."
+    ],
+    "bestFor": [
+      "design tools",
+      "no-code builders",
+      "motion studios",
+      "interactive portfolios",
+      "creative SaaS",
+      "prototyping apps"
+    ],
+    "keywords": [
+      "framer",
+      "canvas",
+      "kinetic",
+      "cobalt",
+      "violet",
+      "bounding-box",
+      "handles",
+      "dotted",
+      "design-tool",
+      "motion",
+      "spring",
+      "dark"
+    ],
+    "tagline": "Kinetic sites on a live canvas",
+    "motif": "Selection box & resize handles"
+  },
+  {
+    "slug": "webflow-blueprint-studio",
+    "number": "175",
+    "name": "Webflow Blueprint Studio",
+    "theme": "light",
+    "palette": [
+      {
+        "name": "Studio White",
+        "hex": "#FFFFFF",
+        "role": "Primary clean artboard and component canvas"
+      },
+      {
+        "name": "Blueprint Tint",
+        "hex": "#F5F7FA",
+        "role": "Inspector shells, breakpoint bars, and nested frames"
+      },
+      {
+        "name": "Webflow Royal",
+        "hex": "#146EF5",
+        "role": "Class-selector pills, active breakpoints, and box outlines"
+      },
+      {
+        "name": "Studio Ink",
+        "hex": "#080808",
+        "role": "Sharp architectural headlines and structural labels"
+      }
+    ],
+    "typography": "Architectural geometric sans-serif (700 display, -0.04em tracking) paired with crisp monospace CSS class-selector pills (.hero-grid, Flex).",
+    "layoutRules": [
+      "Top designer bar featuring responsive breakpoint tabs (Desktop 1440, Tablet 991, Mobile 375).",
+      "Subtle hatched blue and green CSS box-model margin/padding overlay indicators inside blueprint frames.",
+      "Royal blue semantic class-selector pills paired with neutral combo-class chips.",
+      "Crisp 1px #E2E8F0 structural dividers and disciplined 6px–10px radii."
+    ],
+    "bestFor": [
+      "visual web builders",
+      "CSS design systems",
+      "agency portfolios",
+      "documentation sites",
+      "UI component libraries",
+      "SaaS platforms"
+    ],
+    "keywords": [
+      "webflow",
+      "blueprint",
+      "studio",
+      "box-model",
+      "grid",
+      "flex",
+      "breakpoints",
+      "royal-blue",
+      "selectors",
+      "css",
+      "clean",
+      "light"
+    ],
+    "tagline": "Visual web-building with box-model clarity",
+    "motif": "Box-model & class-pill overlays"
+  },
+  {
+    "slug": "nothing-dot-matrix-os",
+    "number": "176",
+    "name": "Nothing Dot Matrix OS",
+    "theme": "dark",
+    "palette": [
+      {
+        "name": "OLED Black",
+        "hex": "#000000",
+        "role": "Pure zero-emission hardware OS canvas"
+      },
+      {
+        "name": "Matte Module",
+        "hex": "#141414",
+        "role": "Dot-matrix panels, widget tiles, and cards"
+      },
+      {
+        "name": "Signal Red",
+        "hex": "#D71921",
+        "role": "Record LEDs, active toggles, and battery progress rings"
+      },
+      {
+        "name": "Stark White",
+        "hex": "#F2F2F2",
+        "role": "High-contrast telemetry digits and dot-matrix pixels"
+      }
+    ],
+    "typography": "Industrial uppercase monospace (wide 0.14em–0.18em tracking) paired with stark, unadorned geometric sans-serif display headings.",
+    "layoutRules": [
+      "Pure #000000 background contrasted with CSS radial-gradient dot-matrix surface panels.",
+      "1px dotted hairline borders frame navigation, cards, capsules, and spec rows.",
+      "Circular hardware widget dials (clock, weather, conic-gradient Signal Red battery ring) form the hero focal cluster.",
+      "Binary restraint: monochrome dot grids punctuated solely by #D71921 Signal Red."
+    ],
+    "bestFor": [
+      "hardware OS interfaces",
+      "audio gear sites",
+      "wearable dashboards",
+      "minimalist tech launches",
+      "IoT apps",
+      "telemetry widgets"
+    ],
+    "keywords": [
+      "nothing",
+      "dot-matrix",
+      "oled",
+      "hardware",
+      "industrial",
+      "signal-red",
+      "dials",
+      "dotted",
+      "monospace",
+      "minimal",
+      "glyph",
+      "dark"
+    ],
+    "tagline": "Pure black, stark dots, signal red",
+    "motif": "Dot-matrix & circular widget dials"
+  },
+  {
+    "slug": "teenage-engineering-field",
+    "number": "177",
+    "name": "Teenage Engineering Field",
+    "theme": "light",
+    "palette": [
+      {
+        "name": "Anodized Aluminum",
+        "hex": "#E8E8E5",
+        "role": "Primary machined industrial hardware chassis"
+      },
+      {
+        "name": "Field Panel",
+        "hex": "#F4F4F1",
+        "role": "Elevated module faceplates and sculpted keycaps"
+      },
+      {
+        "name": "Signal Orange",
+        "hex": "#FF5500",
+        "role": "Record key, primary encoder pointer, and OLED waveform"
+      },
+      {
+        "name": "Ochre Dial",
+        "hex": "#E5A00D",
+        "role": "Secondary functional encoder color and meter band"
+      }
+    ],
+    "typography": "Precision Swiss micro-sans (-0.04em display) paired with tight technical monospace indices (01–08, BPM, dB) and uppercase hairline labels.",
+    "layoutRules": [
+      "Matte anodized #E8E8E5 aluminum enclosure with crisp 1px #C9C9C3 structural hairlines.",
+      "Recessed circular rotary encoder wells with color-coded directional pointer ticks.",
+      "Micro-numbered tactile grid keys (01–08) with 2px bottom shadow ledges and LED status dots.",
+      "High-contrast recessed dark OLED waveform and segmented level-meter readout bar."
+    ],
+    "bestFor": [
+      "audio synthesizers",
+      "music production apps",
+      "industrial hardware",
+      "creative instruments",
+      "embedded UIs",
+      "design portfolios"
+    ],
+    "keywords": [
+      "teenage-engineering",
+      "field",
+      "synth",
+      "aluminum",
+      "industrial",
+      "knobs",
+      "encoders",
+      "orange",
+      "ochre",
+      "oled",
+      "tactile",
+      "hardware"
+    ],
+    "tagline": "Precision field instruments in aluminum",
+    "motif": "Rotary encoders & OLED synth bar"
+  },
+  {
+    "slug": "duolingo-playful-chunky",
+    "number": "178",
+    "name": "Duolingo Playful Chunky",
+    "theme": "light",
+    "palette": [
+      {
+        "name": "Feather Green",
+        "hex": "#58CC02",
+        "role": "Primary 3D push buttons, XP progress fill, and success states"
+      },
+      {
+        "name": "Sky Blue",
+        "hex": "#1CB0F6",
+        "role": "Selected answer tiles, secondary CTAs, and XP gem badges"
+      },
+      {
+        "name": "Sunny Gold",
+        "hex": "#FFC800",
+        "role": "Daily quests, streak rewards, and milestone highlights"
+      },
+      {
+        "name": "Friendly Ink",
+        "hex": "#3C3C3C",
+        "role": "Warm dark charcoal for approachable headings and prompts"
+      }
+    ],
+    "typography": "Playful rounded system sans (ui-rounded, SF Pro Rounded, Nunito) in bold 700–800 weights with cheerful uppercase button labels.",
+    "layoutRules": [
+      "Chunky 3D bottom-bevel push buttons (border-bottom: 5px solid darker shade) with zero blur drop shadows.",
+      "16px–22px rounded white cards framed by 2px #E5E5E5 borders and 5px bottom depth ledges.",
+      "Glossy inner-highlight XP progress bars paired with flame streak counters and heart indicators.",
+      "High-contrast, joyful primary colors over clean pure white breathing room."
+    ],
+    "bestFor": [
+      "edtech apps",
+      "gamified learning",
+      "habit trackers",
+      "quiz platforms",
+      "consumer mobile apps",
+      "onboarding flows"
+    ],
+    "keywords": [
+      "duolingo",
+      "playful",
+      "chunky",
+      "gamified",
+      "3d-buttons",
+      "bevel",
+      "green",
+      "rounded",
+      "streak",
+      "xp",
+      "edtech",
+      "cheerful"
+    ],
+    "tagline": "Chunky 3D joy for daily habits",
+    "motif": "5px 3D bevel buttons & XP bars"
+  },
+  {
+    "slug": "gumroad-creator-pop",
+    "number": "179",
+    "name": "Gumroad Creator Pop",
+    "theme": "light",
+    "palette": [
+      {
+        "name": "Warm Off-White",
+        "hex": "#F4F4F0",
+        "role": "Print-zine inspired storefront canvas"
+      },
+      {
+        "name": "Bubblegum Pink",
+        "hex": "#FF90E8",
+        "role": "Primary pop CTAs, price ribbons, and creator highlights"
+      },
+      {
+        "name": "Acid Yellow",
+        "hex": "#FFC900",
+        "role": "Product cover art blocks, stickers, and promo badges"
+      },
+      {
+        "name": "Creator Mint",
+        "hex": "#90E8C6",
+        "role": "Stacked card backplates and free-tier accents"
+      }
+    ],
+    "typography": "Punchy bold neo-grotesque display sans (800 weight, -0.04em tracking) paired with bold monospace price-tag ribbons.",
+    "layoutRules": [
+      "Crisp 2px solid #000000 borders frame every card, button, input, and navigation cell.",
+      "Hard 4px–6px solid black offset drop shadows (zero blur) create tactile sticker depth.",
+      "Notched pennant price-tag ribbon badges ($29+) highlight flexible indie commerce pricing.",
+      "Stacked multi-layer product cards and bold color-blocked pop bands on warm off-white."
+    ],
+    "bestFor": [
+      "creator storefronts",
+      "digital product marketplaces",
+      "indie SaaS",
+      "zine publications",
+      "newsletter landings",
+      "merch shops"
+    ],
+    "keywords": [
+      "gumroad",
+      "creator",
+      "pop",
+      "neo-brutalism",
+      "pink",
+      "yellow",
+      "mint",
+      "hard-shadow",
+      "commerce",
+      "indie",
+      "ribbons",
+      "bold"
+    ],
+    "tagline": "Bold pop ink for indie creators",
+    "motif": "2px borders & hard offset shadows"
+  },
+  {
+    "slug": "airbnb-warm-hospitality",
+    "number": "180",
+    "name": "Airbnb Warm Hospitality",
+    "theme": "light",
+    "palette": [
+      {
+        "name": "Pure White",
+        "hex": "#FFFFFF",
+        "role": "Clean gallery backdrop elevating photography and stays"
+      },
+      {
+        "name": "Warm Stone",
+        "hex": "#F7F7F7",
+        "role": "Subtle inset price summaries, footers, and hospitality plates"
+      },
+      {
+        "name": "Rausch Coral",
+        "hex": "#FF385C",
+        "role": "Primary reserve CTAs, search orb, and brand mark"
+      },
+      {
+        "name": "Charcoal Ink",
+        "hex": "#222222",
+        "role": "Approachable primary typography paired with #717171 muted copy"
+      }
+    ],
+    "typography": "Warm approachable geometric sans-serif with clean semibold hierarchy, generous whitespace, and crisp tabular pricing.",
+    "layoutRules": [
+      "Floating 999px pill search bar with 3 vertical segment dividers and a circular Rausch Coral search orb.",
+      "Soft multi-layered elevation shadows lift listing cards and search controls gently off pure white.",
+      "18px–20px rounded listing cards featuring Guest Favorite pills, star ratings, and Superhost badges.",
+      "Warm stone #F7F7F7 secondary sections anchor transparent checkout price breakdowns."
+    ],
+    "bestFor": [
+      "hospitality marketplaces",
+      "travel booking apps",
+      "real estate platforms",
+      "experience discovery",
+      "consumer marketplaces",
+      "local guides"
+    ],
+    "keywords": [
+      "airbnb",
+      "hospitality",
+      "warm",
+      "coral",
+      "rausch",
+      "pill-search",
+      "listings",
+      "travel",
+      "marketplace",
+      "elevation",
+      "clean",
+      "human"
+    ],
+    "tagline": "Warm hospitality shaped around people",
+    "motif": "Floating pill search & stay cards"
+  },
+  {
+    "slug": "kintsugi-gold-lacquer",
+    "number": "181",
+    "name": "Kintsugi Gold Lacquer",
+    "theme": "dark",
+    "palette": [
+      {
+        "name": "Urushi Black Lacquer",
+        "hex": "#110F0E",
+        "role": "Primary obsidian lacquer canvas with subtle specular sheen"
+      },
+      {
+        "name": "Glazed Dark Clay",
+        "hex": "#1C1917",
+        "role": "Elevated stoneware vessel surfaces and cards"
+      },
+      {
+        "name": "24k Gold Seam",
+        "hex": "#D4AF37",
+        "role": "Metallic maki-e fracture lines, hairlines, and primary CTAs"
+      },
+      {
+        "name": "Warm Ivory",
+        "hex": "#F2ECE1",
+        "role": "Serene editorial serif and body typography"
+      }
+    ],
+    "typography": "Poetic Transitional Serif (\"Palatino Linotype\", \"Book Antiqua\", Palatino, Georgia, serif) paired with Archive Mono for kiln provenance markers.",
+    "layoutRules": [
+      "Asymmetrical corner radii (4px 20px 4px 20px) echoing hand-thrown stoneware contours.",
+      "Subtle diagonal lacquer specular sheen over matte dark clay surfaces.",
+      "Thin 24k gold metallic gradient hairlines and organic SVG fracture seams carry visual hierarchy.",
+      "Generous meditative whitespace with restrained, low-glare contrast."
+    ],
+    "bestFor": [
+      "luxury ceramics & craft studios",
+      "fine dining & omakase",
+      "bespoke jewelry houses",
+      "art galleries & museums",
+      "editorial storytelling",
+      "high-end architectural portfolios"
+    ],
+    "keywords": [
+      "kintsugi",
+      "lacquer",
+      "urushi",
+      "gold",
+      "japanese",
+      "wabi-sabi",
+      "ceramic",
+      "dark",
+      "luxury",
+      "editorial",
+      "tactile"
+    ],
+    "tagline": "Fractures mended in 24k gold",
+    "motif": "gold-mended lacquer seams"
+  },
+  {
+    "slug": "stained-glass-cathedral",
+    "number": "182",
+    "name": "Stained Glass Cathedral",
+    "theme": "dark",
+    "palette": [
+      {
+        "name": "Lead-Came Obsidian",
+        "hex": "#0D0E13",
+        "role": "Deep cathedral ground and 4px dark lead mullions"
+      },
+      {
+        "name": "Cathedral Ruby",
+        "hex": "#DF3650",
+        "role": "Backlit crimson glass panes and primary focal triggers"
+      },
+      {
+        "name": "Chartres Sapphire",
+        "hex": "#2864E8",
+        "role": "Luminous cobalt glass mosaic panels and navigation cells"
+      },
+      {
+        "name": "Oculus Amber",
+        "hex": "#F2A522",
+        "role": "Sunlit gold radiance for headers, medallions, and badges"
+      }
+    ],
+    "typography": "Classical Cathedral Serif (Georgia, \"Times New Roman\", serif) paired with technical Glazier Mono for transmittance and tracery labels.",
+    "layoutRules": [
+      "Every module is framed by thick 4px solid #0A0B0F lead-came mullions in a tight mosaic grid.",
+      "Panels use radial inner gradients and subtle white inset bevels to simulate backlit stained glass.",
+      "Pointed Gothic lancet-arch tabs and radial rose-window geometry anchor key visual areas.",
+      "High-contrast ivory text (#F4F0E8) floats cleanly over deep jewel-toned panes."
+    ],
+    "bestFor": [
+      "music festivals & concert halls",
+      "fantasy & indie game portals",
+      "art exhibitions & cultural venues",
+      "creative agency showcases",
+      "boutique wineries & distilleries",
+      "editorial feature essays"
+    ],
+    "keywords": [
+      "stained-glass",
+      "cathedral",
+      "gothic",
+      "mosaic",
+      "jewel-tones",
+      "rose-window",
+      "backlit",
+      "dark",
+      "ruby",
+      "sapphire",
+      "leaded"
+    ],
+    "tagline": "Backlit jewel panes in lead",
+    "motif": "leaded rose-window mosaic"
+  },
+  {
+    "slug": "denim-stitch-indigo",
+    "number": "183",
+    "name": "Denim Stitch Indigo",
+    "theme": "dark",
+    "palette": [
+      {
+        "name": "Raw Selvedge Indigo",
+        "hex": "#192742",
+        "role": "Unwashed diagonal twill canvas background"
+      },
+      {
+        "name": "Deep Twill",
+        "hex": "#111C31",
+        "role": "Recessed stitched panels and card surfaces"
+      },
+      {
+        "name": "Gold-Ochre Thread",
+        "hex": "#E5A93C",
+        "role": "Double-needle dashed topstitch borders and highlights"
+      },
+      {
+        "name": "Copper Rivet",
+        "hex": "#C87533",
+        "role": "Metallic corner rivet accents and secondary actions"
+      }
+    ],
+    "typography": "Condensed Workwear Display (Impact, \"Arial Narrow\", sans-serif) paired with Lot-Stamp Mono and crisp Natural Cream (#F5EFE4) body copy.",
+    "layoutRules": [
+      "Diagonal CSS repeating-linear-gradient twill weave textures all denim surfaces.",
+      "Double-topstitched borders combine 1.5px dashed outer borders with offset inner dashed outlines.",
+      "Hammered metallic copper rivet dots anchor card corners alongside a red-line selvedge edge bar.",
+      "Debossed tan leather waist-patch card and pocket arcuate stitching serve as signature focal motifs."
+    ],
+    "bestFor": [
+      "heritage apparel & denim brands",
+      "craftsman workshops & makers",
+      "workwear e-commerce storefronts",
+      "americana & music merchandise",
+      "coffee roasters & breweries",
+      "tactile brand lookbooks"
+    ],
+    "keywords": [
+      "denim",
+      "indigo",
+      "selvedge",
+      "twill",
+      "topstitch",
+      "workwear",
+      "copper",
+      "rivet",
+      "heritage",
+      "tactile",
+      "dark"
+    ],
+    "tagline": "Raw indigo & copper rivets",
+    "motif": "double-stitched selvedge twill"
+  },
+  {
+    "slug": "terracotta-clay-plaster",
+    "number": "184",
+    "name": "Terracotta Clay Plaster",
+    "theme": "light",
+    "palette": [
+      {
+        "name": "Sun-Baked Limewash",
+        "hex": "#F3E7DB",
+        "role": "Warm mottled Mediterranean plaster canvas"
+      },
+      {
+        "name": "Warm Sand",
+        "hex": "#E8D7C5",
+        "role": "Soft architectural card and container fills"
+      },
+      {
+        "name": "Raw Terracotta",
+        "hex": "#C96442",
+        "role": "Kiln-fired clay niches, CTAs, and italic accents"
+      },
+      {
+        "name": "Olive Sage",
+        "hex": "#5A6B4C",
+        "role": "Botanical contrast tags, dividers, and metadata"
+      }
+    ],
+    "typography": "Warm Editorial Serif (\"Iowan Old Style\", \"Palatino Linotype\", Georgia, serif) paired with soft Avenir/Helvetica body text in Espresso (#2A1D18).",
+    "layoutRules": [
+      "Tall Mediterranean architectural arches (border-radius: 160px 160px 0 0) frame hero niches and swatches.",
+      "Soft diagonal sun-cast shadows replace harsh digital drop shadows.",
+      "Organic rounded pill buttons and warm earthen palettes eliminate cold neutral greys.",
+      "Serene, unhurried spacing evokes coastal limewash villas."
+    ],
+    "bestFor": [
+      "boutique hotels & retreats",
+      "interior design & architecture",
+      "artisan ceramics & homeware",
+      "mediterranean restaurants",
+      "organic skincare & botanicals",
+      "editorial travel magazines"
+    ],
+    "keywords": [
+      "terracotta",
+      "plaster",
+      "limewash",
+      "mediterranean",
+      "arches",
+      "clay",
+      "warm",
+      "earthy",
+      "light",
+      "editorial",
+      "olive"
+    ],
+    "tagline": "Sun-baked arches & warm limewash",
+    "motif": "mediterranean clay archways"
+  },
+  {
+    "slug": "brushed-brass-horology",
+    "number": "185",
+    "name": "Brushed Brass Horology",
+    "theme": "dark",
+    "palette": [
+      {
+        "name": "Racing Forest Black",
+        "hex": "#0C1712",
+        "role": "Deep British-racing obsidian-green ground"
+      },
+      {
+        "name": "Velvet Dark Green",
+        "hex": "#14251D",
+        "role": "Sunburst watch-dial surfaces and elevated panels"
+      },
+      {
+        "name": "Brushed Champagne Brass",
+        "hex": "#D4B46A",
+        "role": "Metallic bezels, double hairlines, and chronometer accents"
+      },
+      {
+        "name": "Enamel Ivory",
+        "hex": "#F4EFE2",
+        "role": "High-contrast luxury display and body typography"
+      }
+    ],
+    "typography": "High-Contrast Luxury Serif (Didot, \"Bodoni MT\", Georgia, serif) paired with crisp Chronometer Mono for caliber telemetry.",
+    "layoutRules": [
+      "Double-hairline brushed brass borders frame velvety dark green watch-case containers.",
+      "Concentric SVG watch-dial bezel with Roman/baton indices and sub-seconds anchors the hero.",
+      "Brushed metallic linear gradients replace flat yellow fills on buttons and badges.",
+      "Precision tabular layouts mirror luxury Swiss and British horological dossiers."
+    ],
+    "bestFor": [
+      "luxury watchmakers & jewelers",
+      "private banking & wealth advisory",
+      "bespoke automotive ateliers",
+      "heritage spirits & cigar lounges",
+      "executive membership clubs",
+      "high-end hardware showcases"
+    ],
+    "keywords": [
+      "horology",
+      "brass",
+      "watch",
+      "luxury",
+      "chronometer",
+      "forest-green",
+      "metallic",
+      "dark",
+      "didot",
+      "bespoke",
+      "precision"
+    ],
+    "tagline": "Precision brass & forest velvet",
+    "motif": "concentric brass watch dial"
+  },
+  {
+    "slug": "frosted-matcha-vellum",
+    "number": "186",
+    "name": "Frosted Matcha Vellum",
+    "theme": "light",
+    "palette": [
+      {
+        "name": "Washi Vellum",
+        "hex": "#F3F5EC",
+        "role": "Pale translucent mulberry-paper canvas"
+      },
+      {
+        "name": "Ceremonial Matcha",
+        "hex": "#5A7D43",
+        "role": "Stone-ground green tea primary accents and CTAs"
+      },
+      {
+        "name": "Bamboo Mist",
+        "hex": "#9CB380",
+        "role": "Soft botanical secondary tones and ambient washes"
+      },
+      {
+        "name": "Sumi Ink",
+        "hex": "#1C2419",
+        "role": "Crisp charcoal-green typography"
+      }
+    ],
+    "typography": "Serene Mincho/Palatino Serif paired with clean sans body and vertical writing-mode Japanese index stamps.",
+    "layoutRules": [
+      "Overlapping frosted translucent vellum sheets (rgba(255,255,255,0.72) + backdrop blur) soften botanical graphics beneath.",
+      "Vertical writing-mode index rails and hanko square seals add authentic Japanese editorial cadence.",
+      "Whisper-soft elevation shadows and 1px botanical borders keep layouts airy and calm.",
+      "Generous whitespace highlights ceremonial simplicity."
+    ],
+    "bestFor": [
+      "tea houses & matcha brands",
+      "wellness & mindfulness apps",
+      "japanese skincare & cosmetics",
+      "botanical stationery shops",
+      "minimalist editorial publications",
+      "calm productivity tools"
+    ],
+    "keywords": [
+      "matcha",
+      "vellum",
+      "washi",
+      "frosted",
+      "japanese",
+      "botanical",
+      "zen",
+      "light",
+      "translucent",
+      "calm",
+      "tea"
+    ],
+    "tagline": "Translucent washi & ceremonial tea",
+    "motif": "layered frosted vellum sheets"
+  },
+  {
+    "slug": "etched-copper-plate",
+    "number": "187",
+    "name": "Etched Copper Plate",
+    "theme": "dark",
+    "palette": [
+      {
+        "name": "Oxidized Bronze-Black",
+        "hex": "#15110F",
+        "role": "Deep tarnished copperplate background"
+      },
+      {
+        "name": "Dark Etching Plate",
+        "hex": "#201A16",
+        "role": "Cross-hatched intaglio container surface"
+      },
+      {
+        "name": "Burnished Copper",
+        "hex": "#D87A4A",
+        "role": "Engraved double-hairline frames and metallic CTAs"
+      },
+      {
+        "name": "Verdigris Patina",
+        "hex": "#4FA38E",
+        "role": "Oxidized mineral contrast for active states and stamps"
+      }
+    ],
+    "typography": "Classical Printmaker Serif (Baskerville, \"Palatino Linotype\", Georgia, serif) paired with Registration Mono in Warm Parchment (#F2E6D8).",
+    "layoutRules": [
+      "Sharp zero-radius containers framed by engraved double-hairline copper borders.",
+      "Corner registration crosshairs (+) anchor every major plate module.",
+      "Subtle diagonal cross-hatch etching textures and metallic copper sheen gradients add physical depth.",
+      "Verdigris patina accents highlight active proof states and status seals."
+    ],
+    "bestFor": [
+      "printmaking & bookbinding studios",
+      "historical museums & archives",
+      "craft distilleries & apothecaries",
+      "literary journals & publishers",
+      "independent watch & instrument makers",
+      "fine art auction houses"
+    ],
+    "keywords": [
+      "copper",
+      "etched",
+      "intaglio",
+      "engraving",
+      "verdigris",
+      "patina",
+      "printmaking",
+      "dark",
+      "metallic",
+      "vintage",
+      "crosshairs"
+    ],
+    "tagline": "Engraved copper & verdigris patina",
+    "motif": "intaglio crosshairs & hairlines"
+  },
+  {
+    "slug": "marbled-travertine-spa",
+    "number": "188",
+    "name": "Marbled Travertine Spa",
+    "theme": "light",
+    "palette": [
+      {
+        "name": "Honed Limestone",
+        "hex": "#EFEBE3",
+        "role": "Airy veined mineral canvas background"
+      },
+      {
+        "name": "Travertine Slab",
+        "hex": "#E2DACD",
+        "role": "Monolithic rounded architectural block fills"
+      },
+      {
+        "name": "Warm Bronze",
+        "hex": "#9A7B56",
+        "role": "Whisper-quiet architectural metal accents and trims"
+      },
+      {
+        "name": "Deep Charcoal",
+        "hex": "#252320",
+        "role": "Refined editorial typography and primary pill actions"
+      }
+    ],
+    "typography": "Whisper-Quiet Display (Optima, \"Palatino Linotype\", Georgia, serif) paired with generous tracking Mineral Mono and relaxed sans body copy.",
+    "layoutRules": [
+      "Layered soft radial and linear gradients evoke natural horizontal travertine stone veining.",
+      "Monolithic 36px–48px rounded stone blocks replace sharp boxy cards.",
+      "Generous spa whitespace and centered architectural navigation create calm luxury.",
+      "Muted warm bronze hairlines and pill controls avoid harsh visual noise."
+    ],
+    "bestFor": [
+      "luxury spas & thermal baths",
+      "architectural studios",
+      "quiet-luxury fashion & beauty",
+      "high-end real estate & resorts",
+      "sculptural furniture showrooms",
+      "wellness sanctuaries"
+    ],
+    "keywords": [
+      "travertine",
+      "limestone",
+      "marble",
+      "spa",
+      "quiet-luxury",
+      "stone",
+      "monolithic",
+      "light",
+      "bronze",
+      "minimal",
+      "architectural"
+    ],
+    "tagline": "Honed limestone & quiet luxury",
+    "motif": "veined monolithic stone blocks"
+  },
+  {
+    "slug": "anodized-cyber-alloy",
+    "number": "189",
+    "name": "Anodized Cyber Alloy",
+    "theme": "dark",
+    "palette": [
+      {
+        "name": "CNC Gunmetal",
+        "hex": "#13161B",
+        "role": "Dark anodized chassis background"
+      },
+      {
+        "name": "Brushed Alloy Plate",
+        "hex": "#1D222B",
+        "role": "Micro-grained CNC-milled module faces"
+      },
+      {
+        "name": "Anodized Teal",
+        "hex": "#00E5C3",
+        "role": "Primary active telemetry, chamfer trims, and CTAs"
+      },
+      {
+        "name": "Plasma Violet",
+        "hex": "#7C5CFF",
+        "role": "Secondary gradient bevel and energy rail accent"
+      }
+    ],
+    "typography": "Industrial Uppercase Sans paired with tactical Monospace HUD readouts in Ice Silver (#E4EAF2).",
+    "layoutRules": [
+      "45-degree chamfered polygon corners (clip-path) replace rounded corners across all panels and buttons.",
+      "Dual-tone teal-to-violet metallic gradient wrappers create crisp machined bevel borders.",
+      "Recessed circular hex-socket fasteners and horizontal brushed-metal micro-grain ground the hardware feel.",
+      "Structured monospace telemetry bars and mode selectors emphasize precision engineering."
+    ],
+    "bestFor": [
+      "hardware & robotics dashboards",
+      "audio synthesizers & DSP plugins",
+      "esports & gaming peripherals",
+      "cybersecurity telemetry consoles",
+      "aerospace & drone interfaces",
+      "developer tools & benchmarks"
+    ],
+    "keywords": [
+      "anodized",
+      "cyber",
+      "alloy",
+      "cnc",
+      "chamfered",
+      "gunmetal",
+      "teal",
+      "violet",
+      "hud",
+      "hardware",
+      "dark"
+    ],
+    "tagline": "Milled gunmetal & anodized telemetry",
+    "motif": "chamfered CNC alloy panels"
+  },
+  {
+    "slug": "woven-rattan-linen",
+    "number": "190",
+    "name": "Woven Rattan Linen",
+    "theme": "light",
+    "palette": [
+      {
+        "name": "Natural Oat Linen",
+        "hex": "#F6F1E7",
+        "role": "Unbleached flax textile canvas background"
+      },
+      {
+        "name": "Warm Cane",
+        "hex": "#C69C6D",
+        "role": "Cross-hatched rattan weave bands and arch frames"
+      },
+      {
+        "name": "Walnut Ink",
+        "hex": "#3B2818",
+        "role": "Warm timber editorial typography and primary buttons"
+      },
+      {
+        "name": "Kiln Terracotta",
+        "hex": "#B85D3B",
+        "role": "Artisanal accent for active pills, italics, and tags"
+      }
+    ],
+    "typography": "Warm Artisanal Serif (\"Iowan Old Style\", \"Palatino Linotype\", Georgia, serif) paired with approachable sans body text in deep Walnut.",
+    "layoutRules": [
+      "Pure CSS diagonal and orthogonal linear gradients weave tactile rattan cane bands and headboard arches.",
+      "Dashed stitched-linen dividers replace solid horizontal rules between sections.",
+      "Organic full-radius pill tabs and warm woven-sand cards create a welcoming homeware storefront.",
+      "Subtle flax cross-grain background keeps bright oat surfaces soft and tactile."
+    ],
+    "bestFor": [
+      "artisanal homeware & furniture",
+      "interior styling & decor blogs",
+      "sustainable textile & linen brands",
+      "slow-living lifestyle magazines",
+      "farm-to-table cafes & bakeries",
+      "boutique craft marketplaces"
+    ],
+    "keywords": [
+      "rattan",
+      "linen",
+      "woven",
+      "cane",
+      "artisanal",
+      "homeware",
+      "natural",
+      "warm",
+      "light",
+      "organic",
+      "tactile"
+    ],
+    "tagline": "Natural oat linen & woven cane",
+    "motif": "cross-hatched rattan cane weave"
+  },
+  {
+    "slug": "eink-kindle-paperwhite",
+    "number": "191",
+    "name": "E-Ink Kindle Paperwhite",
+    "theme": "light",
+    "palette": [
+      {
+        "name": "Matte E-Paper",
+        "hex": "#F2F1EC",
+        "role": "Primary low-glare reading ground"
+      },
+      {
+        "name": "Recessed Grey",
+        "hex": "#E6E4DC",
+        "role": "Running chrome bars, passive highlights, and secondary fills"
+      },
+      {
+        "name": "Deep Graphite",
+        "hex": "#1B1B19",
+        "role": "Primary reading ink, 1px hairline borders, and active inversions"
+      },
+      {
+        "name": "Stipple Midtone",
+        "hex": "#6E6E68",
+        "role": "Running headers, footnotes, location stamps, and dithered halftones"
+      }
+    ],
+    "typography": "Book-reading serif (\"Iowan Old Style\", Palatino, Georgia, serif) for calm long-form prose and headings, paired with clean system sans for chrome and SF Mono for location telemetry.",
+    "layoutRules": [
+      "Centered book-folio container (1100px max) bounded by crisp 1px graphite borders and zero drop shadows.",
+      "Pure 0% saturation monochrome hierarchy relying on ink inversion, hairlines, and radial-gradient stipple dithering.",
+      "Running book header with chapter status and CSS battery icon above a simulated e-reader page with location progress rail.",
+      "Binary active states (solid graphite fill with e-paper ink) suited for low-refresh reflective displays."
+    ],
+    "bestFor": [
+      "long-form publishing",
+      "digital books",
+      "reading apps",
+      "documentation",
+      "academic journals",
+      "calm note-taking tools"
+    ],
+    "keywords": [
+      "e-ink",
+      "kindle",
+      "paperwhite",
+      "monochrome",
+      "reading",
+      "editorial",
+      "dither",
+      "stipple",
+      "serif",
+      "minimal",
+      "paper",
+      "calm"
+    ],
+    "tagline": "Zero-glare paper stillness in graphite",
+    "motif": "Dithered e-paper folio"
+  },
+  {
+    "slug": "solarized-precision-ide",
+    "number": "192",
+    "name": "Solarized Precision IDE",
+    "theme": "dark",
+    "palette": [
+      {
+        "name": "Deep Teal Canvas",
+        "hex": "#002B36",
+        "role": "Primary Solarized base03 editor viewport background"
+      },
+      {
+        "name": "Elevated Pane",
+        "hex": "#073642",
+        "role": "Solarized base02 sidebars, active cursor line, tabs, and statuslines"
+      },
+      {
+        "name": "Solarized Cyan",
+        "hex": "#2AA198",
+        "role": "Primary accent, NORMAL mode pill, focus borders, and string tokens"
+      },
+      {
+        "name": "Solarized Yellow",
+        "hex": "#B58900",
+        "role": "Type annotations, modified file indicators, and warning diagnostics"
+      }
+    ],
+    "typography": "Monospace-first workbench (\"SF Mono\", \"JetBrains Mono\", Menlo, Consolas, monospace) for buffers, line numbers, and statuslines, paired with crisp system sans for prose.",
+    "layoutRules": [
+      "Full-bleed IDE workbench chrome with top file tab bar, split-pane explorer/code buffer, and segmented Vim-style statusline.",
+      "Perceptually balanced CIELAB Solarized Dark polarity using muted base1 (#93A1A1) ink to prevent pure-white halation.",
+      "Semantic syntax coloring (cyan, yellow, magenta, green) applied strictly to code tokens, status badges, and left-border diagnostics.",
+      "Zero rounded-pill fluff; rectangular 1px-bordered panes with inline monospace keyboard shortcut keycaps."
+    ],
+    "bestFor": [
+      "developer tools",
+      "code editors",
+      "CLI documentation",
+      "technical blogs",
+      "API dashboards",
+      "engineering portfolios"
+    ],
+    "keywords": [
+      "solarized",
+      "ide",
+      "developer",
+      "code",
+      "editor",
+      "monospace",
+      "dark",
+      "teal",
+      "terminal",
+      "syntax",
+      "vim",
+      "workbench"
+    ],
+    "tagline": "Low-glare CIELAB ergonomics for code",
+    "motif": "Split-pane Solarized buffer"
+  },
+  {
+    "slug": "vintage-airline-boarding",
+    "number": "193",
+    "name": "Vintage Airline Boarding",
+    "theme": "light",
+    "palette": [
+      {
+        "name": "Warm Cardstock",
+        "hex": "#F7F3E8",
+        "role": "Uncoated manila ticket ground for daylight legibility"
+      },
+      {
+        "name": "Pan-Am Cerulean",
+        "hex": "#0066B2",
+        "role": "Airline livery header bands, route arrows, and primary CTAs"
+      },
+      {
+        "name": "International Orange",
+        "hex": "#E84A27",
+        "role": "Gate alerts, tear-off passenger stub header, and customs stamps"
+      },
+      {
+        "name": "Manifest Ink",
+        "hex": "#141820",
+        "role": "Bold IATA airport codes, CSS barcode strips, and 1.5px ticket rules"
+      }
+    ],
+    "typography": "Bold neo-grotesque (\"Helvetica Neue\", Helvetica, Arial, sans-serif) for giant uppercase IATA codes and livery headers, paired with tabular SF Mono for gate, seat, and sequence manifests.",
+    "layoutRules": [
+      "Perforated tear-off boarding pass hero with CSS semicircular side notches and dashed vertical stub divider.",
+      "High-contrast cerulean livery top banner underscored by a 4px international orange stripe.",
+      "Pure-CSS repeating-linear-gradient barcode strips and tabular gate/seat manifest grids.",
+      "Tactile physical ephemera cues including punched baggage-tag eyelets and slightly rotated customs stamps."
+    ],
+    "bestFor": [
+      "travel apps",
+      "event ticketing",
+      "itinerary planners",
+      "hospitality brands",
+      "conference passes",
+      "logistics trackers"
+    ],
+    "keywords": [
+      "airline",
+      "boarding-pass",
+      "vintage",
+      "aviation",
+      "ticket",
+      "perforated",
+      "barcode",
+      "iata",
+      "cerulean",
+      "orange",
+      "travel",
+      "retro"
+    ],
+    "tagline": "Jet-age ticket clarity with perforations",
+    "motif": "Tear-off boarding pass"
+  },
+  {
+    "slug": "tokyo-metro-wayfinding",
+    "number": "194",
+    "name": "Tokyo Metro Wayfinding",
+    "theme": "light",
+    "palette": [
+      {
+        "name": "Station White",
+        "hex": "#FAFAFA",
+        "role": "Clean illuminated lightbox canvas for civic legibility"
+      },
+      {
+        "name": "Yamanote Lime",
+        "hex": "#80C241",
+        "role": "Loop line route bar, live arrival indicators, and transfer rings"
+      },
+      {
+        "name": "Marunouchi Red",
+        "hex": "#E60012",
+        "role": "Express trunk route bars, line rings, and high-priority notices"
+      },
+      {
+        "name": "Ginza Amber",
+        "hex": "#F39700",
+        "role": "Historic metro line accents, exit plaques, and directional cues"
+      }
+    ],
+    "typography": "Heavy neo-grotesque (\"Helvetica Neue\", \"Hiragino Kaku Gothic ProN\", Arial, sans-serif) at weights 800–900 for instant distance legibility, paired with SF Mono for platform numbers and arrival times.",
+    "layoutRules": [
+      "Top 3-color transit ribbon above a stark black overhead gantry navigation bar.",
+      "Signature circular line-code badges (white interior, 4–5px colored stroke, bold alphanumeric station codes like G-09 and M-16).",
+      "Thick horizontal color-coded route bars with white-centered station transfer nodes and bold directional arrows.",
+      "Zero-radius civic signage grid with crisp 2–3px black borders and high-contrast exit directory cards."
+    ],
+    "bestFor": [
+      "transit apps",
+      "urban wayfinding",
+      "public infrastructure",
+      "status dashboards",
+      "maps and navigation",
+      "civic portals"
+    ],
+    "keywords": [
+      "tokyo",
+      "metro",
+      "wayfinding",
+      "transit",
+      "signage",
+      "civic",
+      "subway",
+      "routes",
+      "badges",
+      "japanese",
+      "grid",
+      "clean"
+    ],
+    "tagline": "Instant civic legibility in transit color",
+    "motif": "Circular line-code gantry"
+  },
+  {
+    "slug": "polaroid-instant-gallery",
+    "number": "195",
+    "name": "Polaroid Instant Gallery",
+    "theme": "light",
+    "palette": [
+      {
+        "name": "Gallery Stone",
+        "hex": "#EAE7E1",
+        "role": "Warm neutral exhibition wall background"
+      },
+      {
+        "name": "Photo-Paper White",
+        "hex": "#FFFFFF",
+        "role": "Thick bottom-weighted instant-photo frames and elevated cards"
+      },
+      {
+        "name": "Spectrum Red",
+        "hex": "#E53935",
+        "role": "Lead band of the 5-color rainbow stripe and shutter primary CTA"
+      },
+      {
+        "name": "Charcoal Ink",
+        "hex": "#1E1E1E",
+        "role": "Gallery typography, film counter housing, and secondary controls"
+      }
+    ],
+    "typography": "Clean gallery sans (\"Helvetica Neue\", Helvetica, Arial, sans-serif) for exhibition headings, Georgia italic for curator notes, and Courier monospace for instant-print date stamps.",
+    "layoutRules": [
+      "Signature 5-band rainbow spectrum stripe (#E53935, #FB8C00, #FDD835, #43A047, #1E88E5) anchoring the header and signature plate.",
+      "Thick bottom-weighted instant-photo frames (14px top/sides, 44px bottom chin) with subtle 2–3.5 degree organic rotation.",
+      "Soft realistic paper elevation shadows over warm gallery stone without harsh outlines.",
+      "Analog camera utility details including yellow-on-charcoal LED frame counters and segmented exposure bars."
+    ],
+    "bestFor": [
+      "photography portfolios",
+      "visual galleries",
+      "travel journals",
+      "creative studios",
+      "scrapbook apps",
+      "retro product showcases"
+    ],
+    "keywords": [
+      "polaroid",
+      "instant",
+      "photography",
+      "gallery",
+      "analog",
+      "rainbow",
+      "frames",
+      "tactile",
+      "retro",
+      "print",
+      "stone",
+      "nostalgic"
+    ],
+    "tagline": "Tactile instant prints on warm stone",
+    "motif": "Bottom-weighted photo mats"
+  },
+  {
+    "slug": "synth-oscilloscope-crt",
+    "number": "196",
+    "name": "Synth Oscilloscope CRT",
+    "theme": "dark",
+    "palette": [
+      {
+        "name": "Phosphor Black",
+        "hex": "#05100C",
+        "role": "Deep curved CRT glass canvas maximizing trace contrast"
+      },
+      {
+        "name": "Recessed Bezel",
+        "hex": "#0B1D16",
+        "role": "Hardware rack panels, dial housings, and screen frames"
+      },
+      {
+        "name": "Phosphor Cyan-Green",
+        "hex": "#1EF2A6",
+        "role": "Primary glowing waveform trace, LEDs, and active telemetry"
+      },
+      {
+        "name": "Warning Amber",
+        "hex": "#FFB020",
+        "role": "Secondary CH2 harmonic trace, trigger holds, and clip alerts"
+      }
+    ],
+    "typography": "Technical monospace (\"SF Mono\", \"JetBrains Mono\", Menlo, Consolas, monospace) with phosphor text-shadow bloom for frequency/voltage readouts, paired with clean sans for manual notes.",
+    "layoutRules": [
+      "Recessed CRT screen bezel with calibrated 8x6 SVG graticule (#123A2D), scanline overlay, and glowing dual-trace waveforms.",
+      "Hardware faceplate navigation with illuminated circular LED indicators and silkscreen-style uppercase labels.",
+      "Pure-CSS rotary timebase and voltage dials with angled indicator needles and subtle radial bevels.",
+      "Phosphor cyan-green primary bloom balanced against warning amber accents for trigger and clip states."
+    ],
+    "bestFor": [
+      "audio software",
+      "synthesizer plugins",
+      "hardware telemetry",
+      "signal monitoring",
+      "music technology",
+      "retro-futuristic dashboards"
+    ],
+    "keywords": [
+      "oscilloscope",
+      "crt",
+      "synth",
+      "phosphor",
+      "waveform",
+      "analog",
+      "hardware",
+      "audio",
+      "graticule",
+      "glow",
+      "dark",
+      "telemetry"
+    ],
+    "tagline": "Phosphor trace precision on dark glass",
+    "motif": "8x6 CRT graticule"
+  },
+  {
+    "slug": "venetian-opera-editorial",
+    "number": "197",
+    "name": "Venetian Opera Editorial",
+    "theme": "light",
+    "palette": [
+      {
+        "name": "Antique Cream",
+        "hex": "#FBF6EC",
+        "role": "Warm libretto paper canvas with soft ivory reflectance"
+      },
+      {
+        "name": "Parchment",
+        "hex": "#F3EAD8",
+        "role": "Recessed playbill mats, headers, and seated box plaques"
+      },
+      {
+        "name": "Venetian Crimson",
+        "hex": "#8C1D2C",
+        "role": "Velvet accent for italic display titles, wax seals, and primary CTAs"
+      },
+      {
+        "name": "Antique Gold",
+        "hex": "#B8924A",
+        "role": "Double-hairline proscenium frames, dividers, and theatrical crests"
+      }
+    ],
+    "typography": "Classical high-contrast serif (Baskerville, \"Palatino Linotype\", Georgia, serif) featuring dramatic italic display, classical drop caps, and tracked uppercase sans playbill labels.",
+    "layoutRules": [
+      "Full-page proscenium frame bounded by antique-gold hairlines and a 3px double Venetian crimson outer rule.",
+      "Centered theatrical masthead with fleuron dividers and formal playbill programme card with wax-seal medallion.",
+      "Editorial prose anchored by a multi-line crimson drop cap and generous 1.75 line-height.",
+      "Zero modern pill badges or neon accents; all hierarchy derives from gold hairlines, italics, and crimson velvet fills."
+    ],
+    "bestFor": [
+      "performing arts",
+      "luxury hospitality",
+      "cultural institutions",
+      "literary magazines",
+      "fine dining menus",
+      "classical event programmes"
+    ],
+    "keywords": [
+      "venetian",
+      "opera",
+      "editorial",
+      "playbill",
+      "crimson",
+      "gold",
+      "serif",
+      "italic",
+      "luxury",
+      "classical",
+      "theater",
+      "ornate"
+    ],
+    "tagline": "Theatrical grandeur in crimson and gold",
+    "motif": "Double-hairline opera playbill"
+  },
+  {
+    "slug": "nordic-weather-instrument",
+    "number": "198",
+    "name": "Nordic Weather Instrument",
+    "theme": "light",
+    "palette": [
+      {
+        "name": "Glacier White",
+        "hex": "#F4F7FA",
+        "role": "Cool high-latitude daylight canvas"
+      },
+      {
+        "name": "Fjord Navy",
+        "hex": "#142840",
+        "role": "Primary meteorological typography, compass ticks, and dark plates"
+      },
+      {
+        "name": "Barometer Coral",
+        "hex": "#E65C4F",
+        "role": "Single high-visibility dial needle, live dot, and storm advisories"
+      },
+      {
+        "name": "Ice Blue",
+        "hex": "#6FA3CC",
+        "role": "Barometric pressure arcs, trend bars, and secondary data accents"
+      }
+    ],
+    "typography": "Clean Scandinavian sans (\"SF Pro Display\", \"Helvetica Neue\", Arial, sans-serif) with strict tabular numerals (font-variant-numeric: tabular-nums), paired with SF Mono for coordinates and units.",
+    "layoutRules": [
+      "Airy glacier-white layout with soft 14–18px rounded cards, subtle 1px frost borders (#D2DFE9), and calm whitespace.",
+      "Minimalist inline SVG compass/wind-rose and barometric pressure dial with cardinal ticks and a single coral needle.",
+      "Strict tabular-nums alignment across temperatures, hectopascals, wind vectors, and coastal station ledgers.",
+      "Restrained color discipline: 90% glacier/mist/navy surfaces punctuated by ice-blue arcs and one coral indicator."
+    ],
+    "bestFor": [
+      "weather apps",
+      "maritime telemetry",
+      "environmental dashboards",
+      "IoT sensor UIs",
+      "Scandinavian SaaS",
+      "data visualization"
+    ],
+    "keywords": [
+      "nordic",
+      "scandinavian",
+      "weather",
+      "barometer",
+      "compass",
+      "instrument",
+      "glacier",
+      "navy",
+      "coral",
+      "tabular",
+      "minimal",
+      "clean"
+    ],
+    "tagline": "Scandinavian clarity for atmospheric data",
+    "motif": "SVG wind-rose barometer"
+  },
+  {
+    "slug": "brutalist-zine-halftone",
+    "number": "199",
+    "name": "Brutalist Zine Halftone",
+    "theme": "light",
+    "palette": [
+      {
+        "name": "Newsprint",
+        "hex": "#EFECE4",
+        "role": "Uncoated photocopy paper canvas with halftone dot overlays"
+      },
+      {
+        "name": "Xerox Ink",
+        "hex": "#111111",
+        "role": "Heavy 3.5–4px stamp borders, solid offset shadows, and toner text"
+      },
+      {
+        "name": "Highlighter Yellow",
+        "hex": "#FFEE00",
+        "role": "Rotated tape strips, top nav banner, and loud primary callouts"
+      },
+      {
+        "name": "Punk Magenta",
+        "hex": "#FF2A85",
+        "role": "Diagonal rubber stamps, starburst badges, and high-voltage CTAs"
+      }
+    ],
+    "typography": "Condensed all-caps poster display (Impact, \"Arial Black\", sans-serif) collided with raw Courier monospace for zine manifestos, prices, and stamped checklists.",
+    "layoutRules": [
+      "Heavy 3.5–4px solid black stamp boxes paired with hard 6–10px solid offset shadows and zero soft blur.",
+      "Radial-gradient halftone dot screens layered behind xerox cover collages and swatches.",
+      "Deliberately rotated highlighter-yellow tape strips (-2deg to -5deg) and punk-magenta rubber stamps.",
+      "Raw DIY print asymmetry evoking photocopied gig flyers, stapled zines, and underground press runs."
+    ],
+    "bestFor": [
+      "indie zines",
+      "music festivals",
+      "art collectives",
+      "streetwear drops",
+      "punk gig flyers",
+      "experimental portfolios"
+    ],
+    "keywords": [
+      "brutalist",
+      "zine",
+      "halftone",
+      "punk",
+      "xerox",
+      "diy",
+      "newsprint",
+      "highlighter",
+      "magenta",
+      "stamp",
+      "collage",
+      "loud"
+    ],
+    "tagline": "Photocopy rebellion in dot-screen ink",
+    "motif": "Halftone xerox collage"
+  },
+  {
+    "slug": "celestial-orrery-midnight",
+    "number": "200",
+    "name": "Celestial Orrery Midnight",
+    "theme": "dark",
+    "palette": [
+      {
+        "name": "Deep Cosmos Navy",
+        "hex": "#070B19",
+        "role": "Primary nocturnal sky canvas for observatory quietude"
+      },
+      {
+        "name": "Midnight Card",
+        "hex": "#0F162E",
+        "role": "Elevated ephemeris plates, ledgers, and instrument housings"
+      },
+      {
+        "name": "Starlight Champagne",
+        "hex": "#F0D9A0",
+        "role": "Engraved orbital hairlines, solar nodes, and luxury accents"
+      },
+      {
+        "name": "Nebula Indigo",
+        "hex": "#5A6BFF",
+        "role": "Planetary glow halos, orbital rings, and interactive highlights"
+      }
+    ],
+    "typography": "Museum editorial serif (Baskerville, \"Palatino Linotype\", Georgia, serif) for luminous headings, paired with delicate tracked SF Mono for astronomical RA/DEC coordinates and ephemeris tables.",
+    "layoutRules": [
+      "Deep cosmos navy canvas subtly illuminated by radial nebula indigo and champagne atmospheric glows.",
+      "Inline SVG concentric celestial orrery featuring 360-degree astronomical ticks, crosshairs, and glowing planetary nodes.",
+      "Razor-thin 1px champagne hairlines (rgba(240,217,160,0.22)) framing midnight cards and tabular ephemeris ledgers.",
+      "Museum-grade nocturnal luxury balancing serene dark space with fine horological and lunar phase glyphs."
+    ],
+    "bestFor": [
+      "luxury watchmaking",
+      "astronomy platforms",
+      "museum exhibitions",
+      "bespoke editorial",
+      "fine fragrance brands",
+      "nocturnal luxury apps"
+    ],
+    "keywords": [
+      "celestial",
+      "orrery",
+      "midnight",
+      "astronomy",
+      "orbital",
+      "champagne",
+      "indigo",
+      "navy",
+      "luxury",
+      "dark",
+      "museum",
+      "ephemeris"
+    ],
+    "tagline": "Museum-grade celestial geometry in midnight",
+    "motif": "Concentric SVG orrery"
+  }
+]

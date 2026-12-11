@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Solarpunk Organic — Spec Sheet</title>
+<style>
+:root{
+  --cream:#F7F1E3; --leaf:#2F6B3A; --solar:#F2B233; --sky:#8CC9D9; --clay:#C97B5A; --ink:#243027; --paper:#FCF8EE;
+  --sans:"Nunito","Avenir Next","Trebuchet MS",Helvetica,Arial,sans-serif;
+  --serif:"Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --mono:"SF Mono",Menlo,Consolas,"Courier New",monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--cream)}
+body{font-family:var(--sans);color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+nav{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1fr;align-items:center;padding:16px 26px;border-bottom:1px solid rgba(36,48,39,.18);font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+nav b{font-size:19px;letter-spacing:-.01em;font-weight:800}
+nav a{color:#5D6B5E;text-decoration:none}
+nav a:hover{color:var(--leaf)}
+
+.hero{position:relative;display:grid;grid-template-columns:repeat(12,1fr);padding:26px;border-bottom:1px solid rgba(36,48,39,.18);min-height:480px;overflow:hidden}
+.hero .kicker{grid-column:1/7;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--leaf)}
+.hero h1{grid-column:1/9;align-self:center;font-family:var(--serif);font-weight:700;font-size:clamp(50px,8.5vw,118px);line-height:1.01;letter-spacing:-.025em;margin:20px 0}
+.hero h1 em{font-style:normal;color:var(--leaf)}
+.hero .sub{grid-column:9/13;align-self:end;font-size:13px;line-height:1.9;color:#556356;padding-bottom:10px}
+.hero .sun{position:absolute;right:-30px;top:-30px;width:230px;height:230px;border-radius:50%;background:var(--solar);opacity:.95}
+.hero .sun::after{content:"";position:absolute;inset:34px;border:1px dashed rgba(36,48,39,.32);border-radius:50%}
+.hero .arch{position:absolute;right:70px;bottom:0;width:190px;height:250px;border:2px solid var(--leaf);border-bottom:0;border-radius:95px 95px 0 0;background:linear-gradient(180deg,rgba(140,201,217,.28),rgba(247,241,227,0))}
+.hero .vine{position:absolute;left:46%;bottom:20px;width:2px;height:170px;background:var(--leaf);transform:rotate(8deg)}
+.hero .vine::before,.hero .vine::after{content:"";position:absolute;width:34px;height:18px;border:2px solid var(--leaf);border-radius:100% 0 100% 0}
+.hero .vine::before{left:-34px;top:34px;transform:rotate(-18deg)}
+.hero .vine::after{left:2px;top:82px;transform:rotate(200deg)}
+.hero .dot{position:absolute;left:44%;top:70px;width:54px;height:54px;border-radius:50%;background:var(--clay);opacity:.7}
+
+.spec{display:grid;grid-template-columns:repeat(12,1fr);border-bottom:1px solid rgba(36,48,39,.18)}
+.spec .label{grid-column:1/3;padding:26px;border-right:1px solid rgba(36,48,39,.18);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--leaf);line-height:2.2}
+.spec .body{grid-column:3/13;padding:28px}
+.tline{display:grid;grid-template-columns:170px 1fr;align-items:baseline;padding:15px 0;border-bottom:1px solid rgba(36,48,39,.14)}
+.tline:last-child{border-bottom:0}
+.tok{font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:.08em;color:var(--clay)}
+.m{font-size:10px;color:#7E8B7E;margin-top:5px}
+.disp{font-family:var(--serif);font-weight:700;line-height:1.05;letter-spacing:-.02em}
+.bodycopy{font-size:13px;line-height:1.9;color:#556356;max-width:36em}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--leaf);border-radius:999px;padding:7px 15px;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--leaf)}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--solar)}
+
+.palette{display:grid;grid-template-columns:repeat(5,1fr);border-bottom:1px solid rgba(36,48,39,.18)}
+.swatch{min-height:170px;border-right:1px solid rgba(36,48,39,.18);display:flex;flex-direction:column}
+.swatch:last-child{border-right:0}
+.swatch .chip{flex:1;border-bottom:1px solid rgba(36,48,39,.18)}
+.swatch .meta{padding:11px 13px;font-size:9px;letter-spacing:.08em;color:#6E7B6E;line-height:1.7}
+.swatch .meta b{display:block;font-size:12px;letter-spacing:0;color:var(--ink);margin-bottom:2px}
+
+.components{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid rgba(36,48,39,.18)}
+.card{border-right:1px solid rgba(36,48,39,.18);padding:26px;min-height:300px;position:relative;overflow:hidden}
+.card:last-child{border-right:0}
+.card h3{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--leaf);margin-bottom:18px;font-weight:700}
+.btn{display:inline-block;background:var(--leaf);color:var(--paper);border-radius:999px;padding:12px 24px;font-size:9px;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;font-weight:700}
+.btn.alt{background:var(--solar);color:var(--ink)}
+.meta{font-size:10px;line-height:1.8;color:#5E6B5E;margin-top:12px}
+.archcard{border:1px solid rgba(36,48,39,.28);border-radius:80px 80px 16px 16px;background:var(--paper);padding:22px 16px;text-align:center;min-height:190px;position:relative;overflow:hidden}
+.archcard .s{width:54px;height:54px;border-radius:50%;background:var(--solar);margin:0 auto 12px}
+.archcard .l{width:66px;height:66px;border:1px solid var(--leaf);border-radius:100% 0 100% 0;margin:0 auto 8px;transform:rotate(-12deg)}
+.archcard .t{font-family:var(--serif);font-size:20px;font-weight:700}
+.archcard .c{font-family:var(--mono);font-size:8px;letter-spacing:.12em;color:#7E8B7E;margin-top:4px}
+.flow{display:flex;align-items:center;gap:6px;margin-top:14px}
+.flow i{height:8px;border-radius:999px;background:var(--leaf);display:block}
+.flow i:nth-child(1){width:24%}.flow i:nth-child(2){width:16%;background:var(--solar)}.flow i:nth-child(3){width:30%;background:var(--sky)}.flow i:nth-child(4){width:18%;background:var(--clay)}
+.leafrow{display:flex;gap:10px;margin-top:12px}
+.leafrow span{width:30px;height:30px;border:1px solid var(--leaf);border-radius:100% 0 100% 0;display:block;transform:rotate(-8deg)}
+.leafrow span:nth-child(2){background:rgba(140,201,217,.4);transform:rotate(14deg)}
+.leafrow span:nth-child(3){background:rgba(242,178,51,.5);transform:rotate(-20deg)}
+
+.sig{border-bottom:1px solid rgba(36,48,39,.18);padding:64px 26px;display:flex;justify-content:center;background:var(--paper);position:relative;overflow:hidden}
+.sig::before{content:"";position:absolute;left:-40px;bottom:-80px;width:220px;height:220px;border-radius:50%;background:rgba(140,201,217,.35)}
+.sig::after{content:"";position:absolute;right:-30px;top:-60px;width:200px;height:200px;border-radius:50%;background:rgba(242,178,51,.4)}
+.plate{position:relative;z-index:1;text-align:center;max-width:660px}
+.plate .sun2{width:70px;height:70px;border-radius:50%;background:var(--solar);margin:0 auto 18px}
+.plate h2{font-family:var(--serif);font-weight:700;font-size:clamp(36px,6vw,68px);line-height:1.08;letter-spacing:-.025em}
+.plate p{margin-top:14px;font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--leaf)}
+
+footer{display:grid;grid-template-columns:repeat(4,1fr);font-size:9px;color:#6E7B6E;letter-spacing:.06em}
+footer span{padding:14px 26px;border-right:1px solid rgba(36,48,39,.18);border-top:1px solid rgba(36,48,39,.18)}
+footer span:last-child{border-right:0}
+</style>
+</head>
+<body>
+
+<nav><b>SOLAR/GROW</b><a href="#">Projects</a><a href="#">Field notes</a><a href="#">Community</a><a href="#">Join</a></nav>
+
+<section class="hero">
+  <div class="kicker">Showcase · Style 27 — Solarpunk Organic</div>
+  <h1>Grow the<br><em>future</em><br>in daylight.</h1>
+  <p class="sub">A sunlit eco-future: arched windows, leaf greens, solar discs, and hand-drawn energy flows. Optimistic climate design without the corporate greenwash.</p>
+  <div class="sun"></div><div class="arch"></div><div class="vine"></div><div class="dot"></div>
+</section>
+
+<section class="spec">
+  <div class="label">Typography<br>Warm serif<br>+ Rounded sans<br><br>Open leading<br>Friendly</div>
+  <div class="body">
+    <div class="tline"><div><div class="tok">display / serif</div><div class="m">700 · line 1.05</div></div><div class="disp" style="font-size:60px">Sun &amp; soil</div></div>
+    <div class="tline"><div><div class="tok">headline / sans</div><div class="m">800 · sentence case</div></div><div class="disp" style="font-size:30px;font-family:var(--sans)">A city that feeds itself.</div></div>
+    <div class="tline"><div><div class="tok">body / 13</div><div class="m">400 · 1.9</div></div><div><p class="bodycopy">Warm serif for vision, rounded sans for explanation. Keep the tone hopeful and concrete — diagrams of real systems, not vague leaf wallpaper.</p></div></div>
+    <div class="tline"><div><div class="tok">status / pill</div><div class="m">999px · 1px</div></div><div><span class="pill"><i></i>Growing · 2040</span></div></div>
+  </div>
+</section>
+
+<section class="palette">
+  <div class="swatch"><div class="chip" style="background:var(--cream)"></div><div class="meta"><b>Cream Sun</b>#F7F1E3 · canvas</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--leaf)"></div><div class="meta"><b>Leaf</b>#2F6B3A · primary</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--solar)"></div><div class="meta"><b>Solar</b>#F2B233 · energy</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--sky)"></div><div class="meta"><b>Sky</b>#8CC9D9 · atmosphere</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--clay)"></div><div class="meta"><b>Clay</b>#C97B5A · earth</div></div>
+</section>
+
+<section class="components">
+  <div class="card">
+    <h3>Arched card</h3>
+    <div class="archcard"><div class="s"></div><div class="l"></div><div class="t">Community garden</div><div class="c">BLOCK 04 · 120 PLOTS</div></div>
+  </div>
+  <div class="card">
+    <h3>Energy flow</h3>
+    <div class="flow"><i></i><i></i><i></i><i></i></div>
+    <p class="meta">A simple four-stage flow: collection, storage, distribution, return. Use color, not icons.</p>
+    <div class="leafrow"><span></span><span></span><span></span></div>
+    <p class="meta">Leaf shapes are 100% 0 100% 0 border-radius — a reusable organic primitive.</p>
+  </div>
+  <div class="card">
+    <h3>Controls</h3>
+    <p><a class="btn" href="#">Start a project</a></p>
+    <p style="margin-top:12px"><a class="btn alt" href="#">Read the field notes</a></p>
+    <p class="meta">Pill controls, warm fills, 999px radius. Hover deepens the green or gold.</p>
+  </div>
+</section>
+
+<section class="sig">
+  <div class="plate"><div class="sun2"></div><h2>The future is a<br>garden we share.</h2><p>Solar · soil · community</p></div>
+</section>
+
+<footer>
+  <span>Style 27 — Solarpunk Organic</span><span>Warm serif · rounded sans</span><span>5 tokens · organic geometry</span><span>Self-contained · no JS</span>
+</footer>
+
+</body>
+</html>

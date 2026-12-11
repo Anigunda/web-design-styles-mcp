@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sony Walkman 80s Hi-Fi — Spec Sheet</title>
+<style>
+:root{
+  --chassis:#16181D; --silver:#A9B2BD; --vfd:#00E5CC; --amber:#FF9F1C;
+  --glass:#07090C; --bevel-hi:rgba(255,255,255,.15); --bevel-lo:rgba(0,0,0,.72);
+  --disp:"Helvetica Neue",Helvetica,Arial,sans-serif; --sans:"Helvetica Neue",Helvetica,Arial,sans-serif; --mono:"SF Mono",Menlo,Consolas,"Courier New",monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--chassis)}
+body{font-family:var(--sans);color:var(--silver);background:repeating-linear-gradient(180deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px),var(--chassis);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+nav{display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr 1fr;align-items:center;padding:13px 26px;border-bottom:1px solid var(--bevel-lo);box-shadow:0 1px 0 var(--bevel-hi);background:linear-gradient(180deg,#1F222A,#14161B);font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.12em}
+nav b{font-family:var(--disp);font-size:15px;font-weight:800;letter-spacing:.06em;color:#E6ECF2}
+nav b span{color:var(--vfd)}
+nav a{color:var(--silver);text-decoration:none}
+nav a:hover{color:var(--vfd)}
+.hero{display:grid;grid-template-columns:repeat(12,1fr);gap:18px;padding:30px 26px 34px;border-bottom:1px solid var(--bevel-lo);box-shadow:inset 0 -1px 0 var(--bevel-hi);min-height:435px}
+.hero .kicker{grid-column:1/7;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--vfd);align-self:start;display:inline-flex;align-items:center;gap:8px}
+.hero .kicker::before{content:"●";color:var(--amber);text-shadow:0 0 8px var(--amber)}
+.hero h1{grid-column:1/7;align-self:center;font-family:var(--disp);font-weight:800;font-size:clamp(40px,5.8vw,76px);line-height:.94;letter-spacing:-.025em;color:#F0F4F8;margin:10px 0}
+.hero h1 em{font-style:normal;color:var(--vfd);text-shadow:0 0 20px rgba(0,229,204,.3)}
+.hero .sub{grid-column:1/7;align-self:end;font-size:14px;line-height:1.65;max-width:34em}
+.deck{grid-column:7/13;grid-row:1/4;align-self:center;background:linear-gradient(180deg,#232730,#14171D);border:1px solid #0B0C0F;border-radius:6px;padding:15px;box-shadow:inset 0 1px 0 var(--bevel-hi),0 18px 36px rgba(0,0,0,.55);display:flex;flex-direction:column;gap:12px}
+.deck-top{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase}
+.deck-top b{color:var(--amber)}
+.vfd-window{background:var(--glass);border:2px solid #050608;border-radius:4px;padding:12px 14px;box-shadow:inset 0 2px 10px rgba(0,0,0,.9),0 1px 0 var(--bevel-hi)}
+.vfd-readout{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.vfd-counter{font-family:var(--mono);font-size:26px;font-weight:700;letter-spacing:.08em;color:var(--vfd);text-shadow:0 0 10px rgba(0,229,204,.5);font-variant-numeric:tabular-nums}
+.vfd-flags{display:flex;gap:5px;font-family:var(--mono);font-size:9px}
+.vfd-flags span{padding:2px 5px;border:1px solid rgba(0,229,204,.35);color:var(--vfd)}
+.vfd-flags span.peak{border-color:rgba(255,159,28,.55);color:var(--amber)}
+.meter-row{display:grid;grid-template-columns:16px 1fr;align-items:center;gap:9px;margin-top:6px}
+.meter-row b{font-family:var(--mono);font-size:10px}
+.led-bar{display:grid;grid-template-columns:repeat(13,1fr);gap:3px;height:10px}
+.led-bar i{border-radius:1px;background:rgba(0,229,204,.12)}
+.led-bar i.c{background:var(--vfd);box-shadow:0 0 6px rgba(0,229,204,.55)}
+.led-bar i.a{background:var(--amber);box-shadow:0 0 6px rgba(255,159,28,.65)}
+.db-scale{display:flex;justify-content:space-between;padding-left:25px;margin-top:5px;font-family:var(--mono);font-size:8px;opacity:.75}
+.cassette-strip{display:flex;justify-content:space-between;align-items:center;background:#0F1116;border:1px solid #2A2F3A;border-radius:3px;padding:9px 12px}
+.spool{width:26px;height:26px;border-radius:50%;border:2px dashed var(--silver);box-shadow:inset 0 0 0 5px #1A1D24;opacity:.85}
+.tape-label{text-align:center;font-family:var(--mono);font-size:10px;color:#E6ECF2}
+.tape-label span{display:block;font-size:8px;color:var(--vfd);margin-top:2px}
+.transport{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.t-key{background:linear-gradient(180deg,#2B303B,#1B1E25);border:1px solid #090A0D;border-radius:3px;padding:8px 4px;text-align:center;font-family:var(--mono);font-size:10px;color:#E6ECF2;box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
+.t-key.play{border-bottom:2px solid var(--vfd);color:var(--vfd)}
+.t-key.rec{border-bottom:2px solid var(--amber);color:var(--amber)}
+.spec{display:grid;grid-template-columns:repeat(12,1fr);border-bottom:1px solid var(--bevel-lo);box-shadow:inset 0 -1px 0 var(--bevel-hi)}
+.spec .label{grid-column:1/3;padding:22px;border-right:1px solid var(--bevel-lo);font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.1em;line-height:1.9;color:var(--vfd);background:#121419}
+.spec .body{grid-column:3/13;padding:18px 26px}
+.tline{display:grid;grid-template-columns:190px 1fr;align-items:center;padding:14px 0;border-bottom:1px solid rgba(169,178,189,.12)}
+.tline:last-child,.spec-box div:last-child{border-bottom:0}
+.tok{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--amber)}
+.m{font-size:11px;opacity:.72;margin-top:4px}
+.disp-sample{font-family:var(--disp);font-weight:800;letter-spacing:-.02em;color:#F0F4F8;line-height:1}
+.bodycopy{font-size:14px;line-height:1.65;max-width:38em}
+.vfd-pill{display:inline-flex;align-items:center;background:var(--glass);border:1px solid rgba(0,229,204,.4);border-radius:3px;padding:7px 13px;font-family:var(--mono);font-size:11px;color:var(--vfd)}
+.palette{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--bevel-lo)}
+.swatch{min-height:175px;border-right:1px solid var(--bevel-lo);display:flex;flex-direction:column;background:#121419}
+.swatch:last-child,.card:last-child,footer span:last-child{border-right:0}
+.swatch .chip{flex:1;border-bottom:1px solid var(--bevel-lo)}
+.swatch .meta{padding:13px 15px;font-family:var(--mono);font-size:10px;line-height:1.6}
+.swatch .meta b{display:block;font-family:var(--sans);font-size:13px;color:#F0F4F8;margin-bottom:2px}
+.components{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--bevel-lo)}
+.card{border-right:1px solid var(--bevel-lo);padding:22px 26px;min-height:245px}
+.card h3{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--vfd);margin-bottom:14px}
+.btn{display:inline-flex;align-items:center;padding:9px 16px;border-radius:3px;background:linear-gradient(180deg,#2C313C,#1A1D24);border:1px solid #090A0D;border-bottom:2px solid var(--vfd);color:var(--vfd);font-family:var(--mono);font-size:11px;font-weight:700;text-transform:uppercase;text-decoration:none;box-shadow:inset 0 1px 0 var(--bevel-hi)}
+.btn.rec{border-bottom-color:var(--amber);color:var(--amber)}
+.meta{font-size:12px;line-height:1.6;opacity:.8;margin-top:13px}
+.eq-panel{background:var(--glass);border:1px solid #2A2F3B;border-radius:4px;padding:12px;display:grid;grid-template-columns:repeat(5,1fr);gap:8px;text-align:center}
+.eq-col{display:flex;flex-direction:column;align-items:center;gap:6px}
+.eq-track{width:6px;height:74px;background:#1A1D25;border-radius:2px;position:relative;box-shadow:inset 0 1px 4px #000}
+.eq-fill{position:absolute;bottom:0;left:0;right:0;background:var(--vfd);border-radius:2px}
+.eq-knob{position:absolute;left:-5px;width:16px;height:8px;background:var(--silver);border-radius:1px}
+.eq-col span{font-family:var(--mono);font-size:9px}
+.spec-box{background:#121419;border:1px solid #282D38;border-radius:4px}
+.spec-box div{display:flex;justify-content:space-between;padding:8px 12px;border-bottom:1px solid rgba(169,178,189,.1);font-family:var(--mono);font-size:11px;font-variant-numeric:tabular-nums}
+.spec-box b{color:var(--vfd)}
+.sig{border-bottom:1px solid var(--bevel-lo);padding:52px 26px;display:flex;justify-content:center;background:var(--glass)}
+.plate{max-width:700px;width:100%;background:linear-gradient(180deg,#1F232B,#15181E);border:1px solid #2C313D;border-radius:6px;padding:32px 38px;text-align:center;box-shadow:inset 0 1px 0 var(--bevel-hi),0 18px 38px rgba(0,0,0,.6)}
+.plate h2{font-family:var(--disp);font-weight:800;font-size:clamp(30px,4.5vw,52px);letter-spacing:-.025em;color:#F0F4F8;line-height:1.05}
+.plate h2 span{color:var(--vfd)}
+.plate p{margin-top:12px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+footer{display:grid;grid-template-columns:repeat(4,1fr);font-family:var(--mono);font-size:10px}
+footer span{padding:13px 22px;border-right:1px solid var(--bevel-lo)}
+@media(max-width:900px){
+  nav,.hero,.spec,.palette,.components,footer{grid-template-columns:1fr}
+  .hero .kicker,.hero h1,.hero .sub,.deck,.spec .label,.spec .body{grid-column:1/-1;grid-row:auto}
+  .spec .label,.swatch,.card,footer span{border-right:0;border-bottom:1px solid var(--bevel-lo)}
+}
+</style>
+</head>
+<body>
+
+<nav><b>WM-DD9<span>//HIFI</span></b><a href="#">Deck</a><a href="#">Meters</a><a href="#">Equalizer</a><a href="#">Specs</a></nav>
+
+<section class="hero">
+  <div class="kicker">Showcase · Style 132 — Sony Walkman 80s Hi-Fi</div>
+  <h1>Gunmetal<br>and glowing <em>VFD</em><br>precision.</h1>
+  <p class="sub">1980s Japanese portable hi-fi deck aesthetic combining brushed gunmetal-charcoal panels, glowing turquoise-cyan and amber LED peak meters, and chrome transport bars.</p>
+  <div class="deck">
+    <div class="deck-top"><span>QUARTZ LOCKED · AUTO REVERSE</span><b>MEGA BASS</b></div>
+    <div class="vfd-window">
+      <div class="vfd-readout">
+        <div class="vfd-counter">042:18</div>
+        <div class="vfd-flags"><span>DOLBY B</span><span>CrO2 70µs</span><span class="peak">PEAK +3dB</span></div>
+      </div>
+      <div class="meter-row"><b>L</b><div class="led-bar"><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="a"></i><i class="a"></i><i></i><i></i></div></div>
+      <div class="meter-row"><b>R</b><div class="led-bar"><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="a"></i><i class="a"></i><i></i><i></i><i></i></div></div>
+      <div class="db-scale"><span>-20</span><span>-10</span><span>-3</span><span>0</span><span>+3</span><span>+6dB</span></div>
+    </div>
+    <div class="cassette-strip">
+      <div class="spool"></div>
+      <div class="tape-label">SIDE A · METAL TYPE IV<span>40Hz — 18kHz · DIRECT DRIVE</span></div>
+      <div class="spool"></div>
+    </div>
+    <div class="transport">
+      <div class="t-key">◄◄ REW</div>
+      <div class="t-key play">▶ PLAY</div>
+      <div class="t-key">FF ►►</div>
+      <div class="t-key">■ STOP</div>
+      <div class="t-key rec">● REC</div>
+    </div>
+  </div>
+</section>
+
+<section class="spec">
+  <div class="label">Typography<br>Micro-Grotesk<br>+ 7-Seg Mono<br><br>Machined<br>Aluminum</div>
+  <div class="body">
+    <div class="tline"><div><div class="tok">display / 800</div><div class="m">−0.025em · anodized steel</div></div><div class="disp-sample" style="font-size:46px">Stereo Cassette</div></div>
+    <div class="tline"><div><div class="tok">deck / uppercase</div><div class="m">micro-grotesk · +0.14em</div></div><div class="disp-sample" style="font-size:22px;letter-spacing:.08em;text-transform:uppercase;color:var(--vfd)">MEGA BASS · DOLBY NR · 70µs</div></div>
+    <div class="tline"><div><div class="tok">body / 1.65</div><div class="m">brushed silver on gunmetal</div></div><div><p class="bodycopy">Top specular edges paired with deep black chamfer lines evoke CNC-milled Japanese aluminum shells around a recessed vacuum-fluorescent glass window.</p></div></div>
+    <div class="tline"><div><div class="tok">readout / vfd</div><div class="m">phosphor turquoise glow</div></div><div><span class="vfd-pill">40Hz–18kHz · S/N 68dB</span></div></div>
+  </div>
+</section>
+
+<section class="palette">
+  <div class="swatch"><div class="chip" style="background:var(--chassis)"></div><div class="meta"><b>Deck Charcoal</b>#16181D · gunmetal chassis</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--silver)"></div><div class="meta"><b>Brushed Silver</b>#A9B2BD · faceplate trim</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--vfd)"></div><div class="meta"><b>VFD Turquoise</b>#00E5CC · meter readout</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--amber)"></div><div class="meta"><b>Peak Amber</b>#FF9F1C · overdrive &amp; REC</div></div>
+</section>
+
+<section class="components">
+  <div class="card">
+    <h3>Transport actuators</h3>
+    <p><a class="btn" href="#">▶ Play Deck A</a></p>
+    <p style="margin-top:10px"><a class="btn rec" href="#">● Arm Record</a></p>
+    <p class="meta">Tactile key travel suggested via top metallic bevel highlights and crisp 2px bottom LED indicator bars.</p>
+  </div>
+  <div class="card">
+    <h3>5-Band graphic EQ</h3>
+    <div class="eq-panel">
+      <div class="eq-col"><div class="eq-track"><div class="eq-fill" style="height:68%"></div><div class="eq-knob" style="bottom:64%"></div></div><span>60</span></div>
+      <div class="eq-col"><div class="eq-track"><div class="eq-fill" style="height:52%"></div><div class="eq-knob" style="bottom:48%"></div></div><span>250</span></div>
+      <div class="eq-col"><div class="eq-track"><div class="eq-fill" style="height:40%"></div><div class="eq-knob" style="bottom:36%"></div></div><span>1K</span></div>
+      <div class="eq-col"><div class="eq-track"><div class="eq-fill" style="height:74%"></div><div class="eq-knob" style="bottom:70%"></div></div><span>4K</span></div>
+      <div class="eq-col"><div class="eq-track"><div class="eq-fill" style="height:82%"></div><div class="eq-knob" style="bottom:78%"></div></div><span>14K</span></div>
+    </div>
+    <p class="meta">Recessed fader tracks with silver aluminum caps.</p>
+  </div>
+  <div class="card">
+    <h3>Deck telemetry</h3>
+    <div class="spec-box">
+      <div><span>Frequency</span><b>40Hz–18kHz</b></div>
+      <div><span>Wow &amp; Flutter</span><b>0.08% WRMS</b></div>
+      <div><span>Bias Mode</span><b>TYPE IV MTL</b></div>
+    </div>
+    <p class="meta">Tabular deck specs remain crisp under dark-room studio lighting.</p>
+  </div>
+</section>
+
+<section class="sig">
+  <div class="plate"><h2>High-fidelity <span>portable</span> engineering.</h2><p>Style 132 · Brushed Gunmetal · VFD Turquoise &amp; Amber</p></div>
+</section>
+
+<footer>
+  <span>Style 132 — Sony Walkman 80s Hi-Fi</span><span>Micro-Grotesk · 7-Seg Mono</span><span>4 tokens · VFD LED meters</span><span>Self-contained · no JS</span>
+</footer>
+
+</body>
+</html>

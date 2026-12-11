@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dark Developer Obsidian — Spec Sheet</title>
+<style>
+:root{
+  --bg:#0B0B0C; --panel:#121214; --text:#EDEDEF; --dim:#7A7A82; --line:rgba(255,255,255,.09);
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:"SF Mono",Menlo,Consolas,"Courier New",monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--bg)}
+body{font-family:var(--sans);color:var(--text);-webkit-font-smoothing:antialiased}
+
+nav{display:grid;grid-template-columns:repeat(5,1fr);padding:14px 18px;font-size:13px;border-bottom:1px solid var(--line)}
+nav a{color:var(--dim);text-decoration:none}
+nav b{color:var(--text);font-weight:600}
+
+.hero{display:grid;grid-template-columns:repeat(12,1fr);padding:18px;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+.hero .kicker{grid-column:1/7;font-size:12px;color:var(--dim);position:relative}
+.hero h1{grid-column:1/13;font-family:var(--serif);font-size:clamp(52px,9vw,124px);font-weight:400;letter-spacing:-.02em;line-height:1.02;margin:14px 0 20px;position:relative}
+.hero h1 .grad{color:var(--text)}
+.hero .sub{grid-column:9/13;font-size:13px;line-height:1.7;align-self:end;padding-bottom:8px;color:var(--dim);position:relative}
+.hero .rule{grid-column:1/13;height:120px;border-left:1px solid var(--line);border-bottom:1px solid var(--line);position:relative;margin-top:24px}
+.hero .rule::after{content:"";position:absolute;left:0;bottom:0;width:33%;height:33%;background:linear-gradient(90deg,rgba(185,166,255,.5),rgba(127,181,255,.5))}
+
+.spec{display:grid;grid-template-columns:repeat(12,1fr);border-bottom:1px solid var(--line)}
+.spec .label{grid-column:1/3;font-size:12px;padding:18px;border-right:1px solid var(--line);color:var(--dim)}
+.spec .body{grid-column:3/13;padding:18px}
+.a1{font-family:var(--serif);font-size:52px;font-weight:400;letter-spacing:-.02em;line-height:1.05}
+.a2{font-size:24px;font-weight:400;letter-spacing:-.01em;color:#C9C9CE}
+.a3{font-size:14px;line-height:1.75;max-width:48em;color:var(--dim)}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 16px;font-size:12px;color:var(--dim);margin-top:16px}
+.pill b{color:var(--text);font-weight:500}
+
+.palette{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+.swatch{padding:18px;border-right:1px solid var(--line);min-height:170px;display:flex;flex-direction:column;justify-content:space-between;font-size:12px;color:var(--dim)}
+.swatch:last-child{border-right:0}
+.swatch.s1{background:#0B0B0C}
+.swatch.s2{background:var(--panel)}
+.swatch.s3{background:#EDEDEF;color:#0B0B0C}
+.swatch.s4{background:linear-gradient(135deg,#B9A6FF,#7FB5FF);color:#0B0B0C}
+
+.components{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
+.card{border-right:1px solid var(--line);padding:18px;min-height:230px}
+.card:last-child{border-right:0}
+.card h3{font-size:13px;font-weight:600;margin-bottom:14px}
+.btn{display:inline-block;padding:10px 24px;border-radius:9px;background:#fff;color:#000;font-size:13px;font-weight:600;text-decoration:none;margin-right:10px}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.metric .n{font-family:var(--serif);font-size:40px;line-height:1}
+.metric .l{font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.1em;margin-top:8px}
+.code-chip{display:inline-block;font-family:var(--mono);font-size:13px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 14px}
+.code-chip .k{color:#C792EA}.code-chip .s{color:#7ED4A6}
+.meta{font-size:12px;color:var(--dim);line-height:1.6;margin-top:14px}
+
+.sig{border-bottom:1px solid var(--line)}
+.sig .tabs{display:flex;gap:2px;padding:10px 18px 0}
+.sig .tab{font-size:12px;color:var(--dim);padding:8px 14px;border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0}
+.sig .tab.on{color:var(--text);background:var(--panel)}
+.sig pre{background:var(--panel);margin:0 18px;padding:20px;border:1px solid var(--line);border-bottom:0;border-radius:12px 12px 0 0;font-family:var(--mono);font-size:13px;line-height:1.9;overflow-x:auto}
+.k{color:#C792EA}.s{color:#7ED4A6}.fn{color:#82AAFF}.c{color:#57575E}.p{color:#EDEDEF}
+
+footer{display:grid;grid-template-columns:repeat(4,1fr);font-size:12px;color:var(--dim)}
+footer span{padding:14px 18px;border-right:1px solid var(--line);border-top:1px solid var(--line)}
+footer span:last-child{border-right:0}
+</style>
+</head>
+<body>
+
+<nav><b>Resend°</b><a href="#">Features</a><a href="#">Docs</a><a href="#">Pricing</a><a href="#">Get started</a></nav>
+
+<section class="hero">
+  <div class="kicker">Showcase · Style 11 — Dark Developer Obsidian</div>
+  <h1>Void black, <span class="grad">serif voice</span></h1>
+  <p class="sub">Marketing page as dark IDE. Serif display over void black, gradient accents, hairline borders. The API reads like poetry.</p>
+  <div class="rule"></div>
+</section>
+
+<section class="spec">
+  <div class="label">Typography<br>Serif + Sans</div>
+  <div class="body">
+    <div class="a1">Aa Bb Gg 0123</div>
+    <div class="a2" style="margin-top:12px">Reach humans instead of spam folders.</div>
+    <p class="a3" style="margin-top:14px">Georgia carries the headlines with quiet confidence; sans handles the chrome; mono belongs to code. The only color is one purple-to-blue gradient, spent on a single word per screen. Everything else is hairlines at 9% opacity.</p>
+    <span class="pill">What you missed at <b>Forward ’26</b> →</span>
+  </div>
+</section>
+
+<section class="palette">
+  <div class="swatch s1"><span>Obsidian</span><span>#0B0B0C</span></div>
+  <div class="swatch s2"><span>Panel</span><span>#121214</span></div>
+  <div class="swatch s3"><span>Bone Text</span><span>#EDEDEF</span></div>
+  <div class="swatch s4"><span>Gradient</span><span>#B9A6FF → #7FB5FF</span></div>
+</section>
+
+<section class="components">
+  <div class="card">
+    <h3>Buttons</h3>
+    <p><a class="btn" href="#">Get started</a><a class="btn ghost" href="#">Docs</a></p>
+    <p class="meta">White pill on void for the primary; hairline ghost for everything else. 9px radius, no shadows.</p>
+  </div>
+  <div class="card">
+    <h3>Metric</h3>
+    <div class="metric"><div class="n">99.9%</div><div class="l">Inbox rate</div></div>
+    <p class="meta">Figures set in serif — numbers allowed one moment of editorial calm.</p>
+  </div>
+  <div class="card">
+    <h3>Inline code</h3>
+    <span class="code-chip"><span class="k">import</span> { Resend }</span>
+    <p class="meta">Code lives in a panel box with 1px hairline — always one surface above the page.</p>
+  </div>
+</section>
+
+<section class="sig">
+  <div class="tabs"><span class="tab on">Node.js</span><span class="tab">Python</span><span class="tab">Go</span><span class="tab">Rust</span></div>
+  <pre><span class="k">import</span> { <span class="p">Resend</span> } <span class="k">from</span> <span class="s">'resend'</span>;
+<span class="k">await</span> resend.emails.<span class="fn">send</span>({
+  <span class="p">subject</span>: <span class="s">'shipped in 3 lines'</span>,
+  <span class="c">// that's the whole integration.</span>
+});</pre>
+</section>
+
+<footer>
+  <span>Style 11 — Dark Developer Obsidian</span><span>Georgia display · hairlines</span><span>4 tones · 12-col grid</span><span>Self-contained · no JS</span>
+</footer>
+
+</body>
+</html>

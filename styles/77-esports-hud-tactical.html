@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Esports HUD Tactical — Spec Sheet</title>
+<style>
+:root{
+  --gunmetal:#0B0D12; --armor:#151923; --volt:#C8FF00; --strike:#FF334B;
+  --disp:"Arial Black","Impact","Helvetica Neue",sans-serif;
+  --sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:"SF Mono",Menlo,Consolas,"Courier New",monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--gunmetal)}
+body{font-family:var(--sans);color:#F4F7FF;background:
+  repeating-linear-gradient(-45deg,rgba(255,255,255,.02) 0 12px,transparent 12px 24px),var(--gunmetal);
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+nav{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1fr;align-items:center;padding:14px 22px;border-bottom:2px solid rgba(200,255,0,.35);font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;background:var(--armor)}
+nav b{font-family:var(--disp);font-style:italic;font-size:18px;color:var(--volt);letter-spacing:.04em}
+nav a{color:#9AA3B8;text-decoration:none}
+nav a:hover{color:var(--volt)}
+
+.hero{position:relative;display:grid;grid-template-columns:repeat(12,1fr);gap:18px;padding:28px 22px;border-bottom:2px solid rgba(255,255,255,.12);overflow:hidden}
+.hero .kicker{grid-column:1/8;font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--strike)}
+.hero h1{grid-column:1/8;font-family:var(--disp);font-weight:900;font-style:italic;text-transform:uppercase;font-size:clamp(46px,7.6vw,104px);line-height:.88;letter-spacing:-.03em;margin:14px 0 18px}
+.hero h1 em{font-style:italic;color:var(--volt)}
+.hero .sub{grid-column:1/7;font-size:13px;line-height:1.7;color:#A7B0C4;max-width:36em}
+
+.hudbox{grid-column:8/13;grid-row:1/4;background:var(--armor);padding:20px;position:relative;align-self:center;
+  clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px);
+  border-left:4px solid var(--volt)}
+.reticle{position:absolute;right:16px;top:16px;width:28px;height:28px;border:2px solid var(--strike);border-radius:50%}
+.reticle::after{content:"";position:absolute;inset:8px;background:var(--volt);border-radius:50%}
+.hudtag{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--volt);margin-bottom:10px}
+.hudscore{font-family:var(--disp);font-style:italic;font-size:44px;line-height:1;margin-bottom:14px}
+.hpbar{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin-bottom:10px}
+.hpbar i{height:12px;background:var(--volt);display:block;transform:skewX(-12deg)}
+.hpbar i.lost{background:var(--strike);opacity:.55}
+.hudmeta{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;color:#9AA3B8}
+
+.spec{display:grid;grid-template-columns:repeat(12,1fr);border-bottom:2px solid rgba(255,255,255,.12)}
+.spec .label{grid-column:1/3;padding:22px 20px;border-right:1px solid rgba(255,255,255,.12);font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--volt);line-height:2}
+.spec .body{grid-column:3/13;padding:22px 24px}
+.tline{display:grid;grid-template-columns:185px 1fr;align-items:center;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.tline:last-child{border-bottom:0}
+.tok{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--volt)}
+.m{font-size:11px;color:#828B9E;margin-top:4px}
+.livepill{display:inline-flex;align-items:center;gap:8px;background:var(--strike);color:#FFF;padding:6px 14px;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.14em;transform:skewX(-10deg)}
+
+.palette{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:2px solid rgba(255,255,255,.12)}
+.swatch{min-height:175px;border-right:1px solid rgba(255,255,255,.12);display:flex;flex-direction:column}
+.swatch:last-child{border-right:0}
+.swatch .chip{flex:1;border-bottom:1px solid rgba(255,255,255,.12)}
+.swatch .meta{padding:12px 16px;font-family:var(--mono);font-size:10px;color:#9AA3B8}
+.swatch .meta b{display:block;font-family:var(--sans);font-size:13px;color:#FFF;margin-bottom:2px}
+
+.components{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:2px solid rgba(255,255,255,.12)}
+.card{border-right:1px solid rgba(255,255,255,.12);padding:20px;min-height:255px}
+.card:last-child{border-right:0}
+.card h3{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:var(--volt);margin-bottom:14px}
+.chamfer{background:var(--armor);padding:14px;border-left:3px solid var(--volt);clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);display:flex;justify-content:space-between;align-items:center}
+.chamfer b{font-family:var(--disp);font-style:italic;color:var(--volt);font-size:18px}
+.btn{display:inline-block;padding:10px 22px;background:var(--volt);color:var(--gunmetal);font-family:var(--disp);font-style:italic;font-size:12px;text-transform:uppercase;text-decoration:none;transform:skewX(-10deg)}
+.btn.red{background:var(--strike);color:#FFF}
+.kda div{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.1);font-family:var(--mono);font-size:11px}
+.kda div:last-child{border-bottom:0}
+.kda b{color:var(--volt)}
+.meta{font-size:11px;line-height:1.6;color:#8A93A6;margin-top:12px}
+
+.sig{border-bottom:2px solid rgba(255,255,255,.12);padding:50px 22px;display:flex;justify-content:center;background:var(--armor)}
+.arena{border:2px solid var(--volt);padding:28px 42px;text-align:center;clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px);background:var(--gunmetal)}
+.arena h2{font-family:var(--disp);font-style:italic;font-size:clamp(30px,5vw,58px);text-transform:uppercase;line-height:.95}
+.arena h2 span{color:var(--volt)}
+.arena p{margin-top:10px;font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:var(--strike)}
+
+footer{display:grid;grid-template-columns:repeat(4,1fr);font-family:var(--mono);font-size:10px;color:#8A93A6}
+footer span{padding:13px 18px;border-right:1px solid rgba(255,255,255,.12);border-top:1px solid rgba(255,255,255,.12)}
+footer span:last-child{border-right:0}
+</style>
+</head>
+<body>
+
+<nav><b>VANGUARD // HUD</b><a href="#">Roster</a><a href="#">Bracket</a><a href="#">Telemetry</a><a href="#">Live</a></nav>
+
+<section class="hero">
+  <div class="kicker">Showcase · Style 77 — Esports HUD Tactical</div>
+  <h1>144Hz Kinetic.<br><em>Angled.</em><br>Lethal.</h1>
+  <p class="sub">Competitive arena broadcast HUD: stealth gunmetal chassis, -10deg skewed condensed display, chamfered clip-path brackets, and hyper-volt telemetry.</p>
+  <div class="hudbox">
+    <div class="reticle" aria-hidden="true"></div>
+    <div class="hudtag">RANK #01 // CLUTCH LOCKED</div>
+    <div class="hudscore">13 : 11</div>
+    <div class="hpbar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i class="lost"></i><i class="lost"></i></div>
+    <div class="hudmeta"><span>PING 11 MS</span><span>144 FPS LOCK</span></div>
+  </div>
+</section>
+
+<section class="spec">
+  <div class="label">Typography<br>Skewed −10deg<br>+ Tabular HUD<br><br>Chamfer Cuts</div>
+  <div class="body">
+    <div class="tline"><div><div class="tok">display / kinetic</div><div class="m">900 italic · uppercase</div></div><div style="font-family:var(--disp);font-style:italic;font-size:44px;line-height:.95;color:var(--volt)">MATCH POINT</div></div>
+    <div class="tline"><div><div class="tok">telemetry / mono</div><div class="m">tabular-nums · ms</div></div><div style="font-family:var(--mono);font-size:16px;letter-spacing:.12em">K/D/A 24/04/09 · ADR 184.2 · 11 MS</div></div>
+    <div class="tline"><div><div class="tok">body / 1.7</div><div class="m">gunmetal contrast</div></div><div><p style="font-size:13px;line-height:1.7;color:#A7B0C4;max-width:36em">Keep armor plates matte dark so Hyper Volt rank bars and Strike Red eliminations read instantly at tournament speed.</p></div></div>
+    <div class="tline"><div><div class="tok">status / skewed</div><div class="m">−10deg strike badge</div></div><div><span class="livepill">● LIVE // ARENA 04</span></div></div>
+  </div>
+</section>
+
+<section class="palette">
+  <div class="swatch"><div class="chip" style="background:var(--gunmetal)"></div><div class="meta"><b>Arena Gunmetal</b>#0B0D12 · canvas</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--armor)"></div><div class="meta"><b>Armor Plate</b>#151923 · HUD chassis</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--volt)"></div><div class="meta"><b>Hyper Volt</b>#C8FF00 · clutch rank</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--strike)"></div><div class="meta"><b>Strike Red</b>#FF334B · live ticker</div></div>
+</section>
+
+<section class="components">
+  <div class="card">
+    <h3>Chamfered Bracket</h3>
+    <div class="chamfer"><span>APEX SQUAD</span><b>+320 ELO</b></div>
+    <p class="meta">45-degree polygon corner cuts paired with 3px Hyper Volt edge trim.</p>
+  </div>
+  <div class="card">
+    <h3>Skewed Triggers</h3>
+    <p><a class="btn" href="#">Deploy Squad</a></p>
+    <p style="margin-top:12px"><a class="btn red" href="#">Lock Target</a></p>
+    <p class="meta">-10deg parallelogram triggers tuned for instant visual velocity.</p>
+  </div>
+  <div class="card">
+    <h3>Scoreboard Readout</h3>
+    <div class="kda">
+      <div><span>K / D / A</span><b>24 / 4 / 9</b></div>
+      <div><span>AVG DAMAGE</span><b>184.2 ADR</b></div>
+      <div><span>SERVER PING</span><b>11 MS</b></div>
+      <div><span>WIN RATE</span><b>78.4%</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="sig">
+  <div class="arena">
+    <h2>Round 12 // <span>Match Point</span></h2>
+    <p>ELIMINATION CONFIRMED · NO OVERTIME</p>
+  </div>
+</section>
+
+<footer>
+  <span>Style 77 — Esports HUD Tactical</span><span>Skewed −10deg · tabular</span><span>4 tokens · volt gunmetal</span><span>Self-contained · no JS</span>
+</footer>
+
+</body>
+</html>

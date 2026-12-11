@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kintsugi Gold Lacquer — Spec Sheet</title>
+<style>
+:root{
+  --bg:#110F0E;
+  --surface:#1C1917;
+  --surface-deep:#151210;
+  --gold:#D4AF37;
+  --gold-bright:#F5DC86;
+  --gold-dim:rgba(212,175,55,.28);
+  --ink:#F2ECE1;
+  --ink-muted:rgba(242,236,225,.68);
+  --disp:"Palatino Linotype","Book Antiqua",Palatino,"Iowan Old Style",Georgia,serif;
+  --sans:-apple-system,"Hiragino Sans","Helvetica Neue",Arial,sans-serif;
+  --mono:"SF Mono",Menlo,Consolas,monospace;
+  --lacquer-sheen:linear-gradient(135deg,rgba(255,250,235,.07) 0%,rgba(255,250,235,0) 42%,rgba(212,175,55,.04) 100%);
+  --gold-grad:linear-gradient(115deg,#9E7B1C 0%,#D4AF37 36%,#F5DC86 54%,#C59B27 78%,#8E6C18 100%);
+  --shadow-urushi:0 24px 56px rgba(0,0,0,.72),inset 0 1px 0 rgba(245,220,134,.18),inset 0 -1px 0 rgba(0,0,0,.85);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--bg)}
+body{
+  font-family:var(--sans);
+  color:var(--ink);
+  background:
+    radial-gradient(ellipse at 18% 0%,rgba(212,175,55,.09),transparent 48%),
+    radial-gradient(ellipse at 85% 92%,rgba(212,175,55,.06),transparent 44%),
+    var(--bg);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  padding-bottom:48px;
+}
+
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+
+/* Top Urushi Header */
+nav{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:22px 0;
+  border-bottom:1px solid var(--gold-dim);
+  position:relative;
+}
+nav::after{
+  content:"";
+  position:absolute;
+  left:18%;
+  bottom:-1px;
+  width:140px;
+  height:1.5px;
+  background:var(--gold-grad);
+  box-shadow:0 0 12px rgba(245,220,134,.55);
+}
+.brand{
+  display:flex;
+  align-items:baseline;
+  gap:14px;
+}
+.brand b{
+  font-family:var(--disp);
+  font-size:20px;
+  font-weight:400;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--gold-bright);
+}
+.brand span{
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.18em;
+  color:var(--ink-muted);
+}
+.nav-links{
+  display:flex;
+  gap:28px;
+}
+.nav-links a{
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--ink-muted);
+  text-decoration:none;
+  transition:color .2s ease;
+}
+.nav-links a:hover{color:var(--gold-bright)}
+
+/* Hero: Asymmetrical Lacquer & Kintsugi Vessel */
+.hero{
+  display:grid;
+  grid-template-columns:1.05fr .95fr;
+  gap:44px;
+  padding:52px 0 44px;
+  align-items:center;
+}
+.kicker{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--gold);
+  padding-bottom:10px;
+  border-bottom:1px solid var(--gold-dim);
+}
+.kicker i{
+  width:7px;
+  height:7px;
+  transform:rotate(45deg);
+  background:var(--gold-grad);
+  display:inline-block;
+}
+.hero h1{
+  font-family:var(--disp);
+  font-weight:400;
+  font-size:clamp(44px,5.8vw,78px);
+  line-height:1.02;
+  letter-spacing:-.015em;
+  margin:22px 0 20px;
+  color:var(--ink);
+}
+.hero h1 em{
+  font-style:italic;
+  background:var(--gold-grad);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.hero .sub{
+  font-size:15px;
+  line-height:1.82;
+  color:var(--ink-muted);
+  max-width:34em;
+}
+.hero-meta{
+  display:flex;
+  gap:28px;
+  margin-top:28px;
+  padding-top:20px;
+  border-top:1px solid rgba(242,236,225,.09);
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.14em;
+  color:var(--ink-muted);
+}
+.hero-meta strong{
+  display:block;
+  color:var(--gold-bright);
+  font-weight:500;
+  margin-top:4px;
+}
+
+/* Bespoke Kintsugi Plate SVG Stage */
+.vessel-stage{
+  position:relative;
+  background:var(--lacquer-sheen),var(--surface);
+  border:1px solid var(--gold-dim);
+  border-radius:6px 28px 6px 28px;
+  padding:28px;
+  box-shadow:var(--shadow-urushi);
+  overflow:hidden;
+}
+.vessel-stage::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(125deg,rgba(255,255,255,.06) 0%,transparent 35%,transparent 68%,rgba(212,175,55,.05) 100%);
+  pointer-events:none;
+}
+.vessel-caption{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:14px;
+}
+.vessel-svg{
+  width:100%;
+  height:auto;
+  display:block;
+  filter:drop-shadow(0 18px 28px rgba(0,0,0,.65));
+}
+
+/* Section Divider with Gold Seam */
+.sec-head{
+  display:flex;
+  align-items:center;
+  gap:18px;
+  margin:44px 0 22px;
+}
+.sec-head span{
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--gold);
+  white-space:nowrap;
+}
+.sec-head hr{
+  flex:1;
+  border:0;
+  height:1px;
+  background:linear-gradient(90deg,var(--gold),rgba(212,175,55,.15) 65%,transparent);
+}
+
+/* Typography Specimen */
+.type-panel{
+  background:var(--lacquer-sheen),var(--surface);
+  border:1px solid rgba(212,175,55,.22);
+  border-radius:4px;
+  box-shadow:var(--shadow-urushi);
+  display:grid;
+  grid-template-columns:220px 1fr;
+}
+.type-aside{
+  padding:28px 24px;
+  border-right:1px solid rgba(212,175,55,.18);
+  background:var(--surface-deep);
+  font-family:var(--mono);
+  font-size:10px;
+  line-height:2.1;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--gold);
+}
+.type-aside p{color:var(--ink-muted);margin-top:16px;text-transform:none;letter-spacing:.02em;line-height:1.7}
+.type-rows{padding:10px 30px}
+.trow{
+  display:grid;
+  grid-template-columns:170px 1fr;
+  gap:20px;
+  align-items:center;
+  padding:20px 0;
+  border-bottom:1px solid rgba(242,236,225,.07);
+}
+.trow:last-child{border-bottom:0}
+.tmeta b{
+  display:block;
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--gold);
+}
+.tmeta small{
+  font-family:var(--mono);
+  font-size:10px;
+  color:var(--ink-muted);
+}
+.sample-disp{font-family:var(--disp);font-size:44px;line-height:1.05;color:var(--ink);font-weight:400}
+.sample-italic{font-family:var(--disp);font-style:italic;font-size:30px;color:var(--gold-bright)}
+.sample-body{font-size:14px;line-height:1.82;color:var(--ink-muted);max-width:42em}
+.seam-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:8px 18px;
+  border:1px solid var(--gold);
+  border-radius:2px;
+  background:rgba(212,175,55,.08);
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--gold-bright);
+}
+.seam-badge i{
+  width:18px;
+  height:1.5px;
+  background:var(--gold-grad);
+}
+
+/* Palette Swatches */
+.palette{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:20px;
+}
+.swatch{
+  background:var(--lacquer-sheen),var(--surface);
+  border:1px solid rgba(212,175,55,.22);
+  border-radius:4px;
+  padding:14px;
+  box-shadow:var(--shadow-urushi);
+  position:relative;
+}
+.swatch .chip{
+  height:112px;
+  border-radius:2px;
+  position:relative;
+  border:1px solid rgba(242,236,225,.08);
+  overflow:hidden;
+}
+.swatch .chip::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(135deg,rgba(255,255,255,.11),transparent 48%);
+}
+.swatch .info{padding:14px 4px 4px}
+.swatch .info b{
+  display:block;
+  font-family:var(--disp);
+  font-size:17px;
+  font-weight:400;
+  color:var(--ink);
+  margin-bottom:4px;
+}
+.swatch .info code{
+  font-family:var(--mono);
+  font-size:10px;
+  color:var(--gold-bright);
+  letter-spacing:.1em;
+}
+.swatch .info p{
+  font-size:12px;
+  color:var(--ink-muted);
+  margin-top:6px;
+  line-height:1.55;
+}
+
+/* Bespoke Asymmetrical Components */
+.comp-grid{
+  display:grid;
+  grid-template-columns:1.15fr 1fr .95fr;
+  gap:20px;
+}
+.urushi-card{
+  background:var(--lacquer-sheen),var(--surface);
+  border:1px solid rgba(212,175,55,.24);
+  border-radius:4px 20px 4px 20px;
+  padding:26px;
+  box-shadow:var(--shadow-urushi);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  min-height:248px;
+  position:relative;
+  overflow:hidden;
+}
+.urushi-card h3{
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:18px;
+}
+.btn-row{display:flex;flex-wrap:wrap;gap:12px}
+.btn-gold{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:12px 22px;
+  background:var(--gold-grad);
+  color:#110F0E;
+  font-family:var(--mono);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  text-decoration:none;
+  border-radius:2px;
+  box-shadow:0 8px 20px rgba(212,175,55,.26);
+}
+.btn-lacquer{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:12px 22px;
+  background:var(--surface-deep);
+  color:var(--gold-bright);
+  border:1px solid var(--gold);
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  text-decoration:none;
+  border-radius:2px;
+}
+.card-note{font-size:12px;line-height:1.7;color:var(--ink-muted);margin-top:18px}
+
+/* Restoration Progress Seam Meter */
+.seam-meter{
+  padding:16px 0;
+}
+.seam-meter-top{
+  display:flex;
+  justify-content:space-between;
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.14em;
+  color:var(--ink-muted);
+  margin-bottom:10px;
+}
+.seam-meter-top strong{color:var(--gold-bright)}
+.seam-track{
+  height:3px;
+  background:rgba(242,236,225,.12);
+  position:relative;
+}
+.seam-fill{
+  width:78%;
+  height:100%;
+  background:var(--gold-grad);
+  box-shadow:0 0 10px rgba(245,220,134,.6);
+}
+.seam-nodes{
+  display:flex;
+  justify-content:space-between;
+  margin-top:14px;
+  font-family:var(--mono);
+  font-size:9px;
+  letter-spacing:.12em;
+  color:var(--ink-muted);
+}
+.seam-nodes span.lit{color:var(--gold-bright)}
+
+/* Vessel Archive Ledger */
+.ledger-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:11px 0;
+  border-bottom:1px solid rgba(212,175,55,.15);
+  font-size:13px;
+}
+.ledger-row:last-child{border-bottom:0}
+.ledger-row b{font-family:var(--disp);font-weight:400;color:var(--ink)}
+.ledger-row span{font-family:var(--mono);font-size:10px;color:var(--gold-bright);letter-spacing:.1em}
+
+/* Signature Plate */
+.sig-plate{
+  margin-top:40px;
+  padding:46px 36px;
+  background:var(--lacquer-sheen),var(--surface);
+  border:1px solid var(--gold-dim);
+  border-radius:6px 32px 6px 32px;
+  box-shadow:var(--shadow-urushi);
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.sig-plate h2{
+  font-family:var(--disp);
+  font-weight:400;
+  font-size:clamp(30px,4.5vw,54px);
+  line-height:1.08;
+  color:var(--ink);
+  position:relative;
+  z-index:2;
+}
+.sig-plate p{
+  margin-top:14px;
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.24em;
+  text-transform:uppercase;
+  color:var(--gold);
+  position:relative;
+  z-index:2;
+}
+
+footer{
+  margin-top:26px;
+  padding-top:18px;
+  border-top:1px solid rgba(212,175,55,.22);
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:16px;
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.1em;
+  color:var(--ink-muted);
+}
+
+@media(max-width:960px){
+  .hero,.type-panel,.palette,.comp-grid,footer{grid-template-columns:1fr}
+  .trow{grid-template-columns:1fr;gap:8px}
+  .type-aside{border-right:0;border-bottom:1px solid rgba(212,175,55,.18)}
+  .nav-links{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <div class="brand"><b>Kintsugi</b><span>NO. 181 // URUSHI</span></div>
+    <div class="nav-links">
+      <a href="#">Vessels</a>
+      <a href="#">Gold Seams</a>
+      <a href="#">Lacquer</a>
+      <a href="#">Archive</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div>
+      <div class="kicker"><i></i>Style 181 — Kintsugi Gold Lacquer</div>
+      <h1>Fractures mended in <em>24k urushi</em> gold.</h1>
+      <p class="sub">Meditative dark-lacquer craft built on obsidian urushi black, matte stoneware clay, shimmering 24k gold repair veins, and warm ivory serif typography that honors imperfection.</p>
+      <div class="hero-meta">
+        <div>SURFACE<strong>Gloss Urushi #110F0E</strong></div>
+        <div>JOINERY<strong>24k Gold #D4AF37</strong></div>
+        <div>POSTURE<strong>Asymmetric Wabi-Sabi</strong></div>
+      </div>
+    </div>
+
+    <div class="vessel-stage">
+      <div class="vessel-caption">
+        <span>PLATE IV · CERAMIC FRACTURE STUDY</span>
+        <span>24K MAKI-E</span>
+      </div>
+      <svg class="vessel-svg" viewBox="0 0 460 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kintsugi gold-mended dark ceramic vessel">
+        <defs>
+          <radialGradient id="clayGlow" cx="38%" cy="32%" r="68%">
+            <stop offset="0%" stop-color="#2D2724"/>
+            <stop offset="55%" stop-color="#1A1614"/>
+            <stop offset="100%" stop-color="#0E0C0B"/>
+          </radialGradient>
+          <linearGradient id="goldSeam" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#9A761D"/>
+            <stop offset="35%" stop-color="#F5DC86"/>
+            <stop offset="62%" stop-color="#D4AF37"/>
+            <stop offset="100%" stop-color="#8B6817"/>
+          </linearGradient>
+          <linearGradient id="rimSheen" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="rgba(245,220,134,0.08)"/>
+            <stop offset="50%" stop-color="rgba(245,220,134,0.52)"/>
+            <stop offset="100%" stop-color="rgba(245,220,134,0.06)"/>
+          </linearGradient>
+        </defs>
+        <rect x="8" y="8" width="444" height="304" rx="14" fill="#13100F" stroke="rgba(212,175,55,0.2)"/>
+        <circle cx="230" cy="160" r="118" fill="url(#clayGlow)" stroke="url(#rimSheen)" stroke-width="1.5"/>
+        <circle cx="230" cy="160" r="88" fill="none" stroke="rgba(242,236,225,0.06)" stroke-width="1"/>
+        <!-- Organic Kintsugi Gold Fracture Veins -->
+        <path d="M126 106 L168 124 L196 154 L232 162 L274 140 L314 114 L338 110" fill="none" stroke="url(#goldSeam)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M196 154 L184 202 L162 240 L146 258" fill="none" stroke="url(#goldSeam)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M232 162 L248 206 L278 238 L302 256" fill="none" stroke="url(#goldSeam)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M274 140 L294 176 L336 196" fill="none" stroke="url(#goldSeam)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M168 124 L182 84 L208 50" fill="none" stroke="url(#goldSeam)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Gold dust highlights at junctions -->
+        <circle cx="196" cy="154" r="4.2" fill="#F5DC86"/>
+        <circle cx="232" cy="162" r="5" fill="#F5DC86"/>
+        <circle cx="274" cy="140" r="3.4" fill="#D4AF37"/>
+        <circle cx="168" cy="124" r="3" fill="#D4AF37"/>
+        <text x="26" y="294" fill="rgba(212,175,55,0.75)" font-family="Menlo,monospace" font-size="9" letter-spacing="2">SEAM INTEGRITY · 99.4% URUSHI BOND</text>
+      </svg>
+    </div>
+  </section>
+
+  <div class="sec-head"><span>01 / Typography Specimen</span><hr></div>
+  <section class="type-panel">
+    <div class="type-aside">
+      Palatino Serif<br>
+      + Archive Mono<br><br>
+      Quiet Contrast<br>
+      Gold Hairlines
+      <p>Poetic literary proportions paired with disciplined monospaced provenance markers.</p>
+    </div>
+    <div class="type-rows">
+      <div class="trow">
+        <div class="tmeta"><b>Display / Serif</b><small>400 · 1.05 leading</small></div>
+        <div class="sample-disp">Golden Joinery</div>
+      </div>
+      <div class="trow">
+        <div class="tmeta"><b>Poetic / Italic</b><small>italic · #F5DC86</small></div>
+        <div class="sample-italic">Beauty in the mended line</div>
+      </div>
+      <div class="trow">
+        <div class="tmeta"><b>Editorial / Body</b><small>14px · 1.82 line-height</small></div>
+        <p class="sample-body">Layered tree-sap urushi lacquer absorbs ambient light into deep obsidian silence, letting every hand-dusted 24k gold seam carry visual hierarchy without harsh elevation.</p>
+      </div>
+      <div class="trow">
+        <div class="tmeta"><b>Seal / Provenance</b><small>1px gold · uppercase</small></div>
+        <div><span class="seam-badge"><i></i>KYOTO KILN · RESTORED 181</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="sec-head"><span>02 / Material Palette</span><hr></div>
+  <section class="palette">
+    <div class="swatch">
+      <div class="chip" style="background:var(--bg)"></div>
+      <div class="info"><b>Urushi Lacquer</b><code>#110F0E</code><p>Deep obsidian lacquer canvas with subtle specular sheen.</p></div>
+    </div>
+    <div class="swatch">
+      <div class="chip" style="background:var(--surface)"></div>
+      <div class="info"><b>Glazed Dark Clay</b><code>#1C1917</code><p>Warm stoneware surface for elevated vessels and cards.</p></div>
+    </div>
+    <div class="swatch">
+      <div class="chip" style="background:var(--gold-grad)"></div>
+      <div class="info"><b>24k Gold Seam</b><code>#D4AF37 / #F5DC86</code><p>Metallic maki-e gold dust accents, dividers, and seams.</p></div>
+    </div>
+    <div class="swatch">
+      <div class="chip" style="background:var(--ink)"></div>
+      <div class="info"><b>Warm Ivory</b><code>#F2ECE1</code><p>Soft parchment-white ink for serene editorial legibility.</p></div>
+    </div>
+  </section>
+
+  <div class="sec-head"><span>03 / Bespoke Components</span><hr></div>
+  <section class="comp-grid">
+    <div class="urushi-card">
+      <div>
+        <h3>Lacquer Actions</h3>
+        <div class="btn-row">
+          <a class="btn-gold" href="#">Commission Vessel</a>
+          <a class="btn-lacquer" href="#">View Kiln Notes</a>
+        </div>
+      </div>
+      <p class="card-note">Burnished 24k gold primary actions paired with hairline-bordered obsidian lacquer secondary buttons.</p>
+    </div>
+
+    <div class="urushi-card">
+      <div>
+        <h3>Urushi Curing Gauge</h3>
+        <div class="seam-meter">
+          <div class="seam-meter-top"><span>GOLD DUST SETTING</span><strong>78% CURED</strong></div>
+          <div class="seam-track"><div class="seam-fill"></div></div>
+          <div class="seam-nodes">
+            <span class="lit">MUGI</span>
+            <span class="lit">SABI</span>
+            <span class="lit">BENGARA</span>
+            <span>MAKI-E</span>
+          </div>
+        </div>
+      </div>
+      <p class="card-note">Single-hairline metallic gold progress vein glowing gently over raw dark stoneware.</p>
+    </div>
+
+    <div class="urushi-card">
+      <div>
+        <h3>Kiln Provenance Ledger</h3>
+        <div class="ledger-row"><b>Chawan No. 04</b><span>24K GOLD</span></div>
+        <div class="ledger-row"><b>Bizen Tea Caddy</b><span>URUSHI</span></div>
+        <div class="ledger-row"><b>Raku Offering Bowl</b><span>MAKI-E</span></div>
+      </div>
+      <p class="card-note">Asymmetrical corner radii (4px / 20px) echo hand-thrown ceramic contours.</p>
+    </div>
+  </section>
+
+  <section class="sig-plate">
+    <h2>What is broken becomes the luminous line.</h2>
+    <p>urushi lacquer · glazed clay · 24k gold seam · warm ivory</p>
+  </section>
+
+  <footer>
+    <span>Style 181 — Kintsugi Gold Lacquer</span>
+    <span>Palatino serif · archive mono</span>
+    <span>4 material tokens · dark theme</span>
+    <span>Self-contained · zero JS</span>
+  </footer>
+</div>
+</body>
+</html>

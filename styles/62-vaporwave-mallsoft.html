@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vaporwave Mallsoft — Spec Sheet</title>
+<style>
+:root{
+  --indigo:#140D26; --orchid:#D8A7FF; --mint:#7BF1D8; --coral:#FF71CE;
+  --muted:#B6A2DB; --panel:#1D1436;
+  --serif:"Times New Roman",Times,"Palatino Linotype",Georgia,serif;
+  --disp:"Times New Roman",Times,"Palatino Linotype",Georgia,serif;
+  --sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:"SF Mono",Menlo,Consolas,"Courier New",monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--indigo)}
+body{font-family:var(--sans);color:var(--orchid);background:
+  radial-gradient(circle at 80% 14%,rgba(255,113,206,.16),transparent 38%),
+  radial-gradient(circle at 16% 74%,rgba(123,241,216,.11),transparent 34%),var(--indigo);
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+nav{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1fr;align-items:center;padding:14px 22px;border-bottom:2px solid var(--orchid);font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;background:var(--panel)}
+nav b{font-family:var(--serif);font-size:16px;letter-spacing:.22em;color:var(--mint)}
+nav a{color:var(--muted);text-decoration:none}
+nav a:hover{color:var(--coral)}
+
+.hero{position:relative;display:grid;grid-template-columns:repeat(12,1fr);gap:18px;padding:28px 22px 34px;border-bottom:2px solid var(--orchid);min-height:450px}
+.hero .kicker{grid-column:1/7;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mint)}
+.hero h1{grid-column:1/7;align-self:center;font-family:var(--serif);font-weight:400;font-size:clamp(46px,6.8vw,94px);line-height:.94;letter-spacing:-.02em;color:#F8EEFF}
+.hero h1 em{font-style:italic;color:var(--coral)}
+.hero .sub{grid-column:1/7;align-self:end;font-size:13px;line-height:1.75;color:var(--muted);max-width:34em}
+
+.atrium-win{grid-column:7/13;grid-row:1/4;border:2px solid var(--orchid);background:var(--panel);display:flex;flex-direction:column;box-shadow:6px 6px 0 rgba(255,113,206,.45)}
+.win-bar{display:flex;justify-content:space-between;align-items:center;padding:6px 10px;background:linear-gradient(90deg,var(--coral),var(--orchid),var(--mint));color:var(--indigo);font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.1em}
+.win-btns{display:flex;gap:4px}
+.win-btns i{width:13px;height:13px;background:var(--indigo);color:var(--mint);font-style:normal;font-size:9px;display:inline-flex;align-items:center;justify-content:center}
+.atrium-body{flex:1;position:relative;padding:18px;display:flex;align-items:flex-end;justify-content:space-between;overflow:hidden;min-height:250px}
+.checker{position:absolute;left:0;right:0;bottom:0;height:86px;
+  background:conic-gradient(rgba(123,241,216,.24) 90deg,rgba(216,167,255,.1) 90deg 180deg,rgba(123,241,216,.24) 180deg 270deg,rgba(216,167,255,.1) 270deg);
+  background-size:32px 32px;border-top:2px solid var(--mint)}
+.column{position:relative;z-index:1;width:78px;margin-left:18px;display:flex;flex-direction:column;align-items:center}
+.cap-top{width:82px;height:16px;background:linear-gradient(90deg,var(--mint),#E6FFF9,var(--orchid));border:2px solid var(--indigo)}
+.shaft{width:56px;height:142px;background:repeating-linear-gradient(90deg,#D8A7FF 0 7px,#140D26 7px 11px,#7BF1D8 11px 18px,#140D26 18px 22px);border-left:2px solid var(--mint);border-right:2px solid var(--orchid)}
+.plinth{width:84px;height:18px;background:var(--mint);border:2px solid var(--indigo)}
+.kana-stamp{position:relative;z-index:1;writing-mode:vertical-rl;font-size:17px;letter-spacing:.26em;color:var(--coral);border:1px solid var(--coral);padding:10px 6px;background:rgba(20,13,38,.88)}
+
+.spec{display:grid;grid-template-columns:repeat(12,1fr);border-bottom:2px solid var(--orchid)}
+.spec .label{grid-column:1/3;padding:22px;border-right:2px solid var(--orchid);font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--mint);line-height:2}
+.spec .body{grid-column:3/13;padding:20px 24px}
+.tline{display:grid;grid-template-columns:190px 1fr;align-items:center;padding:14px 0;border-bottom:1px solid rgba(216,167,255,.2)}
+.tline:last-child{border-bottom:0}
+.tok{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--coral)}
+.m{font-size:11px;color:var(--muted);margin-top:4px}
+.bodycopy{font-size:13px;line-height:1.75;color:var(--muted);max-width:38em}
+.dialog-chip{display:inline-block;padding:6px 14px;background:var(--panel);border:2px outset var(--orchid);font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--mint)}
+
+.palette{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:2px solid var(--orchid)}
+.swatch{min-height:178px;border-right:2px solid var(--orchid);display:flex;flex-direction:column}
+.swatch:last-child{border-right:0}
+.swatch .chip{flex:1;border-bottom:2px solid var(--orchid)}
+.swatch .meta{padding:12px 15px;font-family:var(--mono);font-size:10px;color:var(--muted);line-height:1.6}
+.swatch .meta b{display:block;font-family:var(--serif);font-size:14px;color:#F8EEFF;margin-bottom:2px}
+
+.components{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:2px solid var(--orchid)}
+.card{border-right:2px solid var(--orchid);padding:22px;min-height:255px}
+.card:last-child{border-right:0}
+.card h3{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--mint);margin-bottom:16px}
+.btn{display:inline-block;padding:10px 20px;background:var(--mint);color:var(--indigo);border:2px outset #FFF;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.12em;text-decoration:none}
+.btn.alt{background:var(--panel);color:var(--coral);border:2px outset var(--coral)}
+.meta{font-size:11px;line-height:1.65;color:var(--muted);margin-top:14px}
+.mini-win{border:2px solid var(--mint);background:var(--panel)}
+.mini-win .bar{background:var(--mint);color:var(--indigo);padding:4px 8px;font-family:var(--mono);font-size:10px;font-weight:700}
+.mini-win .txt{padding:12px;font-family:var(--mono);font-size:11px;color:var(--orchid)}
+.tile-strip{height:68px;border:2px solid var(--coral);
+  background:conic-gradient(var(--coral) 90deg,var(--indigo) 90deg 180deg,var(--mint) 180deg 270deg,var(--indigo) 270deg);
+  background-size:28px 28px}
+
+.sig{border-bottom:2px solid var(--orchid);padding:54px 22px;display:flex;justify-content:center}
+.plate{border:2px solid var(--mint);background:var(--panel);padding:32px 46px;text-align:center;box-shadow:8px 8px 0 rgba(255,113,206,.45)}
+.plate h2{font-family:var(--serif);font-weight:400;font-size:clamp(30px,4.8vw,54px);line-height:1.05;color:#F8EEFF}
+.plate p{margin-top:12px;font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--coral)}
+
+footer{display:grid;grid-template-columns:repeat(4,1fr);font-family:var(--mono);font-size:10px;color:var(--muted);background:var(--panel)}
+footer span{padding:14px 22px;border-right:2px solid var(--orchid);text-transform:uppercase;letter-spacing:.06em}
+footer span:last-child{border-right:0}
+</style>
+</head>
+<body>
+
+<nav><b>ＰＬＡＺＡ // ９５</b><a href="#">Atrium</a><a href="#">Fountain</a><a href="#">Cassette</a><a href="#">Foodcourt</a></nav>
+
+<section class="hero">
+  <div class="kicker">Showcase · Style 62 — Vaporwave Mallsoft</div>
+  <h1>Dead mall<br>fountains <em>after</em><br>midnight.</h1>
+  <p class="sub">Twilight indigo atrium mist bathed in pastel orchid, mint marble plinths, hot coral kana stamps, and beveled 90s dialog bars.</p>
+  <div class="atrium-win">
+    <div class="win-bar"><span>ATRIUM_95.EXE</span><span class="win-btns"><i>_</i><i>□</i><i>×</i></span></div>
+    <div class="atrium-body">
+      <div class="checker"></div>
+      <div class="column"><div class="cap-top"></div><div class="shaft"></div><div class="plinth"></div></div>
+      <div class="kana-stamp">ミレニアム・モール</div>
+    </div>
+  </div>
+</section>
+
+<section class="spec">
+  <div class="label">Typography<br>Classic Serif<br>+ Fullwidth Sans<br><br>2px bevels<br>Checkerboard tile</div>
+  <div class="body">
+    <div class="tline"><div><div class="tok">display / serif</div><div class="m">Times style · italic coral</div></div><div style="font-family:var(--serif);font-size:48px;color:#F8EEFF">Atrium <em style="color:var(--coral)">1995</em></div></div>
+    <div class="tline"><div><div class="tok">fullwidth / sans</div><div class="m">wide spaced · kana</div></div><div style="font-size:24px;letter-spacing:.25em;color:var(--mint)">ＶＡＰＯＲ // 午後</div></div>
+    <div class="tline"><div><div class="tok">body / 1.75</div><div class="m">lavender mist · indigo</div></div><div><p class="bodycopy">Frame pastel pink, mint, and orchid gradients strictly inside dark twilight borders. Mix nostalgic classical serifs with pixel-sharp beveled dialog chips.</p></div></div>
+    <div class="tline"><div><div class="tok">chip / bevel</div><div class="m">2px outset · 95 UI</div></div><div><span class="dialog-chip">ＰＬＡＺＡ · ９５.EXE</span></div></div>
+  </div>
+</section>
+
+<section class="palette">
+  <div class="swatch"><div class="chip" style="background:var(--indigo)"></div><div class="meta"><b>Twilight Indigo</b>#140D26 · atrium dark</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--orchid)"></div><div class="meta"><b>Pastel Orchid</b>#D8A7FF · frame tint</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--mint)"></div><div class="meta"><b>Mint Marble</b>#7BF1D8 · plinth &amp; grid</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--coral)"></div><div class="meta"><b>Coral Fizz</b>#FF71CE · kana stamp</div></div>
+</section>
+
+<section class="components">
+  <div class="card">
+    <h3>Beveled controls</h3>
+    <p><a class="btn" href="#">ENTER ATRIUM</a></p>
+    <p style="margin-top:12px"><a class="btn alt" href="#">PLAY FOUNTAIN.WAV</a></p>
+    <p class="meta">2px outset borders revive late-night 1995 desktop nostalgia.</p>
+  </div>
+  <div class="card">
+    <h3>Window dialog</h3>
+    <div class="mini-win">
+      <div class="bar">NOW PLAYING // 3F FOUNTAIN</div>
+      <div class="txt">LOOP: 02:44 AM<br>ECHO: 68% WET</div>
+    </div>
+    <p class="meta">Retro title bars anchor floating metadata inside dark indigo frames.</p>
+  </div>
+  <div class="card">
+    <h3>Atrium floor tile</h3>
+    <div class="tile-strip"></div>
+    <p class="meta">Checkerboard tiling in coral, mint, and twilight indigo evokes empty marble concourses.</p>
+  </div>
+</section>
+
+<section class="sig">
+  <div class="plate"><h2>オープン 24時間 // 1995</h2><p>Twilight Indigo · Mint Marble · Coral Fizz</p></div>
+</section>
+
+<footer>
+  <span>Style 62 — Vaporwave Mallsoft</span><span>Times Serif · Fullwidth</span><span>4 tokens · beveled atrium</span><span>Self-contained · no JS</span>
+</footer>
+
+</body>
+</html>

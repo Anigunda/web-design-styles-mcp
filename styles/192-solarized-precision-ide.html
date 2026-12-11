@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Solarized Precision IDE — Spec Sheet</title>
+<style>
+:root{
+  --bg:#002B36;
+  --surface:#073642;
+  --border:#114654;
+  --ink:#93A1A1;
+  --ink-dim:#586E75;
+  --ink-hi:#EEE8D5;
+  --cyan:#2AA198;
+  --yellow:#B58900;
+  --magenta:#D33682;
+  --blue:#268BD2;
+  --green:#859900;
+  --mono:"SF Mono","JetBrains Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--bg);color:var(--ink)}
+body{
+  font-family:var(--mono);
+  background:var(--bg);
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+  line-height:1.6;
+}
+
+/* Top IDE Tab Bar */
+.tabbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:stretch;
+  background:var(--surface);
+  border-bottom:1px solid var(--border);
+  font-size:12px;
+}
+.tabs{
+  display:flex;
+  overflow-x:auto;
+}
+.tab{
+  padding:11px 18px;
+  border-right:1px solid var(--border);
+  color:var(--ink-dim);
+  text-decoration:none;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  white-space:nowrap;
+}
+.tab.active{
+  background:var(--bg);
+  color:var(--ink-hi);
+  border-top:2px solid var(--cyan);
+}
+.tab .dot{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--yellow);
+}
+.tab-meta{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:0 18px;
+  color:var(--ink-dim);
+  font-size:11px;
+}
+.tab-meta b{color:var(--cyan);font-weight:600}
+
+/* Hero Workspace */
+.hero{
+  display:grid;
+  grid-template-columns:1fr 1.2fr;
+  border-bottom:1px solid var(--border);
+}
+.hero-left{
+  padding:40px 34px;
+  border-right:1px solid var(--border);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:24px;
+}
+.badge{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:5px 11px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  color:var(--cyan);
+  font-size:11px;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  width:max-content;
+}
+.hero h1{
+  font-family:var(--sans);
+  font-weight:700;
+  font-size:clamp(34px,4.5vw,56px);
+  line-height:1.06;
+  letter-spacing:-.025em;
+  color:var(--ink-hi);
+  margin:18px 0 14px;
+}
+.hero h1 span{color:var(--cyan)}
+.hero .sub{
+  font-family:var(--sans);
+  font-size:15px;
+  line-height:1.7;
+  color:var(--ink);
+  max-width:44ch;
+}
+.token-strip{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.tpill{
+  font-size:11px;
+  padding:4px 9px;
+  background:var(--surface);
+  border:1px solid var(--border);
+}
+.tpill.c{color:var(--cyan);border-color:rgba(42,161,152,.4)}
+.tpill.y{color:var(--yellow);border-color:rgba(181,137,0,.4)}
+.tpill.m{color:var(--magenta);border-color:rgba(211,54,130,.4)}
+.tpill.g{color:var(--green);border-color:rgba(133,153,0,.4)}
+
+/* Split-Pane Code Buffer Visual */
+.ide-pane{
+  display:grid;
+  grid-template-columns:175px 1fr;
+  background:var(--bg);
+}
+.file-tree{
+  background:var(--surface);
+  border-right:1px solid var(--border);
+  padding:16px 14px;
+  font-size:12px;
+}
+.tree-head{
+  font-size:10px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--ink-dim);
+  margin-bottom:10px;
+}
+.tree-item{
+  padding:4px 6px;
+  color:var(--ink);
+  display:flex;
+  justify-content:space-between;
+}
+.tree-item.dir{color:var(--blue);font-weight:600}
+.tree-item.sel{
+  background:var(--bg);
+  color:var(--ink-hi);
+  border-left:2px solid var(--cyan);
+}
+.tree-item.ind{padding-left:18px}
+.tree-item i{font-style:normal;color:var(--yellow);font-size:10px}
+
+.code-buf{
+  padding:16px 0;
+  font-size:12.5px;
+  line-height:1.72;
+  overflow-x:auto;
+}
+.cline{
+  display:grid;
+  grid-template-columns:42px 1fr;
+  padding:0 16px 0 8px;
+}
+.cline.hl{background:var(--surface)}
+.lnum{
+  color:var(--ink-dim);
+  text-align:right;
+  padding-right:14px;
+  user-select:none;
+}
+.kw{color:var(--green)}
+.fn{color:var(--blue)}
+.ty{color:var(--yellow)}
+.str{color:var(--cyan)}
+.num{color:var(--magenta)}
+.cm{color:var(--ink-dim);font-style:italic}
+.cursor{
+  display:inline-block;
+  width:7px;
+  height:14px;
+  background:var(--cyan);
+  vertical-align:middle;
+  margin-left:2px;
+}
+
+/* Statusline Strip */
+.statusline{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:var(--surface);
+  border-bottom:1px solid var(--border);
+  font-size:11px;
+}
+.sl-left,.sl-right{display:flex;align-items:center}
+.sl-mode{
+  background:var(--cyan);
+  color:var(--bg);
+  font-weight:700;
+  padding:6px 14px;
+  letter-spacing:.08em;
+}
+.sl-branch{
+  background:var(--border);
+  color:var(--ink-hi);
+  padding:6px 12px;
+}
+.sl-seg{
+  padding:6px 12px;
+  color:var(--ink);
+  border-left:1px solid var(--border);
+}
+.sl-seg.warn{color:var(--yellow)}
+.sl-seg.err{color:var(--magenta)}
+
+/* Section Band */
+.sec-bar{
+  display:flex;
+  justify-content:space-between;
+  padding:12px 34px;
+  background:var(--surface);
+  border-bottom:1px solid var(--border);
+  font-size:11px;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+}
+.sec-bar b{color:var(--yellow)}
+.sec-bar span{color:var(--ink-dim)}
+
+/* Typography Specimen */
+.spec-grid{
+  display:grid;
+  grid-template-columns:230px 1fr;
+  border-bottom:1px solid var(--border);
+}
+.spec-key{
+  padding:20px 28px;
+  border-right:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  background:rgba(7,54,66,.45);
+  font-size:11px;
+  color:var(--ink-dim);
+}
+.spec-key b{display:block;color:var(--cyan);margin-bottom:3px;font-size:12px}
+.spec-val{
+  padding:20px 30px;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  align-items:center;
+}
+.spec-grid > :nth-last-child(-n+2){border-bottom:0}
+.s-disp{font-family:var(--sans);font-weight:700;font-size:34px;color:var(--ink-hi);letter-spacing:-.02em}
+.s-code{font-size:18px;color:var(--ink-hi)}
+.s-body{font-family:var(--sans);font-size:14.5px;color:var(--ink);max-width:58ch;line-height:1.7}
+
+/* Palette */
+.palette{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  border-bottom:1px solid var(--border);
+}
+.swatch{
+  border-right:1px solid var(--border);
+}
+.swatch:last-child{border-right:0}
+.chip{
+  height:112px;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  align-items:flex-end;
+  justify-content:flex-end;
+  padding:10px 12px;
+  font-size:11px;
+}
+.swatch-meta{
+  padding:14px 18px;
+  background:var(--surface);
+}
+.swatch-meta b{display:block;color:var(--ink-hi);font-size:12.5px;margin-bottom:3px}
+.swatch-meta code{color:var(--cyan);font-size:11px}
+.swatch-meta p{font-family:var(--sans);font-size:12px;color:var(--ink);margin-top:6px;line-height:1.45}
+
+/* Components */
+.components{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  border-bottom:1px solid var(--border);
+}
+.card{
+  padding:24px;
+  border-right:1px solid var(--border);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:16px;
+}
+.card:last-child{border-right:0}
+.card h3{
+  font-size:11px;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--ink-dim);
+  margin-bottom:12px;
+}
+/* Command Palette */
+.cmd-box{
+  background:var(--surface);
+  border:1px solid var(--cyan);
+}
+.cmd-input{
+  padding:9px 12px;
+  border-bottom:1px solid var(--border);
+  color:var(--ink-hi);
+  font-size:12px;
+  display:flex;
+  justify-content:space-between;
+}
+.cmd-row{
+  padding:7px 12px;
+  font-size:11.5px;
+  display:flex;
+  justify-content:space-between;
+  color:var(--ink);
+}
+.cmd-row.active{background:var(--bg);color:var(--cyan)}
+.kbd{
+  padding:1px 6px;
+  border:1px solid var(--border);
+  background:var(--bg);
+  color:var(--yellow);
+  font-size:10px;
+}
+
+/* Diagnostics */
+.diag-list{display:flex;flex-direction:column;gap:8px}
+.diag-row{
+  background:var(--surface);
+  border-left:3px solid var(--magenta);
+  padding:8px 11px;
+  font-size:11.5px;
+}
+.diag-row.warn{border-left-color:var(--yellow)}
+.diag-row.ok{border-left-color:var(--cyan)}
+.diag-row b{color:var(--ink-hi);font-weight:600}
+.diag-row span{display:block;color:var(--ink-dim);font-size:10.5px;margin-top:2px}
+
+/* Action Buttons */
+.btn-wrap{display:flex;flex-direction:column;gap:10px}
+.btn{
+  display:inline-flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:9px 14px;
+  font-size:12px;
+  text-decoration:none;
+  border:1px solid var(--cyan);
+  background:var(--cyan);
+  color:var(--bg);
+  font-weight:700;
+}
+.btn.sec{
+  background:var(--surface);
+  color:var(--ink-hi);
+  border-color:var(--border);
+}
+.btn.mag{
+  background:rgba(211,54,130,.14);
+  color:var(--magenta);
+  border-color:var(--magenta);
+}
+.note{
+  font-family:var(--sans);
+  font-size:12px;
+  color:var(--ink-dim);
+  line-height:1.5;
+}
+
+/* Signature Plate */
+.sig{
+  padding:46px 28px;
+  border-bottom:1px solid var(--border);
+  background:var(--surface);
+  display:flex;
+  justify-content:center;
+}
+.sig-box{
+  max-width:700px;
+  width:100%;
+  border:1px solid var(--border);
+  background:var(--bg);
+  padding:28px 32px;
+}
+.sig-top{
+  font-size:11px;
+  color:var(--cyan);
+  margin-bottom:10px;
+}
+.sig-box h2{
+  font-family:var(--sans);
+  font-size:clamp(24px,3.6vw,38px);
+  color:var(--ink-hi);
+  font-weight:700;
+  line-height:1.15;
+}
+.sig-box p{
+  margin-top:12px;
+  font-size:11px;
+  color:var(--yellow);
+  letter-spacing:.08em;
+}
+
+footer{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  font-size:11px;
+  color:var(--ink-dim);
+  background:var(--bg);
+}
+footer span{
+  padding:13px 18px;
+  border-right:1px solid var(--border);
+}
+footer span:last-child{border-right:0}
+
+@media (max-width:900px){
+  .hero,.ide-pane,.spec-grid,.palette,.components,footer{grid-template-columns:1fr}
+  .hero-left,.file-tree,.spec-key,.swatch,.card,footer span{border-right:0;border-bottom:1px solid var(--border)}
+  .statusline{flex-direction:column;align-items:stretch}
+}
+</style>
+</head>
+<body>
+<header class="tabbar">
+  <div class="tabs">
+    <a class="tab active" href="#"><span>solarized.spec.ts</span><span class="dot"></span></a>
+    <a class="tab" href="#"><span>palette.tokens.css</span></a>
+    <a class="tab" href="#"><span>keymap.json</span></a>
+    <a class="tab" href="#"><span>diagnostics.log</span></a>
+  </div>
+  <div class="tab-meta">
+    <span>WORKSPACE <b>style-192</b></span>
+    <span>UTF-8 · LF</span>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-left">
+    <div>
+      <span class="badge">● Style 192 · Solarized Precision IDE</span>
+      <h1>Low-glare <span>CIELAB</span> ergonomics for deep focus.</h1>
+      <p class="sub">Built on Ethan Schoonover’s Solarized Dark polarity: deep teal-slate canvas (#002B36), elevated base02 panes (#073642), and perceptually balanced cyan, yellow, and magenta syntax accents that eliminate eye strain.</p>
+    </div>
+    <div class="token-strip">
+      <span class="tpill c">keyword · #2AA198</span>
+      <span class="tpill y">type · #B58900</span>
+      <span class="tpill m">constant · #D33682</span>
+      <span class="tpill g">operator · #859900</span>
+    </div>
+  </div>
+
+  <div class="ide-pane">
+    <aside class="file-tree">
+      <div class="tree-head">Explorer</div>
+      <div class="tree-item dir">▾ src/</div>
+      <div class="tree-item ind sel">solarized.ts <i>M</i></div>
+      <div class="tree-item ind">tokens.css</div>
+      <div class="tree-item ind">statusline.ts</div>
+      <div class="tree-item dir">▾ themes/</div>
+      <div class="tree-item ind">base03.json</div>
+      <div class="tree-item dir">▸ tests/</div>
+    </aside>
+    <div class="code-buf" aria-label="Solarized syntax code buffer">
+      <div class="cline"><span class="lnum">01</span><span><span class="cm">// Precision CIELAB lightness-matched tokens</span></span></div>
+      <div class="cline"><span class="lnum">02</span><span><span class="kw">export interface</span> <span class="ty">SolarizedTheme</span> {</span></div>
+      <div class="cline"><span class="lnum">03</span><span>&nbsp;&nbsp;base03: <span class="str">"#002B36"</span>; <span class="cm">// primary ground</span></span></div>
+      <div class="cline"><span class="lnum">04</span><span>&nbsp;&nbsp;base02: <span class="str">"#073642"</span>; <span class="cm">// active highlight</span></span></div>
+      <div class="cline hl"><span class="lnum">05</span><span>&nbsp;&nbsp;cyan:   <span class="str">"#2AA198"</span>; <span class="cm">// primary accent</span><span class="cursor"></span></span></div>
+      <div class="cline"><span class="lnum">06</span><span>&nbsp;&nbsp;yellow: <span class="str">"#B58900"</span>; <span class="cm">// warning &amp; types</span></span></div>
+      <div class="cline"><span class="lnum">07</span><span>&nbsp;&nbsp;magenta:<span class="str">"#D33682"</span>; <span class="cm">// constants</span></span></div>
+      <div class="cline"><span class="lnum">08</span><span>}</span></div>
+      <div class="cline"><span class="lnum">09</span><span><span class="kw">const</span> <span class="fn">contrastRatio</span> = <span class="num">7.42</span>;</span></div>
+      <div class="cline"><span class="lnum">10</span><span><span class="kw">export default</span> <span class="fn">createWorkbench</span>(<span class="ty">SolarizedTheme</span>);</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="statusline">
+  <div class="sl-left">
+    <span class="sl-mode">NORMAL</span>
+    <span class="sl-branch">⎇ main</span>
+    <span class="sl-seg">src/solarized.ts</span>
+  </div>
+  <div class="sl-right">
+    <span class="sl-seg warn">▲ 1 WARN</span>
+    <span class="sl-seg err">✖ 0 ERR</span>
+    <span class="sl-seg">TS 5.8 · LN 05:38</span>
+  </div>
+</div>
+
+<div class="sec-bar"><b>01 // Typography Specimen</b><span>Monospace Primary + Clean UI Sans</span></div>
+<section class="spec-grid">
+  <div class="spec-key"><b>Workbench Heading</b>System Sans · 700 · 34px</div>
+  <div class="spec-val"><div class="s-disp">Deterministic Editor Chrome</div></div>
+
+  <div class="spec-key"><b>Buffer Monospace</b>SF Mono / Menlo · 18px</div>
+  <div class="spec-val"><div class="s-code"><span class="kw">fn</span> <span class="fn">parse_ast</span>(src: &amp;<span class="ty">str</span>) -&gt; <span class="ty">Result</span>&lt;<span class="num">u32</span>&gt;</div></div>
+
+  <div class="spec-key"><b>Documentation Prose</b>Base1 (#93A1A1) · 14.5px</div>
+  <div class="spec-val"><p class="s-body">Muted blue-grey ink prevents harsh pure-white halation against dark teal backgrounds, letting semantic syntax colors carry instantaneous hierarchy.</p></div>
+
+  <div class="spec-key"><b>Syntax Token Pills</b>Bordered Mono Badges</div>
+  <div class="spec-val">
+    <div class="token-strip">
+      <span class="tpill c">async</span>
+      <span class="tpill y">Interface</span>
+      <span class="tpill m">0xFF00</span>
+      <span class="tpill g">return</span>
+    </div>
+  </div>
+</section>
+
+<div class="sec-bar"><b>02 // Solarized Color Tokens</b><span>Base03 · Base02 · Cyan · Yellow</span></div>
+<section class="palette">
+  <div class="swatch">
+    <div class="chip" style="background:var(--bg);color:var(--ink-dim)">BASE03</div>
+    <div class="swatch-meta"><b>Deep Teal Canvas</b><code>#002B36</code><p>Primary low-glare editor viewport and terminal background.</p></div>
+  </div>
+  <div class="swatch">
+    <div class="chip" style="background:var(--surface);color:var(--ink)">BASE02</div>
+    <div class="swatch-meta"><b>Elevated Pane</b><code>#073642</code><p>Sidebars, active line highlights, tab bars, and statuslines.</p></div>
+  </div>
+  <div class="swatch">
+    <div class="chip" style="background:var(--cyan);color:var(--bg)">ACCENT</div>
+    <div class="swatch-meta"><b>Solarized Cyan</b><code>#2AA198</code><p>Active mode indicator, focus borders, and string literals.</p></div>
+  </div>
+  <div class="swatch">
+    <div class="chip" style="background:var(--yellow);color:var(--bg)">ACCENT</div>
+    <div class="swatch-meta"><b>Solarized Yellow</b><code>#B58900</code><p>Type annotations, modified file dots, and compiler warnings.</p></div>
+  </div>
+</section>
+
+<div class="sec-bar"><b>03 // IDE Components</b><span>Split Panes · Command Palette · Diagnostics</span></div>
+<section class="components">
+  <div class="card">
+    <div>
+      <h3>Command Palette</h3>
+      <div class="cmd-box">
+        <div class="cmd-input"><span>&gt; Format Document</span><span class="kbd">⌘⇧P</span></div>
+        <div class="cmd-row active"><span>Switch Theme: Solarized Dark</span><span class="kbd">↵</span></div>
+        <div class="cmd-row"><span>Toggle Split Buffer</span><span class="kbd">⌘\</span></div>
+        <div class="cmd-row"><span>Run Catalog Integrity Gate</span><span class="kbd">⌘T</span></div>
+      </div>
+    </div>
+    <p class="note">Crisp 1px cyan focus border with monospace keyboard shortcut caps.</p>
+  </div>
+
+  <div class="card">
+    <div>
+      <h3>Diagnostics Panel</h3>
+      <div class="diag-list">
+        <div class="diag-row ok"><b>TS0000 · Build Clean</b><span>src/solarized.ts:05 — 0 errors</span></div>
+        <div class="diag-row warn"><b>TS6133 · Unused Token</b><span>palette.tokens.css:18 — base01</span></div>
+        <div class="diag-row"><b>LINT · Contrast Audit</b><span>magenta #D33682 reserved for accents</span></div>
+      </div>
+    </div>
+    <p class="note">Left 3px semantic border flags status without flooding the viewport.</p>
+  </div>
+
+  <div class="card">
+    <div>
+      <h3>Workbench Actions</h3>
+      <div class="btn-wrap">
+        <a class="btn" href="#"><span>Run Test Suite</span><span>F5</span></a>
+        <a class="btn sec" href="#"><span>Open Split Terminal</span><span>⌃`</span></a>
+        <a class="btn mag" href="#"><span>Inspect Memory Heap</span><span>⇧F8</span></a>
+      </div>
+    </div>
+    <p class="note">Zero rounded-pill fluff; rectangular precision controls with inline keycaps.</p>
+  </div>
+</section>
+
+<section class="sig">
+  <div class="sig-box">
+    <div class="sig-top">$ echo "SOLARIZED_PRECISION_192"</div>
+    <h2>Balanced luminance for ten-hour coding sessions without fatigue.</h2>
+    <p>BASE03 #002B36 · BASE02 #073642 · CYAN #2AA198 · YELLOW #B58900 · MAGENTA #D33682</p>
+  </div>
+</section>
+
+<footer>
+  <span>Style 192 — Solarized Precision IDE</span>
+  <span>SF Mono · System Sans</span>
+  <span>Dark Polarity · Split-Pane</span>
+  <span>Self-contained · No JS</span>
+</footer>
+</body>
+</html>

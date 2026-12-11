@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Swiss International Typographic — Spec Sheet</title>
+<style>
+:root{
+  --white:#FFFFFF; --black:#000000; --grey:#8C8C8C; --lightgrey:#EDEDED; --red:#E30613;
+  --sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--white)}
+body{font-family:var(--sans);color:var(--black);-webkit-font-smoothing:antialiased}
+
+/* ---- nav ---- */
+nav{display:grid;grid-template-columns:repeat(5,1fr);padding:14px 18px;font-size:13px;border-bottom:1px solid var(--black)}
+nav a{text-decoration:none;color:var(--black);justify-self:start}
+nav a:nth-child(odd){justify-self:start}
+
+/* ---- hero: strict 12-col grid ---- */
+.hero{display:grid;grid-template-columns:repeat(12,1fr);gap:0;padding:18px;border-bottom:1px solid var(--black)}
+.hero .kicker{grid-column:1/7;font-size:13px}
+.hero h1{grid-column:1/13;font-size:clamp(64px,13vw,190px);line-height:.92;letter-spacing:-.04em;font-weight:700;text-transform:uppercase}
+.hero .sub{grid-column:9/13;font-size:13px;line-height:1.5;align-self:end;padding-bottom:8px}
+.hero .rule{grid-column:1/13;height:120px;border-left:1px solid var(--black);border-bottom:1px solid var(--black);position:relative;margin-top:24px}
+.hero .rule::after{content:"";position:absolute;left:0;bottom:0;width:33%;height:33%;background:var(--red)}
+
+/* ---- type specimen ---- */
+.spec{display:grid;grid-template-columns:repeat(12,1fr);border-bottom:1px solid var(--black)}
+.spec .label{grid-column:1/3;font-size:12px;padding:18px;border-right:1px solid var(--black)}
+.spec .body{grid-column:3/13;padding:18px}
+.a1{font-size:56px;letter-spacing:-.03em;line-height:1.05}
+.a2{font-size:28px;letter-spacing:-.02em;line-height:1.15}
+.a3{font-size:16px;line-height:1.5;max-width:46em}
+
+/* ---- palette ---- */
+.palette{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--black)}
+.swatch{padding:18px;border-right:1px solid var(--black);min-height:170px;display:flex;flex-direction:column;justify-content:space-between;font-size:12px}
+.swatch:last-child{border-right:0}
+.swatch.s1{background:var(--black);color:var(--white)}
+.swatch.s2{background:var(--red);color:var(--white)}
+.swatch.s3{background:var(--lightgrey)}
+.swatch.s4{background:var(--white)}
+
+/* ---- components: swiss cards ---- */
+.components{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--black)}
+.card{border-right:1px solid var(--black);padding:18px;min-height:230px}
+.card:last-child{border-right:0}
+.card h3{font-size:13px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:14px}
+.btn{display:inline-block;border:1px solid var(--black);background:var(--white);color:var(--black);padding:10px 22px;font-size:13px;text-decoration:none}
+.btn:hover{background:var(--black);color:var(--white)}
+.btn.solid{background:var(--black);color:var(--white)}
+.btn.red{background:var(--red);border-color:var(--red);color:var(--white)}
+.meta{font-size:12px;color:var(--grey);line-height:1.6}
+.num{font-size:72px;font-weight:700;letter-spacing:-.04em;line-height:1}
+
+/* ---- poster demo ---- */
+.poster{display:grid;grid-template-columns:repeat(12,1fr);border-bottom:1px solid var(--black)}
+.postercell{grid-column:4/13;padding:32px 18px 48px;border-left:1px solid var(--black)}
+.postercell .bar{height:14px;background:var(--black);width:100%}
+.postercell .bar.r{background:var(--red);width:66%}
+.postercell h2{font-size:64px;text-transform:uppercase;letter-spacing:-.03em;line-height:.95;margin:18px 0}
+.postercell p{font-size:14px;line-height:1.55;max-width:34em}
+
+/* ---- footer index ---- */
+footer{display:grid;grid-template-columns:repeat(12,1fr);font-size:12px}
+footer div{padding:14px 18px;border-right:1px solid var(--black)}
+footer div:last-child{border-right:0}
+footer .col12{grid-column:span 12;border-right:0;display:grid;grid-template-columns:repeat(4,1fr);padding:0}
+footer .col12 span{padding:14px 18px;border-right:1px solid var(--black);border-top:1px solid var(--black)}
+footer .col12 span:last-child{border-right:0}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#">Emil Ruder</a><a href="#">Archive</a><a href="#">About</a><a href="#">Contact</a><a href="#">Grid</a>
+</nav>
+
+<section class="hero">
+  <div class="kicker">Showcase · Style 01 — International Typographic Style</div>
+  <h1>Swiss<br>Grid</h1>
+  <p class="sub">Objective clarity. Mathematical grids, asymmetric layout, sans-serif type. Content is structure; structure is beauty.</p>
+  <div class="rule"></div>
+</section>
+
+<section class="spec">
+  <div class="label">Typography<br>Helvetica</div>
+  <div class="body">
+    <div class="a1">Aa Bb Cc 0123</div>
+    <div class="a2">The grid divides space; whitespace divides meaning.</div>
+    <p class="a3" style="margin-top:14px">Neue Haas Grotesk, Akzidenz-Grotesk, Univers — the sans-serif is the voice of the machine age. Tight leading, negative tracking, flush-left ragged-right. No ornament: emphasis comes from size and weight alone.</p>
+  </div>
+</section>
+
+<section class="palette">
+  <div class="swatch s1"><span>Pantone Black</span><span>#000000</span></div>
+  <div class="swatch s2"><span>Signal Red</span><span>#E30613</span></div>
+  <div class="swatch s3"><span>Warm Grey</span><span>#EDEDED</span></div>
+  <div class="swatch s4"><span>Paper White</span><span>#FFFFFF</span></div>
+</section>
+
+<section class="components">
+  <div class="card">
+    <h3>Buttons</h3>
+    <p style="margin-bottom:16px"><a class="btn" href="#">Default</a> <a class="btn solid" href="#">Primary</a> <a class="btn red" href="#">Accent</a></p>
+    <p class="meta">Rectangular, 1px rule. Hover inverts to solid black — no easing curves, no radius.</p>
+  </div>
+  <div class="card">
+    <h3>Numbers</h3>
+    <div class="num">1957</div>
+    <p class="meta" style="margin-top:10px">Figures carry weight as image. Tabular, tight-tracked, often oversized — a signature of the style.</p>
+  </div>
+  <div class="card">
+    <h3>Data table</h3>
+    <table style="width:100%;border-collapse:collapse;font-size:13px">
+      <tr><td style="border-bottom:1px solid var(--black);padding:6px 0">Helvetica</td><td style="border-bottom:1px solid var(--black);text-align:right">1957</td></tr>
+      <tr><td style="border-bottom:1px solid var(--black);padding:6px 0">Univers</td><td style="border-bottom:1px solid var(--black);text-align:right">1957</td></tr>
+      <tr><td style="border-bottom:1px solid var(--black);padding:6px 0">Akzidenz</td><td style="border-bottom:1px solid var(--black);text-align:right">1896</td></tr>
+      <tr><td style="padding:6px 0">Varbeitung</td><td style="text-align:right">1936</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="poster">
+  <div class="postercell">
+    <div class="bar"></div>
+    <div class="bar r"></div>
+    <h2>Musik<br>Vivaldi</h2>
+    <p>Poster logic: a word set huge, information set small, one field of accent color. The grid does the talking.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="col12">
+    <span>Style 01 — Swiss International</span><span>System stack · Helvetica Neue</span><span>4 colors · 12-col grid</span><span>Self-contained · no JS</span>
+  </div>
+</footer>
+
+</body>
+</html>

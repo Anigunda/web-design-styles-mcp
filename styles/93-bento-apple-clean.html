@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bento Apple Clean — Spec Sheet</title>
+<style>
+:root{
+  --snow:#F5F5F7; --tile:#FFFFFF; --blue:#0071E3; --ink:#1D1D1F; --muted:#6E6E73;
+  --disp:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;
+  --mono:"SF Mono",Menlo,Consolas,"Courier New",monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--snow)}
+body{font-family:var(--sans);color:var(--ink);background:var(--snow);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+nav{display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr 1fr;align-items:center;padding:15px 28px;border-bottom:1px solid rgba(0,0,0,.08);background:rgba(255,255,255,.78);font-size:12px}
+nav b{font-family:var(--disp);font-size:17px;font-weight:700;letter-spacing:-.025em}
+nav a{color:var(--muted);text-decoration:none;font-weight:500}
+nav a:hover{color:var(--blue)}
+
+.hero{padding:28px;border-bottom:1px solid rgba(0,0,0,.08);display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+.hero .kicker{grid-column:1/13;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+.hero-main{grid-column:1/7;background:var(--tile);border:1px solid rgba(0,0,0,.06);border-radius:24px;padding:30px;display:flex;flex-direction:column;justify-content:space-between;min-height:330px}
+.hero-main h1{font-family:var(--disp);font-weight:700;font-size:clamp(42px,5.8vw,74px);line-height:.98;letter-spacing:-.035em}
+.hero-main .sub{font-size:15px;line-height:1.65;color:var(--muted);margin-top:16px}
+.bento-right{grid-column:7/13;display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.btile{background:var(--tile);border:1px solid rgba(0,0,0,.06);border-radius:24px;padding:22px;display:flex;flex-direction:column;justify-content:space-between}
+.btile.wide{grid-column:1/3;background:radial-gradient(circle at 85% 20%,rgba(0,113,227,.14),transparent 54%),var(--tile);flex-direction:row;align-items:center}
+.metric{font-family:var(--disp);font-size:48px;font-weight:700;letter-spacing:-.04em;line-height:1}
+.metric span{color:var(--blue)}
+.blabel{font-size:12px;color:var(--muted);font-weight:500;margin-top:6px}
+.chip-pill{display:inline-block;padding:8px 16px;border-radius:999px;background:var(--blue);color:#FFF;font-size:12px;font-weight:600;text-decoration:none}
+
+.spec{display:grid;grid-template-columns:repeat(12,1fr);border-bottom:1px solid rgba(0,0,0,.08);padding:24px 28px;gap:14px}
+.spec .label{grid-column:1/3;font-family:var(--mono);font-size:10px;line-height:2;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.spec .body{grid-column:3/13;background:var(--tile);border:1px solid rgba(0,0,0,.06);border-radius:24px;padding:12px 26px}
+.tline{display:grid;grid-template-columns:190px 1fr;align-items:center;padding:16px 0;border-bottom:1px solid rgba(0,0,0,.06)}
+.tline:last-child{border-bottom:0}
+.tok{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--blue)}
+.m{font-size:11px;color:var(--muted);margin-top:4px}
+.disp{font-family:var(--disp);font-weight:700;letter-spacing:-.03em;line-height:1.05}
+.bodycopy{font-size:14px;line-height:1.7;color:var(--muted);max-width:38em}
+.status-pill{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:var(--snow);border:1px solid rgba(0,0,0,.08);font-size:12px;font-weight:600}
+.status-pill i{width:8px;height:8px;border-radius:50%;background:var(--blue)}
+
+.palette{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:24px 28px;border-bottom:1px solid rgba(0,0,0,.08)}
+.swatch{min-height:175px;background:var(--tile);border:1px solid rgba(0,0,0,.06);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.swatch .chip{flex:1;border-bottom:1px solid rgba(0,0,0,.06)}
+.swatch .meta{padding:14px 16px;font-family:var(--mono);font-size:10px;color:var(--muted);line-height:1.6}
+.swatch .meta b{display:block;font-family:var(--sans);font-size:14px;color:var(--ink);margin-bottom:2px}
+
+.components{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:24px 28px;border-bottom:1px solid rgba(0,0,0,.08)}
+.card{background:var(--tile);border:1px solid rgba(0,0,0,.06);border-radius:24px;padding:24px;min-height:250px}
+.card h3{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin-bottom:16px}
+.btn{display:inline-block;padding:11px 22px;border-radius:999px;background:var(--blue);color:#FFF;font-size:13px;font-weight:600;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--blue);border:1px solid rgba(0,113,227,.35)}
+.meta{font-size:12px;line-height:1.65;color:var(--muted);margin-top:12px}
+.ring-gauge{width:104px;height:104px;border-radius:50%;background:conic-gradient(var(--blue) 0 300deg,#E5E5EA 300deg);display:grid;place-items:center;margin:4px auto}
+.ring-gauge span{width:76px;height:76px;border-radius:50%;background:var(--tile);display:grid;place-items:center;font-family:var(--disp);font-weight:700;font-size:20px}
+.spec-rows div{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(0,0,0,.06);font-size:13px}
+.spec-rows div:last-child{border-bottom:0}
+.spec-rows b{font-family:var(--disp)}
+
+.sig{padding:52px 28px;border-bottom:1px solid rgba(0,0,0,.08);display:flex;justify-content:center}
+.plate{max-width:720px;width:100%;text-align:center;background:radial-gradient(circle at 50% 0%,rgba(0,113,227,.10),transparent 60%),var(--tile);border:1px solid rgba(0,0,0,.06);border-radius:26px;padding:38px 42px}
+.plate h2{font-family:var(--disp);font-size:clamp(34px,5vw,58px);letter-spacing:-.035em;line-height:1.04}
+.plate p{margin-top:12px;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+
+footer{display:grid;grid-template-columns:repeat(4,1fr);font-family:var(--mono);font-size:10px;color:var(--muted);background:var(--tile)}
+footer span{padding:14px 24px;border-right:1px solid rgba(0,0,0,.06)}
+footer span:last-child{border-right:0}
+</style>
+</head>
+<body>
+
+<nav><b>SILICON/PRO</b><a href="#">Overview</a><a href="#">Benchmarks</a><a href="#">Specs</a><a href="#">Compare</a></nav>
+
+<section class="hero">
+  <div class="kicker">Showcase · Style 93 — Bento Apple Clean</div>
+  <div class="hero-main">
+    <h1>Modular clarity.<br>Zero clutter.</h1>
+    <p class="sub">Cupertino-grade 12-column Bento cards on neutral snow canvas, concentric 24px radii, bold hero numerals, and surgical blue actions.</p>
+  </div>
+  <div class="bento-right">
+    <div class="btile"><div class="metric">12<span>x</span></div><div class="blabel">Faster neural throughput per watt</div></div>
+    <div class="btile"><div class="metric">99.9<span>%</span></div><div class="blabel">Sustained thermal efficiency</div></div>
+    <div class="btile wide">
+      <div><strong style="font-size:18px;letter-spacing:-.02em">Unified Memory Architecture</strong><div class="blabel">16-core engine · 400 GB/s bandwidth</div></div>
+      <a class="chip-pill" href="#">Explore M-Series</a>
+    </div>
+  </div>
+</section>
+
+<section class="spec">
+  <div class="label">Typography<br>SF Pro Display<br>+ Tight Tracking<br><br>Concentric<br>24px Tiles</div>
+  <div class="body">
+    <div class="tline"><div><div class="tok">display / tight</div><div class="m">700 · −.035em · #1D1D1F</div></div><div class="disp" style="font-size:50px">One architecture.</div></div>
+    <div class="tline"><div><div class="tok">metric / hero</div><div class="m">700 · tabular single-stat</div></div><div class="disp" style="font-size:34px;color:var(--blue)">22 hours battery life</div></div>
+    <div class="tline"><div><div class="tok">body / 14px</div><div class="m">400 · 1.7 · muted slate</div></div><div><p class="bodycopy">Every Bento tile holds exactly one idea: a single metric, one crisp diagram, or a concise caption inside uniform 14px grid gaps.</p></div></div>
+    <div class="tline"><div><div class="tok">pill / status</div><div class="m">999px · 1px hairline</div></div><div><span class="status-pill"><i></i>Neural Engine Ready</span></div></div>
+  </div>
+</section>
+
+<section class="palette">
+  <div class="swatch"><div class="chip" style="background:var(--snow)"></div><div class="meta"><b>Snow Surface</b>#F5F5F7 · gallery canvas</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--tile)"></div><div class="meta"><b>Pure Tile White</b>#FFFFFF · Bento card</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--blue)"></div><div class="meta"><b>Cupertino Blue</b>#0071E3 · primary action</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--ink)"></div><div class="meta"><b>Space Charcoal</b>#1D1D1F · headline ink</div></div>
+</section>
+
+<section class="components">
+  <div class="card">
+    <h3>Surgical pill actions</h3>
+    <p><a class="btn" href="#">Buy Studio</a></p>
+    <p style="margin-top:10px"><a class="btn ghost" href="#">Compare specs</a></p>
+    <p class="meta">999px pill radius with `#0071E3` primary fill and quiet outline secondary.</p>
+  </div>
+  <div class="card">
+    <h3>Single-metric ring</h3>
+    <div class="ring-gauge"><span>83%</span></div>
+    <p class="meta">Clean 2-tone conic progress ring centered in a 24px Bento tile.</p>
+  </div>
+  <div class="card">
+    <h3>Hardware spec tile</h3>
+    <div class="spec-rows">
+      <div><span>CPU Cores</span><b>16-Core</b></div>
+      <div><span>Bandwidth</span><b>400 GB/s</b></div>
+      <div><span>Display</span><b>120 Hz</b></div>
+    </div>
+    <p class="meta">Hairline `rgba(0,0,0,0.06)` dividers keep rows airy.</p>
+  </div>
+</section>
+
+<section class="sig">
+  <div class="plate"><h2>Precision tiles.<br>Designed to scale.</h2><p>Style 93 · 24px Concentric Grid · Cupertino Blue</p></div>
+</section>
+
+<footer>
+  <span>Style 93 — Bento Apple Clean</span><span>SF Pro Display · −.03em</span><span>4 tokens · 14px Bento gap</span><span>Self-contained · no JS</span>
+</footer>
+
+</body>
+</html>

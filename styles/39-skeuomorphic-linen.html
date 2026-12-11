@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skeuomorphic Linen — Spec Sheet</title>
+<style>
+:root{
+  --linen:#E8E2D4; --steel:#3D6E96; --stitch:#C05A3C; --espresso:#262B2E;
+  --linen-hi:#F3EFE6; --linen-lo:#D6CEBC;
+  --disp:"Lucida Grande","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --sans:"Lucida Grande","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:"SF Mono",Menlo,Consolas,"Courier New",monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--linen)}
+body{font-family:var(--sans);color:var(--espresso);
+  background:repeating-linear-gradient(90deg,rgba(38,43,46,.03) 0 1px,transparent 1px 4px),
+  repeating-linear-gradient(0deg,rgba(255,255,255,.28) 0 1px,transparent 1px 4px),var(--linen);
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+nav{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1fr;align-items:center;padding:14px 24px;background:linear-gradient(180deg,#F5F1E8,#DED6C4);border-bottom:2px solid var(--espresso);box-shadow:inset 0 1px 0 #FFF,0 3px 0 rgba(38,43,46,.14);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+nav b{font-size:17px;letter-spacing:.04em;color:var(--espresso);text-shadow:0 1px 0 #FFF}
+nav a{color:var(--steel);text-decoration:none}
+nav a:hover{color:var(--stitch)}
+
+.hero{display:grid;grid-template-columns:repeat(12,1fr);gap:18px;padding:28px 24px 34px;border-bottom:2px solid var(--espresso);position:relative;min-height:440px}
+.hero .kicker{grid-column:1/8;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--stitch);font-weight:700}
+.hero h1{grid-column:1/8;align-self:center;font-family:var(--disp);font-weight:700;font-size:clamp(42px,6.8vw,92px);line-height:.98;letter-spacing:-.025em;color:var(--espresso);text-shadow:0 2px 0 rgba(255,255,255,.75)}
+.hero .sub{grid-column:1/8;align-self:end;font-size:14px;line-height:1.7;color:#454B4F;max-width:40em}
+.linen-deck{grid-column:8/13;grid-row:1/4;align-self:center;background:var(--linen-hi);border:2px solid var(--espresso);border-radius:8px;padding:16px;box-shadow:3px 4px 0 var(--espresso),inset 0 1px 0 #FFF;position:relative}
+.linen-deck::before{content:"";display:block;border-top:2px dashed var(--stitch);margin-bottom:14px}
+.linen-deck::after{content:"";display:block;border-bottom:2px dashed var(--stitch);margin-top:14px}
+.lcd{background:#D5DCE0;border:2px solid var(--espresso);border-radius:3px;padding:12px 14px;box-shadow:inset 0 3px 6px rgba(38,43,46,.28);font-family:var(--mono);font-size:11px;color:var(--espresso)}
+.lcd b{display:block;font-size:18px;color:var(--steel);margin-top:4px}
+.deck-row{display:flex;align-items:center;justify-content:space-between;margin-top:14px}
+.bevel-pill{display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:999px;border:2px solid var(--espresso);background:linear-gradient(180deg,#6493B8 0%,var(--steel) 52%,#2C5476 100%);color:#FFF;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),3px 4px 0 var(--espresso)}
+.bevel-knob{width:46px;height:46px;border-radius:50%;border:2px solid var(--espresso);background:linear-gradient(180deg,#FFF,#CFC8B6);box-shadow:3px 4px 0 var(--espresso),inset 0 2px 0 #FFF;position:relative}
+.bevel-knob::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:14px;background:var(--stitch);transform:translateX(-50%);border-radius:2px}
+
+.spec{display:grid;grid-template-columns:repeat(12,1fr);border-bottom:2px solid var(--espresso);background:var(--linen-hi)}
+.spec .label{grid-column:1/3;padding:24px;border-right:2px solid var(--espresso);font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.14em;line-height:2;color:var(--steel)}
+.spec .body{grid-column:3/13;padding:20px 26px}
+.tline{display:grid;grid-template-columns:180px 1fr;align-items:center;padding:14px 0;border-bottom:2px dashed rgba(192,90,60,.45)}
+.tline:last-child{border-bottom:0}
+.tok{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--stitch);font-weight:700}
+.m{font-size:11px;color:#5A6065;margin-top:4px}
+.disp{font-family:var(--disp);font-weight:700;letter-spacing:-.02em;color:var(--espresso)}
+.bodycopy{font-size:14px;line-height:1.7;color:#3E4347;max-width:38em}
+.badge{display:inline-block;padding:6px 14px;border-radius:4px;border:2px solid var(--espresso);background:linear-gradient(180deg,#F9F6EF,#DDD5C3);box-shadow:inset 0 1px 0 #FFF,2px 3px 0 var(--espresso);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+
+.palette{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:2px solid var(--espresso)}
+.swatch{min-height:175px;border-right:2px solid var(--espresso);display:flex;flex-direction:column}
+.swatch:last-child{border-right:0}
+.swatch .chip{flex:1;border-bottom:2px solid var(--espresso);box-shadow:inset 0 2px 0 rgba(255,255,255,.35)}
+.swatch .meta{padding:12px 14px;font-family:var(--mono);font-size:10px;color:#4F555A;background:var(--linen-hi)}
+.swatch .meta b{display:block;font-family:var(--sans);font-size:13px;color:var(--espresso);margin-bottom:3px}
+
+.components{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:2px solid var(--espresso)}
+.card{border-right:2px solid var(--espresso);padding:24px;min-height:260px}
+.card:last-child{border-right:0}
+.card h3{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:var(--steel);margin-bottom:16px}
+.stitched{border:2px solid var(--espresso);border-radius:8px;padding:14px;background:var(--linen-hi);box-shadow:3px 4px 0 var(--espresso),inset 0 1px 0 #FFF;outline:2px dashed var(--stitch);outline-offset:-6px}
+.btn{display:inline-block;padding:10px 20px;border-radius:999px;border:2px solid var(--espresso);background:linear-gradient(180deg,#5C8EB6,var(--steel) 55%,#2B5373);color:#FFF;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),3px 4px 0 var(--espresso)}
+.btn.red{background:linear-gradient(180deg,#D9765A,var(--stitch) 55%,#944028);margin-left:8px}
+.inset-field{background:#DAD3C2;border:2px solid var(--espresso);border-radius:4px;padding:10px 12px;font-family:var(--mono);font-size:11px;box-shadow:inset 0 3px 5px rgba(38,43,46,.28);display:flex;justify-content:space-between;align-items:center}
+.switch{width:54px;height:26px;border-radius:999px;border:2px solid var(--espresso);background:var(--steel);position:relative;box-shadow:inset 0 2px 4px rgba(0,0,0,.35)}
+.switch::after{content:"";position:absolute;right:2px;top:2px;width:18px;height:18px;border-radius:50%;background:linear-gradient(180deg,#FFF,#D5CEBE);border:1px solid var(--espresso)}
+.meter{height:18px;border:2px solid var(--espresso);border-radius:3px;background:#D6CEBC;box-shadow:inset 0 2px 4px rgba(0,0,0,.25);padding:2px}
+.meter span{display:block;width:72%;height:100%;background:linear-gradient(180deg,#6493B8,var(--steel));border-radius:2px}
+.meta-note{font-size:12px;line-height:1.6;color:#454B4F;margin-top:14px}
+
+.sig{padding:52px 24px;display:flex;justify-content:center;border-bottom:2px solid var(--espresso);background:var(--linen-lo)}
+.plate{max-width:620px;width:100%;border:2px solid var(--espresso);border-radius:8px;padding:30px 36px;text-align:center;background:linear-gradient(180deg,#F5F1E8,#E2DAC8);box-shadow:3px 4px 0 var(--espresso),inset 0 1px 0 #FFF;outline:2px dashed var(--stitch);outline-offset:-8px}
+.plate h2{font-family:var(--disp);font-size:clamp(30px,4.8vw,54px);line-height:1.06;color:var(--espresso);text-shadow:0 1px 0 #FFF}
+.plate p{margin-top:12px;font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--stitch);font-weight:700}
+
+footer{display:grid;grid-template-columns:repeat(4,1fr);font-family:var(--mono);font-size:10px;color:var(--espresso);background:var(--linen-hi)}
+footer span{padding:14px 18px;border-right:2px solid var(--espresso);letter-spacing:.04em}
+footer span:last-child{border-right:0}
+</style>
+</head>
+<body>
+
+<nav><b>LINEN/OS</b><a href="#">Controls</a><a href="#">Seams</a><a href="#">Meters</a><a href="#">Prefs</a></nav>
+
+<section class="hero">
+  <div class="kicker">Showcase · Style 39 — Skeuomorphic Linen</div>
+  <h1>Tactile,<br>beveled,<br>stitched.</h1>
+  <p class="sub">Woven cream linen, glossy steel-blue pills, dashed red saddle-stitching, and recessed inset fields. Pre-flat digital craft with physical weight and crisp specular bevels.</p>
+  <div class="linen-deck">
+    <div class="lcd">SYSTEM AUDIO · 44.1 KHZ<b>+3.5 dB MASTER</b></div>
+    <div class="deck-row">
+      <span class="bevel-pill">Engage Bus</span>
+      <div class="bevel-knob"></div>
+    </div>
+  </div>
+</section>
+
+<section class="spec">
+  <div class="label">Typography<br>System Stack<br>600–700 Wt<br><br>Bevel Highlight<br>Stitch Seams</div>
+  <div class="body">
+    <div class="tline"><div><div class="tok">display / bevel</div><div class="m">700 · −.025em · 1px highlight</div></div><div class="disp" style="font-size:48px">Preferences</div></div>
+    <div class="tline"><div><div class="tok">subhead / bold</div><div class="m">700 · steel blue</div></div><div class="disp" style="font-size:26px;color:var(--steel)">Hardware Audio Utility v2.4</div></div>
+    <div class="tline"><div><div class="tok">body / sans</div><div class="m">400 · line 1.7</div></div><div><p class="bodycopy">Every control signals whether it sits proud or recessed: glossy pill buttons cast hard 3px 4px 0 shadows, while readouts sink behind inner shadows.</p></div></div>
+    <div class="tline"><div><div class="tok">hardware / tag</div><div class="m">0–4px corners · bevel</div></div><div><span class="badge">CH-04 · CALIBRATED</span></div></div>
+  </div>
+</section>
+
+<section class="palette">
+  <div class="swatch"><div class="chip" style="background:var(--linen)"></div><div class="meta"><b>Linen</b>#E8E2D4 · ground</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--steel)"></div><div class="meta"><b>Steel Blue</b>#3D6E96 · glossy</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--stitch)"></div><div class="meta"><b>Stitch Red</b>#C05A3C · seam</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--espresso)"></div><div class="meta"><b>Espresso</b>#262B2E · ink</div></div>
+</section>
+
+<section class="components">
+  <div class="card">
+    <h3>Glossy Pill Controls</h3>
+    <p><a class="btn" href="#">Apply Changes</a><a class="btn red" href="#">Reset</a></p>
+    <p class="meta-note">Rounded 999px pill buttons with top specular highlights and 3px 4px 0 hard espresso shadows.</p>
+  </div>
+  <div class="card">
+    <h3>Stitched Inset Field</h3>
+    <div class="stitched">
+      <div class="inset-field"><span>BUFFER_MS</span><div class="switch"></div></div>
+    </div>
+    <p class="meta-note">8px card radius with 2px dashed stitch seam and recessed input shadow.</p>
+  </div>
+  <div class="card">
+    <h3>Hardware Level Meter</h3>
+    <div class="stitched">
+      <div class="meter"><span></span></div>
+      <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;margin-top:8px"><span>0%</span><b>72% OUTPUT</b><span>100%</span></div>
+    </div>
+    <p class="meta-note">0–4px corners on hardware gauges inside a stitched linen frame.</p>
+  </div>
+</section>
+
+<section class="sig">
+  <div class="plate"><h2>Built to feel<br>held in the hand.</h2><p>Linen · Steel Blue · Saddle Stitch</p></div>
+</section>
+
+<footer>
+  <span>Style 39 — Skeuomorphic Linen</span><span>System sans · glossy bevels</span><span>4 tokens · stitched seams</span><span>Self-contained · no JS</span>
+</footer>
+
+</body>
+</html>

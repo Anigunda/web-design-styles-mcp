@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amiga Workbench Retro — Spec Sheet</title>
+<style>
+:root{
+  --blue:#0055AA; --black:#000022; --orange:#FF8800; --white:#FFFFFF;
+  --mono:"Courier New","SF Mono",Menlo,Consolas,monospace;
+  --sans:"Courier New",Menlo,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--blue)}
+body{font-family:var(--mono);color:var(--white);background:var(--blue);font-size:13px;line-height:1.5;overflow-x:hidden}
+
+nav{display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr 1fr;background:var(--white);color:var(--black);border-bottom:2px solid var(--black);font-size:13px;font-weight:700}
+nav b{padding:6px 14px;background:var(--orange);color:var(--black);border-right:2px solid var(--black);letter-spacing:.04em}
+nav a{padding:6px 14px;color:var(--black);text-decoration:none;border-right:2px solid var(--black)}
+nav a:last-child{border-right:0}
+nav a:hover{background:var(--black);color:var(--white)}
+
+.hero{position:relative;display:grid;grid-template-columns:repeat(12,1fr);gap:18px;padding:24px;border-bottom:2px solid var(--white)}
+.wbwin{grid-column:1/9;background:var(--blue);border:2px solid var(--white);box-shadow:6px 6px 0 var(--black)}
+.titlebar{display:flex;align-items:center;justify-content:space-between;background:var(--white);color:var(--blue);border-bottom:2px solid var(--white);padding:2px;gap:6px}
+.gadget{width:20px;height:18px;background:var(--blue);border:2px solid var(--black);display:grid;place-items:center;color:var(--white);font-size:11px;font-weight:700;flex-shrink:0}
+.gadget.or{background:var(--orange);color:var(--black)}
+.stripes{flex:1;height:16px;background:repeating-linear-gradient(180deg,var(--blue) 0 2px,var(--white) 2px 4px);display:flex;align-items:center;padding-left:8px}
+.stripes span{background:var(--white);color:var(--blue);padding:0 6px;font-weight:700;font-size:12px}
+.winbody{padding:18px}
+.kicker{display:inline-block;background:var(--orange);color:var(--black);padding:2px 8px;font-weight:700;font-size:11px;margin-bottom:12px}
+.hero h1{font-size:clamp(30px,5.2vw,62px);line-height:1;letter-spacing:-.02em;text-transform:uppercase;margin-bottom:14px}
+.sub{color:var(--white);max-width:44em;font-size:13px}
+
+.desk{grid-column:9/13;display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding:8px 0}
+.disk{display:flex;flex-direction:column;align-items:center;gap:6px;width:96px;margin:0 auto}
+.floppy{width:64px;height:58px;background:var(--white);border:2px solid var(--black);position:relative;box-shadow:4px 4px 0 var(--black)}
+.floppy::before{content:"";position:absolute;left:12px;top:0;width:36px;height:20px;background:var(--orange);border:2px solid var(--black);border-top:0}
+.floppy::after{content:"";position:absolute;left:10px;bottom:4px;width:40px;height:20px;background:var(--blue);border:2px solid var(--black)}
+.rambox{width:68px;height:44px;background:var(--orange);border:2px solid var(--black);box-shadow:4px 4px 0 var(--black);position:relative}
+.rambox::after{content:"RAM";position:absolute;inset:6px;background:var(--white);color:var(--black);font-weight:700;font-size:11px;display:grid;place-items:center;border:2px solid var(--black)}
+.dlabel{background:var(--black);color:var(--white);padding:1px 6px;font-size:11px;font-weight:700}
+
+.spec{display:grid;grid-template-columns:repeat(12,1fr);border-bottom:2px solid var(--white)}
+.spec .label{grid-column:1/3;padding:20px;border-right:2px solid var(--white);font-weight:700;font-size:12px;color:var(--orange);text-transform:uppercase}
+.spec .body{grid-column:3/13;padding:20px 24px}
+.tline{display:grid;grid-template-columns:190px 1fr;align-items:center;padding:12px 0;border-bottom:2px solid rgba(255,255,255,.35)}
+.tline:last-child{border-bottom:0}
+.tok{color:var(--orange);font-weight:700;font-size:11px;text-transform:uppercase}
+.m{font-size:11px;color:var(--white);opacity:.85;margin-top:3px}
+.prompt{display:inline-block;background:var(--black);color:var(--orange);border:2px solid var(--white);padding:5px 12px;font-weight:700}
+
+.palette{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:2px solid var(--white)}
+.swatch{min-height:170px;border-right:2px solid var(--white);display:flex;flex-direction:column}
+.swatch:last-child{border-right:0}
+.swatch .chip{flex:1;border-bottom:2px solid var(--white)}
+.swatch .meta{padding:10px 14px;background:var(--black);font-size:11px}
+.swatch .meta b{display:block;font-size:13px;color:var(--orange);margin-bottom:2px}
+
+.components{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:2px solid var(--white)}
+.card{border-right:2px solid var(--white);padding:20px;min-height:245px}
+.card:last-child{border-right:0}
+.card h3{font-size:11px;text-transform:uppercase;background:var(--white);color:var(--black);display:inline-block;padding:2px 8px;margin-bottom:14px}
+.miniwin{border:2px solid var(--white);box-shadow:4px 4px 0 var(--black);background:var(--black);padding:12px;font-size:12px}
+.btn{display:inline-block;padding:8px 16px;background:var(--white);color:var(--black);border:2px solid var(--black);box-shadow:3px 3px 0 var(--black);font-weight:700;text-decoration:none;text-transform:uppercase;font-size:12px}
+.btn.or{background:var(--orange)}
+.check{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-weight:700}
+.check i{width:16px;height:16px;background:var(--orange);color:var(--black);border:2px solid var(--white);display:grid;place-items:center;font-style:normal;font-size:11px}
+.meta{font-size:11px;margin-top:12px}
+
+.sig{border-bottom:2px solid var(--white);padding:44px 24px;display:flex;justify-content:center;background:var(--black)}
+.guru{border:4px solid var(--orange);padding:24px 36px;text-align:center;max-width:680px;width:100%}
+.guru h2{font-size:clamp(24px,4vw,44px);color:var(--orange);text-transform:uppercase;letter-spacing:.04em}
+.guru p{margin-top:10px;font-size:12px;color:var(--white)}
+
+footer{display:grid;grid-template-columns:repeat(4,1fr);font-size:11px;background:var(--white);color:var(--black);font-weight:700}
+footer span{padding:10px 16px;border-right:2px solid var(--black)}
+footer span:last-child{border-right:0}
+</style>
+</head>
+<body>
+
+<nav><b>WORKBENCH 1.3</b><a href="#">Disk</a><a href="#">Special</a><a href="#">Shell</a><a href="#">About</a></nav>
+
+<section class="hero">
+  <div class="wbwin">
+    <div class="titlebar">
+      <div class="gadget">■</div>
+      <div class="stripes"><span>AmigaShell · DF0:System</span></div>
+      <div class="gadget or">▼</div><div class="gadget">▲</div>
+    </div>
+    <div class="winbody">
+      <div class="kicker">Showcase · Style 73 — Amiga Workbench Retro</div>
+      <h1>Topaz 1.3<br>in four-color<br>glory.</h1>
+      <p class="sub">Authentic 1985 Commodore Workbench 1.3 desktop geometry: cobalt royal blue ground, crisp 2px bitmap bevels, striped drag bars, and safety orange active gadgets.</p>
+    </div>
+  </div>
+  <div class="desk">
+    <div class="disk"><div class="floppy"></div><span class="dlabel">DF0:Workbench</span></div>
+    <div class="disk"><div class="rambox"></div><span class="dlabel">RAM:Disk</span></div>
+  </div>
+</section>
+
+<section class="spec">
+  <div class="label">Typography<br>Topaz Bitmap<br>0px Radius<br><br>4-Color Lock</div>
+  <div class="body">
+    <div class="tline"><div><div class="tok">display / topaz</div><div class="m">700 · uppercase · 0px bevel</div></div><div style="font-size:40px;font-weight:700;line-height:1">KICKSTART 1.3</div></div>
+    <div class="tline"><div><div class="tok">headline / mono</div><div class="m">700 · tight raster line</div></div><div style="font-size:22px;font-weight:700">68000 MULTITASKING SHELL</div></div>
+    <div class="tline"><div><div class="tok">body / 13px</div><div class="m">monospace · zero blur</div></div><div><p>Strictly lock to four colors (#0055AA, #000022, #FF8800, #FFFFFF). Every border is a hard 2px pixel edge with offset shadow.</p></div></div>
+    <div class="tline"><div><div class="tok">cli / prompt</div><div class="m">inverted black + orange</div></div><div><span class="prompt">1.DF0:&gt; dir c: all</span></div></div>
+  </div>
+</section>
+
+<section class="palette">
+  <div class="swatch"><div class="chip" style="background:var(--blue)"></div><div class="meta"><b>Workbench Blue</b>#0055AA · desktop</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--black)"></div><div class="meta"><b>Shadow Black</b>#000022 · ink &amp; bevel</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--orange)"></div><div class="meta"><b>Cursor Orange</b>#FF8800 · active</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--white)"></div><div class="meta"><b>Bitmap White</b>#FFFFFF · frame</div></div>
+</section>
+
+<section class="components">
+  <div class="card">
+    <h3>CLI Output</h3>
+    <div class="miniwin">
+      <div style="color:var(--orange)">New CLI process 1</div>
+      <div>512 KB Chip RAM free</div>
+      <div>DF0: mounted · Ready</div>
+    </div>
+    <p class="meta">Hard 4px black shadow offset with 2px solid white frame.</p>
+  </div>
+  <div class="card">
+    <h3>Pixel Gadgets</h3>
+    <p><a class="btn or" href="#">Execute</a> <a class="btn" href="#">Cancel</a></p>
+    <div class="check"><i>✓</i><span>640×256 Interlace</span></div>
+    <p class="meta">0px corners everywhere. Cursor Orange designates active focus.</p>
+  </div>
+  <div class="card">
+    <h3>Titlebar Pattern</h3>
+    <div class="titlebar" style="border:2px solid var(--black)">
+      <div class="gadget">■</div>
+      <div class="stripes"><span>Preferences</span></div>
+      <div class="gadget or">■</div>
+    </div>
+    <p class="meta">Signature horizontal 2px striped drag bar with depth gadgets.</p>
+  </div>
+</section>
+
+<section class="sig">
+  <div class="guru">
+    <h2>System Request // Kickstart V34.5</h2>
+    <p>Software Failure Free Memory: 524,288 Bytes · Press Left Mouse Button to Continue.</p>
+  </div>
+</section>
+
+<footer>
+  <span>Style 73 — Amiga Workbench Retro</span><span>Topaz 1.3 · 0px bevel</span><span>4 tokens · 4-color lock</span><span>Self-contained · no JS</span>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,720 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-Ink Kindle Paperwhite — Spec Sheet</title>
+<style>
+:root{
+  --bg:#F2F1EC;
+  --surface:#E6E4DC;
+  --ink:#1B1B19;
+  --mid:#6E6E68;
+  --hairline:#C9C7BE;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  --mono:"SF Mono",Menlo,Consolas,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--bg);color:var(--ink)}
+body{
+  font-family:var(--serif);
+  background:var(--bg);
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+  line-height:1.65;
+}
+.dither{
+  background-image:radial-gradient(var(--ink) 0.75px,transparent 0.75px);
+  background-size:4px 4px;
+}
+.dither-soft{
+  background-image:radial-gradient(var(--mid) 0.75px,transparent 0.75px);
+  background-size:5px 5px;
+}
+
+.folio-wrap{
+  max-width:1100px;
+  margin:0 auto;
+  border-left:1px solid var(--ink);
+  border-right:1px solid var(--ink);
+  background:var(--bg);
+}
+
+/* Running book header */
+.running-bar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:9px 28px;
+  border-bottom:1px solid var(--ink);
+  font-family:var(--sans);
+  font-size:11px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--mid);
+  background:var(--surface);
+}
+.status-right{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  font-family:var(--mono);
+  color:var(--ink);
+}
+.battery{
+  display:inline-flex;
+  align-items:center;
+  gap:2px;
+}
+.battery-body{
+  width:22px;
+  height:10px;
+  border:1px solid var(--ink);
+  padding:1px;
+  display:flex;
+}
+.battery-fill{
+  width:78%;
+  height:100%;
+  background:var(--ink);
+}
+.battery-tip{
+  width:2px;
+  height:5px;
+  background:var(--ink);
+}
+
+nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:16px 28px;
+  border-bottom:2px solid var(--ink);
+}
+.brand{
+  font-family:var(--serif);
+  font-size:20px;
+  font-weight:700;
+  letter-spacing:-.01em;
+}
+.brand span{
+  font-family:var(--mono);
+  font-size:11px;
+  font-weight:400;
+  color:var(--mid);
+  margin-left:10px;
+}
+.nav-links{
+  display:flex;
+  gap:24px;
+  font-family:var(--sans);
+  font-size:12px;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+}
+.nav-links a{
+  color:var(--ink);
+  text-decoration:none;
+  padding-bottom:2px;
+  border-bottom:1px solid transparent;
+}
+.nav-links a:hover{border-bottom-color:var(--ink)}
+
+/* Hero split: editorial spec + simulated E-Ink reader page */
+.hero{
+  display:grid;
+  grid-template-columns:1.05fr 1fr;
+  border-bottom:1px solid var(--ink);
+}
+.hero-copy{
+  padding:42px 34px;
+  border-right:1px solid var(--ink);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+.chapter-tag{
+  display:inline-block;
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  padding:4px 10px;
+  border:1px solid var(--ink);
+  background:var(--surface);
+  width:max-content;
+}
+.hero h1{
+  font-family:var(--serif);
+  font-weight:400;
+  font-size:clamp(38px,5vw,64px);
+  line-height:1.05;
+  letter-spacing:-.02em;
+  margin:22px 0 18px;
+}
+.hero h1 em{
+  font-style:italic;
+  text-decoration:underline;
+  text-decoration-thickness:1px;
+  text-underline-offset:6px;
+}
+.hero .sub{
+  font-size:16px;
+  line-height:1.75;
+  color:var(--mid);
+  max-width:38ch;
+}
+.hero-meta{
+  margin-top:28px;
+  padding-top:16px;
+  border-top:1px solid var(--hairline);
+  display:flex;
+  justify-content:space-between;
+  font-family:var(--mono);
+  font-size:11px;
+  color:var(--mid);
+}
+
+/* E-Ink Page Device Preview */
+.reader-stage{
+  padding:28px;
+  background:var(--surface);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.eink-frame{
+  width:100%;
+  max-width:420px;
+  background:var(--bg);
+  border:2px solid var(--ink);
+  padding:20px 24px 16px;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+.eink-head{
+  display:flex;
+  justify-content:space-between;
+  font-family:var(--sans);
+  font-size:10px;
+  letter-spacing:.09em;
+  text-transform:uppercase;
+  color:var(--mid);
+  border-bottom:1px solid var(--hairline);
+  padding-bottom:8px;
+}
+.eink-illus{
+  border:1px solid var(--ink);
+  background:var(--bg);
+  height:126px;
+  position:relative;
+  overflow:hidden;
+}
+.eink-chap{
+  font-size:20px;
+  font-weight:400;
+  letter-spacing:-.01em;
+  text-align:center;
+  margin-top:2px;
+}
+.eink-prose{
+  font-size:13.5px;
+  line-height:1.72;
+  text-align:justify;
+  hyphens:auto;
+  color:var(--ink);
+}
+.eink-prose mark{
+  background:var(--surface);
+  border-bottom:1px dashed var(--ink);
+  color:var(--ink);
+  padding:0 2px;
+}
+.eink-progress{
+  margin-top:4px;
+  padding-top:10px;
+  border-top:1px solid var(--hairline);
+}
+.progress-rail{
+  height:5px;
+  border:1px solid var(--ink);
+  background:var(--bg);
+  position:relative;
+  margin-bottom:6px;
+}
+.progress-fill{
+  height:100%;
+  width:34%;
+  background:var(--ink);
+}
+.progress-ticks{
+  display:flex;
+  justify-content:space-between;
+  font-family:var(--mono);
+  font-size:10px;
+  color:var(--mid);
+}
+
+/* Section headers */
+.sec-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  padding:14px 28px;
+  border-bottom:1px solid var(--ink);
+  background:var(--surface);
+}
+.sec-head h2{
+  font-family:var(--sans);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+}
+.sec-head span{
+  font-family:var(--mono);
+  font-size:11px;
+  color:var(--mid);
+}
+
+/* Typography Specimen */
+.type-grid{
+  display:grid;
+  grid-template-columns:220px 1fr;
+  border-bottom:1px solid var(--ink);
+}
+.type-row{
+  display:contents;
+}
+.type-label{
+  padding:20px 28px;
+  border-right:1px solid var(--ink);
+  border-bottom:1px solid var(--hairline);
+  font-family:var(--mono);
+  font-size:11px;
+  color:var(--mid);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:4px;
+}
+.type-label b{
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:11px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.type-sample{
+  padding:20px 30px;
+  border-bottom:1px solid var(--hairline);
+  display:flex;
+  align-items:center;
+}
+.type-grid .type-row:last-child .type-label,
+.type-grid .type-row:last-child .type-sample{border-bottom:0}
+.sample-disp{font-size:40px;line-height:1.1;letter-spacing:-.02em}
+.sample-head{font-size:24px;font-style:italic;line-height:1.25}
+.sample-body{font-size:15.5px;line-height:1.78;max-width:56ch}
+.sample-mono{
+  font-family:var(--mono);
+  font-size:12px;
+  padding:6px 12px;
+  border:1px solid var(--ink);
+  background:var(--surface);
+}
+
+/* Palette */
+.palette{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  border-bottom:1px solid var(--ink);
+}
+.swatch{
+  border-right:1px solid var(--ink);
+  display:flex;
+  flex-direction:column;
+}
+.swatch:last-child{border-right:0}
+.chip{
+  height:118px;
+  border-bottom:1px solid var(--ink);
+  position:relative;
+}
+.chip-stipple{
+  position:absolute;
+  inset:auto 0 0 0;
+  height:22px;
+  border-top:1px solid var(--ink);
+  opacity:.45;
+}
+.swatch-info{
+  padding:14px 18px;
+}
+.swatch-info b{
+  display:block;
+  font-family:var(--sans);
+  font-size:12px;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  margin-bottom:4px;
+}
+.swatch-info code{
+  font-family:var(--mono);
+  font-size:11px;
+  color:var(--ink);
+}
+.swatch-info p{
+  font-size:12px;
+  color:var(--mid);
+  margin-top:6px;
+  line-height:1.45;
+}
+
+/* Bespoke E-Ink Components */
+.components{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  border-bottom:1px solid var(--ink);
+}
+.comp-card{
+  padding:24px;
+  border-right:1px solid var(--ink);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:16px;
+}
+.comp-card:last-child{border-right:0}
+.comp-title{
+  font-family:var(--sans);
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--mid);
+  margin-bottom:12px;
+}
+/* Dictionary Popover */
+.dict-box{
+  border:1.5px solid var(--ink);
+  background:var(--bg);
+  padding:14px 16px;
+}
+.dict-word{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  border-bottom:1px solid var(--hairline);
+  padding-bottom:6px;
+  margin-bottom:8px;
+}
+.dict-word strong{font-size:18px;font-weight:700}
+.dict-word span{font-family:var(--mono);font-size:11px;color:var(--mid)}
+.dict-def{font-size:13px;line-height:1.55;color:var(--ink)}
+
+/* E-Ink Controls */
+.ctrl-group{display:flex;flex-direction:column;gap:10px}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap}
+.btn{
+  display:inline-block;
+  padding:8px 16px;
+  font-family:var(--sans);
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:.04em;
+  text-decoration:none;
+  border:1.5px solid var(--ink);
+  background:var(--ink);
+  color:var(--bg);
+}
+.btn-ghost{
+  background:var(--bg);
+  color:var(--ink);
+}
+.aa-stepper{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  border:1px solid var(--ink);
+}
+.aa-step{
+  text-align:center;
+  padding:7px 0;
+  border-right:1px solid var(--ink);
+  font-family:var(--serif);
+}
+.aa-step:last-child{border-right:0}
+.aa-step.active{background:var(--ink);color:var(--bg)}
+
+/* Bookmark Index */
+.bm-list{border-top:1px solid var(--ink)}
+.bm-item{
+  display:grid;
+  grid-template-columns:46px 1fr auto;
+  gap:10px;
+  padding:9px 0;
+  border-bottom:1px solid var(--hairline);
+  font-size:13px;
+  align-items:baseline;
+}
+.bm-item:last-child{border-bottom:0}
+.bm-loc{font-family:var(--mono);font-size:10px;color:var(--mid)}
+.bm-pct{font-family:var(--mono);font-size:10px;color:var(--ink)}
+
+.comp-note{
+  font-family:var(--sans);
+  font-size:11.5px;
+  line-height:1.5;
+  color:var(--mid);
+  border-top:1px solid var(--hairline);
+  padding-top:10px;
+}
+
+/* Signature Plate */
+.sig-plate{
+  padding:52px 28px;
+  border-bottom:1px solid var(--ink);
+  text-align:center;
+  position:relative;
+}
+.sig-inner{
+  max-width:640px;
+  margin:0 auto;
+  padding:32px 36px;
+  border:1px solid var(--ink);
+  background:var(--bg);
+  outline:1px solid var(--ink);
+  outline-offset:5px;
+}
+.sig-ornament{
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.2em;
+  color:var(--mid);
+  margin-bottom:12px;
+}
+.sig-inner h2{
+  font-size:clamp(26px,3.8vw,40px);
+  font-weight:400;
+  line-height:1.2;
+}
+.sig-inner p{
+  margin-top:14px;
+  font-family:var(--sans);
+  font-size:11px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--mid);
+}
+
+footer{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  font-family:var(--mono);
+  font-size:10.5px;
+  color:var(--mid);
+  background:var(--surface);
+}
+footer span{
+  padding:14px 20px;
+  border-right:1px solid var(--ink);
+}
+footer span:last-child{border-right:0}
+
+@media (max-width:860px){
+  .hero,.palette,.components,footer,.type-grid{grid-template-columns:1fr}
+  .hero-copy,.swatch,.comp-card,footer span,.type-label{border-right:0;border-bottom:1px solid var(--ink)}
+  .nav-links{gap:12px}
+}
+</style>
+</head>
+<body>
+<div class="folio-wrap">
+  <div class="running-bar">
+    <span>E-INK SPECIMEN · CH. IV — REFLECTIVE PAPER</span>
+    <span class="status-right">
+      <span>300 PPI · 16-GRAY</span>
+      <span class="battery" aria-label="Battery 78 percent">
+        <span class="battery-body"><span class="battery-fill"></span></span>
+        <span class="battery-tip"></span>
+      </span>
+      <span>09:41</span>
+    </span>
+  </div>
+
+  <nav>
+    <div class="brand">Paperwhite Folio<span>No. 191</span></div>
+    <div class="nav-links">
+      <a href="#">Library</a>
+      <a href="#">Specimen</a>
+      <a href="#">Annotations</a>
+      <a href="#">Colophon</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-copy">
+      <div>
+        <span class="chapter-tag">Style 191 · E-Ink Kindle Paperwhite</span>
+        <h1>Zero-glare <em>paper</em> stillness in pure graphite.</h1>
+        <p class="sub">Matte reflective e-paper (#F2F1EC) and deep graphite ink (#1B1B19) engineered for calm long-form reading. Zero chroma, crisp 1px borders, dithered stipple shading, and quiet book-folio pacing.</p>
+      </div>
+      <div class="hero-meta">
+        <span>REFLECTANCE · 0% SATURATION</span>
+        <span>REFRESH · PARTIAL WAVEFORM</span>
+      </div>
+    </div>
+
+    <div class="reader-stage dither-soft">
+      <div class="eink-frame">
+        <div class="eink-head">
+          <span>THE CRAFT OF QUIET INTERFACES</span>
+          <span>PAGE 114</span>
+        </div>
+        <div class="eink-illus">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 120" width="100%" height="100%" role="img" aria-label="Dithered monochrome mountain horizon">
+            <defs>
+              <pattern id="stipple1" width="4" height="4" patternUnits="userSpaceOnUse">
+                <circle cx="1.5" cy="1.5" r="0.7" fill="#1B1B19"/>
+              </pattern>
+              <pattern id="stipple2" width="3" height="3" patternUnits="userSpaceOnUse">
+                <circle cx="1" cy="1" r="0.85" fill="#1B1B19"/>
+              </pattern>
+            </defs>
+            <rect width="360" height="120" fill="#F2F1EC"/>
+            <rect width="360" height="58" fill="url(#stipple1)" opacity="0.28"/>
+            <circle cx="282" cy="34" r="14" fill="#F2F1EC" stroke="#1B1B19" stroke-width="1.2"/>
+            <path d="M0 95 L68 52 L134 86 L208 42 L292 84 L360 60 L360 120 L0 120 Z" fill="url(#stipple1)" stroke="#1B1B19" stroke-width="1.1"/>
+            <path d="M0 108 L95 76 L178 102 L265 72 L360 98 L360 120 L0 120 Z" fill="url(#stipple2)" stroke="#1B1B19" stroke-width="1.2"/>
+            <line x1="22" y1="22" x2="96" y2="22" stroke="#6E6E68" stroke-width="0.9"/>
+            <line x1="22" y1="28" x2="68" y2="28" stroke="#6E6E68" stroke-width="0.9"/>
+          </svg>
+        </div>
+        <h3 class="eink-chap">IV. On Ambient Light</h3>
+        <p class="eink-prose">Unlike emissive glass, electrophoretic ink holds its pigment in microcapsules suspended near the surface. <mark>Every letter rests passively in daylight</mark>, demanding no refresh pulse once the page turns.</p>
+        <div class="eink-progress">
+          <div class="progress-rail"><div class="progress-fill"></div></div>
+          <div class="progress-ticks">
+            <span>Loc 1428 of 4120</span>
+            <span>6 mins left in chapter</span>
+            <span>34%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="sec-head">
+    <h2>01 · Typographic Specimen</h2>
+    <span>Book Serif + Utility Sans + Location Mono</span>
+  </div>
+  <section class="type-grid">
+    <div class="type-row">
+      <div class="type-label"><b>Chapter Display</b>Iowan / Georgia · 40px</div>
+      <div class="type-sample"><div class="sample-disp">The Quiet Architecture of Ink</div></div>
+    </div>
+    <div class="type-row">
+      <div class="type-label"><b>Section Epigraph</b>Italic Serif · 24px</div>
+      <div class="type-sample"><div class="sample-head">“Clarity arrives when every unnecessary pixel steps aside.”</div></div>
+    </div>
+    <div class="type-row">
+      <div class="type-label"><b>Reading Body</b>15.5px / 1.78 lh</div>
+      <div class="type-sample"><p class="sample-body">Generous leading, crisp optical contrast, and zero glowing gradients allow sustained reading for hours. Emphasis uses italics, thin hairlines, or recessed paper highlights instead of color.</p></div>
+    </div>
+    <div class="type-row">
+      <div class="type-label"><b>Folio Telemetry</b>Monospace · 12px</div>
+      <div class="type-sample"><span class="sample-mono">CH.04 · LOC 1428 · 300 PPI · 16-LEVEL GRAYSCALE</span></div>
+    </div>
+  </section>
+
+  <div class="sec-head">
+    <h2>02 · Grayscale Pigment Ramp</h2>
+    <span>4 Monochrome Tokens · Zero Chroma</span>
+  </div>
+  <section class="palette">
+    <div class="swatch">
+      <div class="chip" style="background:var(--bg)"><div class="chip-stipple dither-soft"></div></div>
+      <div class="swatch-info"><b>Matte E-Paper</b><code>#F2F1EC</code><p>Warm low-glare reading ground simulating matte microcapsule film.</p></div>
+    </div>
+    <div class="swatch">
+      <div class="chip" style="background:var(--surface)"><div class="chip-stipple dither-soft"></div></div>
+      <div class="swatch-info"><b>Recessed Grey</b><code>#E6E4DC</code><p>Chrome bars, passive highlights, and secondary panel fills.</p></div>
+    </div>
+    <div class="swatch">
+      <div class="chip" style="background:var(--ink)"><div class="chip-stipple dither"></div></div>
+      <div class="swatch-info"><b>Deep Graphite</b><code>#1B1B19</code><p>Primary body ink, 1px hairline rules, and inverted active states.</p></div>
+    </div>
+    <div class="swatch">
+      <div class="chip" style="background:var(--mid)"><div class="chip-stipple dither"></div></div>
+      <div class="swatch-info"><b>Stipple Midtone</b><code>#6E6E68</code><p>Running headers, footnotes, timestamps, and dithered halftones.</p></div>
+    </div>
+  </section>
+
+  <div class="sec-head">
+    <h2>03 · Reading Components</h2>
+    <span>Crisp 1px Geometry · Zero Blur Shadows</span>
+  </div>
+  <section class="components">
+    <div class="comp-card">
+      <div>
+        <div class="comp-title">Inline Dictionary Popover</div>
+        <div class="dict-box">
+          <div class="dict-word"><strong>electrophoretic</strong><span>/ɪˌlɛk.trəʊ.fəˈrɛt.ɪk/</span></div>
+          <p class="dict-def"><em>adj.</em> Relating to the motion of dispersed pigment particles relative to a fluid under a spatially uniform electric field.</p>
+        </div>
+      </div>
+      <p class="comp-note">High-contrast 1.5px frame pops cleanly over prose without translucent blur or drop shadows.</p>
+    </div>
+
+    <div class="comp-card">
+      <div>
+        <div class="comp-title">Typography &amp; Page Controls</div>
+        <div class="ctrl-group">
+          <div class="aa-stepper">
+            <div class="aa-step" style="font-size:12px">Aa</div>
+            <div class="aa-step" style="font-size:14px">Aa</div>
+            <div class="aa-step active" style="font-size:16px">Aa</div>
+            <div class="aa-step" style="font-size:18px">Aa</div>
+            <div class="aa-step" style="font-size:20px">Aa</div>
+          </div>
+          <div class="btn-row">
+            <a class="btn" href="#">Next Chapter</a>
+            <a class="btn btn-ghost" href="#">Table of Contents</a>
+          </div>
+        </div>
+      </div>
+      <p class="comp-note">Binary ink inversion communicates active selection instantaneously on low-refresh displays.</p>
+    </div>
+
+    <div class="comp-card">
+      <div>
+        <div class="comp-title">Saved Notes &amp; Locations</div>
+        <div class="bm-list">
+          <div class="bm-item"><span class="bm-loc">L.0312</span><span>Preface: Paper as Interface</span><span class="bm-pct">08%</span></div>
+          <div class="bm-item"><span class="bm-loc">L.1428</span><span>Ch. IV: On Ambient Light</span><span class="bm-pct">34%</span></div>
+          <div class="bm-item"><span class="bm-loc">L.2890</span><span>Ch. VII: Dithered Woodcuts</span><span class="bm-pct">70%</span></div>
+        </div>
+      </div>
+      <p class="comp-note">Tabular location stamps align chapter bookmarks in a scannable monochrome ledger.</p>
+    </div>
+  </section>
+
+  <section class="sig-plate dither-soft">
+    <div class="sig-inner">
+      <div class="sig-ornament">❖ · COLOPHON · ❖</div>
+      <h2>Set in calm serif proportions for daylight, train cars, and unhurried thought.</h2>
+      <p>Matte E-Paper · Recessed Grey · Deep Graphite · Stipple Midtone</p>
+    </div>
+  </section>
+
+  <footer>
+    <span>Style 191 — E-Ink Kindle Paperwhite</span>
+    <span>Iowan Serif · System Sans</span>
+    <span>0% Saturation · 1px Rules</span>
+    <span>Self-contained · No JS</span>
+  </footer>
+</div>
+</body>
+</html>

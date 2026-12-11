@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clinical Biotech Lab — Spec Sheet</title>
+<style>
+:root{
+  --ice:#F8FBFC; --teal:#00A896; --navy:#0F2936; --border:#D8E5EA;
+  --white:#FFFFFF; --muted:#536D7A; --soft:rgba(0,168,150,.11);
+  --disp:-apple-system,BlinkMacSystemFont,"Inter","Helvetica Neue",Arial,sans-serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Inter","Helvetica Neue",Arial,sans-serif;
+  --mono:"SF Mono",Menlo,Consolas,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--ice)}
+body{font-family:var(--sans);color:var(--navy);background:var(--ice);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+nav{display:grid;grid-template-columns:1.8fr repeat(4,1fr);align-items:center;padding:14px 26px;background:var(--white);border-bottom:1px solid var(--border)}
+nav b{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:600;letter-spacing:-.01em}
+nav b::before{content:"";width:10px;height:10px;border-radius:2px;background:var(--teal);box-shadow:0 0 0 3px var(--soft)}
+nav a{font-family:var(--mono);font-size:11px;color:var(--muted);text-decoration:none;text-align:right}
+nav a:hover{color:var(--teal)}
+
+.hero{display:grid;grid-template-columns:repeat(12,1fr);gap:20px;padding:34px 26px 38px;border-bottom:1px solid var(--border);min-height:460px}
+.hero .kicker{grid-column:1/7;align-self:start;padding:5px 11px;border-radius:4px;background:var(--soft);border:1px solid rgba(0,168,150,.28);font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--teal);width:max-content}
+.hero h1{grid-column:1/7;align-self:center;font-family:var(--disp);font-weight:600;font-size:clamp(38px,5.2vw,68px);line-height:1.01;letter-spacing:-.03em}
+.hero h1 span{color:var(--teal)}
+.hero .sub{grid-column:1/7;align-self:end;font-size:14px;line-height:1.68;color:var(--muted);max-width:35em}
+
+.specimen-panel{grid-column:7/13;grid-row:1/4;background:var(--white);border:1px solid var(--border);border-radius:4px;padding:18px;display:flex;flex-direction:column;justify-content:space-between}
+.spec-top{display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:1px solid var(--border);font-family:var(--mono);font-size:10px;color:var(--muted)}
+.spec-top strong{color:var(--navy);font-size:11px}
+.assay-wrap{display:grid;grid-template-columns:1fr 84px;gap:14px;margin:14px 0;align-items:center}
+.well-plate{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;padding:12px;background:var(--ice);border:1px solid var(--border);border-radius:4px}
+.well-plate i{aspect-ratio:1;border-radius:50%;border:1px solid var(--border);background:var(--white)}
+.well-plate i.h{background:var(--teal);border-color:var(--teal)}
+.well-plate i.m{background:rgba(0,168,150,.32);border-color:var(--teal)}
+.dna-ladder{display:grid;gap:7px;padding:10px;border:1px solid var(--border);border-radius:4px;background:var(--ice)}
+.dna-ladder span{height:7px;border-radius:2px;background:linear-gradient(90deg,var(--navy) 0 26%,var(--teal) 26% 74%,var(--navy) 74% 100%)}
+.dna-ladder span:nth-child(2n){margin:0 8px;opacity:.68}
+.dna-ladder span:nth-child(3n){margin:0 13px;opacity:.45}
+.spec-readout{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--border);padding-top:10px;font-family:var(--mono);font-size:10px;color:var(--muted)}
+.spec-readout b{display:block;font-size:13px;color:var(--navy);margin-top:2px}
+
+.spec{display:grid;grid-template-columns:repeat(12,1fr);border-bottom:1px solid var(--border);background:var(--white)}
+.spec .label{grid-column:1/3;padding:22px 26px;background:var(--ice);border-right:1px solid var(--border);font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.1em;line-height:1.95;color:var(--muted)}
+.spec .body{grid-column:3/13;padding:18px 26px}
+.tline{display:grid;grid-template-columns:210px 1fr;align-items:center;padding:15px 0;border-bottom:1px solid var(--border)}
+.tline:last-child{border-bottom:0}
+.tok{font-family:var(--mono);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.09em;color:var(--teal)}
+.m{font-family:var(--mono);font-size:10px;color:var(--muted);margin-top:4px}
+.disp-sample{font-family:var(--disp);font-weight:600;letter-spacing:-.025em;line-height:1.05}
+.bodycopy{font-size:14px;line-height:1.68;color:var(--muted);max-width:39em}
+.barcode-pill{display:inline-flex;align-items:center;gap:10px;padding:6px 12px;border:1px solid var(--border);border-radius:4px;background:var(--ice);font-family:var(--mono);font-size:11px}
+.barcode-pill i{display:inline-block;width:28px;height:14px;background:repeating-linear-gradient(90deg,var(--navy) 0 2px,transparent 2px 4px,var(--navy) 4px 7px,transparent 7px 9px)}
+
+.palette{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border);background:var(--white)}
+.swatch{min-height:178px;border-right:1px solid var(--border);display:flex;flex-direction:column}
+.swatch:last-child{border-right:0}
+.swatch .chip{flex:1;border-bottom:1px solid var(--border)}
+.swatch .meta{padding:14px 16px;font-family:var(--mono);font-size:10px;line-height:1.6;color:var(--muted)}
+.swatch .meta b{display:block;font-family:var(--sans);font-size:13px;font-weight:600;color:var(--navy);margin-bottom:2px}
+
+.components{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--border);background:var(--ice)}
+.card{padding:24px 26px;border-right:1px solid var(--border);min-height:258px;display:flex;flex-direction:column;justify-content:space-between}
+.card:last-child{border-right:0}
+.card h3{font-family:var(--mono);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:14px}
+.btn{display:inline-flex;align-items:center;padding:9px 16px;border-radius:4px;background:var(--teal);color:var(--white);font-size:12px;font-weight:600;text-decoration:none}
+.btn.ghost{background:var(--white);color:var(--navy);border:1px solid var(--border)}
+.note{font-size:12px;line-height:1.6;color:var(--muted);margin-top:14px}
+
+.assay-table{background:var(--white);border:1px solid var(--border);border-radius:4px}
+.assay-row{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-bottom:1px solid var(--border);font-family:var(--mono);font-size:11px;font-variant-numeric:tabular-nums}
+.assay-row:last-child{border-bottom:0}
+.assay-row b{color:var(--teal);font-weight:600}
+
+.seq-box{background:var(--white);border:1px solid var(--border);border-radius:4px;padding:14px}
+.seq-head{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;margin-bottom:8px}
+.seq-track{height:8px;border-radius:4px;background:var(--ice);border:1px solid var(--border);overflow:hidden}
+.seq-track i{display:block;width:94%;height:100%;background:var(--teal)}
+.seq-meta{margin-top:10px;font-family:var(--mono);font-size:10px;color:var(--muted)}
+
+.sig{padding:52px 26px;border-bottom:1px solid var(--border);display:flex;justify-content:center;background:var(--white)}
+.plate{max-width:700px;width:100%;background:var(--ice);border:1px solid var(--border);border-top:3px solid var(--teal);border-radius:4px;padding:34px 44px;text-align:center}
+.plate h2{font-family:var(--disp);font-weight:600;font-size:clamp(28px,4.2vw,48px);letter-spacing:-.025em;line-height:1.08}
+.plate h2 span{color:var(--teal)}
+.plate p{margin-top:12px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+footer{display:grid;grid-template-columns:repeat(4,1fr);background:var(--ice);font-family:var(--mono);font-size:10px;color:var(--muted)}
+footer span{padding:14px 22px;border-right:1px solid var(--border)}
+footer span:last-child{border-right:0}
+</style>
+</head>
+<body>
+
+<nav>
+  <b>HELIX/DX-09</b>
+  <a href="#">Assays</a>
+  <a href="#">Genomics</a>
+  <a href="#">Specimens</a>
+  <a href="#">Protocol</a>
+</nav>
+
+<section class="hero">
+  <div class="kicker">Showcase · Style 114 — Clinical Biotech Lab</div>
+  <h1>Sterile clarity for <span>genomic</span> diagnostics.</h1>
+  <p class="sub">Ultra-clean clinical ice-white laboratory UI accented with surgical mint-teal diagnostic markers, specimen barcode tags, and 1px hairline assay matrices.</p>
+  <div class="specimen-panel">
+    <div class="spec-top"><strong>ASSAY PLATE // 96-WELL RUN #412</strong><span>37.0°C · pH 7.40</span></div>
+    <div class="assay-wrap">
+      <div class="well-plate">
+        <i class="h"></i><i class="h"></i><i class="m"></i><i></i><i class="h"></i><i></i>
+        <i class="m"></i><i class="h"></i><i class="h"></i><i class="m"></i><i></i><i class="h"></i>
+        <i></i><i class="m"></i><i class="h"></i><i class="h"></i><i class="m"></i><i></i>
+        <i class="h"></i><i></i><i class="m"></i><i class="h"></i><i class="h"></i><i class="m"></i>
+      </div>
+      <div class="dna-ladder"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    </div>
+    <div class="spec-readout">
+      <div>PURITY<b>99.94%</b></div>
+      <div>CONC.<b>42.8 nM</b></div>
+      <div>QC PASS<b>24 / 24</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="spec">
+  <div class="label">Typography<br>Clinical Sans<br>+ Monospace<br>Units<br><br>1px Hairline<br>4px Radius</div>
+  <div class="body">
+    <div class="tline"><div><div class="tok">display / 600</div><div class="m">−0.03em · clinical sans</div></div><div class="disp-sample" style="font-size:44px">PCR Batch 094</div></div>
+    <div class="tline"><div><div class="tok">protocol / 500</div><div class="m">clean hierarchy · lab navy</div></div><div class="disp-sample" style="font-size:26px;font-weight:500">Automated library preparation at 0.2 µL precision.</div></div>
+    <div class="tline"><div><div class="tok">body / 1.68</div><div class="m">400 · sterile ice contrast</div></div><div><p class="bodycopy">Zero decorative shadows. Clinical trustworthiness comes from crisp 1px #D8E5EA rectilinear hairlines, generous whitespace, and aligned monospace units.</p></div></div>
+    <div class="tline"><div><div class="tok">specimen / barcode</div><div class="m">4px radius · tabular ID</div></div><div><span class="barcode-pill"><i></i>SMP-2026-0894A</span></div></div>
+  </div>
+</section>
+
+<section class="palette">
+  <div class="swatch"><div class="chip" style="background:var(--ice)"></div><div class="meta"><b>Sterile Ice</b>#F8FBFC · Clean clinical lab canvas</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--teal)"></div><div class="meta"><b>Surgical Teal</b>#00A896 · Active assay markers, progress bars, and CTAs</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--navy)"></div><div class="meta"><b>Lab Navy</b>#0F2936 · Crisp high-contrast clinical typography</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--border)"></div><div class="meta"><b>Cool Border</b>#D8E5EA · 1px hairline grid and specimen table rules</div></div>
+</section>
+
+<section class="components">
+  <div class="card">
+    <h3>Diagnostic controls</h3>
+    <div>
+      <p><a class="btn" href="#">Initiate Assay Run</a></p>
+      <p style="margin-top:10px"><a class="btn ghost" href="#">Export FASTQ Log</a></p>
+    </div>
+    <p class="note">4px rectilinear buttons on 1px #D8E5EA rules with surgical teal primary action.</p>
+  </div>
+  <div class="card">
+    <h3>Unit-annotated readout</h3>
+    <div class="assay-table">
+      <div class="assay-row"><span>PURITY INDEX</span><b>99.94%</b></div>
+      <div class="assay-row"><span>INCUBATION</span><b>37.0°C</b></div>
+      <div class="assay-row"><span>BUFFER PH</span><b>7.40</b></div>
+    </div>
+    <p class="note">Tabular monospace metrics enforce strict vertical column alignment.</p>
+  </div>
+  <div class="card">
+    <h3>Sequencing coverage</h3>
+    <div class="seq-box">
+      <div class="seq-head"><span>LANE A · 30X WGS</span><strong>94.2%</strong></div>
+      <div class="seq-track"><i></i></div>
+      <div class="seq-meta">Q30 BASE CALLS · 1.42 TB READS</div>
+    </div>
+    <p class="note">Clean linear telemetry bars free of visual clutter.</p>
+  </div>
+</section>
+
+<section class="sig">
+  <div class="plate">
+    <h2>Precision measured to the <span>microliter.</span></h2>
+    <p>Style 114 · Clinical Biotech Lab · Sterile Ice &amp; Teal</p>
+  </div>
+</section>
+
+<footer>
+  <span>Style 114 — Clinical Biotech Lab</span><span>Clinical Sans · Mono</span><span>4 tokens · 1px grid</span><span>Self-contained · no JS</span>
+</footer>
+
+</body>
+</html>

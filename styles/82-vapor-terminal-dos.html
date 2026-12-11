@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vapor Terminal DOS — Spec Sheet</title>
+<style>
+:root{
+  --navy:#000080; --void:#00002A; --cyan:#00D8D8; --yellow:#FFFF55; --white:#ECECEC;
+  --mono:"SF Mono","Courier New",Consolas,Menlo,monospace;
+  --sans:var(--mono);
+  --disp:var(--mono);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--navy)}
+body{font-family:var(--mono);color:var(--cyan);background:var(--navy);font-size:13px;line-height:1.5;-webkit-font-smoothing:none;overflow-x:hidden}
+
+nav{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1fr;background:var(--cyan);color:var(--void);padding:6px 14px;border-bottom:2px solid var(--void);font-weight:700;text-transform:uppercase}
+nav b{color:var(--void);letter-spacing:.08em}
+nav a{color:var(--void);text-decoration:none}
+nav a:hover{background:var(--void);color:var(--yellow)}
+
+.hero{padding:20px 18px 24px;border-bottom:2px solid var(--cyan);display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.hero .kicker{grid-column:1/13;color:var(--yellow);text-transform:uppercase;letter-spacing:.12em;font-size:11px}
+.hero h1{grid-column:1/7;font-size:clamp(32px,4.8vw,64px);line-height:1.02;color:var(--yellow);text-transform:uppercase;letter-spacing:-.02em;align-self:center}
+.hero .sub{grid-column:1/7;color:var(--white);font-size:13px;line-height:1.65}
+.nc-box{grid-column:7/13;grid-row:2/4;border:2px solid var(--cyan);outline:2px solid var(--navy);box-shadow:10px 10px 0 var(--void);background:var(--navy);padding:3px}
+.nc-inner{border:1px solid var(--cyan);padding:10px}
+.nc-head{display:flex;justify-content:space-between;background:var(--cyan);color:var(--void);padding:2px 8px;font-weight:700;margin-bottom:8px}
+.nc-panes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.nc-pane{border:1px solid var(--cyan);padding:6px 8px;font-size:11px}
+.nc-pane .ttl{text-align:center;color:var(--yellow);border-bottom:1px solid var(--cyan);padding-bottom:3px;margin-bottom:5px}
+.nc-row{display:flex;justify-content:space-between;padding:1px 4px;color:var(--cyan)}
+.nc-row.sel{background:var(--cyan);color:var(--void);font-weight:700}
+.nc-row.dir{color:var(--yellow)}
+.fkey-bar{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:8px;font-size:10px}
+.fkey-bar span{background:var(--cyan);color:var(--void);padding:2px 4px;font-weight:700;white-space:nowrap}
+.fkey-bar b{background:var(--void);color:var(--yellow);padding:0 3px;margin-right:3px}
+
+.spec{display:grid;grid-template-columns:repeat(12,1fr);border-bottom:2px solid var(--cyan)}
+.spec .label{grid-column:1/3;padding:18px;border-right:2px solid var(--cyan);color:var(--yellow);font-size:11px;text-transform:uppercase;line-height:1.9}
+.spec .body{grid-column:3/13;padding:18px}
+.tline{display:grid;grid-template-columns:190px 1fr;align-items:center;padding:12px 0;border-bottom:1px dashed rgba(0,216,216,.4)}
+.tline:last-child{border-bottom:0}
+.tok{color:var(--yellow);font-size:11px;text-transform:uppercase}
+.m{color:var(--cyan);font-size:11px;margin-top:3px;opacity:.85}
+.dos-disp{font-size:34px;font-weight:700;color:var(--yellow);letter-spacing:.04em}
+.bodycopy{color:var(--white);max-width:44em;line-height:1.65}
+.cmd-chip{display:inline-block;background:var(--cyan);color:var(--void);padding:4px 12px;font-weight:700;box-shadow:4px 4px 0 var(--void)}
+
+.palette{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:2px solid var(--cyan)}
+.swatch{min-height:170px;border-right:2px solid var(--cyan);display:flex;flex-direction:column}
+.swatch:last-child{border-right:0}
+.swatch .chip{flex:1;border-bottom:2px solid var(--cyan)}
+.swatch .meta{padding:10px 12px;font-size:11px;color:var(--cyan)}
+.swatch .meta b{display:block;color:var(--yellow);font-size:13px;margin-bottom:2px}
+
+.components{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:2px solid var(--cyan)}
+.card{border-right:2px solid var(--cyan);padding:18px;min-height:245px}
+.card:last-child{border-right:0}
+.card h3{font-size:11px;text-transform:uppercase;color:var(--yellow);margin-bottom:14px;letter-spacing:.08em}
+.dialog{border:2px solid var(--white);outline:2px solid var(--navy);background:var(--cyan);color:var(--void);padding:12px;box-shadow:8px 8px 0 var(--void)}
+.dialog .dhead{background:var(--void);color:var(--yellow);padding:3px 8px;font-weight:700;margin-bottom:8px;font-size:11px}
+.dialog p{font-size:12px;font-weight:700;margin-bottom:10px}
+.btn{display:inline-block;background:var(--yellow);color:var(--void);padding:6px 14px;font-weight:700;text-decoration:none;box-shadow:4px 4px 0 var(--void);text-transform:uppercase;font-size:11px}
+.btn.alt{background:var(--void);color:var(--cyan);border:1px solid var(--cyan);margin-left:8px}
+.meta{font-size:11px;color:var(--white);margin-top:12px;line-height:1.6}
+.tree{border:1px solid var(--cyan);padding:10px;background:var(--void);font-size:11px;line-height:1.7}
+.tree span{display:block;color:var(--cyan)}.tree .hi{color:var(--yellow)}
+
+.sig{border-bottom:2px solid var(--cyan);padding:42px 20px;display:flex;justify-content:center;background:var(--void)}
+.plate{border:3px double var(--cyan);padding:26px 38px;background:var(--navy);box-shadow:12px 12px 0 #000014;text-align:center;max-width:640px;width:100%}
+.plate h2{color:var(--yellow);font-size:clamp(26px,4vw,46px);text-transform:uppercase;letter-spacing:.06em}
+.plate p{margin-top:10px;color:var(--cyan);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+
+footer{display:grid;grid-template-columns:repeat(4,1fr);background:var(--cyan);color:var(--void);font-size:11px;font-weight:700}
+footer span{padding:9px 14px;border-right:2px solid var(--void)}
+footer span:last-child{border-right:0}
+</style>
+</head>
+<body>
+
+<nav><b>C:\COMMANDER\82</b><a href="#">F1 Help</a><a href="#">F3 View</a><a href="#">F5 Copy</a><a href="#">F10 Quit</a></nav>
+
+<section class="hero">
+  <div class="kicker">Showcase · Style 82 — Vapor Terminal DOS</div>
+  <h1>C:\&gt; Norton Commander TUI.</h1>
+  <p class="sub">1991 MS-DOS dual-pane file management over cobalt navy. ASCII double-line box frames, solid drop shadows, inverted cyan cursor bars, and yellow F-key rails.</p>
+  <div class="nc-box">
+    <div class="nc-inner">
+      <div class="nc-head"><span>LEFT  C:\SPEC</span><span>RIGHT  D:\ASSETS</span></div>
+      <div class="nc-panes">
+        <div class="nc-pane"><div class="ttl">Name       Size</div><div class="nc-row dir"><span>..</span><span>&lt;UP--DIR&gt;</span></div><div class="nc-row sel"><span>STYLE82.HTM</span><span>8,192</span></div><div class="nc-row"><span>AUTOEXEC.BAT</span><span>1,024</span></div><div class="nc-row"><span>VGA437.FON</span><span>4,096</span></div></div>
+        <div class="nc-pane"><div class="ttl">Name       Size</div><div class="nc-row dir"><span>\PALETTE</span><span>&lt;SUB-DIR&gt;</span></div><div class="nc-row"><span>NAVY_00.PAL</span><span>512</span></div><div class="nc-row"><span>CYAN_D8.PAL</span><span>512</span></div><div class="nc-row"><span>YEL_FF.PAL</span><span>512</span></div></div>
+      </div>
+      <div class="fkey-bar"><span><b>1</b>Help</span><span><b>2</b>Menu</span><span><b>3</b>View</span><span><b>4</b>Edit</span><span><b>5</b>Copy</span><span><b>10</b>Quit</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="spec">
+  <div class="label">Typography<br>100% Monospace<br>CP437 Grid<br><br>0px Radii<br>Hard Shadows</div>
+  <div class="body">
+    <div class="tline"><div><div class="tok">display / vga</div><div class="m">700 · uppercase · 0px radius</div></div><div class="dos-disp">C:\COMMAND.COM</div></div>
+    <div class="tline"><div><div class="tok">header / inverted</div><div class="m">cyan fill · #00002A ink</div></div><div style="background:var(--cyan);color:var(--void);padding:6px 12px;font-weight:700;display:inline-block">DISK VOLUME LABEL IS SPEC_82</div></div>
+    <div class="tline"><div><div class="tok">body / 80x25</div><div class="m">400 · crisp character cell</div></div><div><p class="bodycopy">Every container obeys strict character-cell alignment. Double borders and solid #00002A offsets replace soft blur shadows entirely.</p></div></div>
+    <div class="tline"><div><div class="tok">prompt / cursor</div><div class="m">solid block · #00D8D8</div></div><div><span class="cmd-chip">A:\&gt; DIR /W _</span></div></div>
+  </div>
+</section>
+
+<section class="palette">
+  <div class="swatch"><div class="chip" style="background:var(--navy)"></div><div class="meta"><b>DOS Navy</b>#000080 · pane canvas</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--void)"></div><div class="meta"><b>Shadow Void</b>#00002A · drop offset</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--cyan)"></div><div class="meta"><b>TUI Cyan</b>#00D8D8 · cursor highlight</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--yellow)"></div><div class="meta"><b>DOS Yellow</b>#FFFF55 · F-key &amp; dir</div></div>
+</section>
+
+<section class="components">
+  <div class="card"><h3>Modal confirmation</h3><div class="dialog"><div class="dhead">COPY FILE</div><p>Copy STYLE82.HTM to D:\BUILD\?</p><a class="btn" href="#">[ OK ]</a><a class="btn alt" href="#">[ Cancel ]</a></div><p class="meta">Cyan dialog slab with solid 8px shadow offset and yellow default action key.</p></div>
+  <div class="card"><h3>Directory tree</h3><div class="tree"><span class="hi">C:\ROOT</span><span>├── [SYSTEM]</span><span>│   ├── CONFIG.SYS</span><span>│   └── HIMEM.SYS</span><span class="hi">└── [STYLES] ◄ ACTIVE</span></div><p class="meta">Box-drawing tree branches rendered in strict monospace cell alignment.</p></div>
+  <div class="card"><h3>Function key strip</h3><div class="fkey-bar" style="grid-template-columns:repeat(2,1fr);gap:8px;margin-top:0"><span><b>F1</b>HELP</span><span><b>F2</b>USER MENU</span><span><b>F5</b>COPY</span><span><b>F6</b>RENMOV</span><span><b>F7</b>MKDIR</span><span><b>F10</b>QUIT</span></div><p class="meta">High-contrast numeric keycaps pinned along bottom terminal chrome.</p></div>
+</section>
+
+<section class="sig">
+  <div class="plate"><h2>640K OUGHT TO BE ENOUGH.</h2><p>dos navy · tui cyan · yellow f-keys</p></div>
+</section>
+
+<footer>
+  <span>Style 82 — Vapor Terminal DOS</span><span>Monospace · CP437 box grid</span><span>4 tokens · hard shadow</span><span>Self-contained · no JS</span>
+</footer>
+
+</body>
+</html>

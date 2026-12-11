@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plush Velvet Quilted — Spec Sheet</title>
+<style>
+:root{
+  --burgundy:#3B1324; --plum:#5E233C; --champagne:#E2C07D; --ivory:#FBF3E8;
+  --disp:Didot,"Bodoni MT","Playfair Display",Georgia,serif;
+  --sans:"Avenir Next","Helvetica Neue",Arial,sans-serif;
+  --mono:"SF Mono",Menlo,Consolas,"Courier New",monospace;
+  --velvet-pillow:0 24px 48px rgba(14,3,8,.62),0 6px 14px rgba(14,3,8,.42),inset 0 2px 10px rgba(251,243,232,.14),inset 0 -10px 22px rgba(20,4,12,.72);
+  --velvet-quilt:
+    radial-gradient(circle at 0 0,rgba(18,4,10,.78) 0,rgba(18,4,10,.36) 7px,transparent 18px),
+    radial-gradient(circle at 100% 0,rgba(18,4,10,.78) 0,rgba(18,4,10,.36) 7px,transparent 18px),
+    radial-gradient(circle at 0 100%,rgba(18,4,10,.78) 0,rgba(18,4,10,.36) 7px,transparent 18px),
+    radial-gradient(circle at 100% 100%,rgba(18,4,10,.78) 0,rgba(18,4,10,.36) 7px,transparent 18px),
+    radial-gradient(circle at 50% 42%,rgba(128,50,82,.55) 0,rgba(94,35,60,.28) 46%,rgba(38,10,22,.62) 100%);
+  --stud-brass:radial-gradient(circle at 32% 28%,rgba(255,248,226,.96) 0,rgba(226,192,125,.95) 45%,rgba(138,104,48,.96) 100%);
+  --stud-shadow:0 3px 6px rgba(12,2,7,.75),inset 0 1px 1px rgba(255,250,235,.85),inset 0 -1px 2px rgba(90,62,22,.8);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--burgundy)}
+body{
+  font-family:var(--sans);color:var(--ivory);
+  background:
+    radial-gradient(circle at 18% 12%,rgba(94,35,60,.72),transparent 48%),
+    radial-gradient(circle at 84% 78%,rgba(226,192,125,.08),transparent 45%),
+    var(--burgundy);
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;padding-bottom:24px;
+}
+
+nav{
+  display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr 1fr;align-items:center;
+  margin:14px 26px 0;padding:15px 24px;border-radius:24px;
+  background:linear-gradient(160deg,rgba(94,35,60,.82),rgba(48,14,29,.95));
+  box-shadow:var(--velvet-pillow),0 0 0 1px rgba(226,192,125,.24);
+  font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+}
+nav b{font-family:var(--disp);font-size:18px;letter-spacing:.08em;color:var(--champagne)}
+nav a{color:rgba(251,243,232,.76);text-decoration:none;text-align:right;transition:color .2s ease}
+nav a:hover{color:var(--champagne)}
+
+.hero{padding:28px 26px 22px;display:grid;grid-template-columns:repeat(12,1fr);gap:26px;align-items:center}
+.hero-left{grid-column:1/7}
+.hero .kicker{
+  display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;
+  background:linear-gradient(155deg,var(--plum),var(--burgundy));
+  box-shadow:var(--velvet-pillow),0 0 0 1px rgba(226,192,125,.35);
+  font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--champagne);
+}
+.hero .kicker i{width:9px;height:9px;border-radius:50%;background:var(--stud-brass);box-shadow:var(--stud-shadow)}
+.hero h1{
+  font-family:var(--disp);font-weight:600;font-size:clamp(44px,6.2vw,88px);
+  line-height:.95;letter-spacing:-.02em;margin:20px 0 16px;color:var(--ivory);
+  text-shadow:0 6px 18px rgba(14,3,8,.65);
+}
+.hero h1 span{color:var(--champagne);font-style:italic}
+.hero .sub{font-size:15px;line-height:1.75;color:rgba(251,243,232,.78);max-width:34em}
+
+.cushion-stage{
+  grid-column:7/13;border-radius:30px;padding:24px;position:relative;
+  background:
+    radial-gradient(circle at 30% 24%,rgba(94,35,60,.88),rgba(42,12,25,.98));
+  box-shadow:var(--velvet-pillow),0 0 0 1px rgba(226,192,125,.26);
+}
+.cushion-pad{
+  border-radius:24px;padding:26px;position:relative;min-height:296px;overflow:hidden;
+  background-color:var(--burgundy);
+  background-image:
+    repeating-linear-gradient(45deg,rgba(251,243,232,.04) 0 1px,transparent 1px 44px),
+    repeating-linear-gradient(-45deg,rgba(14,3,8,.38) 0 2px,transparent 2px 44px),
+    var(--velvet-quilt);
+  background-size:62px 62px,62px 62px,86px 86px;
+  box-shadow:
+    inset 0 14px 28px rgba(251,243,232,.10),
+    inset 0 -18px 34px rgba(14,3,8,.82),
+    0 18px 36px rgba(10,2,6,.68),
+    0 0 0 1.5px rgba(226,192,125,.35);
+  display:flex;align-items:center;justify-content:center;
+}
+.tuft-stud{
+  position:absolute;width:14px;height:14px;border-radius:50%;
+  background:var(--stud-brass);
+  box-shadow:0 0 0 5px rgba(16,3,9,.55),0 6px 12px rgba(10,2,6,.8),inset 0 1px 1px rgba(255,250,235,.9);
+}
+.s1{top:18px;left:18px}.s2{top:18px;right:18px}.s3{bottom:18px;left:18px}.s4{bottom:18px;right:18px}
+.s5{top:24%;left:26%}.s6{top:24%;right:26%}.s7{bottom:24%;left:26%}.s8{bottom:24%;right:26%}
+.salon-crest{
+  position:relative;z-index:2;padding:20px 28px;border-radius:20px;text-align:center;
+  background:radial-gradient(circle at 35% 25%,rgba(116,44,75,.95),rgba(46,14,28,.98));
+  box-shadow:0 18px 34px rgba(10,2,6,.72),inset 0 1.5px 0 rgba(251,243,232,.22),inset 0 -3px 8px rgba(12,2,7,.75),0 0 0 1.5px rgba(226,192,125,.65);
+}
+.salon-crest small{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.22em;color:var(--champagne);margin-bottom:6px}
+.salon-crest b{font-family:var(--disp);font-size:28px;font-weight:600;letter-spacing:.04em;color:var(--ivory)}
+.salon-crest span{display:block;margin-top:6px;font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:rgba(251,243,232,.72)}
+
+.spec{
+  margin:14px 26px;border-radius:26px;
+  background:linear-gradient(160deg,rgba(94,35,60,.68),rgba(45,13,27,.95));
+  box-shadow:var(--velvet-pillow),0 0 0 1px rgba(226,192,125,.24);
+  display:grid;grid-template-columns:repeat(12,1fr);overflow:hidden;
+}
+.spec .label{
+  grid-column:1/3;padding:24px;font-family:var(--mono);font-size:10px;
+  text-transform:uppercase;letter-spacing:.12em;color:var(--champagne);line-height:2.1;
+  background:rgba(26,7,16,.38);border-right:1px solid rgba(226,192,125,.18);
+}
+.spec .body{grid-column:3/13;padding:22px 26px}
+.tline{
+  display:grid;grid-template-columns:200px 1fr;align-items:center;padding:15px 0;
+  border-bottom:1px solid rgba(226,192,125,.14);
+}
+.tline:last-child{border-bottom:0}
+.tok{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.11em;color:var(--champagne)}
+.m{font-size:11px;color:rgba(251,243,232,.62);margin-top:4px;font-family:var(--mono)}
+.velvet-disp{font-family:var(--disp);font-weight:600;letter-spacing:-.02em;line-height:1}
+.bodycopy{font-size:14px;line-height:1.75;color:rgba(251,243,232,.80);max-width:37em}
+.atelier-tag{
+  display:inline-flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;
+  background:linear-gradient(155deg,var(--plum),var(--burgundy));
+  box-shadow:var(--velvet-pillow),0 0 0 1px rgba(226,192,125,.42);
+  font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--ivory);
+}
+.atelier-tag i{width:9px;height:9px;border-radius:50%;background:var(--stud-brass);box-shadow:var(--stud-shadow)}
+
+.palette{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding:18px 26px}
+.swatch{
+  border-radius:24px;padding:14px;display:flex;flex-direction:column;min-height:188px;
+  background:linear-gradient(160deg,rgba(94,35,60,.74),rgba(44,12,26,.96));
+  box-shadow:var(--velvet-pillow),0 0 0 1px rgba(226,192,125,.24);
+}
+.swatch .chip{
+  flex:1;border-radius:16px;
+  box-shadow:inset 0 6px 14px rgba(251,243,232,.14),inset 0 -8px 16px rgba(12,2,7,.58),0 0 0 1px rgba(226,192,125,.22);
+}
+.swatch .meta{padding:12px 4px 2px;font-family:var(--mono);font-size:10px;color:rgba(251,243,232,.72);line-height:1.5}
+.swatch .meta b{display:block;font-family:var(--disp);font-size:15px;color:var(--ivory);margin-bottom:2px}
+
+.components{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:8px 26px 24px}
+.card{
+  border-radius:26px;padding:24px;min-height:256px;position:relative;
+  background:linear-gradient(160deg,rgba(94,35,60,.78),rgba(43,12,25,.96));
+  box-shadow:var(--velvet-pillow),0 0 0 1px rgba(226,192,125,.25);
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.card::before,.card::after{
+  content:"";position:absolute;top:14px;width:9px;height:9px;border-radius:50%;
+  background:var(--stud-brass);box-shadow:var(--stud-shadow);
+}
+.card::before{right:26px}.card::after{right:12px}
+.card h3{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:var(--champagne);margin-bottom:14px}
+.btn-wrap{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{
+  display:inline-flex;align-items:center;gap:9px;padding:12px 22px;border-radius:999px;
+  background:radial-gradient(circle at 30% 25%,rgba(116,44,75,.95),var(--burgundy));
+  color:var(--ivory);font-family:var(--sans);font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;
+  box-shadow:0 10px 22px rgba(12,2,7,.58),inset 0 2px 6px rgba(251,243,232,.18),inset 0 -3px 8px rgba(14,3,8,.7),0 0 0 1.5px var(--champagne);
+  transition:transform .16s ease;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn.gold{
+  background:linear-gradient(135deg,rgba(246,222,168,.98),var(--champagne),rgba(182,138,68,.96));
+  color:var(--burgundy);font-weight:700;box-shadow:0 10px 22px rgba(12,2,7,.55),inset 0 1.5px 0 rgba(255,252,240,.9);
+}
+.meta-note{font-size:12px;line-height:1.68;color:rgba(251,243,232,.74);margin-top:14px}
+
+.nap-slider{
+  padding:16px;border-radius:20px;background:rgba(26,7,16,.55);
+  box-shadow:inset 0 4px 10px rgba(10,2,6,.75),0 0 0 1px rgba(226,192,125,.2);
+}
+.nap-head{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;color:var(--champagne);margin-bottom:12px}
+.nap-track{
+  height:14px;border-radius:999px;background:var(--burgundy);position:relative;
+  box-shadow:inset 0 3px 6px rgba(10,2,6,.85),0 1px 0 rgba(226,192,125,.2);
+}
+.nap-fill{height:100%;width:72%;border-radius:999px;background:linear-gradient(90deg,var(--plum),var(--champagne))}
+.nap-thumb{
+  position:absolute;left:70%;top:-6px;width:26px;height:26px;border-radius:50%;
+  background:var(--stud-brass);box-shadow:0 4px 10px rgba(10,2,6,.85),inset 0 1px 1px rgba(255,250,235,.95);
+}
+
+.loge-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.loge{
+  border-radius:18px;padding:16px 8px;text-align:center;position:relative;
+  background:radial-gradient(circle at 50% 35%,var(--plum),var(--burgundy));
+  box-shadow:inset 0 2px 6px rgba(251,243,232,.12),inset 0 -6px 12px rgba(12,2,7,.7),0 8px 16px rgba(10,2,6,.55),0 0 0 1px rgba(226,192,125,.22);
+  font-family:var(--mono);font-size:10px;letter-spacing:.1em;
+}
+.loge.on{box-shadow:inset 0 4px 10px rgba(10,2,6,.78),0 0 0 1.5px var(--champagne);color:var(--champagne)}
+.loge i{display:block;width:10px;height:10px;border-radius:50%;margin:0 auto 8px;background:var(--stud-brass);box-shadow:var(--stud-shadow)}
+
+.sig{padding:14px 26px 22px}
+.plate{
+  border-radius:30px;padding:40px 30px;text-align:center;
+  background:radial-gradient(circle at 50% 30%,rgba(94,35,60,.85),rgba(42,11,24,.98));
+  box-shadow:var(--velvet-pillow),0 0 0 1.5px rgba(226,192,125,.34);
+}
+.plate h2{font-family:var(--disp);font-weight:600;font-size:clamp(32px,4.8vw,58px);letter-spacing:-.02em;line-height:1.02;color:var(--ivory)}
+.plate p{margin-top:12px;font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--champagne)}
+
+footer{
+  display:grid;grid-template-columns:repeat(4,1fr);margin:0 26px;border-radius:20px;
+  background:linear-gradient(160deg,rgba(94,35,60,.68),rgba(44,12,25,.96));
+  box-shadow:var(--velvet-pillow),0 0 0 1px rgba(226,192,125,.22);
+  font-family:var(--mono);font-size:10px;color:rgba(251,243,232,.74);
+}
+footer span{padding:14px 18px;border-right:1px solid rgba(226,192,125,.14)}
+footer span:last-child{border-right:0}
+
+@media(max-width:960px){
+  .hero,.spec,.palette,.components,footer,nav{grid-template-columns:1fr}
+  .hero-left,.cushion-stage,.spec .label,.spec .body{grid-column:1/-1}
+  nav a{text-align:left}
+  .tline{grid-template-columns:1fr;gap:8px}
+}
+</style>
+</head>
+<body>
+
+<nav><b>VELVET // 163</b><a href="#">Cushions</a><a href="#">Tufting</a><a href="#">Brass Pins</a><a href="#">Salon</a></nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="kicker"><i></i>Showcase · Style 163 — Plush Velvet Quilted</div>
+    <h1>Tufted <span>burgundy</span> cushions &amp; brass studs.</h1>
+    <p class="sub">Opulent diamond-quilted velvet upholstery rendered in deep burgundy-plum pillows, recessed tuft dimples, brushed champagne-gold studs, and silk-ivory serif type.</p>
+  </div>
+  <div class="cushion-stage">
+    <div class="cushion-pad">
+      <div class="tuft-stud s1"></div><div class="tuft-stud s2"></div>
+      <div class="tuft-stud s3"></div><div class="tuft-stud s4"></div>
+      <div class="tuft-stud s5"></div><div class="tuft-stud s6"></div>
+      <div class="tuft-stud s7"></div><div class="tuft-stud s8"></div>
+      <div class="salon-crest">
+        <small>ATELIER CHESTERFIELD</small>
+        <b>Salon № 163</b>
+        <span>DIAMOND QUILT · BRASS TUFT</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="spec">
+  <div class="label">Typography<br>Transitional Serif<br>+ Atelier Mono<br><br>28px Pillow<br>Champagne Studs</div>
+  <div class="body">
+    <div class="tline"><div><div class="tok">display / didot</div><div class="m">600 · -.02em · silk ivory</div></div><div class="velvet-disp" style="font-size:48px">Velvet Salon</div></div>
+    <div class="tline"><div><div class="tok">accent / champagne</div><div class="m">600 italic · warm brass</div></div><div class="velvet-disp" style="font-size:32px;color:var(--champagne);font-style:italic">Tufted Upholstery</div></div>
+    <div class="tline"><div><div class="tok">body / couture</div><div class="m">400 · line 1.75 · soft sheen</div></div><div><p class="bodycopy">Diamond-quilted pillowing blends soft plum crest highlights with recessed tuft dimples, anchored by circular champagne-gold brass studs at corners.</p></div></div>
+    <div class="tline"><div><div class="tok">badge / studded</div><div class="m">pill · velvet cushion glow</div></div><div><span class="atelier-tag"><i></i>VIP LOUNGE · RESERVED</span></div></div>
+  </div>
+</section>
+
+<section class="palette">
+  <div class="swatch"><div class="chip" style="background:var(--burgundy)"></div><div class="meta"><b>Burgundy Velvet</b>#3B1324 · deep plush tufted ground</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--plum)"></div><div class="meta"><b>Plum Sheen</b>#5E233C · pillowed cushion crest</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--champagne)"></div><div class="meta"><b>Champagne Stud</b>#E2C07D · brass tuft pins &amp; borders</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--ivory)"></div><div class="meta"><b>Silk Ivory</b>#FBF3E8 · luxurious display &amp; body ink</div></div>
+</section>
+
+<section class="components">
+  <div class="card">
+    <h3>Cushion triggers</h3>
+    <div class="btn-wrap">
+      <a class="btn gold" href="#">Reserve Box</a>
+      <a class="btn" href="#">Atelier Menu</a>
+    </div>
+    <p class="meta-note">Pillowed velvet triggers pair deep fabric compression shadows with warm champagne rim borders.</p>
+  </div>
+  <div class="card">
+    <h3>Velvet nap &amp; loft</h3>
+    <div class="nap-slider">
+      <div class="nap-head"><span>TUFT TENSION</span><span>92% LOFT</span></div>
+      <div class="nap-track"><div class="nap-fill"></div><div class="nap-thumb"></div></div>
+    </div>
+    <p class="meta-note">Recessed velvet channels guide a spun champagne-brass stud thumb across deep plum fabric.</p>
+  </div>
+  <div class="card">
+    <h3>Salon loge pads</h3>
+    <div class="loge-grid">
+      <div class="loge"><i></i>LOGE A</div>
+      <div class="loge on"><i></i>LOGE B</div>
+      <div class="loge"><i></i>LOGE C</div>
+    </div>
+    <p class="meta-note">Individual tufted cushion cells toggle between resting plum sheen and deeply dimpled active state.</p>
+  </div>
+</section>
+
+<section class="sig">
+  <div class="plate"><h2>Plush comfort pinned in brass.</h2><p>burgundy velvet · plum sheen · champagne stud · silk ivory</p></div>
+</section>
+
+<footer>
+  <span>Style 163 — Plush Velvet Quilted</span><span>Didot serif · atelier mono</span><span>4 tokens · diamond tufting</span><span>Self-contained · no JS</span>
+</footer>
+
+</body>
+</html>

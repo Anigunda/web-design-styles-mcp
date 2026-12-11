@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bauhaus Dessau Dark — Spec Sheet</title>
+<style>
+:root{
+  --slate:#18191D; --vermilion:#E63B2E; --cobalt:#2B59C3; --ochre:#F2B705;
+  --chalk:#ECE8DF; --soft:rgba(236,232,223,.74);
+  --disp:"Futura","Century Gothic","Helvetica Neue",Arial,sans-serif;
+  --sans:"Futura","Helvetica Neue",Arial,sans-serif;
+  --mono:"SF Mono",Menlo,Consolas,"Courier New",monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box;border-radius:0}
+html{background:var(--slate)}
+body{font-family:var(--sans);color:var(--chalk);background:var(--slate);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+nav{display:grid;grid-template-columns:1.8fr repeat(4,1fr);align-items:stretch;border-bottom:2px solid var(--chalk)}
+nav b{display:flex;align-items:center;gap:12px;padding:15px 26px;font-family:var(--disp);font-weight:900;font-size:18px;letter-spacing:.12em;text-transform:uppercase;border-right:2px solid var(--chalk)}
+nav b::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--vermilion)}
+nav b::after{content:"";width:13px;height:13px;background:var(--ochre)}
+nav a{display:flex;align-items:center;justify-content:center;padding:14px 10px;border-right:2px solid var(--chalk);font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--chalk)}
+nav a:last-child{border-right:0;background:var(--cobalt)}
+nav a:hover{background:var(--vermilion)}
+
+.hero{display:grid;grid-template-columns:repeat(12,1fr);border-bottom:2px solid var(--chalk);min-height:470px}
+.hero-copy{grid-column:1/8;padding:34px 28px;border-right:2px solid var(--chalk);display:flex;flex-direction:column;justify-content:space-between}
+.hero .kicker{display:inline-block;width:max-content;background:var(--ochre);color:var(--slate);padding:6px 14px;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.hero h1{font-family:var(--disp);font-weight:900;font-size:clamp(50px,7.6vw,104px);line-height:.88;letter-spacing:-.03em;text-transform:uppercase;margin:18px 0}
+.hero h1 span{color:var(--vermilion)}
+.hero h1 em{display:block;font-style:normal;color:var(--ochre)}
+.hero .sub{font-size:14px;line-height:1.7;color:var(--soft);max-width:34em}
+
+.dessau-stage{grid-column:8/13;display:grid;grid-template-rows:1fr auto;background:#121317}
+.geo-canvas{position:relative;min-height:330px;overflow:hidden;border-bottom:2px solid var(--chalk);background:linear-gradient(90deg,rgba(236,232,223,.12) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(rgba(236,232,223,.12) 1px,transparent 1px) 0 0/48px 48px}
+.geo-square{position:absolute;top:34px;left:34px;width:152px;height:152px;background:var(--cobalt);border:2px solid var(--chalk)}
+.geo-circle{position:absolute;top:88px;right:36px;width:168px;height:168px;border-radius:50%;background:var(--vermilion);border:2px solid var(--chalk)}
+.geo-tri{position:absolute;bottom:28px;left:74px;width:0;height:0;border-left:78px solid transparent;border-right:78px solid transparent;border-bottom:136px solid var(--ochre)}
+.geo-beam{position:absolute;top:172px;left:0;right:0;height:10px;background:var(--chalk)}
+.dessau-caption{display:grid;grid-template-columns:1fr auto;align-items:center;padding:14px 20px;background:var(--slate)}
+.dessau-caption strong{font-family:var(--disp);font-size:42px;font-weight:900;line-height:1;color:var(--ochre)}
+.dessau-caption span{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;text-align:right;line-height:1.6}
+
+.spec{display:grid;grid-template-columns:repeat(12,1fr);border-bottom:2px solid var(--chalk)}
+.spec .label{grid-column:1/3;padding:24px;background:var(--vermilion);color:var(--chalk);border-right:2px solid var(--chalk);font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;line-height:2}
+.spec .body{grid-column:3/13;padding:18px 28px}
+.tline{display:grid;grid-template-columns:205px 1fr;align-items:center;padding:15px 0;border-bottom:2px solid rgba(236,232,223,.2)}
+.tline:last-child{border-bottom:0}
+.tok{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ochre)}
+.m{font-family:var(--mono);font-size:10px;color:var(--soft);margin-top:4px}
+.disp-sample{font-family:var(--disp);font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:.94}
+.bodycopy{font-size:14px;line-height:1.68;color:var(--soft);max-width:39em}
+.workshop-tag{display:inline-flex;align-items:center;gap:10px;border:2px solid var(--chalk);background:var(--cobalt);padding:7px 14px;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--chalk)}
+.workshop-tag i{width:10px;height:10px;border-radius:50%;background:var(--ochre)}
+
+.palette{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:2px solid var(--chalk)}
+.swatch{min-height:185px;border-right:2px solid var(--chalk);display:flex;flex-direction:column}
+.swatch:last-child{border-right:0}
+.swatch .chip{flex:1;border-bottom:2px solid var(--chalk)}
+.swatch .meta{padding:14px 16px;background:#121317;font-family:var(--mono);font-size:10px;line-height:1.6;color:var(--soft)}
+.swatch .meta b{display:block;font-family:var(--disp);font-size:15px;text-transform:uppercase;color:var(--chalk);margin-bottom:2px}
+
+.components{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:2px solid var(--chalk)}
+.card{padding:24px 26px;border-right:2px solid var(--chalk);min-height:262px;display:flex;flex-direction:column;justify-content:space-between}
+.card:last-child{border-right:0}
+.card h3{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ochre);margin-bottom:14px}
+.btn{display:inline-block;padding:11px 20px;border:2px solid var(--chalk);background:var(--vermilion);color:var(--chalk);font-family:var(--disp);font-weight:900;font-size:13px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none}
+.btn.cobalt{background:var(--cobalt)}
+.note{font-family:var(--mono);font-size:11px;line-height:1.6;color:var(--soft);margin-top:14px}
+
+.werk-list{border:2px solid var(--chalk);background:#121317}
+.werk-row{display:grid;grid-template-columns:56px 1fr auto;align-items:center;border-bottom:2px solid var(--chalk);font-family:var(--mono);font-size:11px}
+.werk-row:last-child{border-bottom:0}
+.werk-row span:first-child{padding:10px 8px;background:var(--ochre);color:var(--slate);font-weight:700;text-align:center}
+.werk-row span:nth-child(2){padding:10px 12px}
+.werk-row b{padding:10px 12px;color:var(--vermilion)}
+
+.form-bars{border:2px solid var(--chalk);padding:14px;background:#121317;display:grid;gap:10px}
+.fb-item{display:grid;grid-template-columns:72px 1fr;align-items:center;gap:10px;font-family:var(--mono);font-size:10px;text-transform:uppercase}
+.fb-item i{display:block;height:18px}
+
+.sig{padding:54px 28px;border-bottom:2px solid var(--chalk);display:flex;justify-content:center;background:#121317}
+.plate{max-width:720px;width:100%;background:var(--slate);border:2px solid var(--chalk);padding:34px 40px;text-align:center;position:relative}
+.plate::before{content:"";position:absolute;top:0;left:0;width:18px;height:100%;background:var(--vermilion)}
+.plate::after{content:"";position:absolute;top:0;right:0;width:18px;height:100%;background:var(--cobalt)}
+.plate h2{font-family:var(--disp);font-weight:900;font-size:clamp(32px,4.8vw,58px);text-transform:uppercase;line-height:.94}
+.plate h2 span{color:var(--ochre)}
+.plate p{margin-top:14px;font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--soft)}
+
+footer{display:grid;grid-template-columns:repeat(4,1fr);font-family:var(--mono);font-size:10px;text-transform:uppercase;color:var(--soft)}
+footer span{padding:14px 20px;border-right:2px solid var(--chalk)}
+footer span:last-child{border-right:0}
+</style>
+</head>
+<body>
+
+<nav>
+  <b>BAUHAUS // 1926</b>
+  <a href="#">Formlehre</a>
+  <a href="#">Metalwork</a>
+  <a href="#">Typography</a>
+  <a href="#">Exhibition</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-copy">
+    <div class="kicker">Showcase · Style 116 — Bauhaus Dessau Dark</div>
+    <h1>Form follows <span>primary</span><em>geometry.</em></h1>
+    <p class="sub">Night-school Weimar/Dessau modernist poster on deep charcoal slate, lit by primary vermilion circles, cobalt squares, and ochre triangles on a rigid orthogonal grid.</p>
+  </div>
+  <div class="dessau-stage">
+    <div class="geo-canvas">
+      <div class="geo-square"></div>
+      <div class="geo-circle"></div>
+      <div class="geo-beam"></div>
+      <div class="geo-tri"></div>
+    </div>
+    <div class="dessau-caption">
+      <strong>1926</strong>
+      <span>DESSAU WORKSHOP<br>CIRCLE · SQUARE · TRIANGLE</span>
+    </div>
+  </div>
+</section>
+
+<section class="spec">
+  <div class="label">Typography<br>Futura Geo<br>900 Upper<br><br>2px Chalk<br>Grid Rules</div>
+  <div class="body">
+    <div class="tline"><div><div class="tok">display / geometric</div><div class="m">900 · uppercase · zero serif</div></div><div class="disp-sample" style="font-size:48px;color:var(--vermilion)">VORKURS 04</div></div>
+    <div class="tline"><div><div class="tok">subhead / constructivist</div><div class="m">900 · primary ochre</div></div><div class="disp-sample" style="font-size:28px;color:var(--ochre)">LIGHT · SPACE · STRUCTURE</div></div>
+    <div class="tline"><div><div class="tok">body / 14px</div><div class="m">400 · chalk on slate workshop</div></div><div><p class="bodycopy">Zero curves on structural containers, zero drop shadows, zero gradients. Every plane locks to 2px orthogonal rules in flat primary spot pigment.</p></div></div>
+    <div class="tline"><div><div class="tok">workshop / badge</div><div class="m">mono · cobalt fill · 2px frame</div></div><div><span class="workshop-tag"><i></i>DESSAU // HALL B · 19:00</span></div></div>
+  </div>
+</section>
+
+<section class="palette">
+  <div class="swatch"><div class="chip" style="background:var(--slate)"></div><div class="meta"><b>Slate Workshop</b>#18191D · Dark modernist drafting canvas</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--vermilion)"></div><div class="meta"><b>Dessau Vermilion</b>#E63B2E · Primary geometric circle and headline accent</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--cobalt)"></div><div class="meta"><b>Workshop Cobalt</b>#2B59C3 · Secondary square blocks and rule fills</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--ochre)"></div><div class="meta"><b>Signal Ochre</b>#F2B705 · Highlight bars, badges, and tertiary geometry</div></div>
+</section>
+
+<section class="components">
+  <div class="card">
+    <h3>Exhibition controls</h3>
+    <div>
+      <p><a class="btn" href="#">Reserve Studio Pass</a></p>
+      <p style="margin-top:10px"><a class="btn cobalt" href="#">Workshop Syllabus</a></p>
+    </div>
+    <p class="note">0px corner modernist triggers framed by 2px off-white structural lines.</p>
+  </div>
+  <div class="card">
+    <h3>Night workshop schedule</h3>
+    <div class="werk-list">
+      <div class="werk-row"><span>18:00</span><span>Color Theory</span><b>ROOM 02</b></div>
+      <div class="werk-row"><span>20:00</span><span>Tubular Steel</span><b>HALL A</b></div>
+      <div class="werk-row"><span>21:30</span><span>Kinetic Stage</span><b>ATRIUM</b></div>
+    </div>
+    <p class="note">Orthogonal cell dividers with ochre time blocks and vermilion halls.</p>
+  </div>
+  <div class="card">
+    <h3>Primary form balance</h3>
+    <div class="form-bars">
+      <div class="fb-item"><span>CIRCLE</span><i style="width:88%;background:var(--vermilion)"></i></div>
+      <div class="fb-item"><span>SQUARE</span><i style="width:66%;background:var(--cobalt)"></i></div>
+      <div class="fb-item"><span>TRIANGLE</span><i style="width:52%;background:var(--ochre)"></i></div>
+    </div>
+    <p class="note">Kandinsky triad expressed in flat spot-color horizontal proportions.</p>
+  </div>
+</section>
+
+<section class="sig">
+  <div class="plate">
+    <h2>Art and industry, <span>unified.</span></h2>
+    <p>Style 116 · Bauhaus Dessau Dark · Primary Triad</p>
+  </div>
+</section>
+
+<footer>
+  <span>Style 116 — Bauhaus Dessau Dark</span><span>Futura · Mono</span><span>4 tokens · 2px grid</span><span>Self-contained · no JS</span>
+</footer>
+
+</body>
+</html>

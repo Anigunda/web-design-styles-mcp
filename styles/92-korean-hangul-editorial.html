@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Korean Hangul Editorial — Spec Sheet</title>
+<style>
+:root{
+  --hanji:#F7F6F2; --ink:#18181B; --cobalt:#2557D6; --stone:#E3E1DA;
+  --disp:"Apple SD Gothic Neo","Malgun Gothic","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --sans:"Apple SD Gothic Neo","Malgun Gothic","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:"SF Mono",Menlo,Consolas,"Courier New",monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--hanji)}
+body{font-family:var(--sans);color:var(--ink);background:var(--hanji);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+nav{display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr 1fr;align-items:center;padding:16px 28px;border-bottom:1px solid var(--ink);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+nav b{font-size:16px;font-weight:700;letter-spacing:.04em}
+nav b span{color:var(--cobalt);margin-left:8px;font-size:12px}
+nav a{color:#52525B;text-decoration:none}
+nav a:hover{color:var(--cobalt)}
+
+.hero{position:relative;display:grid;grid-template-columns:repeat(12,1fr);gap:18px;padding:30px 28px;border-bottom:1px solid var(--ink);min-height:470px}
+.hero .kicker{grid-column:1/7;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--cobalt);display:flex;align-items:center;gap:10px}
+.hero .kicker::before{content:"09";display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--cobalt);color:#FFF;font-weight:700}
+.hero h1{grid-column:1/8;align-self:center;font-family:var(--disp);font-weight:700;font-size:clamp(46px,7.2vw,96px);line-height:1.02;letter-spacing:-.035em;margin:16px 0}
+.hero h1 span{display:block;font-size:clamp(28px,4vw,48px);color:#52525B;font-weight:500;margin-top:10px;letter-spacing:.02em}
+.hero .sub{grid-column:1/7;align-self:end;font-size:14px;line-height:1.85;color:#3F3F46;padding-bottom:6px}
+.mag-panel{grid-column:8/12;grid-row:1/4;background:var(--stone);border:1px solid var(--ink);padding:20px;display:flex;flex-direction:column;justify-content:space-between;min-height:380px}
+.mag-top{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid rgba(24,24,27,.22);padding-bottom:10px}
+.mag-art{margin:18px 0;flex:1;border:1px solid var(--ink);background:linear-gradient(180deg,var(--hanji) 62%,var(--cobalt) 62%);position:relative;display:flex;align-items:flex-end;padding:16px;color:var(--hanji)}
+.mag-art::before{content:"서울";position:absolute;left:18px;top:18px;font-size:54px;font-weight:800;color:var(--ink);letter-spacing:-.04em}
+.mag-art::after{content:"INDEX · 09";position:absolute;right:16px;top:22px;width:44px;height:44px;border-radius:50%;background:var(--cobalt);color:#FFF;font-family:var(--mono);font-size:8px;display:grid;place-items:center;text-align:center}
+.mag-foot{display:flex;justify-content:space-between;font-size:11px;color:#3F3F46}
+.side-rail{grid-column:12/13;grid-row:1/4;writing-mode:vertical-rl;display:flex;justify-content:space-between;align-items:center;border-left:1px solid rgba(24,24,27,.2);padding:8px 0 8px 12px;font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:#52525B}
+.side-rail b{color:var(--cobalt);font-weight:700}
+
+.spec{display:grid;grid-template-columns:repeat(12,1fr);border-bottom:1px solid var(--ink)}
+.spec .label{grid-column:1/3;padding:26px;border-right:1px solid var(--ink);font-family:var(--mono);font-size:10px;line-height:2;text-transform:uppercase;letter-spacing:.12em;color:#52525B}
+.spec .body{grid-column:3/13;padding:26px}
+.tline{display:grid;grid-template-columns:190px 1fr;align-items:center;padding:15px 0;border-bottom:1px solid rgba(24,24,27,.14)}
+.tline:last-child{border-bottom:0}
+.tok{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--cobalt)}
+.m{font-size:11px;color:#52525B;margin-top:4px}
+.disp{font-family:var(--disp);font-weight:700;letter-spacing:-.03em;line-height:1.05}
+.bodycopy{font-size:14px;line-height:1.85;color:#3F3F46;max-width:38em}
+.stamp{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--ink);padding:7px 14px;font-size:11px;letter-spacing:.08em;background:#FFF}
+.stamp i{width:8px;height:8px;border-radius:50%;background:var(--cobalt)}
+
+.palette{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--ink)}
+.swatch{min-height:180px;border-right:1px solid var(--ink);display:flex;flex-direction:column}
+.swatch:last-child{border-right:0}
+.swatch .chip{flex:1;border-bottom:1px solid var(--ink)}
+.swatch .meta{padding:13px 16px;font-family:var(--mono);font-size:10px;color:#52525B;line-height:1.6}
+.swatch .meta b{display:block;font-family:var(--sans);font-size:14px;color:var(--ink);margin-bottom:2px}
+
+.components{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--ink)}
+.card{border-right:1px solid var(--ink);padding:24px;min-height:260px}
+.card:last-child{border-right:0}
+.card h3{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:#52525B;margin-bottom:16px}
+.btn{display:inline-block;padding:11px 22px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;background:var(--ink);color:var(--hanji);border:1px solid var(--ink)}
+.btn.cobalt{background:var(--cobalt);border-color:var(--cobalt);color:#FFF}
+.meta{font-size:12px;line-height:1.75;color:#52525B;margin-top:12px}
+.lookbook{border:1px solid var(--ink);background:var(--stone);padding:14px;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:stretch}
+.lookbook .frame{background:var(--hanji);border:1px solid rgba(24,24,27,.25);padding:14px}
+.lookbook .vtag{writing-mode:vertical-rl;font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:var(--cobalt);border-left:1px solid rgba(24,24,27,.2);padding-left:8px}
+.index-list{border-top:1px solid var(--ink)}
+.index-list div{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid rgba(24,24,27,.16);font-size:12px}
+.index-list span:last-child{font-family:var(--mono);color:var(--cobalt);font-size:11px}
+
+.sig{padding:56px 28px;border-bottom:1px solid var(--ink);display:flex;justify-content:center;background:var(--stone)}
+.plate{max-width:680px;width:100%;background:var(--hanji);border:1px solid var(--ink);padding:34px 40px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:24px}
+.plate h2{font-family:var(--disp);font-size:clamp(30px,4.6vw,54px);line-height:1.08;letter-spacing:-.03em}
+.plate p{margin-top:10px;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--cobalt)}
+.plate .vbadge{writing-mode:vertical-rl;font-size:14px;font-weight:700;letter-spacing:.2em;border-left:1px solid var(--ink);padding-left:16px}
+
+footer{display:grid;grid-template-columns:repeat(4,1fr);font-family:var(--mono);font-size:10px;color:#52525B}
+footer span{padding:14px 24px;border-right:1px solid var(--ink)}
+footer span:last-child{border-right:0}
+</style>
+</head>
+<body>
+
+<nav><b>HANJI<span>서울 09</span></b><a href="#">Issue</a><a href="#">Essays</a><a href="#">Objects</a><a href="#">Seoul</a></nav>
+
+<section class="hero">
+  <div class="kicker">Showcase · Style 92 — Korean Hangul Editorial</div>
+  <h1>Quiet paper,<span>한글과 여백의 미학</span></h1>
+  <p class="sub">Contemporary Seoul magazine rhythm: warm Hanji paper, razor-clean 1px charcoal rules, bilingual Hangul/Latin hierarchy, and vertical side-caption indexes.</p>
+  <div class="mag-panel">
+    <div class="mag-top"><span>SEOUL ISSUE 09</span><span>VOL. IV</span></div>
+    <div class="mag-art"><span style="font-family:var(--mono);font-size:10px;letter-spacing:.12em">SEONGSU-DONG ARCHIVE</span></div>
+    <div class="mag-foot"><span>Hanji · 120gsm</span><span>2026 Autumn</span></div>
+  </div>
+  <div class="side-rail"><span>서울 매거진 · 아카이브 09</span><b>SEOUL EDITORIAL</b></div>
+</section>
+
+<section class="spec">
+  <div class="label">Typography<br>Hangul + Latin<br>Neo-Grotesque<br><br>Vertical<br>Side-Captions</div>
+  <div class="body">
+    <div class="tline"><div><div class="tok">display / bilingual</div><div class="m">700 · −.03em · hangul</div></div><div class="disp" style="font-size:48px">서울 // Seoul 09</div></div>
+    <div class="tline"><div><div class="tok">headline / latin</div><div class="m">600 · clean charcoal</div></div><div class="disp" style="font-size:28px;font-weight:600">Typography with breathing space</div></div>
+    <div class="tline"><div><div class="tok">body / 14px</div><div class="m">400 · 1.85 leading</div></div><div><p class="bodycopy">Asymmetric magazine margins let generous off-white paper carry the layout. Vertical metadata rails anchor photography without cluttering horizontal flow.</p></div></div>
+    <div class="tline"><div><div class="tok">stamp / cobalt</div><div class="m">0px radius · 1px ink</div></div><div><span class="stamp"><i></i>서울 · ISSUE 09</span></div></div>
+  </div>
+</section>
+
+<section class="palette">
+  <div class="swatch"><div class="chip" style="background:var(--hanji)"></div><div class="meta"><b>Hanji Paper</b>#F7F6F2 · canvas</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--ink)"></div><div class="meta"><b>Ink Charcoal</b>#18181B · hairline</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--cobalt)"></div><div class="meta"><b>Seoul Cobalt</b>#2557D6 · index stamp</div></div>
+  <div class="swatch"><div class="chip" style="background:var(--stone)"></div><div class="meta"><b>Warm Stone</b>#E3E1DA · grid surface</div></div>
+</section>
+
+<section class="components">
+  <div class="card">
+    <h3>Editorial actions</h3>
+    <p><a class="btn" href="#">Read Monograph</a></p>
+    <p style="margin-top:10px"><a class="btn cobalt" href="#">Subscribe · 서울</a></p>
+    <p class="meta">Square 0px borders with crisp charcoal and cobalt fills. Zero drop shadows.</p>
+  </div>
+  <div class="card">
+    <h3>Vertical lookbook frame</h3>
+    <div class="lookbook">
+      <div class="frame"><strong style="font-size:15px">Bukchon Studio</strong><p class="meta" style="margin-top:6px">Natural plaster, cedar joinery, afternoon light.</p></div>
+      <div class="vtag">북촌 · 04</div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Chapter index</h3>
+    <div class="index-list">
+      <div><span>01 · 도자기 Ceramic</span><span>P. 14</span></div>
+      <div><span>02 · 건축 Architecture</span><span>P. 42</span></div>
+      <div><span>03 · 차실 Tea Room</span><span>P. 78</span></div>
+    </div>
+    <p class="meta">1px `#18181B` dividers with cobalt page markers.</p>
+  </div>
+</section>
+
+<section class="sig">
+  <div class="plate">
+    <div><h2>Designed for quiet<br>reading &amp; form.</h2><p>서울 · SEOUL ISSUE 09 · HANJI</p></div>
+    <div class="vbadge">서울 디자인</div>
+  </div>
+</section>
+
+<footer>
+  <span>Style 92 — Korean Hangul Editorial</span><span>Hangul + Neo-Grotesque</span><span>4 tokens · vertical rail</span><span>Self-contained · no JS</span>
+</footer>
+
+</body>
+</html>

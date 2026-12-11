@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chrome Liquid Mercury — Spec Sheet</title>
+<style>
+:root{
+  --void:#070709;
+  --silver:#E4E8F0;
+  --gunmetal:#545B6B;
+  --teal:#4DF0FF;
+  --sans:"Arial Black","Helvetica Neue","Inter",Arial,sans-serif;
+  --disp:var(--sans);
+  --mono:"SF Mono",Menlo,Consolas,"Courier New",monospace;
+  --chrome-horizon:linear-gradient(172deg,var(--silver) 0%,var(--gunmetal) 32%,var(--void) 51%,var(--gunmetal) 74%,var(--silver) 96%);
+  --chrome-plate:linear-gradient(160deg,rgba(228,232,240,.14),rgba(84,91,107,.18) 45%,rgba(7,7,9,.88));
+  --chrome-rim:inset 0 1.5px 1px rgba(228,232,240,.72),inset 0 -1.5px 2px rgba(77,240,255,.35),0 20px 44px rgba(0,0,0,.78);
+  --teal-rim:0 0 18px rgba(77,240,255,.35);
+  --silver-soft:rgba(228,232,240,.66);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--void)}
+body{
+  font-family:var(--sans);
+  color:var(--silver);
+  background:
+    radial-gradient(circle at 74% 16%,rgba(77,240,255,.1),transparent 34%),
+    radial-gradient(circle at 22% 72%,rgba(84,91,107,.16),transparent 42%),
+    var(--void);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  padding-bottom:32px;
+}
+
+.chrome-card{
+  background:var(--chrome-plate);
+  border-radius:26px;
+  border:1px solid rgba(228,232,240,.22);
+  box-shadow:var(--chrome-rim);
+}
+
+nav{
+  display:grid;
+  grid-template-columns:1.8fr 1fr 1fr 1fr 1fr;
+  align-items:center;
+  margin:18px 28px 12px;
+  padding:14px 26px;
+  border-radius:999px;
+  background:linear-gradient(180deg,rgba(228,232,240,.12),rgba(7,7,9,.85));
+  border:1px solid rgba(228,232,240,.28);
+  box-shadow:inset 0 1px 0 rgba(228,232,240,.6),0 14px 30px rgba(0,0,0,.7);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+}
+nav b{
+  font-family:var(--disp);
+  font-size:15px;
+  letter-spacing:.12em;
+  background:linear-gradient(180deg,var(--silver) 15%,var(--gunmetal) 55%,var(--silver) 92%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+nav a{
+  color:var(--silver-soft);
+  text-decoration:none;
+  transition:color .18s ease;
+}
+nav a:hover{color:var(--teal)}
+
+.hero{
+  padding:20px 28px 30px;
+  display:grid;
+  grid-template-columns:repeat(12,1fr);
+  gap:28px;
+  align-items:center;
+}
+.hero-left{grid-column:1/7}
+.kicker{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  padding:8px 18px;
+  border-radius:999px;
+  background:linear-gradient(180deg,rgba(228,232,240,.16),rgba(7,7,9,.9));
+  border:1px solid rgba(228,232,240,.35);
+  box-shadow:inset 0 1px 0 rgba(228,232,240,.68),var(--teal-rim);
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--teal);
+}
+.hero h1{
+  font-family:var(--disp);
+  font-weight:900;
+  font-size:clamp(40px,6vw,82px);
+  line-height:.95;
+  letter-spacing:-.025em;
+  margin:20px 0 16px;
+  background:linear-gradient(180deg,var(--silver) 12%,var(--gunmetal) 50%,var(--silver) 88%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.hero .sub{
+  font-family:"Helvetica Neue",Arial,sans-serif;
+  font-size:15px;
+  line-height:1.75;
+  color:var(--silver-soft);
+  max-width:34em;
+}
+
+.mercury-stage{
+  grid-column:7/13;
+  min-height:336px;
+  border-radius:32px;
+  padding:32px;
+  background:radial-gradient(circle at 50% 45%,rgba(77,240,255,.12),rgba(7,7,9,.96) 65%);
+  border:1px solid rgba(228,232,240,.22);
+  box-shadow:inset 0 1px 0 rgba(228,232,240,.45),0 26px 56px rgba(0,0,0,.85);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:22px;
+  position:relative;
+}
+.mercury-pair{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:24px;
+}
+.mercury-sphere{
+  width:136px;
+  height:136px;
+  border-radius:50%;
+  background:
+    radial-gradient(circle at 30% 24%,rgba(228,232,240,.98),transparent 28%),
+    var(--chrome-horizon);
+  box-shadow:
+    inset 0 3px 4px rgba(228,232,240,.92),
+    inset 0 -8px 16px rgba(77,240,255,.42),
+    0 20px 44px rgba(0,0,0,.9),
+    0 0 28px rgba(77,240,255,.22);
+  position:relative;
+}
+.mercury-capsule{
+  width:190px;
+  height:92px;
+  border-radius:999px;
+  background:var(--chrome-horizon);
+  box-shadow:
+    inset 0 2px 3px rgba(228,232,240,.95),
+    inset 0 -6px 14px rgba(77,240,255,.45),
+    0 20px 40px rgba(0,0,0,.88);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:var(--mono);
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:.14em;
+  color:var(--silver);
+  text-shadow:0 2px 6px rgba(0,0,0,.95);
+}
+.mercury-rim-tag{
+  padding:10px 20px;
+  border-radius:999px;
+  background:linear-gradient(180deg,rgba(228,232,240,.18),rgba(7,7,9,.92));
+  border:1px solid rgba(77,240,255,.55);
+  box-shadow:inset 0 1px 0 rgba(228,232,240,.65),var(--teal-rim);
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.16em;
+  color:var(--teal);
+}
+
+.spec{
+  margin:14px 28px;
+  display:grid;
+  grid-template-columns:repeat(12,1fr);
+  overflow:hidden;
+}
+.spec .label{
+  grid-column:1/3;
+  padding:28px 24px;
+  font-family:var(--mono);
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:.14em;
+  color:var(--teal);
+  line-height:2.1;
+  border-right:1px solid rgba(228,232,240,.14);
+}
+.spec .body{
+  grid-column:3/13;
+  padding:20px 28px;
+}
+.tline{
+  display:grid;
+  grid-template-columns:200px 1fr;
+  align-items:center;
+  gap:18px;
+  padding:15px 0;
+  border-bottom:1px solid rgba(228,232,240,.12);
+}
+.tline:last-child{border-bottom:0}
+.tok{
+  font-family:var(--mono);
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:.12em;
+  color:var(--teal);
+}
+.m{
+  font-family:"Helvetica Neue",Arial,sans-serif;
+  font-size:11px;
+  color:var(--silver-soft);
+  margin-top:4px;
+}
+.chrome-disp{
+  font-family:var(--disp);
+  font-weight:900;
+  letter-spacing:-.02em;
+  line-height:1;
+  background:linear-gradient(180deg,var(--silver) 18%,var(--gunmetal) 56%,var(--silver) 92%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.bodycopy{
+  font-family:"Helvetica Neue",Arial,sans-serif;
+  font-size:14px;
+  line-height:1.78;
+  color:var(--silver-soft);
+  max-width:38em;
+}
+.chrome-pill-spec{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  padding:10px 20px;
+  border-radius:999px;
+  background:var(--chrome-horizon);
+  box-shadow:inset 0 1.5px 1px rgba(228,232,240,.9),inset 0 -3px 6px rgba(77,240,255,.35),0 10px 22px rgba(0,0,0,.75);
+  font-family:var(--mono);
+  font-size:11px;
+  font-weight:700;
+  color:var(--silver);
+  text-shadow:0 1px 4px rgba(0,0,0,.9);
+}
+
+.palette{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:18px;
+  padding:24px 28px;
+}
+.swatch{
+  border-radius:24px;
+  padding:13px;
+  display:flex;
+  flex-direction:column;
+  min-height:186px;
+}
+.swatch .chip{
+  flex:1;
+  border-radius:16px;
+  box-shadow:inset 0 2px 3px rgba(228,232,240,.55),inset 0 -3px 8px rgba(0,0,0,.6);
+}
+.swatch .meta{
+  padding:13px 6px 4px;
+  font-family:var(--mono);
+  font-size:10px;
+  line-height:1.5;
+  color:var(--silver-soft);
+}
+.swatch .meta b{
+  display:block;
+  font-family:var(--sans);
+  font-size:13px;
+  color:var(--silver);
+  margin-bottom:2px;
+}
+
+.components{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+  padding:8px 28px 26px;
+}
+.card{
+  border-radius:26px;
+  padding:26px;
+  min-height:252px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+.card h3{
+  font-family:var(--mono);
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:.14em;
+  color:var(--teal);
+  margin-bottom:16px;
+}
+.btn-row{display:flex;flex-wrap:wrap;gap:12px}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:12px 24px;
+  border-radius:999px;
+  background:var(--chrome-horizon);
+  color:var(--silver);
+  box-shadow:inset 0 1.5px 1px rgba(228,232,240,.95),inset 0 -3px 8px rgba(77,240,255,.4),0 10px 24px rgba(0,0,0,.78);
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  text-decoration:none;
+  text-shadow:0 1px 4px rgba(0,0,0,.95);
+}
+.btn.void{
+  background:var(--void);
+  color:var(--teal);
+  border:1px solid rgba(77,240,255,.55);
+  box-shadow:inset 0 1px 0 rgba(228,232,240,.35),var(--teal-rim);
+}
+
+.mercury-slider{
+  position:relative;
+  height:14px;
+  border-radius:999px;
+  background:var(--void);
+  border:1px solid rgba(228,232,240,.22);
+  box-shadow:inset 0 3px 6px rgba(0,0,0,.85);
+  margin:22px 0;
+}
+.mercury-fill{
+  width:72%;
+  height:100%;
+  border-radius:999px;
+  background:linear-gradient(90deg,var(--gunmetal),var(--silver),var(--teal));
+}
+.mercury-bead{
+  position:absolute;
+  left:68%;
+  top:-10px;
+  width:34px;
+  height:34px;
+  border-radius:50%;
+  background:var(--chrome-horizon);
+  box-shadow:inset 0 2px 2px rgba(228,232,240,.98),inset 0 -4px 8px rgba(77,240,255,.5),0 6px 14px rgba(0,0,0,.88);
+}
+
+.mirror-readout{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:13px 16px;
+  border-radius:999px;
+  background:linear-gradient(180deg,rgba(228,232,240,.12),rgba(7,7,9,.9));
+  border:1px solid rgba(228,232,240,.25);
+  box-shadow:inset 0 1px 0 rgba(228,232,240,.5);
+  font-family:var(--mono);
+  font-size:11px;
+}
+.mirror-readout b{color:var(--teal)}
+
+.meta{
+  font-family:"Helvetica Neue",Arial,sans-serif;
+  font-size:12px;
+  line-height:1.7;
+  color:var(--silver-soft);
+  margin-top:14px;
+}
+
+.sig{padding:14px 28px 26px}
+.plate{
+  border-radius:30px;
+  padding:42px 32px;
+  text-align:center;
+}
+.plate h2{
+  font-family:var(--disp);
+  font-weight:900;
+  font-size:clamp(30px,4.6vw,56px);
+  letter-spacing:-.02em;
+  line-height:1.04;
+  background:linear-gradient(180deg,var(--silver) 15%,var(--gunmetal) 56%,var(--silver) 92%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.plate p{
+  margin-top:12px;
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--teal);
+}
+
+footer{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  margin:0 28px;
+  border-radius:22px;
+  font-family:var(--mono);
+  font-size:10px;
+  color:var(--silver-soft);
+}
+footer span{padding:15px 18px}
+
+@media (max-width:960px){
+  .hero,.spec,.palette,.components,footer{grid-template-columns:1fr}
+  .hero-left,.mercury-stage,.spec .label,.spec .body{grid-column:1/-1}
+  .mercury-pair{flex-direction:column}
+  .tline{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <b>MERCURY // 160</b>
+  <a href="#">Chrome</a>
+  <a href="#">Spheres</a>
+  <a href="#">Horizon</a>
+  <a href="#">Void</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="kicker">Style 160 — Chrome Liquid Mercury</div>
+    <h1>Molten mirror capsules in studio void.</h1>
+    <p class="sub">Sculptural liquid chrome 3D forms suspended over deep #070709 studio black, shaded by crisp Liquid Silver horizon crests, Gunmetal curves, and cold Mercury Teal edge glints.</p>
+  </div>
+  <div class="mercury-stage">
+    <div class="mercury-pair">
+      <div class="mercury-sphere"></div>
+      <div class="mercury-capsule">HG · 80</div>
+    </div>
+    <div class="mercury-rim-tag">HORIZON REFLECTION · 99.4% SPECULAR</div>
+  </div>
+</section>
+
+<section class="spec chrome-card">
+  <div class="label">Typography<br>Sculptural Heavy<br>+ Tracked Mono<br><br>999px Chrome<br>Horizon Stops</div>
+  <div class="body">
+    <div class="tline">
+      <div><div class="tok">display / metallic</div><div class="m">900 · silver-to-graphite</div></div>
+      <div class="chrome-disp" style="font-size:42px">Liquid Mirror</div>
+    </div>
+    <div class="tline">
+      <div><div class="tok">reflection / mono</div><div class="m">wide tracked · cold teal</div></div>
+      <div style="font-family:var(--mono);font-size:20px;color:var(--teal);letter-spacing:.1em">HG-80 · MIRROR CURVE · 172DEG</div>
+    </div>
+    <div class="tline">
+      <div><div class="tok">shading / horizon</div><div class="m">multi-stop metallic band</div></div>
+      <div><p class="bodycopy">Molten chrome surfaces transition sharply from Liquid Silver crest through Gunmetal Chrome mid-tone to Studio Void horizon reflection and cold teal bounce.</p></div>
+    </div>
+    <div class="tline">
+      <div><div class="tok">capsule / mirror</div><div class="m">999px · specular bevel rim</div></div>
+      <div><span class="chrome-pill-spec">Chrome Finish · Active</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="palette">
+  <div class="swatch chrome-card"><div class="chip" style="background:var(--void)"></div><div class="meta"><b>Studio Void</b>#070709 · Deep mirror-room black backdrop</div></div>
+  <div class="swatch chrome-card"><div class="chip" style="background:var(--silver)"></div><div class="meta"><b>Liquid Silver</b>#E4E8F0 · Bright specular chrome horizon crest</div></div>
+  <div class="swatch chrome-card"><div class="chip" style="background:var(--gunmetal)"></div><div class="meta"><b>Gunmetal Chrome</b>#545B6B · Mid-tone reflective metal curve</div></div>
+  <div class="swatch chrome-card"><div class="chip" style="background:var(--teal)"></div><div class="meta"><b>Mercury Teal</b>#4DF0FF · Subtle cold studio rim-light reflection</div></div>
+</section>
+
+<section class="components">
+  <div class="card chrome-card">
+    <div>
+      <h3>Mirror-bevel capsules</h3>
+      <div class="btn-row">
+        <a class="btn" href="#">Pour Chrome</a>
+        <a class="btn void" href="#">Edge Rim</a>
+      </div>
+    </div>
+    <p class="meta">999px liquid-mercury pills carrying horizon-line silver bands and cold Mercury Teal edge glints.</p>
+  </div>
+  <div class="card chrome-card">
+    <div>
+      <h3>Liquid bead slider</h3>
+      <div class="mercury-slider">
+        <div class="mercury-fill"></div>
+        <div class="mercury-bead"></div>
+      </div>
+    </div>
+    <p class="meta">Mirror-polished mercury sphere sliding along a cold teal and gunmetal gradient channel.</p>
+  </div>
+  <div class="card chrome-card">
+    <div>
+      <h3>Studio reflectivity node</h3>
+      <div class="mirror-readout">
+        <span>CURVE SPECULAR</span>
+        <b>99.4%</b>
+      </div>
+    </div>
+    <p class="meta">Inset ring highlights simulating mirror-polished chrome curvature against Studio Void black.</p>
+  </div>
+</section>
+
+<section class="sig">
+  <div class="plate chrome-card">
+    <h2>Molten silver frozen in pure darkness.</h2>
+    <p>studio void · liquid silver · gunmetal chrome · mercury teal</p>
+  </div>
+</section>
+
+<footer class="chrome-card">
+  <span>Style 160 — Chrome Liquid Mercury</span>
+  <span>Sculptural sans · tracked mono</span>
+  <span>4 tokens · horizon chrome curves</span>
+  <span>Self-contained · no JS</span>
+</footer>
+
+</body>
+</html>

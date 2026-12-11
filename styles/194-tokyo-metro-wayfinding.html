@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tokyo Metro Wayfinding — Spec Sheet</title>
+<style>
+:root{
+  --bg:#FAFAFA;
+  --surface:#EFEFEF;
+  --ink:#111111;
+  --muted:#555555;
+  --lime:#80C241;
+  --red:#E60012;
+  --amber:#F39700;
+  --rule:#D4D4D4;
+  --sans:-apple-system,"Helvetica Neue","Hiragino Kaku Gothic ProN",Arial,sans-serif;
+  --mono:"SF Mono",Menlo,Consolas,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--bg);color:var(--ink)}
+body{
+  font-family:var(--sans);
+  background:var(--bg);
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+  line-height:1.5;
+}
+
+/* 3-Line Civic Transit Ribbon */
+.transit-ribbon{
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  height:8px;
+}
+.tr-g{background:var(--amber)}
+.tr-m{background:var(--red)}
+.tr-jy{background:var(--lime)}
+
+/* Overhead Station Nav */
+nav{
+  background:var(--ink);
+  color:#FFFFFF;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:14px 32px;
+}
+.st-brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-weight:800;
+  font-size:17px;
+  letter-spacing:.04em;
+}
+.st-links{
+  display:flex;
+  gap:24px;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.st-links a{color:#FFFFFF;text-decoration:none;opacity:.88}
+.st-links a:hover{opacity:1;color:var(--amber)}
+
+/* Circular Line-Code Badges */
+.lbadge{
+  display:inline-flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  background:#FFFFFF;
+  border:5px solid var(--amber);
+  color:var(--ink);
+  font-weight:900;
+  line-height:1;
+  flex-shrink:0;
+}
+.lbadge.sm{width:32px;height:32px;border-width:4px}
+.lbadge.m{border-color:var(--red)}
+.lbadge.jy{border-color:var(--lime)}
+.lbadge .code-l{font-size:12px}
+.lbadge .code-n{font-size:11px;font-family:var(--mono)}
+.lbadge.sm .code-l{font-size:10px}
+.lbadge.sm .code-n{font-size:9px}
+
+.wrap{
+  max-width:1180px;
+  margin:0 auto;
+  padding:32px 28px 48px;
+}
+
+/* Hero Grid */
+.hero{
+  display:grid;
+  grid-template-columns:1fr 1.25fr;
+  gap:28px;
+  align-items:stretch;
+  margin-bottom:36px;
+}
+.hero-copy{
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  padding:8px 0;
+}
+.kicker{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  font-family:var(--mono);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--ink);
+  background:var(--surface);
+  border-left:5px solid var(--red);
+  padding:6px 12px;
+  width:max-content;
+}
+.hero h1{
+  font-size:clamp(36px,4.8vw,60px);
+  font-weight:900;
+  line-height:1.02;
+  letter-spacing:-.03em;
+  margin:20px 0 14px;
+}
+.hero .sub{
+  font-size:15.5px;
+  line-height:1.68;
+  color:var(--muted);
+  max-width:44ch;
+}
+.hero-lines{
+  display:flex;
+  gap:14px;
+  margin-top:22px;
+  flex-wrap:wrap;
+}
+.line-tag{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:var(--surface);
+  padding:6px 12px 6px 6px;
+  font-size:12px;
+  font-weight:700;
+}
+
+/* Overhead Wayfinding Sign Board */
+.sign-board{
+  background:#FFFFFF;
+  border:3px solid var(--ink);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+.sign-top{
+  background:var(--ink);
+  color:#FFFFFF;
+  padding:16px 22px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.st-title{
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+.st-title h2{font-size:26px;font-weight:900;letter-spacing:-.01em;line-height:1.1}
+.st-title span{display:block;font-size:11px;font-family:var(--mono);opacity:.75;letter-spacing:.08em}
+.exit-pill{
+  background:var(--amber);
+  color:var(--ink);
+  font-weight:900;
+  font-size:15px;
+  padding:8px 14px;
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+
+.route-diagram{
+  padding:22px;
+  background:var(--bg);
+  border-bottom:2px solid var(--ink);
+}
+.route-bar-row{
+  display:grid;
+  grid-template-columns:110px 1fr;
+  align-items:center;
+  gap:14px;
+  margin-bottom:14px;
+}
+.route-bar-row:last-child{margin-bottom:0}
+.rb-name{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+.rb-track{
+  height:14px;
+  border-radius:7px;
+  position:relative;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:0 10px;
+}
+.rb-track.g{background:var(--amber)}
+.rb-track.m{background:var(--red)}
+.rb-track.jy{background:var(--lime)}
+.rb-dot{
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:#FFFFFF;
+  border:2px solid var(--ink);
+}
+.rb-dot.here{width:14px;height:14px;border-width:3px}
+
+.sign-foot{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  background:var(--surface);
+}
+.sf-cell{
+  padding:14px 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-size:13px;
+  font-weight:800;
+}
+.sf-cell:first-child{border-right:2px solid var(--ink)}
+.arrow-box{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:28px;
+  height:28px;
+  background:var(--ink);
+  color:#FFFFFF;
+  font-weight:900;
+}
+
+/* Section Strip */
+.sec-strip{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:var(--ink);
+  color:#FFFFFF;
+  padding:10px 18px;
+  margin:30px 0 18px;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+.sec-strip span{font-family:var(--mono);color:var(--lime)}
+
+/* Typography Specimen */
+.type-panel{
+  border:2px solid var(--ink);
+  background:#FFFFFF;
+}
+.t-row{
+  display:grid;
+  grid-template-columns:210px 1fr;
+  border-bottom:1px solid var(--rule);
+}
+.t-row:last-child{border-bottom:0}
+.t-key{
+  padding:18px 20px;
+  background:var(--surface);
+  border-right:2px solid var(--ink);
+  font-family:var(--mono);
+  font-size:11px;
+  color:var(--muted);
+}
+.t-key b{display:block;font-family:var(--sans);color:var(--ink);text-transform:uppercase;margin-bottom:2px}
+.t-val{padding:18px 24px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.t-station{font-size:40px;font-weight:900;letter-spacing:-.025em;line-height:1}
+.t-subhead{font-size:20px;font-weight:800;letter-spacing:.02em}
+.t-prose{font-size:14.5px;color:var(--muted);max-width:58ch;line-height:1.65}
+
+/* Palette */
+.palette{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:16px;
+}
+.swatch{
+  border:2px solid var(--ink);
+  background:#FFFFFF;
+}
+.chip{height:98px;border-bottom:2px solid var(--ink)}
+.sw-info{padding:14px 16px}
+.sw-info b{display:block;font-size:13px;font-weight:800;text-transform:uppercase;margin-bottom:2px}
+.sw-info code{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.sw-info p{font-size:12px;color:var(--muted);margin-top:6px}
+
+/* Components */
+.components{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+}
+.comp{
+  border:2px solid var(--ink);
+  background:#FFFFFF;
+  padding:20px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:16px;
+}
+.comp h3{
+  font-size:10.5px;
+  font-weight:800;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-bottom:12px;
+}
+/* Live Platform Board */
+.dep-row{
+  display:grid;
+  grid-template-columns:36px 1fr auto;
+  align-items:center;
+  gap:10px;
+  padding:9px 0;
+  border-bottom:1px solid var(--rule);
+  font-size:13px;
+  font-weight:700;
+}
+.dep-row:last-child{border-bottom:0}
+.dep-min{
+  font-family:var(--mono);
+  background:var(--ink);
+  color:var(--lime);
+  padding:3px 7px;
+  font-size:11px;
+}
+
+/* Exit Directory */
+.exit-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.exit-card{
+  background:var(--surface);
+  border-left:5px solid var(--amber);
+  padding:10px 12px;
+}
+.exit-card.r{border-left-color:var(--red)}
+.exit-card.l{border-left-color:var(--lime)}
+.exit-card b{display:block;font-size:15px;font-weight:900}
+.exit-card span{font-size:11px;color:var(--muted)}
+
+/* Civic Buttons */
+.btn-group{display:flex;flex-direction:column;gap:9px}
+.btn{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:11px 16px;
+  background:var(--ink);
+  color:#FFFFFF;
+  text-decoration:none;
+  font-weight:800;
+  font-size:12px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.btn.g{background:var(--amber);color:var(--ink)}
+.btn.l{background:var(--lime);color:var(--ink)}
+.comp-note{font-size:12px;color:var(--muted);border-top:1px solid var(--rule);padding-top:10px}
+
+/* Signature Plate */
+.sig-plate{
+  margin-top:32px;
+  border:3px solid var(--ink);
+  background:#FFFFFF;
+  padding:38px 32px;
+  text-align:center;
+  border-top:10px solid var(--lime);
+}
+.sig-plate h2{
+  font-size:clamp(26px,4vw,42px);
+  font-weight:900;
+  letter-spacing:-.02em;
+  line-height:1.1;
+}
+.sig-plate p{
+  margin-top:12px;
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+
+footer{
+  margin-top:26px;
+  border-top:3px solid var(--ink);
+  padding-top:14px;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+  font-family:var(--mono);
+  font-size:10.5px;
+  color:var(--muted);
+  text-transform:uppercase;
+}
+
+@media (max-width:900px){
+  .hero,.palette,.components,.t-row,.sign-foot,footer{grid-template-columns:1fr}
+  .t-key,.sf-cell:first-child{border-right:0;border-bottom:2px solid var(--ink)}
+}
+</style>
+</head>
+<body>
+<div class="transit-ribbon"><div class="tr-g"></div><div class="tr-m"></div><div class="tr-jy"></div></div>
+<nav>
+  <div class="st-brand">
+    <span class="lbadge sm"><span class="code-l">G</span><span class="code-n">09</span></span>
+    <span>TOKYO METRO WAYFINDING · 194</span>
+  </div>
+  <div class="st-links">
+    <a href="#">Lines</a>
+    <a href="#">Platforms</a>
+    <a href="#">Exits</a>
+    <a href="#">System</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="hero-copy">
+      <div>
+        <div class="kicker">Style 194 · Civic Transit Signage</div>
+        <h1>Instant civic legibility at 60 km/h.</h1>
+        <p class="sub">Crisp station white (#FAFAFA) and concrete tint (#EFEFEF) anchored by unmistakable line-color bars—Yamanote lime (#80C241), Marunouchi red (#E60012), and Ginza amber (#F39700)—plus circular station-code badges.</p>
+      </div>
+      <div class="hero-lines">
+        <span class="line-tag"><span class="lbadge sm"><span class="code-l">G</span><span class="code-n">09</span></span>Ginza Line</span>
+        <span class="line-tag"><span class="lbadge sm m"><span class="code-l">M</span><span class="code-n">16</span></span>Marunouchi</span>
+        <span class="line-tag"><span class="lbadge sm jy"><span class="code-l">JY</span><span class="code-n">01</span></span>Yamanote</span>
+      </div>
+    </div>
+
+    <div class="sign-board" role="region" aria-label="Tokyo Metro overhead station sign">
+      <div class="sign-top">
+        <div class="st-title">
+          <span class="lbadge"><span class="code-l">G</span><span class="code-n">09</span></span>
+          <div>
+            <h2>Ginza Station</h2>
+            <span>GINZA · TRANSFER HUB · PLATFORM 1–4</span>
+          </div>
+        </div>
+        <div class="exit-pill"><span>↗</span><span>EXIT A4</span></div>
+      </div>
+
+      <div class="route-diagram">
+        <div class="route-bar-row">
+          <div class="rb-name">Ginza (G)</div>
+          <div class="rb-track g">
+            <span class="rb-dot"></span><span class="rb-dot"></span><span class="rb-dot here"></span><span class="rb-dot"></span><span class="rb-dot"></span>
+          </div>
+        </div>
+        <div class="route-bar-row">
+          <div class="rb-name">Marunouchi (M)</div>
+          <div class="rb-track m">
+            <span class="rb-dot"></span><span class="rb-dot here"></span><span class="rb-dot"></span><span class="rb-dot"></span>
+          </div>
+        </div>
+        <div class="route-bar-row">
+          <div class="rb-name">Yamanote (JY)</div>
+          <div class="rb-track jy">
+            <span class="rb-dot"></span><span class="rb-dot"></span><span class="rb-dot"></span><span class="rb-dot here"></span><span class="rb-dot"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sign-foot">
+        <div class="sf-cell"><span>Shibuya · Track 1</span><span class="arrow-box">←</span></div>
+        <div class="sf-cell"><span>Asakusa · Track 2</span><span class="arrow-box">→</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="sec-strip"><b>01 · Typography Specimen</b><span>HEAVY GROTESK + CIRCULAR LINE CODES</span></div>
+  <section class="type-panel">
+    <div class="t-row">
+      <div class="t-key"><b>Station Name</b>Weight 900 · 40px</div>
+      <div class="t-val"><div class="t-station">Shinjuku · Otemachi</div></div>
+    </div>
+    <div class="t-row">
+      <div class="t-key"><b>Line Code Rings</b>5px Color Stroke</div>
+      <div class="t-val">
+        <span class="lbadge"><span class="code-l">G</span><span class="code-n">09</span></span>
+        <span class="lbadge m"><span class="code-l">M</span><span class="code-n">16</span></span>
+        <span class="lbadge jy"><span class="code-l">JY</span><span class="code-n">01</span></span>
+        <span class="t-subhead">Universal alphanumeric transfer coding</span>
+      </div>
+    </div>
+    <div class="t-row">
+      <div class="t-key"><b>Civic Guidance</b>14.5px / 1.65 lh</div>
+      <div class="t-val"><p class="t-prose">High-contrast black-on-white typography paired with thick color-coded bands allows commuters to parse direction, transfer lines, and exits from thirty meters away.</p></div>
+    </div>
+  </section>
+
+  <div class="sec-strip"><b>02 · Transit Line Palette</b><span>STATION WHITE · LIME · RED · AMBER</span></div>
+  <section class="palette">
+    <div class="swatch"><div class="chip" style="background:var(--bg)"></div><div class="sw-info"><b>Station White</b><code>#FAFAFA</code><p>Clean illuminated lightbox ground for maximum signage clarity.</p></div></div>
+    <div class="swatch"><div class="chip" style="background:var(--lime)"></div><div class="sw-info"><b>Yamanote Lime</b><code>#80C241</code><p>Circular loop line bars, on-time arrival badges, and active nodes.</p></div></div>
+    <div class="swatch"><div class="chip" style="background:var(--red)"></div><div class="sw-info"><b>Marunouchi Red</b><code>#E60012</code><p>Express trunk route bars, line rings, and high-priority notices.</p></div></div>
+    <div class="swatch"><div class="chip" style="background:var(--amber)"></div><div class="sw-info"><b>Ginza Amber</b><code>#F39700</code><p>Historic metro line accents, exit plaques, and transfer cues.</p></div></div>
+  </section>
+
+  <div class="sec-strip"><b>03 · Wayfinding Components</b><span>ARRIVALS · EXITS · DIRECTIONAL ACTIONS</span></div>
+  <section class="components">
+    <div class="comp">
+      <div>
+        <h3>Platform Arrival Board</h3>
+        <div class="dep-row"><span class="lbadge sm"><span class="code-l">G</span><span class="code-n">09</span></span><span>For Shibuya</span><span class="dep-min">02 MIN</span></div>
+        <div class="dep-row"><span class="lbadge sm m"><span class="code-l">M</span><span class="code-n">16</span></span><span>For Ikebukuro</span><span class="dep-min">04 MIN</span></div>
+        <div class="dep-row"><span class="lbadge sm jy"><span class="code-l">JY</span><span class="code-n">01</span></span><span>Outer Loop</span><span class="dep-min">01 MIN</span></div>
+      </div>
+      <p class="comp-note">Color-coded circular badges anchor instant line recognition beside dark LED arrival minutes.</p>
+    </div>
+
+    <div class="comp">
+      <div>
+        <h3>Exit Directory Grid</h3>
+        <div class="exit-grid">
+          <div class="exit-card"><b>A4</b><span>Ginza Crossing</span></div>
+          <div class="exit-card r"><b>B2</b><span>Marunouchi Gate</span></div>
+          <div class="exit-card l"><b>C8</b><span>Yurakucho Walk</span></div>
+          <div class="exit-card"><b>E1</b><span>Elevator Access</span></div>
+        </div>
+      </div>
+      <p class="comp-note">Thick 5px left color stripes classify exit corridors by nearest transfer line.</p>
+    </div>
+
+    <div class="comp">
+      <div>
+        <h3>Directional Controls</h3>
+        <div class="btn-group">
+          <a class="btn" href="#"><span>Route Map &amp; Transfers</span><span>→</span></a>
+          <a class="btn g" href="#"><span>Exit A4 Street Guide</span><span>↗</span></a>
+          <a class="btn l" href="#"><span>Live Service Status</span><span>●</span></a>
+        </div>
+      </div>
+      <p class="comp-note">Zero-radius rectangular signage buttons with directional arrow indicators.</p>
+    </div>
+  </section>
+
+  <section class="sig-plate">
+    <h2>Clear routes, unmistakable color bands, effortless urban navigation.</h2>
+    <p>Station White #FAFAFA · Yamanote #80C241 · Marunouchi #E60012 · Ginza #F39700</p>
+  </section>
+
+  <footer>
+    <span>Style 194 — Tokyo Metro Wayfinding</span>
+    <span>Bold Grotesk · SF Mono</span>
+    <span>Line Rings · Thick Route Bars</span>
+    <span>Self-contained · No JS</span>
+  </footer>
+</main>
+</body>
+</html>
